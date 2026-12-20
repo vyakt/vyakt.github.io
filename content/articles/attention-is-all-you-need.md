@@ -1,7 +1,8 @@
 ---
 id: attention-is-all-you-need
 title: "Attention Is All You Need: Understanding the Transformer Architecture"
-description: A visual exploration of the revolutionary Transformer architecture that changed deep learning forever
+heroImage: /images/lessons/attention.svg
+description: How does a Transformer decide which words to use? Change one score and follow its effect on the output.
 authors:
   - name: Arun Ayyar
     github: oldmonkABA
@@ -14,52 +15,157 @@ tags:
   - nlp
 ---
 
-## Introduction
+# Attention Is All You Need: Understanding the Transformer Architecture
 
-The 2017 paper "Attention Is All You Need" by Vaswani et al. introduced the **Transformer architecture**, fundamentally changing how we approach sequence-to-sequence tasks. Before Transformers, recurrent neural networks (RNNs) and LSTMs dominated sequence modeling, but they suffered from sequential computation bottlenecks and difficulty capturing long-range dependencies.
+## Prerequisites
 
-The key insight of the Transformer is elegantly simple: **attention mechanisms alone are sufficient** for learning dependencies between input and output sequences, without any recurrence or convolution.
+[Vectors and Matrices](/topic/vectors-matrices-article) · [Probability](/topic/probability-article)
 
-> "The Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution."
-> — Vaswani et al., 2017
+## Intuition
 
-### Why Transformers Matter
+### Which word matters here?
 
-Transformers have become the foundation for:
-- **Large Language Models** (GPT, Claude, LLaMA)
-- **Vision Transformers** (ViT, DINO)
-- **Multimodal Models** (CLIP, Flamingo)
-- **Protein Structure Prediction** (AlphaFold)
+```d3
+{
+  "width": 640,
+  "height": 260,
+  "code": "const box=d3.select(container);box.selectAll('*').remove();\nbox.append('strong').text('Which word gets the most attention?');\nconst words=['river','bank','loan'],values=[8,4,0],scores=[0,0,0];\nconst output=box.append('p').attr('aria-live','polite');\nconst rows=words.map((word,i)=>{\n const row=box.append('label').style('display','grid').style('grid-template-columns','55px 1fr 65px').style('align-items','center').style('gap','10px').style('margin','20px 0');\n row.append('span').text(word);\n row.append('input').attr('aria-label',word+' score').attr('type','range').attr('min',-4).attr('max',4).attr('step',.01).property('value',0).style('width','100%').style('min-width',0).on('input',function(){scores[i]=+this.value;draw()});\n const val=row.append('strong');\n const bar=row.append('div').style('grid-column','2 / 3').style('height','8px').style('background','#098880');\n return {val,bar};\n});\nfunction draw(){const e=scores.map(Math.exp),weights=e.map(n=>n/d3.sum(e));\n rows.forEach(({val,bar},i)=>{const pct=weights[i]*100;val.text(pct.toFixed(1)+'%');bar.style('width',pct+'%')});\n output.text('Scores '+scores.join(', ')+' · Weighted value '+d3.sum(weights.map((w,i)=>w*values[i])).toFixed(2));}\ndraw();"
+}
+```
 
-## The Attention Mechanism
+Imagine reading “river bank”. Increase the score for river. The bar shows how much of the output now comes from that word.
 
-### Scaled Dot-Product Attention
+We gave river, bank and loan the values 8, 4 and 0. At equal scores the result is their average, 4. These scores are yours to choose. A Transformer learns how to produce them from context.
 
-The core building block is **Scaled Dot-Product Attention**. Given queries $Q$, keys $K$, and values $V$, attention is computed as:
+The values in a real head are vectors.
+
+## Mathematics
+
+```learninglab
+{
+  "kind": "attention"
+}
+```
+
+### Read the graph
+
+Three words have scores of 0, 0 and 0. Exponentiating gives three ones. Each word receives a third of the weight.
+
+Set the first score to about 0.69. Its exponential is close to 2. The first weight is now $2/(2+1+1)=0.5$. The other two words share the remaining half.
+
+### How a head finds a match
+
+Each token supplies a **query**. We compare that query with each **key** using a dot product. Divide each score by the square root of the key dimension. This keeps large dot products from making the softmax too sharp.
+
+Softmax turns each row of scores into weights that add up to one. Multiply those weights by the **values** to get the output for that query.
 
 $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
 
-Where:
-- $Q \in \mathbb{R}^{n \times d_k}$ — Query matrix (what we're looking for)
-- $K \in \mathbb{R}^{m \times d_k}$ — Key matrix (what we're matching against)
-- $V \in \mathbb{R}^{m \times d_v}$ — Value matrix (what we retrieve)
-- $d_k$ — Dimension of keys (scaling factor prevents large dot products)
+Here $Q$, $K$ and $V$ hold the queries, keys and values. Each key has $d_k$ components.
 
-The **scaling factor** $\sqrt{d_k}$ is crucial. Without it, for large $d_k$, the dot products grow large, pushing softmax into regions with extremely small gradients.
+### Multiple heads
 
-### Intuition: Attention as Soft Dictionary Lookup
+Each head learns its own projections. The model concatenates their outputs and learns how to combine them.
 
-Think of attention as a **soft dictionary lookup**:
+$$\text{MultiHead}(Q, K, V) = \text{Concat}(\text{head}_1, ..., \text{head}_h)W^O$$
 
-1. **Query**: "What information am I looking for?"
-2. **Keys**: "Here are the labels for available information"
-3. **Values**: "Here is the actual information"
-4. **Output**: Weighted combination of values based on query-key similarity
+## In Practice
+
+### Encoder-Decoder Structure
+
+The original Transformer follows an **encoder-decoder** architecture:
+
+**Encoder** (left side):
+- Processes the input sequence
+- Stack of N=6 identical layers
+- Each layer: Multi-Head Self-Attention → Feed-Forward Network
+
+**Decoder** (right side):
+- Generates the output sequence autoregressively
+- Stack of N=6 identical layers
+- Each layer: Masked Self-Attention → Cross-Attention → Feed-Forward Network
+
+### Positional Encoding
+
+Since Transformers have no recurrence, we must inject position information. The paper uses **sinusoidal positional encodings**:
+
+$$PE_{(pos, 2i)} = \sin\left(\frac{pos}{10000^{2i/d_{model}}}\right)$$
+$$PE_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{2i/d_{model}}}\right)$$
+
+This allows the model to:
+1. Learn to attend to **relative positions** (since $PE_{pos+k}$ can be represented as a linear function of $PE_{pos}$)
+2. Extrapolate to sequence lengths not seen during training
+
+
+
+### Feed-Forward Networks
+
+Each layer includes a position-wise feed-forward network:
+
+$$\text{FFN}(x) = \max(0, xW_1 + b_1)W_2 + b_2$$
+
+This is applied identically to each position, providing:
+- **Non-linearity** (via ReLU)
+- **Increased capacity** (inner dimension is typically 4× the model dimension)
+
+### Layer Normalization & Residual Connections
+
+Every sub-layer uses:
+1. **Residual connection**: $x + \text{Sublayer}(x)$
+2. **Layer normalization**: $\text{LayerNorm}(x + \text{Sublayer}(x))$
+
+This enables training very deep networks by:
+- Allowing gradients to flow directly through skip connections
+- Stabilizing activations at each layer
+
+### Self-Attention (Encoder)
+
+In the encoder, all queries, keys, and values come from the same sequence:
+- Each position can attend to all positions in the input
+- Captures bidirectional context
+
+### Masked Self-Attention (Decoder)
+
+In the decoder, we use **causal masking** to prevent attending to future positions:
+- Position $i$ can only attend to positions $\leq i$
+- Essential for autoregressive generation
+
+
+
+### Cross-Attention (Decoder)
+
+The decoder also has **cross-attention** layers:
+- Queries come from the decoder
+- Keys and values come from the encoder output
+- Allows the decoder to "look at" the encoded input
+
+### Parallelization
+
+During training, a Transformer can process all positions in a layer in parallel. Generating a sequence one token at a time still requires sequential steps.
+- RNN: $O(n)$ sequential operations
+- Transformer: $O(1)$ sequential operations (with $O(n^2)$ parallelizable work)
+
+This enables efficient training on modern GPUs/TPUs.
+
+### Attention Complexity
+
+The self-attention operation has complexity $O(n^2 \cdot d)$:
+- $n$ = sequence length
+- $d$ = model dimension
+
+For very long sequences, this becomes a bottleneck, leading to variants like:
+- **Sparse Attention** (Longformer, BigBird)
+- **Linear Attention** (Performers, Linear Transformers)
+- **Flash Attention** (memory-efficient exact attention)
+
+## Implementation
+
+### Verify the three weights
 
 ```python
 import numpy as np
 
-def scaled_dot_product_attention(Q, K, V):
+def scaled_dot_product_attention(Q, K, V, mask=None):
     """
     Compute scaled dot-product attention.
 
@@ -74,7 +180,10 @@ def scaled_dot_product_attention(Q, K, V):
     d_k = Q.shape[-1]
 
     # Compute attention scores
-    scores = np.matmul(Q, K.transpose(-2, -1)) / np.sqrt(d_k)
+    scores = np.matmul(Q, K.swapaxes(-2, -1)) / np.sqrt(d_k)
+
+    if mask is not None:
+        scores = scores + mask
 
     # Apply softmax to get attention weights
     attention_weights = softmax(scores, axis=-1)
@@ -87,22 +196,57 @@ def scaled_dot_product_attention(Q, K, V):
 def softmax(x, axis=-1):
     exp_x = np.exp(x - np.max(x, axis=axis, keepdims=True))
     return exp_x / np.sum(exp_x, axis=axis, keepdims=True)
+Q = np.array([[1.]])
+K = np.array([[np.log(2)], [0.], [0.]])
+V = np.array([[8.], [4.], [0.]])
+print(scaled_dot_product_attention(Q, K, V))
 ```
 
-### Multi-Head Attention
-
-Instead of performing a single attention function, Transformers use **Multi-Head Attention** — running multiple attention operations in parallel with different learned projections:
-
-$$\text{MultiHead}(Q, K, V) = \text{Concat}(\text{head}_1, ..., \text{head}_h)W^O$$
-
-where $\text{head}_i = \text{Attention}(QW_i^Q, KW_i^K, VW_i^V)$
-
-Each head can learn to attend to different aspects:
-- One head might focus on **syntactic relationships**
-- Another on **semantic similarity**
-- Another on **positional patterns**
+### Combine heads and apply a mask
 
 ```python
+import numpy as np
+
+def scaled_dot_product_attention(Q, K, V, mask=None):
+    """
+    Compute scaled dot-product attention.
+
+    Args:
+        Q: Queries (batch, seq_len, d_k)
+        K: Keys (batch, seq_len, d_k)
+        V: Values (batch, seq_len, d_v)
+
+    Returns:
+        Attention output and attention weights
+    """
+    d_k = Q.shape[-1]
+
+    # Compute attention scores
+    scores = np.matmul(Q, K.swapaxes(-2, -1)) / np.sqrt(d_k)
+
+    if mask is not None:
+        scores = scores + mask
+
+    # Apply softmax to get attention weights
+    attention_weights = softmax(scores, axis=-1)
+
+    # Weighted sum of values
+    output = np.matmul(attention_weights, V)
+
+    return output, attention_weights
+
+def softmax(x, axis=-1):
+    exp_x = np.exp(x - np.max(x, axis=axis, keepdims=True))
+    return exp_x / np.sum(exp_x, axis=axis, keepdims=True)
+
+def create_causal_mask(seq_len):
+    """
+    Create a causal attention mask.
+    Returns a matrix where mask[i,j] = -inf if j > i, else 0
+    """
+    mask = np.triu(np.ones((seq_len, seq_len)) * float('-inf'), k=1)
+    return mask
+
 class MultiHeadAttention:
     def __init__(self, d_model, num_heads):
         self.num_heads = num_heads
@@ -133,7 +277,7 @@ class MultiHeadAttention:
         V = self.split_heads(V)
 
         # Scaled dot-product attention for each head
-        attention_output, _ = scaled_dot_product_attention(Q, K, V)
+        attention_output, _ = scaled_dot_product_attention(Q, K, V, mask)
 
         # Concatenate heads
         batch_size, _, seq_len, _ = attention_output.shape
@@ -143,36 +287,16 @@ class MultiHeadAttention:
         # Final linear projection
         output = np.matmul(attention_output, self.W_o)
         return output
+
+np.random.seed(7)
+x = np.random.randn(1, 3, 8)
+print(MultiHeadAttention(8, 2).forward(x, x, x, create_causal_mask(3)).shape)
 ```
 
-## The Transformer Architecture
-
-### Encoder-Decoder Structure
-
-The original Transformer follows an **encoder-decoder** architecture:
-
-**Encoder** (left side):
-- Processes the input sequence
-- Stack of N=6 identical layers
-- Each layer: Multi-Head Self-Attention → Feed-Forward Network
-
-**Decoder** (right side):
-- Generates the output sequence autoregressively
-- Stack of N=6 identical layers
-- Each layer: Masked Self-Attention → Cross-Attention → Feed-Forward Network
-
-### Positional Encoding
-
-Since Transformers have no recurrence, we must inject position information. The paper uses **sinusoidal positional encodings**:
-
-$$PE_{(pos, 2i)} = \sin\left(\frac{pos}{10000^{2i/d_{model}}}\right)$$
-$$PE_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{2i/d_{model}}}\right)$$
-
-This allows the model to:
-1. Learn to attend to **relative positions** (since $PE_{pos+k}$ can be represented as a linear function of $PE_{pos}$)
-2. Extrapolate to sequence lengths not seen during training
+### Add position information
 
 ```python
+import numpy as np
 def positional_encoding(max_len, d_model):
     """
     Generate sinusoidal positional encodings.
@@ -202,117 +326,84 @@ print(f"Positional encoding shape: {pe.shape}")
 print(f"First position encoding (first 10 dims): {pe[0, :10]}")
 ```
 
-### Feed-Forward Networks
+## Test Yourself
 
-Each layer includes a position-wise feed-forward network:
-
-$$\text{FFN}(x) = \max(0, xW_1 + b_1)W_2 + b_2$$
-
-This is applied identically to each position, providing:
-- **Non-linearity** (via ReLU)
-- **Increased capacity** (inner dimension is typically 4× the model dimension)
-
-### Layer Normalization & Residual Connections
-
-Every sub-layer uses:
-1. **Residual connection**: $x + \text{Sublayer}(x)$
-2. **Layer normalization**: $\text{LayerNorm}(x + \text{Sublayer}(x))$
-
-This enables training very deep networks by:
-- Allowing gradients to flow directly through skip connections
-- Stabilizing activations at each layer
-
-## Types of Attention in Transformers
-
-### Self-Attention (Encoder)
-
-In the encoder, all queries, keys, and values come from the same sequence:
-- Each position can attend to all positions in the input
-- Captures bidirectional context
-
-### Masked Self-Attention (Decoder)
-
-In the decoder, we use **causal masking** to prevent attending to future positions:
-- Position $i$ can only attend to positions $\leq i$
-- Essential for autoregressive generation
-
-```python
-def create_causal_mask(seq_len):
-    """
-    Create a causal attention mask.
-    Returns a matrix where mask[i,j] = -inf if j > i, else 0
-    """
-    mask = np.triu(np.ones((seq_len, seq_len)) * float('-inf'), k=1)
-    return mask
+```quiz
+{
+  "id": "attention-quiz",
+  "title": "Check your prediction",
+  "description": "Try the calculation before you check the answer.",
+  "passingScore": 65,
+  "feedbackOnPass": "Try a different setting in the chart.",
+  "feedbackOnFail": "Change the slider and check the calculation.",
+  "questions": [
+    {
+      "id": "attention-calculation",
+      "type": "multiple-choice",
+      "question": "If a head gives weights 0.5, 0.25 and 0.25 to values 8, 4 and 0, what does it return?",
+      "options": [
+        "4",
+        "5",
+        "6"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The weighted sum is 4 + 1 + 0."
+    },
+    {
+      "id": "scale",
+      "type": "multiple-choice",
+      "question": "Why divide scores by the square root of the key dimension?",
+      "options": [
+        "To control score size",
+        "To shorten the input",
+        "To remove the keys"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Large scores can concentrate almost all weight on one word."
+    },
+    {
+      "id": "heads",
+      "type": "multiple-choice",
+      "question": "Why use several heads?",
+      "options": [
+        "To remove all masks",
+        "To fix the sequence length",
+        "To learn different projections"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Each head learns its own projections."
+    },
+    {
+      "id": "position",
+      "type": "multiple-choice",
+      "question": "What tells the original Transformer about word order?",
+      "options": [
+        "The vocabulary size",
+        "Positional encoding",
+        "The batch size"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The positional signal identifies where a token occurs."
+    }
+  ]
+}
 ```
 
-### Cross-Attention (Decoder)
+## Summary
 
-The decoder also has **cross-attention** layers:
-- Queries come from the decoder
-- Keys and values come from the encoder output
-- Allows the decoder to "look at" the encoded input
+Three words have scores of 0, 0 and 0. Exponentiating gives three ones. Each word receives a third of the weight.
 
-## Key Innovations
+Set the first score to about 0.69. Its exponential is close to 2. The first weight is now $2/(2+1+1)=0.5$. The other two words share the remaining half.
 
-### Parallelization
+## Glossary
 
-Unlike RNNs, Transformers can process all positions **in parallel**:
-- RNN: $O(n)$ sequential operations
-- Transformer: $O(1)$ sequential operations (with $O(n^2)$ parallelizable work)
+- **Query**. The vector a token uses to look for matches.
+- **Key**. The vector compared with a query to compute a score.
 
-This enables efficient training on modern GPUs/TPUs.
+## References
 
-### Attention Complexity
+Vaswani et al. (2017). [Attention Is All You Need](https://arxiv.org/abs/1706.03762).
 
-The self-attention operation has complexity $O(n^2 \cdot d)$:
-- $n$ = sequence length
-- $d$ = model dimension
+## Related Concepts
 
-For very long sequences, this becomes a bottleneck, leading to variants like:
-- **Sparse Attention** (Longformer, BigBird)
-- **Linear Attention** (Performers, Linear Transformers)
-- **Flash Attention** (memory-efficient exact attention)
-
-## Conclusion
-
-The Transformer architecture introduced several revolutionary ideas:
-
-1. **Attention is sufficient** — No need for recurrence or convolution
-2. **Multi-head attention** — Learn multiple attention patterns in parallel
-3. **Positional encoding** — Inject sequence order information
-4. **Parallelizable** — Efficient training on modern hardware
-
-These innovations have made Transformers the dominant architecture for NLP, computer vision, and beyond. Understanding the Transformer is essential for working with modern AI systems.
-
-### Further Reading
-
-- [Original Paper: Attention Is All You Need](https://arxiv.org/abs/1706.03762)
-- [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)
-- [The Annotated Transformer](https://nlp.seas.harvard.edu/2018/04/03/attention.html)
-
-## Quiz
-
-1. **Why is the scaling factor $\sqrt{d_k}$ important in attention?**
-   - A) It makes computation faster
-   - B) It prevents softmax from having extremely small gradients
-   - C) It reduces memory usage
-   - D) It's not actually important
-
-   **Answer: B** — Large dot products push softmax into saturated regions with tiny gradients.
-
-2. **What is the purpose of multi-head attention?**
-   - A) To reduce computation
-   - B) To allow attending to different representation subspaces
-   - C) To increase sequence length
-   - D) To replace positional encoding
-
-   **Answer: B** — Each head can learn different types of relationships.
-
-3. **Why do Transformers need positional encoding?**
-   - A) To make attention faster
-   - B) Because attention is permutation-invariant
-   - C) To reduce model size
-   - D) To handle variable-length sequences
-
-   **Answer: B** — Self-attention has no inherent notion of position/order.
+[Vectors and Matrices](/topic/vectors-matrices-article) · [Probability](/topic/probability-article)

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 244" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M82 40 L52 88" stroke="#769396" stroke-width="2" />
+<path d="M52 88 L37.0 136" stroke="#769396" stroke-width="2" />
+<circle cx="37.0" cy="136.0" r="6" fill="#e17b35"/>
+<path d="M52 88 L67.0 136" stroke="#769396" stroke-width="2" />
+<circle cx="67.0" cy="136.0" r="6" fill="#e17b35"/>
+<circle cx="52.0" cy="88.0" r="6" fill="#078880"/>
+<path d="M82 40 L112 88" stroke="#769396" stroke-width="2" />
+<path d="M112 88 L97.0 136" stroke="#769396" stroke-width="2" />
+<circle cx="97.0" cy="136.0" r="6" fill="#e17b35"/>
+<path d="M112 88 L127.0 136" stroke="#769396" stroke-width="2" />
+<circle cx="127.0" cy="136.0" r="6" fill="#e17b35"/>
+<circle cx="112.0" cy="88.0" r="6" fill="#078880"/>
+<circle cx="82.0" cy="40.0" r="6" fill="#078880"/>
+<path d="M82 159L210 207" stroke="#769396" stroke-width="2" stroke-dasharray="4 5"/>
+<path d="M55 174h24v-12h24" stroke="#078880" stroke-width="4" />
+<path d="M210 40 L180 88" stroke="#769396" stroke-width="2" />
+<path d="M180 88 L165.0 136" stroke="#769396" stroke-width="2" />
+<circle cx="165.0" cy="136.0" r="6" fill="#e17b35"/>
+<path d="M180 88 L195.0 136" stroke="#769396" stroke-width="2" />
+<circle cx="195.0" cy="136.0" r="6" fill="#e17b35"/>
+<circle cx="180.0" cy="88.0" r="6" fill="#078880"/>
+<path d="M210 40 L240 88" stroke="#769396" stroke-width="2" />
+<path d="M240 88 L225.0 136" stroke="#769396" stroke-width="2" />
+<circle cx="225.0" cy="136.0" r="6" fill="#e17b35"/>
+<path d="M240 88 L255.0 136" stroke="#769396" stroke-width="2" />
+<circle cx="255.0" cy="136.0" r="6" fill="#e17b35"/>
+<circle cx="240.0" cy="88.0" r="6" fill="#078880"/>
+<circle cx="210.0" cy="40.0" r="6" fill="#078880"/>
+<path d="M210 159L210 207" stroke="#769396" stroke-width="2" stroke-dasharray="4 5"/>
+<path d="M183 174h24v-18h24" stroke="#078880" stroke-width="4" />
+<path d="M338 40 L308 88" stroke="#769396" stroke-width="2" />
+<path d="M308 88 L293.0 136" stroke="#769396" stroke-width="2" />
+<circle cx="293.0" cy="136.0" r="6" fill="#e17b35"/>
+<path d="M308 88 L323.0 136" stroke="#769396" stroke-width="2" />
+<circle cx="323.0" cy="136.0" r="6" fill="#e17b35"/>
+<circle cx="308.0" cy="88.0" r="6" fill="#078880"/>
+<path d="M338 40 L368 88" stroke="#769396" stroke-width="2" />
+<path d="M368 88 L353.0 136" stroke="#769396" stroke-width="2" />
+<circle cx="353.0" cy="136.0" r="6" fill="#e17b35"/>
+<path d="M368 88 L383.0 136" stroke="#769396" stroke-width="2" />
+<circle cx="383.0" cy="136.0" r="6" fill="#e17b35"/>
+<circle cx="368.0" cy="88.0" r="6" fill="#078880"/>
+<circle cx="338.0" cy="40.0" r="6" fill="#078880"/>
+<path d="M338 159L210 207" stroke="#769396" stroke-width="2" stroke-dasharray="4 5"/>
+<path d="M311 174h24v-24h24" stroke="#078880" stroke-width="4" />
+<circle cx="210.0" cy="207.0" r="10" fill="#078880"/>
+</svg>

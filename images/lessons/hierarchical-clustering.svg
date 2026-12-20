@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 244" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M42 190V125h48V190" stroke="#078880" stroke-width="3" />
+<circle cx="42.0" cy="190.0" r="8" fill="#078880"/>
+<circle cx="90.0" cy="190.0" r="8" fill="#078880"/>
+<path d="M66 125V82" stroke="#769396" stroke-width="2" />
+<path d="M138 190V151h48V190" stroke="#078880" stroke-width="3" />
+<circle cx="138.0" cy="190.0" r="8" fill="#078880"/>
+<circle cx="186.0" cy="190.0" r="8" fill="#078880"/>
+<path d="M162 151V82" stroke="#769396" stroke-width="2" />
+<path d="M234 190V130h48V190" stroke="#e17b35" stroke-width="3" />
+<circle cx="234.0" cy="190.0" r="8" fill="#e17b35"/>
+<circle cx="282.0" cy="190.0" r="8" fill="#e17b35"/>
+<path d="M258 130V67" stroke="#769396" stroke-width="2" />
+<path d="M330 190V114h48V190" stroke="#e17b35" stroke-width="3" />
+<circle cx="330.0" cy="190.0" r="8" fill="#e17b35"/>
+<circle cx="378.0" cy="190.0" r="8" fill="#e17b35"/>
+<path d="M354 114V67" stroke="#769396" stroke-width="2" />
+<path d="M66 82h96 M258 67h96 M114 82V29H306V67" stroke="#769396" stroke-width="3" />
+</svg>

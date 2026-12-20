@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 244" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 47V194H351 M310 194V56" stroke="#769396" stroke-width="2" stroke-dasharray="4 6"/>
+<path d="M70 194H310V56" stroke="#e17b35" stroke-width="3" />
+<path d="M70 194L310 56l-22 0 M310 56l-10 21" stroke="#078880" stroke-width="5" />
+<circle cx="70.0" cy="194.0" r="6" fill="#078880"/>
+<circle cx="310.0" cy="56.0" r="6" fill="#078880"/>
+<circle cx="310.0" cy="194.0" r="6" fill="#078880"/>
+</svg>
