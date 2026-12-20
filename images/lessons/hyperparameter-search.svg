@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 236" fill="none" stroke-linejoin="round">
+<path d="M190 61H406" stroke="#93a9ac" opacity=".35"/>
+<path d="M190 101H406" stroke="#93a9ac" opacity=".35"/>
+<path d="M190 141H406" stroke="#93a9ac" opacity=".35"/>
+<path d="M190 181H406" stroke="#93a9ac" opacity=".35"/>
+<rect x="25.0" width="46.0" y="110.0" height="68.0" rx="2" fill="#138e86"/>
+<rect x="88.0" width="46.0" y="51.0" height="127.0" rx="2" fill="#d37740"/>
+<path d="M20 178.0H153M168 38V200" stroke="#74979b"/>
+<polyline points="199.0,181.0 203.0,168.9 207.0,158.1 214.9,139.5 226.9,118.0 234.8,107.1 254.7,87.9 274.6,76.6 314.4,66.0 394.0,61.0" stroke="#168b86" stroke-width="3"/>
+<circle cx="199.0" cy="181.0" r="3" fill="#168b86"/>
+<circle cx="203.0" cy="168.9" r="3" fill="#168b86"/>
+<circle cx="207.0" cy="158.1" r="3" fill="#168b86"/>
+<circle cx="214.9" cy="139.5" r="3" fill="#168b86"/>
+<circle cx="226.9" cy="118.0" r="3" fill="#168b86"/>
+<circle cx="234.8" cy="107.1" r="7" fill="#df792f"/>
+<circle cx="254.7" cy="87.9" r="3" fill="#168b86"/>
+<circle cx="274.6" cy="76.6" r="3" fill="#168b86"/>
+<circle cx="314.4" cy="66.0" r="3" fill="#168b86"/>
+<circle cx="394.0" cy="61.0" r="3" fill="#168b86"/>
+</svg>
