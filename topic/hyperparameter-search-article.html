@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Hyperparameter Tuning with Grid and Random Search — Pratyaksha</title>
-    <meta name="description" content="How likely is a search to try a useful setting?" />
+    <meta name="description" content="How many settings can you test with a fixed budget? Compare grid, random and Bayesian search and calculate the chance of finding a useful setting." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/hyperparameter-search-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Hyperparameter Tuning with Grid and Random Search — Pratyaksha" />
-    <meta property="og:description" content="How likely is a search to try a useful setting?" />
+    <meta property="og:description" content="How many settings can you test with a fixed budget? Compare grid, random and Bayesian search and calculate the chance of finding a useful setting." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/hyperparameter-search-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/hyperparameter-search-article","description":"How likely is a search to try a useful setting?","dateModified":"2026-12-20","headline":"Hyperparameter Tuning: Grid, Random and Bayesian Search","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/hyperparameter-search.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Hyperparameter Tuning: Grid, Random and Bayesian Search","item":"https://www.pratyaksha.in/topic/hyperparameter-search-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/hyperparameter-search-article","description":"How many settings can you test with a fixed budget? Compare grid, random and Bayesian search and calculate the chance of finding a useful setting.","dateModified":"2026-12-21","headline":"Hyperparameter Tuning: Grid, Random and Bayesian Search","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/hyperparameter-search.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Model Evaluation and Selection","item":"https://www.pratyaksha.in/course/model-evaluation"},{"@type":"ListItem","position":4,"name":"Hyperparameter Tuning: Grid, Random and Bayesian Search","item":"https://www.pratyaksha.in/topic/hyperparameter-search-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Hyperparameter Tuning: Grid, Random and Bayesian Search</h1><p>How likely is a search to try a useful setting?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Hyperparameter Tuning: Grid, Random and Bayesian Search, </span>Lesson 11 of 12</span></nav><article><h1>Hyperparameter Tuning: Grid, Random and Bayesian Search</h1><p>How likely is a search to try a useful setting?</p><h2>Prerequisites</h2>
 <p><a href="/topic/cross-validation-article">Cross-Validation</a></p>
 <h2>Evolution</h2>
 <h3>1995: Resampling for model selection</h3>
@@ -70,7 +70,7 @@
 <p>Use a grid for a few meaningful combinations.</p>
 <p>Random search covers more distinct values along important dimensions. Bayesian search fits a surrogate to earlier trials and balances promising values against uncertain regions.</p>
 <h3>Where it can go wrong</h3>
-<p>The winning validation score benefits from repeated comparisons. Report performance on a separate test set or use nested cross-validation.</p>
+<p>The winning validation score benefits from repeated comparisons. Report performance on a separate <a href="/topic/training-test-data-article">test set</a> or use nested cross-validation.</p>
 <h2>Implementation</h2>
 <h3>Reproduce the chart</h3>
 <p>The input is <strong>trials</strong>. Each line prints the input, the measurements (All miss, At least one hit) and the result (chance of a hit).</p>
@@ -111,7 +111,7 @@ print(search.best_params_, search.score(test, truth))
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/grid_search.html">scikit-learn.org · Hyperparameter Tuning: Grid, Random and Bayesian Search</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/bias-variance-article">Bias–Variance Tradeoff</a> · <a href="/topic/data-leakage-article">Data Leakage</a></p></article></main></div><!--end-seo-root-->
+<p>Use <a href="/topic/cross-validation-article">cross-validation</a> to score each setting, then reserve <a href="/topic/training-test-data-article">test data</a> for one final evaluation after tuning.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

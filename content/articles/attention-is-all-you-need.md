@@ -3,6 +3,7 @@ id: attention-is-all-you-need
 title: "Attention Is All You Need: Understanding the Transformer Architecture"
 heroImage: /images/lessons/attention.svg
 description: How does a Transformer decide which words to use? Change one score and follow its effect on the output.
+searchDescription: "Change a word’s attention score and follow the effect on a Transformer’s output. Work through queries, keys, values and the weighted sum in Python."
 authors:
   - name: Arun Ayyar
     github: oldmonkABA
@@ -406,4 +407,4 @@ Vaswani et al. (2017). [Attention Is All You Need](https://arxiv.org/abs/1706.03
 
 ## Related Concepts
 
-[Vectors and Matrices](/topic/vectors-matrices-article) · [Probability](/topic/probability-article)
+Start with [vector dot products](/topic/vectors-matrices-article) to see how a query matches a key. Compare the normalized weights with the probabilities in [multiclass classification](/topic/multiclass-article).

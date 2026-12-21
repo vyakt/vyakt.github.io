@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Gradient Descent Explained with an Interactive Plot — Pratyaksha</title>
-    <meta name="description" content="A step downhill can carry you past the bottom. Pick a starting point and see how far one step takes you." />
+    <meta name="description" content="Pick a starting point on a loss surface and take a gradient descent step. Adjust the learning rate to see when a step overshoots the minimum." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/gradient-descent-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Gradient Descent Explained with an Interactive Plot — Pratyaksha" />
-    <meta property="og:description" content="A step downhill can carry you past the bottom. Pick a starting point and see how far one step takes you." />
+    <meta property="og:description" content="Pick a starting point on a loss surface and take a gradient descent step. Adjust the learning rate to see when a step overshoots the minimum." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/gradient-descent-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/gradient-descent-article","description":"A step downhill can carry you past the bottom. Pick a starting point and see how far one step takes you.","dateModified":"2026-12-20","headline":"Gradient Descent: Finding the Bottom by Feel","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/descent.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Gradient Descent: Finding the Bottom by Feel","item":"https://www.pratyaksha.in/topic/gradient-descent-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/gradient-descent-article","description":"Pick a starting point on a loss surface and take a gradient descent step. Adjust the learning rate to see when a step overshoots the minimum.","dateModified":"2026-12-21","headline":"Gradient Descent: Finding the Bottom by Feel","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/descent.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Gradient Descent: Finding the Bottom by Feel","item":"https://www.pratyaksha.in/topic/gradient-descent-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Gradient Descent: Finding the Bottom by Feel</h1><p>A step downhill can carry you past the bottom. Pick a starting point and see how far one step takes you.</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Gradient Descent: Finding the Bottom by Feel, </span>Lesson 11 of 31</span></nav><article><h1>Gradient Descent: Finding the Bottom by Feel</h1><p>A step downhill can carry you past the bottom. Pick a starting point and see how far one step takes you.</p><h2>Prerequisites</h2>
 <p><a href="/topic/derivatives-article">Derivatives</a> · <a href="/topic/loss-functions-article">Loss Functions</a></p>
 <h2>Evolution</h2>
 <h3>1847: The Gradient Method</h3>
@@ -380,7 +380,7 @@ for name, data, beta in [(&quot;plain&quot;, X, None), (&quot;momentum&quot;, X,
 </li>
 </ul>
 <h2>Related Concepts</h2>
-<p><a href="/topic/linear-regression-article">Linear Regression</a> · <a href="/topic/overfitting-article">Overfitting</a></p></article></main></div><!--end-seo-root-->
+<p>Read the slope with <a href="/topic/derivatives-article">derivatives</a>, then use it to fit <a href="/topic/linear-regression-article">linear regression</a>. Try a different starting point to explore the role of <a href="/topic/convexity-article">convexity</a>.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

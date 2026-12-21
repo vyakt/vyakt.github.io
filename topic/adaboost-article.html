@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>How AdaBoost Reweights Misclassified Examples — Pratyaksha</title>
-    <meta name="description" content="Four of twenty examples fooled the first tree. How much influence should they have on the next tree?" />
+    <meta name="description" content="Follow 20 training examples through AdaBoost. See how the first tree’s mistakes change the weights for the next round and how each tree earns its vote." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/adaboost-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="How AdaBoost Reweights Misclassified Examples — Pratyaksha" />
-    <meta property="og:description" content="Four of twenty examples fooled the first tree. How much influence should they have on the next tree?" />
+    <meta property="og:description" content="Follow 20 training examples through AdaBoost. See how the first tree’s mistakes change the weights for the next round and how each tree earns its vote." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/adaboost-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/adaboost-article","description":"Four of twenty examples fooled the first tree. How much influence should they have on the next tree?","dateModified":"2026-12-20","headline":"AdaBoost","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/adaboost.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"AdaBoost","item":"https://www.pratyaksha.in/topic/adaboost-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/adaboost-article","description":"Follow 20 training examples through AdaBoost. See how the first tree’s mistakes change the weights for the next round and how each tree earns its vote.","dateModified":"2026-12-21","headline":"AdaBoost","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/adaboost.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"AdaBoost","item":"https://www.pratyaksha.in/topic/adaboost-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>AdaBoost</h1><p>Four of twenty examples fooled the first tree. How much influence should they have on the next tree?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">AdaBoost, </span>Lesson 23 of 31</span></nav><article><h1>AdaBoost</h1><p>Four of twenty examples fooled the first tree. How much influence should they have on the next tree?</p><h2>Prerequisites</h2>
 <p><a href="/topic/tree-based-methods-article">Decision Trees</a> · <a href="/topic/loss-functions-article">Loss Functions</a></p>
 <h2>Evolution</h2>
 <h3>1990: Combining weak rules</h3>
@@ -75,6 +75,7 @@
 <p>Try depth-one trees first. Reduce the learning rate if the predictions become unstable. The exact half-weight calculation above uses the full binary update. Multiclass implementations can report different weight scales.</p>
 <h3>Inspect the disagreements between rounds</h3>
 <p>Log the row identifiers that the first three stumps miss. Persistent errors can expose a feature the model needs or a mislabeled observation. Correct only verified labelling mistakes and evaluate subsequent rounds on untouched data.</p>
+<p>A noisy label can keep attracting weight even after most predictions are correct. Watch the gap between training and validation scores for signs of <a href="/topic/overfitting-article">overfitting</a>.</p>
 <h2>Implementation</h2>
 <h3>Follow the validation score</h3>
 <pre><code class="language-python">from sklearn.datasets import make_moons
@@ -106,7 +107,7 @@ for i, accuracy in enumerate(model.staged_score(Xv, yv), 1):
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/ensemble.html">Scikit-learn guide to AdaBoost</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/gradient-boosting-article">Gradient Boosting</a> · <a href="/topic/random-forests-article">Random Forests</a></p></article></main></div><!--end-seo-root-->
+<p>In <a href="/topic/gradient-boosting-article">gradient boosting</a>, the next tree learns a correction. In a <a href="/topic/random-forests-article">random forest</a>, trees train independently. Which approach would keep revisiting a mislabeled row?</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

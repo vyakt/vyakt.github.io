@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>How MAE, MSE, RMSE and R² Measure Regression Fit — Pratyaksha</title>
-    <meta name="description" content="How much should one large error matter?" />
+    <meta name="description" content="Change one large travel-time error and compare MAE, MSE, RMSE, R² and MAPE. See which regression metrics stay in minutes and which reward different fits." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/regression-metrics-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="How MAE, MSE, RMSE and R² Measure Regression Fit — Pratyaksha" />
-    <meta property="og:description" content="How much should one large error matter?" />
+    <meta property="og:description" content="Change one large travel-time error and compare MAE, MSE, RMSE, R² and MAPE. See which regression metrics stay in minutes and which reward different fits." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/regression-metrics-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/regression-metrics-article","description":"How much should one large error matter?","dateModified":"2026-12-20","headline":"Regression Metrics: MAE, MSE, RMSE, R² and MAPE","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/regression-metrics.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Regression Metrics: MAE, MSE, RMSE, R² and MAPE","item":"https://www.pratyaksha.in/topic/regression-metrics-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/regression-metrics-article","description":"Change one large travel-time error and compare MAE, MSE, RMSE, R² and MAPE. See which regression metrics stay in minutes and which reward different fits.","dateModified":"2026-12-21","headline":"Regression Metrics: MAE, MSE, RMSE, R² and MAPE","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/regression-metrics.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Model Evaluation and Selection","item":"https://www.pratyaksha.in/course/model-evaluation"},{"@type":"ListItem","position":4,"name":"Regression Metrics: MAE, MSE, RMSE, R² and MAPE","item":"https://www.pratyaksha.in/topic/regression-metrics-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Regression Metrics: MAE, MSE, RMSE, R² and MAPE</h1><p>How much should one large error matter?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Regression Metrics: MAE, MSE, RMSE, R² and MAPE, </span>Lesson 8 of 12</span></nav><article><h1>Regression Metrics: MAE, MSE, RMSE, R² and MAPE</h1><p>How much should one large error matter?</p><h2>Prerequisites</h2>
 <p><a href="/topic/loss-functions-article">Loss Functions: What Counts as a Mistake?</a></p>
 <h2>Evolution</h2>
 <h3>1805: Least squares in print</h3>
@@ -60,7 +60,7 @@
 </blockquote>
 <h3>Compare the same three misses</h3>
 <p>Set the final forecast to 40. The errors are 1, −1 and 10. Signed errors can cancel. Taking absolute values gives an average of 12/3 = 4 minutes.</p>
-<p>Squaring instead gives 1 + 1 + 100 = 102. Divide by three and take the square root. RMSE is √34, or 5.83 minutes. The last ride supplies nearly all the squared error.</p>
+<p>Squaring instead gives 1 + 1 + 100 = 102. Divide by three and take the square root. RMSE is √34, or 5.83 minutes. The last ride supplies nearly all the <a href="/topic/loss-functions-article">squared error</a>.</p>
 <p>The actual times have mean 20 and total squared deviation 200. Relative to that constant prediction the model explains 1 − 102/200 = 0.49 of the variation. On new data this score can fall below zero.</p>
 <p>Each e is a prediction minus its observation. All three scores average over n predictions. For MSE the units are squared, so the square root is needed to report minutes again.</p>
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mi>A</mi><mi>E</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><mi mathvariant="normal">∣</mi><msub><mi>e</mi><mi>i</mi></msub><mi mathvariant="normal">∣</mi></mrow><mi>n</mi></mfrac><mo separator="true">,</mo><mspace width="1em"></mspace><mi>M</mi><mi>S</mi><mi>E</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><msubsup><mi>e</mi><mi>i</mi><mn>2</mn></msubsup></mrow><mi>n</mi></mfrac><mo separator="true">,</mo><mspace width="1em"></mspace><mi>R</mi><mi>M</mi><mi>S</mi><mi>E</mi><mo>=</mo><msqrt><mrow><mi>M</mi><mi>S</mi><mi>E</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">MAE=\frac{\sum|e_i|}{n},\quad MSE=\frac{\sum e_i^2}{n},\quad RMSE=\sqrt{MSE}</annotation></semantics></math></span>
@@ -110,7 +110,7 @@ for pred in [[13, 23, 33, 43], [10, 20, 30, 49]]:
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/model_evaluation.html">scikit-learn.org · Regression Metrics: MAE, MSE, RMSE, R² and MAPE</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/bias-variance-article">Bias–Variance Tradeoff</a> · <a href="/topic/cross-validation-article">Cross-Validation</a></p></article></main></div><!--end-seo-root-->
+<p>Choose a <a href="/topic/loss-functions-article">loss function</a> that reflects the cost of mistakes. Compare the resulting forecasts on <a href="/topic/training-test-data-article">held-out data</a> to estimate performance on future trips.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

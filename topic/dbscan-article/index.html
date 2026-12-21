@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>DBSCAN Clustering with an Interactive Example — Pratyaksha</title>
-    <meta name="description" content="Can you follow a curved group of points and leave isolated observations unassigned?" />
+    <meta name="description" content="Explore DBSCAN on a scatter plot. Adjust the neighborhood radius and minimum point count to see how dense groups form and which points become noise." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/dbscan-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="DBSCAN Clustering with an Interactive Example — Pratyaksha" />
-    <meta property="og:description" content="Can you follow a curved group of points and leave isolated observations unassigned?" />
+    <meta property="og:description" content="Explore DBSCAN on a scatter plot. Adjust the neighborhood radius and minimum point count to see how dense groups form and which points become noise." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/dbscan-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/dbscan-article","description":"Can you follow a curved group of points and leave isolated observations unassigned?","dateModified":"2026-12-20","headline":"DBSCAN","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/dbscan.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"DBSCAN","item":"https://www.pratyaksha.in/topic/dbscan-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/dbscan-article","description":"Explore DBSCAN on a scatter plot. Adjust the neighborhood radius and minimum point count to see how dense groups form and which points become noise.","dateModified":"2026-12-21","headline":"DBSCAN","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/dbscan.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Clustering","item":"https://www.pratyaksha.in/course/clustering"},{"@type":"ListItem","position":4,"name":"DBSCAN","item":"https://www.pratyaksha.in/topic/dbscan-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>DBSCAN</h1><p>Can you follow a curved group of points and leave isolated observations unassigned?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/clustering">Clustering</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">DBSCAN, </span>Lesson 3 of 9</span></nav><article><h1>DBSCAN</h1><p>Can you follow a curved group of points and leave isolated observations unassigned?</p><h2>Prerequisites</h2>
 <p><a href="/topic/vectors-matrices-article">Vectors Matrices</a> · <a href="/topic/k-means-article">K Means</a></p>
 <h2>Evolution</h2>
 <h3>1996: Density-connected groups</h3>
@@ -75,7 +75,7 @@
 <p>Start with a useful minimum group density. For each point find the distance to its m-th neighbor, counting itself. Sort those distances. A sharp rise suggests a radius worth testing.</p>
 <p>Track both the number of groups and the fraction marked as noise. A setting that rejects nearly every point can make the remaining groups look excellent.</p>
 <h3>When one radius fails</h3>
-<p>A radius that joins a sparse group may also merge two dense groups. Try OPTICS or HDBSCAN when densities vary. In high dimensions, check whether the distance still separates neighbors from unrelated points.</p>
+<p>A radius that joins a sparse group may also merge two dense groups. Try OPTICS or <a href="/topic/hdbscan-article">HDBSCAN</a> when densities vary. In high dimensions, check whether the distance still separates neighbors from unrelated points.</p>
 <h3>Treat noise as a decision to inspect</h3>
 <p>Report the percentage of unassigned rows next to the number of groups. If a setting achieves clean groups by rejecting most observations, examine the rejected examples before using the result for segmentation.</p>
 <h2>Implementation</h2>
@@ -114,7 +114,7 @@ for radius in (0.5, 0.8, 2.5):
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/clustering.html">Scikit-learn guide to DBSCAN</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/hierarchical-clustering-article">Hierarchical Clustering</a> · <a href="/topic/gaussian-mixtures-article">Gaussian Mixtures</a></p></article></main></div><!--end-seo-root-->
+<p>If one radius breaks up a sparse group, inspect <a href="/topic/optics-article">OPTICS reachability plots</a> or see how <a href="/topic/hdbscan-article">HDBSCAN</a> compares groups across density levels.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

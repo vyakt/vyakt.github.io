@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Logistic Regression and the Sigmoid Curve in Python — Pratyaksha</title>
-    <meta name="description" content="How do you turn a line into a probability? Move a point across the boundary and watch its score." />
+    <meta name="description" content="Move a point across a decision boundary and follow its probability on the sigmoid curve. Fit logistic regression in Python and test a classification threshold." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/logistic-regression-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Logistic Regression and the Sigmoid Curve in Python — Pratyaksha" />
-    <meta property="og:description" content="How do you turn a line into a probability? Move a point across the boundary and watch its score." />
+    <meta property="og:description" content="Move a point across a decision boundary and follow its probability on the sigmoid curve. Fit logistic regression in Python and test a classification threshold." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/logistic-regression-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/logistic-regression-article","description":"How do you turn a line into a probability? Move a point across the boundary and watch its score.","dateModified":"2026-12-20","headline":"Logistic Regression: From Probability to Prediction","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/odds.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Logistic Regression: From Probability to Prediction","item":"https://www.pratyaksha.in/topic/logistic-regression-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/logistic-regression-article","description":"Move a point across a decision boundary and follow its probability on the sigmoid curve. Fit logistic regression in Python and test a classification threshold.","dateModified":"2026-12-21","headline":"Logistic Regression: From Probability to Prediction","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/odds.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Logistic Regression: From Probability to Prediction","item":"https://www.pratyaksha.in/topic/logistic-regression-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Logistic Regression: From Probability to Prediction</h1><p>How do you turn a line into a probability? Move a point across the boundary and watch its score.</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Logistic Regression: From Probability to Prediction, </span>Lesson 14 of 31</span></nav><article><h1>Logistic Regression: From Probability to Prediction</h1><p>How do you turn a line into a probability? Move a point across the boundary and watch its score.</p><h2>Prerequisites</h2>
 <p><a href="/topic/linear-regression-article">Linear Regression</a> · <a href="/topic/probability-article">Probability</a></p>
 <h2>Evolution</h2>
 <h3>1838: Logistic Function</h3>
@@ -186,7 +186,7 @@
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
 <h3>Regularization</h3>
-<p>When features outnumber samples or when features are correlated, logistic regression can overfit. Regularization adds a penalty for large weights:</p>
+<p>When features outnumber samples or when features are correlated, logistic regression can <a href="/topic/overfitting-article">overfit</a>. Regularization adds a penalty for large weights:</p>
 <p><strong>L2 Regularization (Ridge)</strong>:</p>
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi>L</mi><mn>2</mn></mrow></msub><mo>=</mo><mi mathvariant="script">L</mi><mo>+</mo><mfrac><mi>λ</mi><mn>2</mn></mfrac><mi mathvariant="normal">∥</mi><mi>w</mi><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathcal{L}_{L2} = \mathcal{L} + \frac{\lambda}{2}\|w\|_2^2</annotation></semantics></math></span>
 <p><strong>L1 Regularization (Lasso)</strong>:</p>
@@ -229,6 +229,7 @@
 <p>[sidenote: Adding polynomial features lets logistic regression learn non-linear boundaries while keeping interpretability of coefficients in the expanded feature space.]</p>
 <h3>When classes separate perfectly</h3>
 <p>On a perfectly separated training set, making an unpenalized coefficient larger can keep improving the likelihood. If a fit gives extreme coefficients, inspect separation, leakage and feature scale before raising the iteration limit.</p>
+<p>With more than two labels, you can combine several binary decisions. Compare the number of models needed by <a href="/topic/multiclass-article">one-vs-rest and one-vs-one classification</a>.</p>
 <h2>Implementation</h2>
 <h3>Fit a logistic model with scikit-learn</h3>
 <p>Run this complete example: generate data, fit a model, examine coefficients, and visualize the decision boundary.</p>
@@ -325,7 +326,7 @@ plt.show()
 <li>Cramer, J. S. (2002). <a href="https://papers.tinbergen.nl/02119.pdf">The Origins of Logistic Regression (PDF)</a>. Tinbergen Institute Discussion Paper 2002-119. <strong>Start here:</strong> short, readable, and the main source for the timeline.</li>
 </ul>
 <h2>Related Concepts</h2>
-<p><a href="/topic/loss-functions-article">Loss Functions</a> · <a href="/topic/regularization-article">Regularization</a></p></article></main></div><!--end-seo-root-->
+<p>See the cost of each threshold in a <a href="/topic/confusion-matrix-article">confusion matrix</a>. Then <a href="/compare">compare classifiers</a> to see how an <a href="/topic/svm-article">SVM</a> places its boundary.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

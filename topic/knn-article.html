@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>K-Nearest Neighbors (KNN) Explained Visually — Pratyaksha</title>
-    <meta name="description" content="Classify a new point by asking the closest examples. Use those same neighbors to predict a number." />
+    <meta name="description" content="Classify a point by its closest neighbors, then use the same idea to predict a number. Explore how the choice of K affects votes and averages." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/knn-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="K-Nearest Neighbors (KNN) Explained Visually — Pratyaksha" />
-    <meta property="og:description" content="Classify a new point by asking the closest examples. Use those same neighbors to predict a number." />
+    <meta property="og:description" content="Classify a point by its closest neighbors, then use the same idea to predict a number. Explore how the choice of K affects votes and averages." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/knn-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/knn-article","description":"Classify a new point by asking the closest examples. Use those same neighbors to predict a number.","dateModified":"2026-12-20","headline":"K-Nearest Neighbors","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/knn.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"K-Nearest Neighbors","item":"https://www.pratyaksha.in/topic/knn-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/knn-article","description":"Classify a point by its closest neighbors, then use the same idea to predict a number. Explore how the choice of K affects votes and averages.","dateModified":"2026-12-21","headline":"K-Nearest Neighbors","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/knn.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"K-Nearest Neighbors","item":"https://www.pratyaksha.in/topic/knn-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>K-Nearest Neighbors</h1><p>Classify a new point by asking the closest examples. Use those same neighbors to predict a number.</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">K-Nearest Neighbors, </span>Lesson 15 of 31</span></nav><article><h1>K-Nearest Neighbors</h1><p>Classify a new point by asking the closest examples. Use those same neighbors to predict a number.</p><h2>Prerequisites</h2>
 <p><a href="/topic/vectors-matrices-article">Vectors Matrices</a> · <a href="/topic/learning-from-examples-article">Learning From Examples</a></p>
 <h2>Evolution</h2>
 <h3>1951: Local classification</h3>
@@ -74,10 +74,11 @@
 <h3>What counts as close?</h3>
 <p>Change kilometers to meters in one column. That column can now dominate the entire distance. Fit a scaler using training rows alone.</p>
 <h3>How many neighbors?</h3>
-<p>Small k follows isolated labels. Large k can erase a small group. Choose k by cross-validation. On imbalanced data, check each class separately.</p>
+<p>Small k follows isolated labels. Large k can erase a small group. Choose k by <a href="/topic/cross-validation-article">cross-validation</a>. On imbalanced data, check each class separately.</p>
 <p>The model stores the examples. Measure prediction time at the expected data volume. With many unrelated columns, distances can become similar. Try feature selection.</p>
 <h3>Estimate the cost at prediction time</h3>
 <p>A direct search compares every query with every stored row. Time a batch of realistic queries as well as measuring accuracy. A useful index depends on the metric and how many dimensions the data actually occupy.</p>
+<p>If nearly every pair of points seems equally far apart, investigate the <a href="/topic/curse-of-dimensionality-article">curse of dimensionality</a> before tuning K again.</p>
 <h2>Implementation</h2>
 <h3>Check the voters</h3>
 <pre><code class="language-python">import numpy as np
@@ -108,7 +109,7 @@ for k in (1, 3, 5):
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/neighbors.html">Scikit-learn guide to K-Nearest Neighbors</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/naive-bayes-article">Naive Bayes</a> · <a href="/topic/k-means-article">K Means</a></p></article></main></div><!--end-seo-root-->
+<p>Try KNN on your own rows in the <a href="/ml-lab">ML Lab</a>. Change the <a href="/topic/feature-scaling-article">feature scale</a> and check which examples become nearest under the <a href="/topic/distance-measures-article">distance rule</a>.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

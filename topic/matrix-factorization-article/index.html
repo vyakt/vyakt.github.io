@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Matrix Factorization for Recommender Systems — Pratyaksha</title>
-    <meta name="description" content="How can a few numbers predict an unseen rating?" />
+    <meta name="description" content="Estimate a missing movie rating from user and film factors. Change one factor and follow the dot product behind a recommendation." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/matrix-factorization-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Matrix Factorization for Recommender Systems — Pratyaksha" />
-    <meta property="og:description" content="How can a few numbers predict an unseen rating?" />
+    <meta property="og:description" content="Estimate a missing movie rating from user and film factors. Change one factor and follow the dot product behind a recommendation." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/matrix-factorization-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/matrix-factorization-article","description":"How can a few numbers predict an unseen rating?","dateModified":"2026-12-20","headline":"Matrix Factorization for Recommendations","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/matrix-factorization.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Matrix Factorization for Recommendations","item":"https://www.pratyaksha.in/topic/matrix-factorization-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/matrix-factorization-article","description":"Estimate a missing movie rating from user and film factors. Change one factor and follow the dot product behind a recommendation.","dateModified":"2026-12-21","headline":"Matrix Factorization for Recommendations","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/matrix-factorization.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Recommendation Systems","item":"https://www.pratyaksha.in/course/recommendation-systems"},{"@type":"ListItem","position":4,"name":"Matrix Factorization for Recommendations","item":"https://www.pratyaksha.in/topic/matrix-factorization-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Matrix Factorization for Recommendations</h1><p>How can a few numbers predict an unseen rating?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/recommendation-systems">Recommendation Systems</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Matrix Factorization for Recommendations, </span>Lesson 3 of 3</span></nav><article><h1>Matrix Factorization for Recommendations</h1><p>How can a few numbers predict an unseen rating?</p><h2>Prerequisites</h2>
 <p><a href="/topic/collaborative-filtering-article">Collaborative Filtering</a></p>
 <h2>Evolution</h2>
 <h3>1936: A best low-rank approximation</h3>
@@ -60,7 +60,7 @@
 </blockquote>
 <h3>Learn from one rating error</h3>
 <p>At a second film factor of 1 the prediction is 3 + 0.8 + 0.5 = 4.3. A rating of 5 leaves an error of 0.7. We want a slightly larger dot product next time.</p>
-<p>For half squared error, increasing one viewer coordinate by a small amount changes the prediction in proportion to the matching film coordinate.</p>
+<p>For half <a href="/topic/loss-functions-article">squared error</a>, increasing one viewer coordinate by a small amount changes the prediction in proportion to the matching film coordinate.</p>
 <p>A step of size 0.1 adds 0.1 × 0.7 × 0.8 = 0.056 to the first viewer coordinate before regularization.</p>
 <p>Update the film coordinates with the original viewer vector too. A penalty proportional to each squared length discourages unusually large factors. Shared films let one person’s rating influence other viewers indirectly.</p>
 <p>The global average μ, viewer bias and film bias give the baseline. The vectors p and q contribute a personalized adjustment. The chart fixes both biases at zero.</p>
@@ -112,7 +112,7 @@ print(&quot;Filled scores&quot;, (P @ Q.T).round(2))
 <h2>References</h2>
 <p><a href="https://developers.google.com/machine-learning/recommendation/collaborative/matrix">developers.google.com · Matrix Factorization for Recommendations</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/content-filtering-article">Content-Based Filtering</a></p></article></main></div><!--end-seo-root-->
+<p>Compare the estimate with a neighbor vote from <a href="/topic/collaborative-filtering-article">collaborative filtering</a>. When the factors must add up from positive parts, explore <a href="/topic/nmf-article">nonnegative matrix factorization</a>.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

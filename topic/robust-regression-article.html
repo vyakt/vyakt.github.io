@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Robust and Quantile Regression with Outliers — Pratyaksha</title>
-    <meta name="description" content="One unusually long commute changes the average. Should it change your prediction by as much?" />
+    <meta name="description" content="Compare Huber loss with squared error as a delay grows. Learn how robust regression limits extreme errors and how quantile regression targets a percentile." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/robust-regression-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Robust and Quantile Regression with Outliers — Pratyaksha" />
-    <meta property="og:description" content="One unusually long commute changes the average. Should it change your prediction by as much?" />
+    <meta property="og:description" content="Compare Huber loss with squared error as a delay grows. Learn how robust regression limits extreme errors and how quantile regression targets a percentile." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/robust-regression-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/robust-regression-article","description":"One unusually long commute changes the average. Should it change your prediction by as much?","dateModified":"2026-12-20","headline":"Robust and Quantile Regression","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/robust-regression.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Robust and Quantile Regression","item":"https://www.pratyaksha.in/topic/robust-regression-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/robust-regression-article","description":"Compare Huber loss with squared error as a delay grows. Learn how robust regression limits extreme errors and how quantile regression targets a percentile.","dateModified":"2026-12-21","headline":"Robust and Quantile Regression","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/robust-regression.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Robust and Quantile Regression","item":"https://www.pratyaksha.in/topic/robust-regression-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Robust and Quantile Regression</h1><p>One unusually long commute changes the average. Should it change your prediction by as much?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Robust and Quantile Regression, </span>Lesson 20 of 31</span></nav><article><h1>Robust and Quantile Regression</h1><p>One unusually long commute changes the average. Should it change your prediction by as much?</p><h2>Prerequisites</h2>
 <p><a href="/topic/linear-regression-article">Linear Regression</a> · <a href="/topic/loss-functions-article">Loss Functions</a></p>
 <h2>Evolution</h2>
 <h3>1964: Robust estimation</h3>
@@ -71,11 +71,12 @@
 <p>RANSAC handles unusual observations differently. It fits small random subsets and checks how many observations agree within a tolerance. The largest consistent group can represent a different route from the one you meant to model.</p>
 <h2>In Practice</h2>
 <h3>Choose the target first</h3>
-<p>If typical error matters, compare median regression using absolute error. For planning capacity, fit an upper quantile and check how often new outcomes fall below it. Use pinball loss to compare forecasts at the same quantile.</p>
+<p>If typical error matters, compare median regression using <a href="/topic/loss-functions-article">absolute error</a>. For planning capacity, fit an upper quantile and check how often new outcomes fall below it. Use pinball loss to compare forecasts at the same quantile.</p>
 <p>Huber loss limits the effect of a large residual. A remote input can still exert considerable leverage. Plot the input values and investigate sensor failures before changing the loss.</p>
 <p>Separate quantile fits may cross. Check the order of predicted percentiles across the input range.</p>
 <h3>Keep the rare trips in evaluation</h3>
 <p>Report ordinary-day error and delay-day error separately. A fit that ignores unusual delays may be useful for a typical schedule but poor for a service guarantee. Check whether the desired percentile has enough examples in the tail.</p>
+<p>Before choosing a loss, compare <a href="/topic/regression-metrics-article">MAE and RMSE</a> on the same delays. Which score changes more when one trip takes an extra hour?</p>
 <h2>Implementation</h2>
 <h3>Compare fits after a sensor failure</h3>
 <pre><code class="language-python">import numpy as np
@@ -108,7 +109,7 @@ for model in [LinearRegression(), HuberRegressor(),
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/linear_model.html">Scikit-learn guide to Robust and Quantile Regression</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/svr-article">Support Vector Regression</a> · <a href="/topic/regularized-regression-article">Regularized Regression</a></p></article></main></div><!--end-seo-root-->
+<p>Identify unusually long trips with <a href="/topic/outliers-article">outlier checks</a>. If small errors have no cost at all, examine the tolerance band in <a href="/topic/svr-article">support vector regression</a>.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

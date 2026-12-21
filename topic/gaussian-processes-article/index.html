@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Gaussian Process Regression Explained Visually — Pratyaksha</title>
-    <meta name="description" content="How far does a single observation reach?" />
+    <meta name="description" content="Move away from a greenhouse sensor and watch its influence on predicted temperature fade. Explore how a Gaussian process uses similarity to make predictions." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/gaussian-processes-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Gaussian Process Regression Explained Visually — Pratyaksha" />
-    <meta property="og:description" content="How far does a single observation reach?" />
+    <meta property="og:description" content="Move away from a greenhouse sensor and watch its influence on predicted temperature fade. Explore how a Gaussian process uses similarity to make predictions." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/gaussian-processes-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/gaussian-processes-article","description":"How far does a single observation reach?","dateModified":"2026-12-20","headline":"Gaussian Processes","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/gaussian-processes.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Gaussian Processes","item":"https://www.pratyaksha.in/topic/gaussian-processes-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/gaussian-processes-article","description":"Move away from a greenhouse sensor and watch its influence on predicted temperature fade. Explore how a Gaussian process uses similarity to make predictions.","dateModified":"2026-12-21","headline":"Gaussian Processes","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/gaussian-processes.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Gaussian Processes","item":"https://www.pratyaksha.in/topic/gaussian-processes-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Gaussian Processes</h1><p>How far does a single observation reach?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Gaussian Processes, </span>Lesson 27 of 31</span></nav><article><h1>Gaussian Processes</h1><p>How far does a single observation reach?</p><h2>Prerequisites</h2>
 <p><a href="/topic/probability-article">Probability: Putting Numbers on What You Don&#x27;t Know</a></p>
 <h2>Evolution</h2>
 <h3>1763: Reasoning back from observations</h3>
@@ -62,7 +62,7 @@
 </blockquote>
 <h3>Use the sensor to predict a second value</h3>
 <p>A Gaussian process assigns a joint normal distribution to the unknown values at any chosen locations. Start with two locations, the sensor and the pot. Give both mean zero and variance one.</p>
-<p>Use a noiseless sensor and a Gaussian kernel with length scale one. At distance x the covariance k is exp(−x²/2). Close pots share much of the same variation.</p>
+<p>Use a noiseless sensor and a Gaussian kernel with length scale one. At distance x the <a href="/topic/covariance-article">covariance</a> k is exp(−x²/2). Close pots share much of the same variation.</p>
 <p>Write the second value as k times the first plus an independent remainder. The shared part has variance k². To keep the total variance at one the remainder needs variance 1−k².</p>
 <p>After observing 2 at the sensor the shared part is known. At distance 1, k is about 0.607. The prediction is 1.213 and the remaining standard deviation is √(1−0.607²), about 0.795.</p>
 <p>For several sensors, K contains their pairwise covariances. The vector k at the query connects them to the new pot. Add the noise variance on the diagonal and solve the resulting linear system for the weights on readings y.</p>
@@ -110,7 +110,7 @@ print(model.predict([[3.5], [8]], return_std=True))
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/gaussian_process.html">scikit-learn.org · Gaussian Processes</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/bayesian-regression-article">Bayesian Linear Regression</a> · <a href="/topic/poisson-regression-article">Poisson Regression</a></p></article></main></div><!--end-seo-root-->
+<p>Compare the prediction with a single slope in <a href="/topic/bayesian-regression-article">Bayesian linear regression</a>. <a href="/topic/kernel-pca-article">Kernel PCA</a> uses a related idea of similarity to find structure in data.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

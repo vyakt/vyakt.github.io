@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>How Loss Functions Change Model Predictions — Pratyaksha</title>
-    <meta name="description" content="Four trips took less than half an hour. The fifth took 58 minutes. What travel time would you predict for tomorrow?" />
+    <meta name="description" content="One long journey changes the usual trip time. Compare absolute and squared errors to see how the loss function affects the prediction a model learns." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/loss-functions-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="How Loss Functions Change Model Predictions — Pratyaksha" />
-    <meta property="og:description" content="Four trips took less than half an hour. The fifth took 58 minutes. What travel time would you predict for tomorrow?" />
+    <meta property="og:description" content="One long journey changes the usual trip time. Compare absolute and squared errors to see how the loss function affects the prediction a model learns." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/loss-functions-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/loss-functions-article","description":"Four trips took less than half an hour. The fifth took 58 minutes. What travel time would you predict for tomorrow?","dateModified":"2026-12-20","headline":"Loss Functions: What Counts as a Mistake?","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/trips.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Loss Functions: What Counts as a Mistake?","item":"https://www.pratyaksha.in/topic/loss-functions-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/loss-functions-article","description":"One long journey changes the usual trip time. Compare absolute and squared errors to see how the loss function affects the prediction a model learns.","dateModified":"2026-12-21","headline":"Loss Functions: What Counts as a Mistake?","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/trips.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Loss Functions: What Counts as a Mistake?","item":"https://www.pratyaksha.in/topic/loss-functions-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Loss Functions: What Counts as a Mistake?</h1><p>Four trips took less than half an hour. The fifth took 58 minutes. What travel time would you predict for tomorrow?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Loss Functions: What Counts as a Mistake?, </span>Lesson 7 of 31</span></nav><article><h1>Loss Functions: What Counts as a Mistake?</h1><p>Four trips took less than half an hour. The fifth took 58 minutes. What travel time would you predict for tomorrow?</p><h2>Prerequisites</h2>
 <p><a href="/topic/probability-article">Probability</a></p>
 <h2>Evolution</h2>
 <h3>1774: The Middle Value</h3>
@@ -318,7 +318,7 @@ for name, model in models.items():
 </li>
 </ul>
 <h2>Related Concepts</h2>
-<p><a href="/topic/linear-regression-article">Linear Regression</a> · <a href="/topic/gradient-descent-article">Gradient Descent</a></p></article></main></div><!--end-seo-root-->
+<p><a href="/topic/linear-regression-article">Linear regression</a> minimizes squared errors. Try <a href="/topic/robust-regression-article">robust regression</a> to see how a different loss limits the influence of a long delay.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

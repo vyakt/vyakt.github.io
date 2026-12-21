@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Linear Regression Explained Visually with Python — Pratyaksha</title>
-    <meta name="description" content="How much does one point change a fitted line? Move a point and inspect the errors." />
+    <meta name="description" content="Move a student’s study hours or score and watch the least-squares line change. Inspect residuals, fit the line yourself and reproduce the calculation in Python." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/linear-regression-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Linear Regression Explained Visually with Python — Pratyaksha" />
-    <meta property="og:description" content="How much does one point change a fitted line? Move a point and inspect the errors." />
+    <meta property="og:description" content="Move a student’s study hours or score and watch the least-squares line change. Inspect residuals, fit the line yourself and reproduce the calculation in Python." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/linear-regression-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/linear-regression-article","description":"How much does one point change a fitted line? Move a point and inspect the errors.","dateModified":"2026-12-20","headline":"Linear Regression: The Line That Started It All","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/regression.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Linear Regression: The Line That Started It All","item":"https://www.pratyaksha.in/topic/linear-regression-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/linear-regression-article","description":"Move a student’s study hours or score and watch the least-squares line change. Inspect residuals, fit the line yourself and reproduce the calculation in Python.","dateModified":"2026-12-21","headline":"Linear Regression: The Line That Started It All","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/regression.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Linear Regression: The Line That Started It All","item":"https://www.pratyaksha.in/topic/linear-regression-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Linear Regression: The Line That Started It All</h1><p>How much does one point change a fitted line? Move a point and inspect the errors.</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Linear Regression: The Line That Started It All, </span>Lesson 10 of 31</span></nav><article><h1>Linear Regression: The Line That Started It All</h1><p>How much does one point change a fitted line? Move a point and inspect the errors.</p><h2>Prerequisites</h2>
 <p><a href="/topic/vectors-matrices-article">Vectors and Matrices</a> · <a href="/topic/loss-functions-article">Loss Functions</a></p>
 <h2>Evolution</h2>
 <h3>1757: Least Absolute Errors</h3>
@@ -143,7 +143,7 @@
 <p>The first says the misses add up to zero. It gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo>−</mo><mi>w</mi><mtext> </mtext><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">b = \bar{y} - w\,\bar{x}</annotation></semantics></math></span>, so the best line always passes through the point of averages. Put that into the second and solve for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>:</p>
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mi>r</mi><mtext> </mtext><mfrac><msub><mi>s</mi><mi>y</mi></msub><msub><mi>s</mi><mi>x</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">w = \frac{\sum_i (x_i - \bar{x})(y_i - \bar{y})}{\sum_i (x_i - \bar{x})^2} = r\,\frac{s_y}{s_x}</annotation></semantics></math></span>
 <p>Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> is the correlation, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">s_x</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">s_y</annotation></semantics></math></span> are the standard deviations. This explains Galton&#x27;s puzzle. Measure both heights in standard deviations and the slope is just <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>.</p>
-<p>Unless the correlation is perfect, its size is below 1, so every prediction is pulled towards the average.</p>
+<p>Unless the <a href="/topic/covariance-article">correlation</a> is perfect, its size is below 1, so every prediction is pulled towards the average.</p>
 <h3>View 2: A Shadow</h3>
 <p>Now treat all the targets as a single arrow <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>. The model can only produce predictions of the form <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">Xw</annotation></semantics></math></span>, which fill a flat surface: a line for one weight, a plane for two.</p>
 <p>The best prediction is the point on that surface closest to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>.</p>
@@ -222,6 +222,7 @@
 <p>Start here whenever you predict a number. It is fast, every weight can be read, and it sets the score that fancier models must beat.</p>
 <h3>Check the range before interpreting zero</h3>
 <p>An intercept of −1 is a consequence of fitting a line across the observed range. No shop with zero input appears in these rows. A physical interpretation of that intercept needs evidence near zero.</p>
+<p>When the outcome is a count over a period of time, such as calls per shift, <a href="/topic/poisson-regression-article">Poisson regression</a> can account for shifts of different lengths.</p>
 <h2>Implementation</h2>
 <h3>From Scratch, Then With Libraries</h3>
 <p>Three routes to the worked example&#x27;s answer:</p>
@@ -344,7 +345,7 @@ for noise in [1.0, 0.1, 0.01]:
 </li>
 </ul>
 <h2>Related Concepts</h2>
-<p><a href="/topic/gradient-descent-article">Gradient Descent</a> · <a href="/topic/regularization-article">Regularization</a></p></article></main></div><!--end-seo-root-->
+<p>Use <a href="/topic/gradient-descent-article">gradient descent</a> to find a slope in steps. If the residuals show a bend, compare a straight line and <a href="/topic/polynomial-regression-article">polynomial regression</a> in the <a href="/compare">playground</a>.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

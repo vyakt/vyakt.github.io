@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>How SMOTE Handles Class Imbalance with Oversampling — Pratyaksha</title>
-    <meta name="description" content="Where does a synthetic minority example come from?" />
+    <meta name="description" content="A detector can reach 95% accuracy while missing every faulty part. Build a synthetic minority example with SMOTE and see where it lands between neighbors." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/class-imbalance-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="How SMOTE Handles Class Imbalance with Oversampling — Pratyaksha" />
-    <meta property="og:description" content="Where does a synthetic minority example come from?" />
+    <meta property="og:description" content="A detector can reach 95% accuracy while missing every faulty part. Build a synthetic minority example with SMOTE and see where it lands between neighbors." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/class-imbalance-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/class-imbalance-article","description":"Where does a synthetic minority example come from?","dateModified":"2026-12-20","headline":"Class Imbalance, Oversampling and SMOTE","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/class-imbalance.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Class Imbalance, Oversampling and SMOTE","item":"https://www.pratyaksha.in/topic/class-imbalance-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/class-imbalance-article","description":"A detector can reach 95% accuracy while missing every faulty part. Build a synthetic minority example with SMOTE and see where it lands between neighbors.","dateModified":"2026-12-21","headline":"Class Imbalance, Oversampling and SMOTE","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/class-imbalance.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Data Preparation","item":"https://www.pratyaksha.in/course/data-preparation"},{"@type":"ListItem","position":4,"name":"Class Imbalance, Oversampling and SMOTE","item":"https://www.pratyaksha.in/topic/class-imbalance-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Class Imbalance, Oversampling and SMOTE</h1><p>Where does a synthetic minority example come from?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/data-preparation">Data Preparation</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Class Imbalance, Oversampling and SMOTE, </span>Lesson 7 of 8</span></nav><article><h1>Class Imbalance, Oversampling and SMOTE</h1><p>Where does a synthetic minority example come from?</p><h2>Prerequisites</h2>
 <p><a href="/topic/knn-article">K-Nearest Neighbors</a></p>
 <h2>Evolution</h2>
 <h3>2002: Synthetic minority samples</h3>
@@ -111,7 +111,7 @@ for weight in [None, &quot;balanced&quot;]:
 <h2>References</h2>
 <p><a href="https://imbalanced-learn.org/stable/over_sampling.html">imbalanced-learn.org · Class Imbalance, Oversampling and SMOTE</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/eda-article">Exploratory Data Analysis</a> · <a href="/topic/imputation-article">Missing Values and Imputation</a></p></article></main></div><!--end-seo-root-->
+<p>Check the detector with a <a href="/topic/precision-recall-article">precision–recall curve</a>. Split the data before oversampling to avoid <a href="/topic/data-leakage-article">leakage</a> between training and evaluation.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

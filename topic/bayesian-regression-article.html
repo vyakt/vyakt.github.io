@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Bayesian Linear Regression from Prior to Posterior — Pratyaksha</title>
-    <meta name="description" content="How many readings should outweigh a cautious prior?" />
+    <meta name="description" content="Calibrate a noisy meter with Bayesian linear regression. Add readings and watch the posterior slope shift as the data gain influence over the prior." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/bayesian-regression-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Bayesian Linear Regression from Prior to Posterior — Pratyaksha" />
-    <meta property="og:description" content="How many readings should outweigh a cautious prior?" />
+    <meta property="og:description" content="Calibrate a noisy meter with Bayesian linear regression. Add readings and watch the posterior slope shift as the data gain influence over the prior." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/bayesian-regression-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/bayesian-regression-article","description":"How many readings should outweigh a cautious prior?","dateModified":"2026-12-20","headline":"Bayesian Linear Regression","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/bayesian-regression.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Bayesian Linear Regression","item":"https://www.pratyaksha.in/topic/bayesian-regression-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/bayesian-regression-article","description":"Calibrate a noisy meter with Bayesian linear regression. Add readings and watch the posterior slope shift as the data gain influence over the prior.","dateModified":"2026-12-21","headline":"Bayesian Linear Regression","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/bayesian-regression.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Bayesian Linear Regression","item":"https://www.pratyaksha.in/topic/bayesian-regression-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Bayesian Linear Regression</h1><p>How many readings should outweigh a cautious prior?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Bayesian Linear Regression, </span>Lesson 28 of 31</span></nav><article><h1>Bayesian Linear Regression</h1><p>How many readings should outweigh a cautious prior?</p><h2>Prerequisites</h2>
 <p><a href="/topic/linear-regression-article">Linear Regression: The Line That Started It All</a></p>
 <h2>Evolution</h2>
 <h3>1763: Reasoning back from observations</h3>
@@ -62,7 +62,7 @@
 <h3>Combine two estimates of the same slope</h3>
 <p>Precision is the reciprocal of variance. The prior has precision 1. Each independent reading has variance 4 and adds precision 1/4. Four readings together carry as much weight as the prior.</p>
 <p>Multiply the two Gaussian densities. In the exponent their squared penalties add. Ignoring constants, twice the negative log density is slope² + (n/4)(slope−4)².</p>
-<p>Set the derivative to zero. The slope becomes 4n/(4+n) and the posterior variance is 4/(4+n). Four readings give a slope of 2 and variance 0.5. At twelve readings the slope reaches 3.</p>
+<p>Set the <a href="/topic/derivatives-article">derivative</a> to zero. The slope becomes 4n/(4+n) and the posterior variance is 4/(4+n). Four readings give a slope of 2 and variance 0.5. At twelve readings the slope reaches 3.</p>
 <p>The prior mean μ₀ and sample mean each get a weight equal to their precision τ. Dividing by the combined precision turns these into shares that sum to one.</p>
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>μ</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>τ</mi><mn>0</mn></msub><msub><mi>μ</mi><mn>0</mn></msub><mo>+</mo><msub><mi>τ</mi><mi>D</mi></msub><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover></mrow><mrow><msub><mi>τ</mi><mn>0</mn></msub><mo>+</mo><msub><mi>τ</mi><mi>D</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mu_{\rm post}=\frac{\tau_0\mu_0+\tau_D\bar y}{\tau_0+\tau_D}</annotation></semantics></math></span>
 <h2>In Practice</h2>
@@ -105,7 +105,7 @@ print(model.predict([[3.5], [8]], return_std=True))
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/linear_model.html">scikit-learn.org · Bayesian Linear Regression</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/gaussian-processes-article">Gaussian Processes</a> · <a href="/topic/poisson-regression-article">Poisson Regression</a></p></article></main></div><!--end-seo-root-->
+<p>Compare the effect of a prior with a <a href="/topic/regularized-regression-article">ridge penalty</a>. For a relationship that can curve between readings, explore <a href="/topic/gaussian-processes-article">Gaussian process regression</a>.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

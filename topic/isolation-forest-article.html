@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>How Isolation Forest Detects Anomalies — Pratyaksha</title>
-    <meta name="description" content="Which observations are easiest to separate?" />
+    <meta name="description" content="Trace how random splits isolate an unusual transaction. Change the average path length to see how an isolation forest calculates an anomaly score." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/isolation-forest-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="How Isolation Forest Detects Anomalies — Pratyaksha" />
-    <meta property="og:description" content="Which observations are easiest to separate?" />
+    <meta property="og:description" content="Trace how random splits isolate an unusual transaction. Change the average path length to see how an isolation forest calculates an anomaly score." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/isolation-forest-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/isolation-forest-article","description":"Which observations are easiest to separate?","dateModified":"2026-12-20","headline":"Isolation Forest","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/isolation-forest.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Isolation Forest","item":"https://www.pratyaksha.in/topic/isolation-forest-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/isolation-forest-article","description":"Trace how random splits isolate an unusual transaction. Change the average path length to see how an isolation forest calculates an anomaly score.","dateModified":"2026-12-21","headline":"Isolation Forest","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/isolation-forest.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Anomaly Detection","item":"https://www.pratyaksha.in/course/anomaly-detection"},{"@type":"ListItem","position":4,"name":"Isolation Forest","item":"https://www.pratyaksha.in/topic/isolation-forest-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Isolation Forest</h1><p>Which observations are easiest to separate?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/anomaly-detection">Anomaly Detection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Isolation Forest, </span>Lesson 1 of 3</span></nav><article><h1>Isolation Forest</h1><p>Which observations are easiest to separate?</p><h2>Prerequisites</h2>
 <p><a href="/topic/random-forests-article">Random Forests</a></p>
 <h2>Evolution</h2>
 <h3>2000: Local outlier factors</h3>
@@ -108,7 +108,7 @@ print(&quot;Flagged rows&quot;, np.where(flags == -1)[0])
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/outlier_detection.html">scikit-learn.org · Isolation Forest</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/local-outlier-factor-article">Local Outlier Factor (LOF)</a> · <a href="/topic/one-class-svm-article">One-Class SVM</a></p></article></main></div><!--end-seo-root-->
+<p>If an observation is unusual only within its neighborhood, try <a href="/topic/local-outlier-factor-article">Local Outlier Factor</a>. To learn a boundary around normal data, see <a href="/topic/one-class-svm-article">One-Class SVM</a>.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

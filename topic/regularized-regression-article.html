@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Ridge vs. Lasso vs. Elastic Net Regression — Pratyaksha</title>
-    <meta name="description" content="Fit the same line three ways. Which penalty can remove a feature completely?" />
+    <meta name="description" content="Fit one line with ridge, lasso and elastic net. Increase the penalty and see why lasso can set a coefficient to zero while ridge shrinks it gradually." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/regularized-regression-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Ridge vs. Lasso vs. Elastic Net Regression — Pratyaksha" />
-    <meta property="og:description" content="Fit the same line three ways. Which penalty can remove a feature completely?" />
+    <meta property="og:description" content="Fit one line with ridge, lasso and elastic net. Increase the penalty and see why lasso can set a coefficient to zero while ridge shrinks it gradually." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/regularized-regression-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/regularized-regression-article","description":"Fit the same line three ways. Which penalty can remove a feature completely?","dateModified":"2026-12-20","headline":"Ridge, Lasso and Elastic Net","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/regularized-regression.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Ridge, Lasso and Elastic Net","item":"https://www.pratyaksha.in/topic/regularized-regression-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/regularized-regression-article","description":"Fit one line with ridge, lasso and elastic net. Increase the penalty and see why lasso can set a coefficient to zero while ridge shrinks it gradually.","dateModified":"2026-12-21","headline":"Ridge, Lasso and Elastic Net","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/regularized-regression.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Ridge, Lasso and Elastic Net","item":"https://www.pratyaksha.in/topic/regularized-regression-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Ridge, Lasso and Elastic Net</h1><p>Fit the same line three ways. Which penalty can remove a feature completely?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Ridge, Lasso and Elastic Net, </span>Lesson 19 of 31</span></nav><article><h1>Ridge, Lasso and Elastic Net</h1><p>Fit the same line three ways. Which penalty can remove a feature completely?</p><h2>Prerequisites</h2>
 <p><a href="/topic/linear-regression-article">Linear Regression</a> · <a href="/topic/regularization-article">Regularization</a></p>
 <h2>Evolution</h2>
 <h3>1970: Ridge regression</h3>
@@ -54,7 +54,7 @@
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
 <h3>Look for a zero weight</h3>
-<p>The five observations in Linear Regression give an unpenalized slope of 0.6. Move the lasso penalty from 0 to 6. At 6 the slope reaches zero. Increasing the penalty keeps it there.</p>
+<p>The five observations in <a href="/topic/linear-regression-article">Linear Regression</a> give an unpenalized slope of 0.6. Move the lasso penalty from 0 to 6. At 6 the slope reaches zero. Increasing the penalty keeps it there.</p>
 <p>For ridge, the slope on these rows is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>10</mn><mo>+</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">6/(10+\lambda)</annotation></semantics></math></span>. At 6 it is still 0.375. If the cost of collecting a feature matters, a zero coefficient can be useful.</p>
 <h2>Mathematics</h2>
 <blockquote>
@@ -105,7 +105,7 @@ for model in [Ridge(alpha=8), Lasso(alpha=8/5),
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/linear_model.html">Scikit-learn guide to Ridge, Lasso and Elastic Net</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/feature-selection-article">Feature Selection</a> · <a href="/topic/polynomial-regression-article">Polynomial Regression</a></p></article></main></div><!--end-seo-root-->
+<p>Connect a zero coefficient to <a href="/topic/feature-selection-article">feature selection</a>. Check <a href="/topic/feature-scaling-article">feature scaling</a> before comparing how strongly the penalty affects different columns.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

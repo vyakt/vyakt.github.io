@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Decision Trees Explained with Interactive Splits — Pratyaksha</title>
-    <meta name="description" content="Which question should a decision tree ask first? Try a split and count the mistakes on each side." />
+    <meta name="description" content="Drag a decision boundary and count mistakes on each side. Build a decision tree one split at a time and see why later questions apply to fewer points." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/tree-based-methods-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Decision Trees Explained with Interactive Splits — Pratyaksha" />
-    <meta property="og:description" content="Which question should a decision tree ask first? Try a split and count the mistakes on each side." />
+    <meta property="og:description" content="Drag a decision boundary and count mistakes on each side. Build a decision tree one split at a time and see why later questions apply to fewer points." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/tree-based-methods-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/tree-based-methods-article","description":"Which question should a decision tree ask first? Try a split and count the mistakes on each side.","dateModified":"2026-12-20","headline":"Decision Trees","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/tree.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Decision Trees","item":"https://www.pratyaksha.in/topic/tree-based-methods-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/tree-based-methods-article","description":"Drag a decision boundary and count mistakes on each side. Build a decision tree one split at a time and see why later questions apply to fewer points.","dateModified":"2026-12-21","headline":"Decision Trees","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/tree.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Decision Trees","item":"https://www.pratyaksha.in/topic/tree-based-methods-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Decision Trees</h1><p>Which question should a decision tree ask first? Try a split and count the mistakes on each side.</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Decision Trees, </span>Lesson 21 of 31</span></nav><article><h1>Decision Trees</h1><p>Which question should a decision tree ask first? Try a split and count the mistakes on each side.</p><h2>Prerequisites</h2>
 <p><a href="/topic/probability-article">Probability</a> · <a href="/topic/entropy-article">Entropy</a> · <a href="/topic/overfitting-article">Overfitting</a></p>
 <h2>Evolution</h2>
 <h3>1963: Let the Data Ask the Questions</h3>
@@ -142,7 +142,7 @@
 <li>Otherwise take the lowest-Gini split and <strong>recurse</strong> on each child.</li>
 </ul>
 <h3>What if the answer is a number?</h3>
-<p>Suppose a leaf contains three sale prices, 4, 7 and 10. A regression tree trained with squared error predicts their mean, 7. The sum of squared errors is 18.</p>
+<p>Suppose a leaf contains three sale prices, 4, 7 and 10. A regression tree trained with <a href="/topic/loss-functions-article">squared error</a> predicts their mean, 7. The sum of squared errors is 18.</p>
 <p>A split moves 4 into its own leaf. The other leaf predicts 8.5. The new total squared error is 4.5. The split saved 13.5. Try comparing that with a split that puts 10 on its own.</p>
 <h3>A regression tree chooses a different kind of split</h3>
 <p>Suppose four ordered observations have targets 2, 3, 8 and 9. A single leaf predicts their mean of 5.5. The squared errors add to 37.</p>
@@ -329,7 +329,7 @@ print(model.predict([[2], [5]]))
 </li>
 </ul>
 <h2>Related Concepts</h2>
-<p><a href="/topic/random-forests-article">Random Forests</a> · <a href="/topic/gradient-boosting-article">Gradient Boosting</a> · <a href="/topic/entropy-article">Entropy</a> · <a href="/topic/overfitting-article">Overfitting</a></p></article></main></div><!--end-seo-root-->
+<p>Use <a href="/topic/entropy-article">entropy</a> to score a split. Then compare <a href="/topic/random-forests-article">random forests</a>, where trees vote, with <a href="/topic/gradient-boosting-article">gradient boosting</a>, where later trees correct earlier errors.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

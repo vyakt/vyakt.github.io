@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Poisson Regression for Count Data with Exposure — Pratyaksha</title>
-    <meta name="description" content="How does doubling exposure affect a count forecast?" />
+    <meta name="description" content="Compare call counts across shifts of different lengths. Calculate expected calls with Poisson regression and see how exposure affects the forecast." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/poisson-regression-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Poisson Regression for Count Data with Exposure — Pratyaksha" />
-    <meta property="og:description" content="How does doubling exposure affect a count forecast?" />
+    <meta property="og:description" content="Compare call counts across shifts of different lengths. Calculate expected calls with Poisson regression and see how exposure affects the forecast." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/poisson-regression-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/poisson-regression-article","description":"How does doubling exposure affect a count forecast?","dateModified":"2026-12-20","headline":"Poisson Regression","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/poisson-regression.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Poisson Regression","item":"https://www.pratyaksha.in/topic/poisson-regression-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/poisson-regression-article","description":"Compare call counts across shifts of different lengths. Calculate expected calls with Poisson regression and see how exposure affects the forecast.","dateModified":"2026-12-21","headline":"Poisson Regression","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/poisson-regression.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Poisson Regression","item":"https://www.pratyaksha.in/topic/poisson-regression-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Poisson Regression</h1><p>How does doubling exposure affect a count forecast?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Poisson Regression, </span>Lesson 29 of 31</span></nav><article><h1>Poisson Regression</h1><p>How does doubling exposure affect a count forecast?</p><h2>Prerequisites</h2>
 <p><a href="/topic/linear-regression-article">Linear Regression: The Line That Started It All</a></p>
 <h2>Evolution</h2>
 <h3>1922: A theory of estimation</h3>
@@ -106,7 +106,7 @@ print(model.predict([[3.5], [8]]))
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/linear_model.html">scikit-learn.org · Poisson Regression</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/gaussian-processes-article">Gaussian Processes</a> · <a href="/topic/bayesian-regression-article">Bayesian Linear Regression</a></p></article></main></div><!--end-seo-root-->
+<p>Estimate a rate with <a href="/topic/maximum-likelihood-article">maximum likelihood</a>. If a predictor has a curved effect on demand, explore <a href="/topic/additive-models-article">generalized additive models</a>.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

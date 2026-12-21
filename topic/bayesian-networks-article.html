@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Bayesian Networks Explained with a Rain Example — Pratyaksha</title>
-    <meta name="description" content="If a lawn is wet, was it the sprinkler or the rain?" />
+    <meta name="description" content="Did rain or a sprinkler wet the grass? Change the sprinkler probability and use a Bayesian network to update the chance of rain from the evidence." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/bayesian-networks-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Bayesian Networks Explained with a Rain Example — Pratyaksha" />
-    <meta property="og:description" content="If a lawn is wet, was it the sprinkler or the rain?" />
+    <meta property="og:description" content="Did rain or a sprinkler wet the grass? Change the sprinkler probability and use a Bayesian network to update the chance of rain from the evidence." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/bayesian-networks-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/bayesian-networks-article","description":"If a lawn is wet, was it the sprinkler or the rain?","dateModified":"2026-12-20","headline":"Bayesian Networks","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/bayesian-networks.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Bayesian Networks","item":"https://www.pratyaksha.in/topic/bayesian-networks-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/bayesian-networks-article","description":"Did rain or a sprinkler wet the grass? Change the sprinkler probability and use a Bayesian network to update the chance of rain from the evidence.","dateModified":"2026-12-21","headline":"Bayesian Networks","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/bayesian-networks.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Probabilistic Models","item":"https://www.pratyaksha.in/course/probabilistic-models"},{"@type":"ListItem","position":4,"name":"Bayesian Networks","item":"https://www.pratyaksha.in/topic/bayesian-networks-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Bayesian Networks</h1><p>If a lawn is wet, was it the sprinkler or the rain?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/probabilistic-models">Probabilistic Models</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Bayesian Networks, </span>Lesson 2 of 2</span></nav><article><h1>Bayesian Networks</h1><p>If a lawn is wet, was it the sprinkler or the rain?</p><h2>Prerequisites</h2>
 <p><a href="/topic/probability-article">Probability: Putting Numbers on What You Don&#x27;t Know</a></p>
 <h2>Evolution</h2>
 <h3>1763: Reasoning back from observations</h3>
@@ -62,7 +62,7 @@
 <p>Rain has probability 0.3. Whenever it rains the lawn is wet, regardless of the sprinkler. On the remaining 70% of mornings the lawn is wet only if the sprinkler runs.</p>
 <p>At a sprinkler probability of 0.5, the wet mornings split into 0.30 with rain and 0.35 without. The fraction with rain is 0.30/0.65, about 0.462.</p>
 <p>If you also know the sprinkler ran, wet grass adds no further information in this model. The rain probability returns to 0.3. Learning one cause can reduce belief in another after their common effect has been observed.</p>
-<p>The two parent probabilities multiply because the causes are independent before we see the lawn. The last factor is the conditional probability of wet grass W given rain R and sprinkler S.</p>
+<p>The two parent probabilities multiply because the causes are independent before we see the lawn. The last factor is the <a href="/topic/probability-article">conditional probability</a> of wet grass W given rain R and sprinkler S.</p>
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>R</mi><mo separator="true">,</mo><mi>S</mi><mo separator="true">,</mo><mi>W</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><mi>W</mi><mo>∣</mo><mi>R</mi><mo separator="true">,</mo><mi>S</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(R,S,W)=P(R)P(S)P(W\mid R,S)</annotation></semantics></math></span>
 <h2>In Practice</h2>
 <h3>Bayesian networks in practice</h3>
@@ -106,7 +106,7 @@ print(&quot;P(rain given wet)&quot;, posterior[1]/sum(posterior))
 <h2>References</h2>
 <p><a href="https://pgmpy.org/examples/Parameter_Learning_Discrete_BN.html">pgmpy.org · Bayesian Networks</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/hidden-markov-models-article">Hidden Markov Models</a></p></article></main></div><!--end-seo-root-->
+<p>Revisit <a href="/topic/probability-article">conditional probability</a> to check the calculation. To infer the weather over several days from a sequence of observations, try a <a href="/topic/hidden-markov-models-article">hidden Markov model</a>.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

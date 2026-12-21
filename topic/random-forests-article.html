@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>How Random Forests Combine Decision Trees — Pratyaksha</title>
-    <meta name="description" content="Train several trees on the same table. Which rows does each tree see? Where do their predictions disagree?" />
+    <meta name="description" content="Follow one applicant through four decision trees. Inspect bootstrap samples, compare votes and see how a random forest combines different predictions." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/random-forests-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="How Random Forests Combine Decision Trees — Pratyaksha" />
-    <meta property="og:description" content="Train several trees on the same table. Which rows does each tree see? Where do their predictions disagree?" />
+    <meta property="og:description" content="Follow one applicant through four decision trees. Inspect bootstrap samples, compare votes and see how a random forest combines different predictions." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/random-forests-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/random-forests-article","description":"Train several trees on the same table. Which rows does each tree see? Where do their predictions disagree?","dateModified":"2026-12-20","headline":"Random Forests","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/forest.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Random Forests","item":"https://www.pratyaksha.in/topic/random-forests-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/random-forests-article","description":"Follow one applicant through four decision trees. Inspect bootstrap samples, compare votes and see how a random forest combines different predictions.","dateModified":"2026-12-21","headline":"Random Forests","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/forest.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Random Forests","item":"https://www.pratyaksha.in/topic/random-forests-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Random Forests</h1><p>Train several trees on the same table. Which rows does each tree see? Where do their predictions disagree?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Random Forests, </span>Lesson 22 of 31</span></nav><article><h1>Random Forests</h1><p>Train several trees on the same table. Which rows does each tree see? Where do their predictions disagree?</p><h2>Prerequisites</h2>
 <p><a href="/topic/tree-based-methods-article">Decision Trees</a> · <a href="/topic/training-test-data-article">Training and Test Data</a></p>
 <h2>Evolution</h2>
 <h3>1996: Ask a Crowd</h3>
@@ -74,7 +74,7 @@
 <h3>How out-of-bag error works</h3>
 <p>A bootstrap sample leaves out about a third of the rows on average. For each row, collect votes from the trees that left it out. The fraction of rows these votes classify incorrectly is the <strong>out-of-bag error</strong>.</p>
 <p>[sidenote: OOB estimates rely on rows being interchangeable. For grouped or time-ordered data, validate on separate groups or future periods.]</p>
-<p>Here is a real forest, small enough to see whole: eight past applicants, seven trees. Each tree gets its own bootstrap sample and two randomly chosen features, and learns a single question from them.</p>
+<p>Here is a real forest, small enough to see whole: eight past applicants, seven trees. Each tree gets its own <a href="/topic/bagging-article">bootstrap sample</a> and two randomly chosen features, and learns a single question from them.</p>
 <p>Press the button to grow a different forest:</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
@@ -193,7 +193,7 @@ print(&quot;Mean absolute error&quot;, np.abs(forest.predict(test) - truth).mean
 </li>
 </ul>
 <h2>Related Concepts</h2>
-<p><a href="/topic/tree-based-methods-article">Decision Trees</a> · <a href="/topic/gradient-boosting-article">Gradient Boosting</a> · <a href="/topic/feature-selection-article">Feature Selection</a></p></article></main></div><!--end-seo-root-->
+<p>Trace a single split in a <a href="/topic/tree-based-methods-article">decision tree</a>. <a href="/topic/bagging-article">Bagging</a> explains why averaging helps, while <a href="/topic/extra-trees-article">Extra Trees</a> adds randomness to the split thresholds.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

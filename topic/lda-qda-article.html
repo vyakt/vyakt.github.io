@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>LDA vs. QDA for Classification with Python — Pratyaksha</title>
-    <meta name="description" content="Two production lines make parts of different sizes. Which line most likely made the part you measured?" />
+    <meta name="description" content="Classify parts from two production lines. Compare the boundaries produced by linear and quadratic discriminant analysis when the classes have different spreads." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/lda-qda-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="LDA vs. QDA for Classification with Python — Pratyaksha" />
-    <meta property="og:description" content="Two production lines make parts of different sizes. Which line most likely made the part you measured?" />
+    <meta property="og:description" content="Classify parts from two production lines. Compare the boundaries produced by linear and quadratic discriminant analysis when the classes have different spreads." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/lda-qda-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/lda-qda-article","description":"Two production lines make parts of different sizes. Which line most likely made the part you measured?","dateModified":"2026-12-20","headline":"Linear and Quadratic Discriminant Analysis","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/lda-qda.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Linear and Quadratic Discriminant Analysis","item":"https://www.pratyaksha.in/topic/lda-qda-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/lda-qda-article","description":"Classify parts from two production lines. Compare the boundaries produced by linear and quadratic discriminant analysis when the classes have different spreads.","dateModified":"2026-12-21","headline":"Linear and Quadratic Discriminant Analysis","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/lda-qda.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Linear and Quadratic Discriminant Analysis","item":"https://www.pratyaksha.in/topic/lda-qda-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Linear and Quadratic Discriminant Analysis</h1><p>Two production lines make parts of different sizes. Which line most likely made the part you measured?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Linear and Quadratic Discriminant Analysis, </span>Lesson 17 of 31</span></nav><article><h1>Linear and Quadratic Discriminant Analysis</h1><p>Two production lines make parts of different sizes. Which line most likely made the part you measured?</p><h2>Prerequisites</h2>
 <p><a href="/topic/probability-article">Probability</a> · <a href="/topic/vectors-matrices-article">Vectors Matrices</a></p>
 <h2>Evolution</h2>
 <h3>1936: Discriminating between groups</h3>
@@ -71,7 +71,7 @@
 <p>With unequal variances the squared terms have different coefficients. They survive subtraction. A broader class can win in both tails while the narrow class wins near its mean. This explains the second boundary in a quadratic fit.</p>
 <h2>In Practice</h2>
 <h3>How much data do you have per class?</h3>
-<p>With ten features a symmetric covariance has 55 distinct entries. QDA estimates those entries for each class. A rare class may have too few examples to estimate them reliably.</p>
+<p>With ten features a symmetric <a href="/topic/covariance-article">covariance</a> has 55 distinct entries. QDA estimates those entries for each class. A rare class may have too few examples to estimate them reliably.</p>
 <p>Compare LDA with a shrinkage estimate and QDA with regularized covariances. Inspect class-specific errors. A highly correlated copy of an existing column can make the covariance singular.</p>
 <h3>Diagnose a singular covariance</h3>
 <p>Print the number of observations in each class and the rank of its centered matrix. Duplicate measurements can make a covariance singular even with plenty of rows.</p>
@@ -105,7 +105,7 @@ for model in [LDA(), LDA(solver=&quot;lsqr&quot;, shrinkage=&quot;auto&quot;), Q
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/lda_qda.html">Scikit-learn guide to Linear and Quadratic Discriminant Analysis</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/naive-bayes-article">Naive Bayes</a> · <a href="/topic/logistic-regression-article">Logistic Regression</a></p></article></main></div><!--end-seo-root-->
+<p>Study <a href="/topic/covariance-article">covariance</a> to understand the shape of each class. Compare the resulting rule with <a href="/topic/logistic-regression-article">logistic regression</a>, which estimates the class probability directly.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

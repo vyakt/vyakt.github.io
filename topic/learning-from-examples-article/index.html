@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>How Supervised Learning Works with Flower Data — Pratyaksha</title>
-    <meta name="description" content="Can a rule learned from a few flowers identify the next one? Draw a line and test it on more examples." />
+    <meta name="description" content="Draw a boundary between two iris species and test it on new flowers. Learn how supervised learning turns labeled observations into a prediction rule." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/learning-from-examples-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="How Supervised Learning Works with Flower Data — Pratyaksha" />
-    <meta property="og:description" content="Can a rule learned from a few flowers identify the next one? Draw a line and test it on more examples." />
+    <meta property="og:description" content="Draw a boundary between two iris species and test it on new flowers. Learn how supervised learning turns labeled observations into a prediction rule." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/learning-from-examples-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/learning-from-examples-article","description":"Can a rule learned from a few flowers identify the next one? Draw a line and test it on more examples.","dateModified":"2026-12-20","headline":"Learning from Examples: Rules Nobody Wrote","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/errors.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Learning from Examples: Rules Nobody Wrote","item":"https://www.pratyaksha.in/topic/learning-from-examples-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/learning-from-examples-article","description":"Draw a boundary between two iris species and test it on new flowers. Learn how supervised learning turns labeled observations into a prediction rule.","dateModified":"2026-12-21","headline":"Learning from Examples: Rules Nobody Wrote","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/errors.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Learning from Examples: Rules Nobody Wrote","item":"https://www.pratyaksha.in/topic/learning-from-examples-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Learning from Examples: Rules Nobody Wrote</h1><p>Can a rule learned from a few flowers identify the next one? Draw a line and test it on more examples.</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Learning from Examples: Rules Nobody Wrote, </span>Lesson 5 of 31</span></nav><article><h1>Learning from Examples: Rules Nobody Wrote</h1><p>Can a rule learned from a few flowers identify the next one? Draw a line and test it on more examples.</p><h2>Prerequisites</h2>
 <p><a href="/topic/ml-concepts-article">A Visual Tour of Machine Learning Concepts</a></p>
 <h2>Evolution</h2>
 <h3>1936: Measuring Flowers</h3>
@@ -333,7 +333,7 @@ for m in [100, 1000, 10000]:
 <li>Lefkowitz, M. (2019). <a href="https://news.cornell.edu/node/313946">Professor&#x27;s perceptron paved the way for AI, 60 years too soon</a>. <em>Cornell Chronicle</em>. The source for the 1958 demonstration.</li>
 </ul>
 <h2>Related Concepts</h2>
-<p><a href="/topic/training-test-data-article">Training and Test Data</a> · <a href="/topic/loss-functions-article">Loss Functions</a></p></article></main></div><!--end-seo-root-->
+<p>Reserve <a href="/topic/training-test-data-article">test examples</a> before judging your line. If several lines classify the flowers equally well, see how an <a href="/topic/svm-article">SVM</a> chooses one using the margin.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

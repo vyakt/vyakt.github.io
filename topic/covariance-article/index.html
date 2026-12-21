@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Covariance vs. Correlation with a Worked Example — Pratyaksha</title>
-    <meta name="description" content="Do warmer afternoons bring more orders?" />
+    <meta name="description" content="Change one day’s order count to see how covariance and Pearson correlation describe the relationship between temperature and sales." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/covariance-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Covariance vs. Correlation with a Worked Example — Pratyaksha" />
-    <meta property="og:description" content="Do warmer afternoons bring more orders?" />
+    <meta property="og:description" content="Change one day’s order count to see how covariance and Pearson correlation describe the relationship between temperature and sales." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/covariance-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/covariance-article","description":"Do warmer afternoons bring more orders?","dateModified":"2026-12-20","headline":"Covariance and Correlation","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/covariance.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Covariance and Correlation","item":"https://www.pratyaksha.in/topic/covariance-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/covariance-article","description":"Change one day’s order count to see how covariance and Pearson correlation describe the relationship between temperature and sales.","dateModified":"2026-12-21","headline":"Covariance and Correlation","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/covariance.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Mathematical Foundations","item":"https://www.pratyaksha.in/course/mathematical-foundations"},{"@type":"ListItem","position":4,"name":"Covariance and Correlation","item":"https://www.pratyaksha.in/topic/covariance-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Covariance and Correlation</h1><p>Do warmer afternoons bring more orders?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/mathematical-foundations">Mathematical Foundations</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Covariance and Correlation, </span>Lesson 2 of 7</span></nav><article><h1>Covariance and Correlation</h1><p>Do warmer afternoons bring more orders?</p><h2>Prerequisites</h2>
 <p><a href="/topic/mean-variance-article">Mean, Variance and Standard Deviation</a></p>
 <h2>Evolution</h2>
 <h3>1886: Regression toward the mean</h3>
@@ -70,6 +70,7 @@
 <p>Plot pairs before using a correlation to screen features. Convert Celsius to Fahrenheit and check which statistic stays fixed.</p>
 <h3>Where it can go wrong</h3>
 <p>A U-shaped relationship can have zero correlation. A constant column gives an undefined correlation because its spread is zero.</p>
+<p>Even zero correlation can leave two signals dependent. The <a href="/topic/ica-article">two-microphone example in ICA</a> shows why that matters when separating voices.</p>
 <h2>Implementation</h2>
 <h3>Reproduce the chart</h3>
 <p>The input is <strong>last order count</strong>. Each line prints the input, the measurements (Cool day, Mild day, Warm day) and the result (pearson correlation).</p>
@@ -110,7 +111,7 @@ for orders in [[4, 6, 8], [40, 60, 80], [8, 6, 4]]:
 <h2>References</h2>
 <p><a href="https://docs.python.org/3/library/statistics.html">docs.python.org · Covariance and Correlation</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/distributions-article">Probability Distributions</a> · <a href="/topic/maximum-likelihood-article">Maximum Likelihood Estimation</a></p></article></main></div><!--end-seo-root-->
+<p>Use <a href="/topic/mean-variance-article">standard deviation</a> to understand how correlation removes units. Then fit a <a href="/topic/linear-regression-article">linear regression</a> to estimate orders at a given temperature.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

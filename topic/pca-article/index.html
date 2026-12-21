@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Principal Component Analysis (PCA) Explained Visually — Pratyaksha</title>
-    <meta name="description" content="Can one number describe a row with two columns? Rotate a line and see how much of the original spread it keeps." />
+    <meta name="description" content="Rotate a line through a cloud of points to explore principal component analysis. Compare retained variance with the information lost in projection." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/pca-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Principal Component Analysis (PCA) Explained Visually — Pratyaksha" />
-    <meta property="og:description" content="Can one number describe a row with two columns? Rotate a line and see how much of the original spread it keeps." />
+    <meta property="og:description" content="Rotate a line through a cloud of points to explore principal component analysis. Compare retained variance with the information lost in projection." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/pca-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/pca-article","description":"Can one number describe a row with two columns? Rotate a line and see how much of the original spread it keeps.","dateModified":"2026-12-20","headline":"Principal Component Analysis","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/pca.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Principal Component Analysis","item":"https://www.pratyaksha.in/topic/pca-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/pca-article","description":"Rotate a line through a cloud of points to explore principal component analysis. Compare retained variance with the information lost in projection.","dateModified":"2026-12-21","headline":"Principal Component Analysis","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/pca.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Dimensionality Reduction and Feature Selection","item":"https://www.pratyaksha.in/course/dimensionality-reduction"},{"@type":"ListItem","position":4,"name":"Principal Component Analysis","item":"https://www.pratyaksha.in/topic/pca-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Principal Component Analysis</h1><p>Can one number describe a row with two columns? Rotate a line and see how much of the original spread it keeps.</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/dimensionality-reduction">Dimensionality Reduction and Feature Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Principal Component Analysis, </span>Lesson 1 of 8</span></nav><article><h1>Principal Component Analysis</h1><p>Can one number describe a row with two columns? Rotate a line and see how much of the original spread it keeps.</p><h2>Prerequisites</h2>
 <p><a href="/topic/vectors-matrices-article">Vectors Matrices</a></p>
 <h2>Evolution</h2>
 <h3>1901: Closest lines and planes</h3>
@@ -81,6 +81,7 @@
 <p>Fit scaling and PCA inside each validation fold. Compare the downstream score with the full model. For a large sparse word-count matrix, consider TruncatedSVD. It works without centering, so its directions can differ from PCA.</p>
 <h3>Choose components inside the validation loop</h3>
 <p>Estimate the training mean, scales and directions afresh in each fold. Compare held-out task performance as well as retained variance. Fit a final projection only after choosing the number of components.</p>
+<p>The direction with the most spread may mix two classes together. With labels available, try <a href="/topic/lda-projection-article">a projection that separates the classes</a> and compare the result.</p>
 <h2>Implementation</h2>
 <h3>Reconstruct the eight points</h3>
 <pre><code class="language-python">import numpy as np
@@ -113,7 +114,7 @@ print(&quot;Squared singular values&quot;, np.linalg.svd(X, compute_uv=False)**2
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/decomposition.html">Scikit-learn guide to Principal Component Analysis</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/feature-selection-article">Feature Selection</a> · <a href="/topic/k-means-article">K Means</a></p></article></main></div><!--end-seo-root-->
+<p>Use <a href="/topic/eigenvectors-svd-article">eigenvectors and SVD</a> to find the direction without rotating by hand. If you need to keep the original column names, try <a href="/topic/feature-selection-article">feature selection</a>.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

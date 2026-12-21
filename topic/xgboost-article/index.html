@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>XGBoost Explained with a Step-by-Step Example — Pratyaksha</title>
-    <meta name="description" content="Six shops share one sales forecast. Which shops need a correction, and how large should it be?" />
+    <meta name="description" content="Correct sales forecasts for six shops with XGBoost. Follow the gradients into each leaf and see how an L2 penalty changes the size of a correction." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/xgboost-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="XGBoost Explained with a Step-by-Step Example — Pratyaksha" />
-    <meta property="og:description" content="Six shops share one sales forecast. Which shops need a correction, and how large should it be?" />
+    <meta property="og:description" content="Correct sales forecasts for six shops with XGBoost. Follow the gradients into each leaf and see how an L2 penalty changes the size of a correction." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/xgboost-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/xgboost-article","description":"Six shops share one sales forecast. Which shops need a correction, and how large should it be?","dateModified":"2026-12-20","headline":"XGBoost","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/xgboost.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"XGBoost","item":"https://www.pratyaksha.in/topic/xgboost-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/xgboost-article","description":"Correct sales forecasts for six shops with XGBoost. Follow the gradients into each leaf and see how an L2 penalty changes the size of a correction.","dateModified":"2026-12-21","headline":"XGBoost","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/xgboost.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Ensemble Methods","item":"https://www.pratyaksha.in/course/ensembles"},{"@type":"ListItem","position":4,"name":"XGBoost","item":"https://www.pratyaksha.in/topic/xgboost-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>XGBoost</h1><p>Six shops share one sales forecast. Which shops need a correction, and how large should it be?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/ensembles">Ensemble Methods</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">XGBoost, </span>Lesson 3 of 7</span></nav><article><h1>XGBoost</h1><p>Six shops share one sales forecast. Which shops need a correction, and how large should it be?</p><h2>Prerequisites</h2>
 <p><a href="/topic/tree-based-methods-article">Decision Trees</a> · <a href="/topic/gradient-boosting-article">Gradient Boosting</a> · <a href="/topic/derivatives-article">Derivatives</a></p>
 <h2>Evolution</h2>
 <h3>2001: Gradient boosting</h3>
@@ -99,6 +99,7 @@
 <p>If both errors stay high, check that the features describe the demand you care about. A smaller learning rate usually needs more trees. Compare configurations with similar opportunities to train.</p>
 <h3>Where it can go wrong</h3>
 <p>A tree gives the same answer to every value beyond its last threshold on a feature, with other features held fixed. If sales keep trending upward, compare against a trend model and inspect errors on the newest shops.</p>
+<p>Check that each feature would be available when you issue the forecast. The <a href="/topic/data-leakage-article">weather example</a> shows how even a scaling step can introduce future information.</p>
 <h2>Implementation</h2>
 <h3>Recreate the first three rounds</h3>
 <p>This small trainer considers all five cuts. Change the three settings to match the playground.</p>
@@ -162,7 +163,7 @@ print(&quot;Last week MAE&quot;, np.mean(abs(y[119:133] - y[126:])))
 <p><a href="https://arxiv.org/abs/1603.02754">Chen and Guestrin, XGBoost</a> · <a href="https://xgboost.readthedocs.io/en/stable/python/sklearn_estimator.html">Using the estimator</a></p>
 <p><a href="https://xgboost.readthedocs.io/en/stable/tutorials/model.html">xgboost.readthedocs.io · XGBoost</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/lightgbm-article">LightGBM</a> · <a href="/topic/catboost-article">CatBoost</a></p></article></main></div><!--end-seo-root-->
+<p>Review the correction step in <a href="/topic/gradient-boosting-article">gradient boosting</a>. Compare how <a href="/topic/lightgbm-article">LightGBM</a> chooses a leaf and how <a href="/topic/catboost-article">CatBoost</a> treats categories.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

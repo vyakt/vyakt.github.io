@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>The Bias–Variance Tradeoff Explained Visually — Pratyaksha</title>
-    <meta name="description" content="Why can a more flexible predictor get worse?" />
+    <meta name="description" content="Compare predictions from repeated training samples. Adjust model flexibility to see how squared bias, variance and noise contribute to test error." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/bias-variance-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="The Bias–Variance Tradeoff Explained Visually — Pratyaksha" />
-    <meta property="og:description" content="Why can a more flexible predictor get worse?" />
+    <meta property="og:description" content="Compare predictions from repeated training samples. Adjust model flexibility to see how squared bias, variance and noise contribute to test error." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/bias-variance-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/bias-variance-article","description":"Why can a more flexible predictor get worse?","dateModified":"2026-12-20","headline":"Bias–Variance Tradeoff","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/bias-variance.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Bias–Variance Tradeoff","item":"https://www.pratyaksha.in/topic/bias-variance-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/bias-variance-article","description":"Compare predictions from repeated training samples. Adjust model flexibility to see how squared bias, variance and noise contribute to test error.","dateModified":"2026-12-21","headline":"Bias–Variance Tradeoff","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/bias-variance.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Model Evaluation and Selection","item":"https://www.pratyaksha.in/course/model-evaluation"},{"@type":"ListItem","position":4,"name":"Bias–Variance Tradeoff","item":"https://www.pratyaksha.in/topic/bias-variance-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Bias–Variance Tradeoff</h1><p>Why can a more flexible predictor get worse?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Bias–Variance Tradeoff, </span>Lesson 1 of 12</span></nav><article><h1>Bias–Variance Tradeoff</h1><p>Why can a more flexible predictor get worse?</p><h2>Prerequisites</h2>
 <p><a href="/topic/overfitting-article">Overfitting: Learning the Noise by Heart</a></p>
 <h2>Evolution</h2>
 <h3>1918: Variance as a quantity to divide</h3>
@@ -63,7 +63,7 @@
 <h3>Separate the two sources of error</h3>
 <p>Suppose the true average price is 100 and three fitted models predict 90, 96 and 102. Their mean is 96, so the squared bias is 16.</p>
 <p>The deviations from 96 are −6, 0 and 6. Their mean square is 24. Against the true mean, the three squared errors average (100+16+4)/3 = 40. That equals 16 + 24.</p>
-<p>The cross term disappears because the deviations sum to zero. If individual sales add independent noise with variance 1, the expected squared error for a new sale rises to 41.</p>
+<p>The cross term disappears because the deviations sum to zero. If individual sales add independent noise with variance 1, the expected <a href="/topic/loss-functions-article">squared error</a> for a new sale rises to 41.</p>
 <p>The expectation covers fresh training samples and a new outcome at the same input. Here σ² is the variation in that outcome even when its true conditional mean is known.</p>
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mi>Y</mi><mo>−</mo><mover accent="true"><mi>f</mi><mo>^</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo><mo>=</mo><mi mathvariant="normal">Bias</mi><mo>⁡</mo><mo stretchy="false">(</mo><mover accent="true"><mi>f</mi><mo>^</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mi mathvariant="normal">Var</mi><mo>⁡</mo><mo stretchy="false">(</mo><mover accent="true"><mi>f</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E[(Y-\hat f)^2]=\operatorname{Bias}(\hat f)^2+\operatorname{Var}(\hat f)+\sigma^2</annotation></semantics></math></span>
 <h2>In Practice</h2>
@@ -116,7 +116,7 @@ for depth in [1, 4, 10]:
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/auto_examples/ensemble/plot_bias_variance.html">scikit-learn.org · Bias–Variance Tradeoff</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/learning-curves-article">Learning Curves and Validation Curves</a> · <a href="/topic/cross-validation-article">Cross-Validation</a></p></article></main></div><!--end-seo-root-->
+<p>Use <a href="/topic/learning-curves-article">learning curves</a> to see whether more data might help. If fitting different samples changes predictions sharply, try <a href="/topic/bagging-article">bagging</a>.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

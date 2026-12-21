@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>How Regularization Reduces Overfitting — Pratyaksha</title>
-    <meta name="description" content="How much should we let a curve bend to fit one observation? Adjust the penalty and watch the weights." />
+    <meta name="description" content="Adjust a penalty on a flexible polynomial and watch the curve, coefficients and errors change. See when regularization helps a model generalize." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/regularization-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="How Regularization Reduces Overfitting — Pratyaksha" />
-    <meta property="og:description" content="How much should we let a curve bend to fit one observation? Adjust the penalty and watch the weights." />
+    <meta property="og:description" content="Adjust a penalty on a flexible polynomial and watch the curve, coefficients and errors change. See when regularization helps a model generalize." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/regularization-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/regularization-article","description":"How much should we let a curve bend to fit one observation? Adjust the penalty and watch the weights.","dateModified":"2026-12-20","headline":"Regularization: The Price of a Complicated Answer","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/ridge.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Regularization: The Price of a Complicated Answer","item":"https://www.pratyaksha.in/topic/regularization-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/regularization-article","description":"Adjust a penalty on a flexible polynomial and watch the curve, coefficients and errors change. See when regularization helps a model generalize.","dateModified":"2026-12-21","headline":"Regularization: The Price of a Complicated Answer","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/ridge.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Regularization: The Price of a Complicated Answer","item":"https://www.pratyaksha.in/topic/regularization-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Regularization: The Price of a Complicated Answer</h1><p>How much should we let a curve bend to fit one observation? Adjust the penalty and watch the weights.</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Regularization: The Price of a Complicated Answer, </span>Lesson 13 of 31</span></nav><article><h1>Regularization: The Price of a Complicated Answer</h1><p>How much should we let a curve bend to fit one observation? Adjust the penalty and watch the weights.</p><h2>Prerequisites</h2>
 <p><a href="/topic/linear-regression-article">Linear Regression</a> · <a href="/topic/overfitting-article">Overfitting</a></p>
 <h2>Evolution</h2>
 <h3>1943: Stability of Inverse Problems</h3>
@@ -196,7 +196,7 @@
 <h2>In Practice</h2>
 <h3>Real Weights on a Leash</h3>
 <p>This dataset has ten measurements from 442 diabetes patients, and the goal is to predict how far the disease has progressed a year later.</p>
-<p>Total cholesterol and LDL, one kind of cholesterol, are almost the same measurement here: their correlation is 0.90.</p>
+<p>Total cholesterol and LDL, one kind of cholesterol, are almost the same measurement here: their <a href="/topic/covariance-article">correlation</a> is 0.90.</p>
 <p>Start at the left, with almost no penalty, then move right:</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
@@ -382,7 +382,7 @@ for name, model in models.items():
 </li>
 </ul>
 <h2>Related Concepts</h2>
-<p><a href="/topic/overfitting-article">Overfitting</a> · <a href="/topic/logistic-regression-article">Logistic Regression</a></p></article></main></div><!--end-seo-root-->
+<p>Compare the penalties in <a href="/topic/regularized-regression-article">ridge, lasso and elastic net</a>. Choose their strength with <a href="/topic/cross-validation-article">cross-validation</a> to keep the test set independent.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

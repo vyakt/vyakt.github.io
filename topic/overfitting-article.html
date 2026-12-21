@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Overfitting in Machine Learning Explained Visually — Pratyaksha</title>
-    <meta name="description" content="Fit a model twice on two samples. How much do its predictions change at the same input?" />
+    <meta name="description" content="Fit a nearest-neighbor model to noisy data. Change K and compare predictions on separate samples to see when a close training fit hurts validation performance." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/overfitting-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Overfitting in Machine Learning Explained Visually — Pratyaksha" />
-    <meta property="og:description" content="Fit a model twice on two samples. How much do its predictions change at the same input?" />
+    <meta property="og:description" content="Fit a nearest-neighbor model to noisy data. Change K and compare predictions on separate samples to see when a close training fit hurts validation performance." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/overfitting-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/overfitting-article","description":"Fit a model twice on two samples. How much do its predictions change at the same input?","dateModified":"2026-12-20","headline":"Overfitting: Learning the Noise by Heart","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/variance.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Overfitting: Learning the Noise by Heart","item":"https://www.pratyaksha.in/topic/overfitting-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/overfitting-article","description":"Fit a nearest-neighbor model to noisy data. Change K and compare predictions on separate samples to see when a close training fit hurts validation performance.","dateModified":"2026-12-21","headline":"Overfitting: Learning the Noise by Heart","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/variance.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Overfitting: Learning the Noise by Heart","item":"https://www.pratyaksha.in/topic/overfitting-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Overfitting: Learning the Noise by Heart</h1><p>Fit a model twice on two samples. How much do its predictions change at the same input?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Overfitting: Learning the Noise by Heart, </span>Lesson 12 of 31</span></nav><article><h1>Overfitting: Learning the Noise by Heart</h1><p>Fit a model twice on two samples. How much do its predictions change at the same input?</p><h2>Prerequisites</h2>
 <p><a href="/topic/training-test-data-article">Training and Test Data</a></p>
 <h2>Evolution</h2>
 <h3>1953: The Elephant</h3>
@@ -210,7 +210,7 @@
 <h3>Cure 3: Keep the Model, Charge for Complexity</h3>
 <p>Add a penalty on the weights to the loss, so the model bends only when the data pays for it. This often works better than removing features, and it has <a href="/topic/regularization-article">its own lesson</a>.</p>
 <h3>Cure 4: Stop Early</h3>
-<p>Gradient descent learns the broad shape first and the fussy details later. If you stop in between, you keep the first and skip the second. This curve has 15 weights and 16 points:</p>
+<p><a href="/topic/gradient-descent-article">Gradient descent</a> learns the broad shape first and the fussy details later. If you stop in between, you keep the first and skip the second. This curve has 15 weights and 16 points:</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
@@ -356,7 +356,7 @@ for N in [1, 3, 6, 10, 16, 20, 24, 40, 100, 1000]:
 </li>
 </ul>
 <h2>Related Concepts</h2>
-<p><a href="/topic/regularization-article">Regularization</a> · <a href="/topic/tree-based-methods-article">Tree-Based Methods</a></p></article></main></div><!--end-seo-root-->
+<p>Use <a href="/topic/learning-curves-article">learning curves</a> to track the gap between training and validation. Try <a href="/topic/regularization-article">regularization</a> to control the flexibility of a fitted curve.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

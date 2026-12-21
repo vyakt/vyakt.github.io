@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Classification vs. Regression vs. Clustering — Pratyaksha</title>
-    <meta name="description" content="Should we predict a label, estimate a number or look for groups? Try all three on a scatter plot." />
+    <meta name="description" content="Use one scatter plot to explore three machine learning tasks. Predict a label, estimate a number and find groups without labels in interactive examples." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/ml-concepts-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Classification vs. Regression vs. Clustering — Pratyaksha" />
-    <meta property="og:description" content="Should we predict a label, estimate a number or look for groups? Try all three on a scatter plot." />
+    <meta property="og:description" content="Use one scatter plot to explore three machine learning tasks. Predict a label, estimate a number and find groups without labels in interactive examples." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/ml-concepts-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/ml-concepts-article","description":"Should we predict a label, estimate a number or look for groups? Try all three on a scatter plot.","dateModified":"2026-12-20","headline":"A Visual Tour of Machine Learning Concepts","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/neighbors.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"A Visual Tour of Machine Learning Concepts","item":"https://www.pratyaksha.in/topic/ml-concepts-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/ml-concepts-article","description":"Use one scatter plot to explore three machine learning tasks. Predict a label, estimate a number and find groups without labels in interactive examples.","dateModified":"2026-12-21","headline":"A Visual Tour of Machine Learning Concepts","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/neighbors.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"A Visual Tour of Machine Learning Concepts","item":"https://www.pratyaksha.in/topic/ml-concepts-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>A Visual Tour of Machine Learning Concepts</h1><p>Should we predict a label, estimate a number or look for groups? Try all three on a scatter plot.</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">A Visual Tour of Machine Learning Concepts, </span>Lesson 2 of 31</span></nav><article><h1>A Visual Tour of Machine Learning Concepts</h1><p>Should we predict a label, estimate a number or look for groups? Try all three on a scatter plot.</p><h2>Prerequisites</h2>
 <p><a href="/topic/intro-to-data-article">From Real-World Data to Machine Learning</a></p>
 <h2>Evolution</h2>
 <h3>1959: Learning to play checkers</h3>
@@ -88,7 +88,7 @@
 <h3>How could the result mislead you?</h3>
 <p>For rare delays, count missed cases. For arrival times, measure errors in minutes. For clusters, check whether changing the units or the sample changes the groups.</p>
 <h3>Choose a baseline before training</h3>
-<p>Compare a classifier with always predicting the common outcome. Compare a time estimate with the historical median under absolute error. For zones, check travel distances and driver workload before naming the clusters.</p>
+<p>Compare a classifier with always predicting the common outcome. Compare a time estimate with the historical median under <a href="/topic/loss-functions-article">absolute error</a>. For zones, check travel distances and driver workload before naming the clusters.</p>
 <h2>Implementation</h2>
 <h3>Use the same input for three tasks</h3>
 <pre><code class="language-python">from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
@@ -117,7 +117,7 @@ print(KMeans(2, random_state=0, n_init=10).fit(X).cluster_centers_)
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/neighbors.html">Nearest neighbors</a> · <a href="https://scikit-learn.org/stable/modules/clustering.html">Clustering</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/learning-from-examples-article">Learning from Examples</a> · <a href="/topic/linear-regression-article">Linear Regression</a></p></article></main></div><!--end-seo-root-->
+<p>Start with <a href="/topic/learning-from-examples-article">learning from labeled examples</a> or try <a href="/topic/k-means-article">K-means</a> on unlabeled points. The <a href="/compare">comparison playground</a> lets you switch between all three tasks.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

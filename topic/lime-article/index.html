@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>How LIME Explains Individual Model Predictions — Pratyaksha</title>
-    <meta name="description" content="Why can two local explanations disagree?" />
+    <meta name="description" content="Fit a simple line near one prediction of a curved model. Move the center and see why LIME can give different explanations at nearby inputs." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/lime-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="How LIME Explains Individual Model Predictions — Pratyaksha" />
-    <meta property="og:description" content="Why can two local explanations disagree?" />
+    <meta property="og:description" content="Fit a simple line near one prediction of a curved model. Move the center and see why LIME can give different explanations at nearby inputs." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/lime-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/lime-article","description":"Why can two local explanations disagree?","dateModified":"2026-12-20","headline":"LIME and Local Surrogate Models","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/lime.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"LIME and Local Surrogate Models","item":"https://www.pratyaksha.in/topic/lime-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/lime-article","description":"Fit a simple line near one prediction of a curved model. Move the center and see why LIME can give different explanations at nearby inputs.","dateModified":"2026-12-21","headline":"LIME and Local Surrogate Models","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/lime.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Explainable Machine Learning","item":"https://www.pratyaksha.in/course/explainable-ml"},{"@type":"ListItem","position":4,"name":"LIME and Local Surrogate Models","item":"https://www.pratyaksha.in/topic/lime-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>LIME and Local Surrogate Models</h1><p>Why can two local explanations disagree?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/explainable-ml">Explainable Machine Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">LIME and Local Surrogate Models, </span>Lesson 4 of 5</span></nav><article><h1>LIME and Local Surrogate Models</h1><p>Why can two local explanations disagree?</p><h2>Prerequisites</h2>
 <p><a href="/topic/linear-regression-article">Linear Regression: The Line That Started It All</a></p>
 <h2>Evolution</h2>
 <h3>2016: Explaining a single prediction</h3>
@@ -62,7 +62,7 @@
 </blockquote>
 <h3>Fit the neighborhood around zero</h3>
 <p>The model squares its input. At −2, −1, 0, 1 and 2 it returns 4, 1, 0, 1 and 4. Give points near the chosen center larger weights.</p>
-<p>At zero, equal and opposite inputs have equal weights and identical predictions. Their contributions to the weighted covariance cancel. The fitted slope is zero even though the outputs vary.</p>
+<p>At zero, equal and opposite inputs have equal weights and identical predictions. Their contributions to the weighted <a href="/topic/covariance-article">covariance</a> cancel. The fitted slope is zero even though the outputs vary.</p>
 <p>Move the center to one. Positive points now count more. Compute the weighted mean of inputs, subtract it from each input and divide the weighted cross product with predictions by the weighted sum of squared gaps.</p>
 <p>The original prediction f is compared with the local approximation g on sampled inputs. Each w measures proximity. The extra term Ω can discourage a complicated explanation. This example fits an unpenalized line.</p>
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>g</mi></munder><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">[</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><msup><mo stretchy="false">]</mo><mn>2</mn></msup><mo>+</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\min_g\sum_i w_i[f(x_i)-g(x_i)]^2+\Omega(g)</annotation></semantics></math></span>
@@ -114,7 +114,7 @@ for center in [-1, 0, 1]:
 <h2>References</h2>
 <p><a href="https://christophm.github.io/interpretable-ml-book/lime.html">christophm.github.io · LIME and Local Surrogate Models</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/feature-importance-article">Feature Importance in Trees</a> · <a href="/topic/permutation-importance-article">Permutation Importance</a></p></article></main></div><!--end-seo-root-->
+<p>Compare the local slope with <a href="/topic/shap-article">SHAP contributions</a> for a single prediction. To follow a feature across many values, try <a href="/topic/partial-dependence-article">ICE plots</a>.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

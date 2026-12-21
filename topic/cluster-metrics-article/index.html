@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Silhouette, ARI and Davies–Bouldin Scores Compared — Pratyaksha</title>
-    <meta name="description" content="Does a point fit the group it joined?" />
+    <meta name="description" content="Calculate a point’s silhouette score and compare ways to evaluate clusters. Learn when to use the adjusted Rand index or the Davies–Bouldin score." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/cluster-metrics-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Silhouette, ARI and Davies–Bouldin Scores Compared — Pratyaksha" />
-    <meta property="og:description" content="Does a point fit the group it joined?" />
+    <meta property="og:description" content="Calculate a point’s silhouette score and compare ways to evaluate clusters. Learn when to use the adjusted Rand index or the Davies–Bouldin score." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/cluster-metrics-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/cluster-metrics-article","description":"Does a point fit the group it joined?","dateModified":"2026-12-20","headline":"Clustering Metrics: Silhouette, ARI and Davies–Bouldin","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/cluster-metrics.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Clustering Metrics: Silhouette, ARI and Davies–Bouldin","item":"https://www.pratyaksha.in/topic/cluster-metrics-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/cluster-metrics-article","description":"Calculate a point’s silhouette score and compare ways to evaluate clusters. Learn when to use the adjusted Rand index or the Davies–Bouldin score.","dateModified":"2026-12-21","headline":"Clustering Metrics: Silhouette, ARI and Davies–Bouldin","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/cluster-metrics.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Model Evaluation and Selection","item":"https://www.pratyaksha.in/course/model-evaluation"},{"@type":"ListItem","position":4,"name":"Clustering Metrics: Silhouette, ARI and Davies–Bouldin","item":"https://www.pratyaksha.in/topic/cluster-metrics-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Clustering Metrics: Silhouette, ARI and Davies–Bouldin</h1><p>Does a point fit the group it joined?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Clustering Metrics: Silhouette, ARI and Davies–Bouldin, </span>Lesson 9 of 12</span></nav><article><h1>Clustering Metrics: Silhouette, ARI and Davies–Bouldin</h1><p>Does a point fit the group it joined?</p><h2>Prerequisites</h2>
 <p><a href="/topic/k-means-article">K-Means Clustering</a></p>
 <h2>Evolution</h2>
 <h3>1974: A variance ratio for clusters</h3>
@@ -107,7 +107,7 @@ for k in [2, 3, 4]:
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/clustering.html">scikit-learn.org · Clustering Metrics: Silhouette, ARI and Davies–Bouldin</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/bias-variance-article">Bias–Variance Tradeoff</a> · <a href="/topic/cross-validation-article">Cross-Validation</a></p></article></main></div><!--end-seo-root-->
+<p>Use the <a href="/compare">clustering playground</a> to produce different partitions. Compare the compact groups of <a href="/topic/k-means-article">K-means</a> with the curved groups that <a href="/topic/dbscan-article">DBSCAN</a> can find.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

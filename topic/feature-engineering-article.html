@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>Feature Engineering for Cyclical Data in Python — Pratyaksha</title>
-    <meta name="description" content="Why does midnight look far from 11 pm?" />
+    <meta name="description" content="Why do 11 pm and 1 am look far apart in a spreadsheet? Encode the hour on a circle and measure the distance between times across midnight." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/feature-engineering-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Feature Engineering for Cyclical Data in Python — Pratyaksha" />
-    <meta property="og:description" content="Why does midnight look far from 11 pm?" />
+    <meta property="og:description" content="Why do 11 pm and 1 am look far apart in a spreadsheet? Encode the hour on a circle and measure the distance between times across midnight." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/feature-engineering-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/feature-engineering-article","description":"Why does midnight look far from 11 pm?","dateModified":"2026-12-20","headline":"Feature Engineering","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/feature-engineering.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Feature Engineering","item":"https://www.pratyaksha.in/topic/feature-engineering-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/feature-engineering-article","description":"Why do 11 pm and 1 am look far apart in a spreadsheet? Encode the hour on a circle and measure the distance between times across midnight.","dateModified":"2026-12-21","headline":"Feature Engineering","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/feature-engineering.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Data Preparation","item":"https://www.pratyaksha.in/course/data-preparation"},{"@type":"ListItem","position":4,"name":"Feature Engineering","item":"https://www.pratyaksha.in/topic/feature-engineering-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Feature Engineering</h1><p>Why does midnight look far from 11 pm?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/data-preparation">Data Preparation</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Feature Engineering, </span>Lesson 6 of 8</span></nav><article><h1>Feature Engineering</h1><p>Why does midnight look far from 11 pm?</p><h2>Prerequisites</h2>
 <p><a href="/topic/intro-to-data-article">From Real-World Data to Machine Learning</a></p>
 <h2>Evolution</h2>
 <h3>1975: The vector space model</h3>
@@ -115,7 +115,7 @@ print(model.predict(clock(np.array([23, 0, 1]))))
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/preprocessing.html">scikit-learn.org · Feature Engineering</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/eda-article">Exploratory Data Analysis</a> · <a href="/topic/imputation-article">Missing Values and Imputation</a></p></article></main></div><!--end-seo-root-->
+<p>Compare this clock with <a href="/topic/categorical-encoding-article">categorical encoding</a>, which can give every hour a separate indicator. Check how the representation affects <a href="/topic/distance-measures-article">neighbor distances</a>.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

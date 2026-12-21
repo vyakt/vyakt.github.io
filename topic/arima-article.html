@@ -7,15 +7,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <!--seo-head--><title>ARIMA Forecasting with a Worked Time Series Example — Pratyaksha</title>
-    <meta name="description" content="Will the next observation continue the last jump?" />
+    <meta name="description" content="Work through an ARIMA forecast from a short series of daily counts. Change the autoregressive coefficient and see how much of the last jump carries forward." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/arima-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="ARIMA Forecasting with a Worked Time Series Example — Pratyaksha" />
-    <meta property="og:description" content="Will the next observation continue the last jump?" />
+    <meta property="og:description" content="Work through an ARIMA forecast from a short series of daily counts. Change the autoregressive coefficient and see how much of the last jump carries forward." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/arima-article" />
     <meta name="twitter:card" content="summary" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/arima-article","description":"Will the next observation continue the last jump?","dateModified":"2026-12-20","headline":"ARIMA Forecasting","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/arima.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"ARIMA Forecasting","item":"https://www.pratyaksha.in/topic/arima-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/arima-article","description":"Work through an ARIMA forecast from a short series of daily counts. Change the autoregressive coefficient and see how much of the last jump carries forward.","dateModified":"2026-12-21","headline":"ARIMA Forecasting","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/arima.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Time Series Forecasting","item":"https://www.pratyaksha.in/course/time-series"},{"@type":"ListItem","position":4,"name":"ARIMA Forecasting","item":"https://www.pratyaksha.in/topic/arima-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -24,9 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <script type="module" crossorigin src="/assets/index-DPcszYcu.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbCPuPN7.css">
   </head>
 
   <body>
@@ -40,7 +40,7 @@
         }
       })();
     </script>
-    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>ARIMA Forecasting</h1><p>Will the next observation continue the last jump?</p><h2>Prerequisites</h2>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/time-series">Time Series Forecasting</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">ARIMA Forecasting, </span>Lesson 1 of 3</span></nav><article><h1>ARIMA Forecasting</h1><p>Will the next observation continue the last jump?</p><h2>Prerequisites</h2>
 <p><a href="/topic/linear-regression-article">Linear Regression: The Line That Started It All</a></p>
 <h2>Evolution</h2>
 <h3>1970: Time series analysis</h3>
@@ -110,7 +110,7 @@ print(&quot;Flat forecast&quot;, np.mean(abs(y[-10:] - y[-11])))
 <h2>References</h2>
 <p><a href="https://otexts.com/fpp3/arima.html">otexts.com · ARIMA Forecasting</a></p>
 <h2>Related Concepts</h2>
-<p><a href="/topic/sarima-article">Seasonal ARIMA (SARIMA)</a> · <a href="/topic/exponential-smoothing-article">Exponential Smoothing</a></p></article></main></div><!--end-seo-root-->
+<p>If the pattern repeats every year, try <a href="/topic/sarima-article">seasonal ARIMA</a>. For a forecast that updates the level directly after each observation, see <a href="/topic/exponential-smoothing-article">exponential smoothing</a>.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>
