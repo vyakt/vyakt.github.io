@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Entropy: Measuring Surprise — Pratyaksha</title>
+    <!--seo-head--><title>Entropy: Measuring Surprise — Pratyaksha</title>
     <meta name="description" content="A coin always lands heads. Another lands heads half the time. How much do you learn from each flip?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/entropy-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Entropy: Measuring Surprise — Pratyaksha" />
     <meta property="og:description" content="A coin always lands heads. Another lands heads half the time. How much do you learn from each flip?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/entropy-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/entropy-article","description":"A coin always lands heads. Another lands heads half the time. How much do you learn from each flip?","dateModified":"2026-12-21","headline":"Entropy: Measuring Surprise","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/entropy.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Entropy: Measuring Surprise","item":"https://www.pratyaksha.in/topic/entropy-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,327 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Entropy: Measuring Surprise</h1><p>A coin always lands heads. Another lands heads half the time. How much do you learn from each flip?</p><h2>Prerequisites</h2>
+<p><a href="/topic/probability-article">Probability</a></p>
+<h2>Evolution</h2>
+<h3>1877: Counting Arrangements</h3>
+<p>The word comes from physics, where entropy described heat and wasted energy. In 1877 Ludwig Boltzmann connected it to probability by counting. A gas spread through a room can be arranged in vastly more ways than a gas squeezed into one corner, which is why you find it spread out. Entropy grows with the <em>logarithm</em> of the number of arrangements. The formula <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>k</mi><mi>log</mi><mo>⁡</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">S = k \log W</annotation></semantics></math></span> is carved on his gravestone. [sidenote: Max Planck wrote it in that compact form later. He credited the idea to Boltzmann.]</p>
+<h3>1928: Information as a Logarithm</h3>
+<p>Ralph Hartley, an engineer working on telegraph systems, wanted to compare how much different systems could carry. The problem was that &quot;information&quot; seemed to depend on who was reading.</p>
+<p>His solution was to ignore meaning. What counts is how many messages <em>could</em> have been sent:</p>
+<blockquote>
+<p>&quot;What we have done then is to take as our practical measure of information the logarithm of the number of possible symbol sequences.&quot; (Hartley, 1928)</p>
+</blockquote>
+<p>That works when every message is equally likely. Real messages are not. In English, E is everywhere and Z is rare.</p>
+<h3>1948: Entropy of a Message</h3>
+<p>Claude Shannon filled the gap in &quot;A Mathematical Theory of Communication&quot;. He asked what a measure of uncertainty should do, and named three things:</p>
+<ol>
+<li>It changes smoothly when the probabilities change.</li>
+<li>With equally likely options, more options mean more uncertainty.</li>
+<li>If a choice is made in two stages, the uncertainties of the stages add up, weighted by how often each stage is needed.</li>
+</ol>
+<p>He proved that only one formula does all three, up to the choice of unit: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mo>∑</mo><msub><mi>p</mi><mi>i</mi></msub><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">-\sum p_i \log p_i</annotation></semantics></math></span>. He noticed that it was the formula from statistical mechanics, and kept the name <strong>entropy</strong>. The word <strong>bit</strong> also appears in this paper, suggested to him by J. W. Tukey.</p>
+<p>Then he showed what it is good for. Entropy is the limit for compression: no code can use fewer bits per message on average, and good codes come as close as you like.</p>
+<p>He estimated that ordinary English is roughly 50% redundant, so about half of what we write is dictated by the structure of the language.</p>
+<h3>1951: KL Divergence</h3>
+<p>In the same year Solomon Kullback and Richard Leibler studied how much information an observation gives for telling two hypotheses apart. Their measure, now called <strong>KL divergence</strong>, is the cost of believing one distribution when another is true. Mathematics builds it up.</p>
+<h3>1952: Huffman Codes</h3>
+<h4>1951: A Better Code, for a Term Paper</h4>
+<p>Shannon proved that good codes exist. Finding the <em>best</em> one was still open. In 1951 Robert Fano offered his class at MIT a choice between a final exam and a term paper. The paper asked for the most efficient code, and he did not mention that nobody had found it. A student named David Huffman solved it by working backwards: start with the <strong>rarest</strong> messages and join them first.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Frequent messages get short codes and rare ones get long codes. Read the branches from the top to get each code. No code is the beginning of another, so a stream of bits can be split up without any separators.</p>
+<p>Huffman published the method in 1952, and it is still part of common formats such as ZIP and JPEG.</p>
+<h3>1958: Logistic Regression</h3>
+<p>In logistic regression, maximizing the likelihood of the observed labels gives the same fit as minimizing binary cross-entropy.</p>
+<h3>1986: Induction of Decision Trees</h3>
+<p>Ross Quinlan used Shannon&#x27;s measure to grow decision trees. His program ID3 looks at every question it could ask, and picks the one that removes the most uncertainty about the answer.</p>
+<p>This is twenty questions again, except that the questions are learned from data.</p>
+<h2>Intuition</h2>
+<h3>Surprise</h3>
+<p>Rare events surprise us and common ones don&#x27;t. So the surprise of an event should depend only on its chance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>: zero for something certain, and growing as the event gets rarer. The right formula turns out to be</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>surprise</mtext><mo>=</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mfrac><mn>1</mn><mi>p</mi></mfrac></mrow><annotation encoding="application/x-tex">\text{surprise} = \log_2\frac{1}{p}</annotation></semantics></math></span>
+<p>The unit is the <strong>bit</strong>. One bit is the surprise of a fair coin flip. An event with chance 1/8 carries 3 bits, as much as three coins all landing the way you called them.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Why use a logarithm? Two independent events with probabilities of ½ and ¼ occur together with probability ⅛. Their surprises add up to three bits. The logarithm turns that multiplication into addition.</p>
+<p>Mathematics shows that no other choice works.</p>
+<h3>Entropy Is Average Surprise</h3>
+<p>You hear tomorrow&#x27;s weather. How surprised will you be, on average? Weight the surprise of each outcome by how often it happens:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mfrac><mn>1</mn><msub><mi>p</mi><mi>i</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">H = \sum_i p_i \log_2\frac{1}{p_i}</annotation></semantics></math></span>
+<p>This average is the <strong>entropy</strong>. Try different climates:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Entropy is high when anything could happen and zero when you already know. It measures the uncertainty you have <em>before</em> the answer arrives, which is the same as the information you gain when it does.</p>
+<h3>Twenty Questions</h3>
+<p>There is a very practical way to read that number. Suppose a friend picks one of eight animals, all equally likely. Good yes-or-no questions cut the options in half each time: 8, 4, 2, 1.</p>
+<p>You need 3 questions, and the entropy is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mn>8</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\log_2 8 = 3</annotation></semantics></math></span> bits.</p>
+<p>When some animals are more likely than others, you should ask about the likely ones first, and you need fewer questions on average. <strong>Entropy is the lower limit</strong>: no strategy can average fewer yes-or-no questions than that.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the graph</h3>
+<p>With five yes votes and five no votes, each answer has a probability of one half. Either answer gives you one bit of information.</p>
+<p>When all ten votes are yes, you know the answer in advance. The next vote gives you zero bits under that model. Entropy averages the information over the possible answers.</p>
+<h3>Why It Must Be a Logarithm</h3>
+<p>We want a function <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">I(p)</annotation></semantics></math></span> for the surprise of an event with probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>. Ask for three things:</p>
+<ul>
+<li>A certain event is no surprise: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">I(1) = 0</annotation></semantics></math></span>.</li>
+<li>Rarer events are more surprising, and small changes in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> make small changes in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math></span>.</li>
+<li>Surprises of independent events add: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false">(</mo><mi>p</mi><mtext> </mtext><mi>q</mi><mo stretchy="false">)</mo><mo>=</mo><mi>I</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>+</mo><mi>I</mi><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">I(p\,q) = I(p) + I(q)</annotation></semantics></math></span>.</li>
+</ul>
+<p>Apply the third rule repeatedly and you get <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false">(</mo><msup><mi>p</mi><mi>n</mi></msup><mo stretchy="false">)</mo><mo>=</mo><mi>n</mi><mtext> </mtext><mi>I</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">I(p^n) = n\,I(p)</annotation></semantics></math></span>. It also works for roots: since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mo stretchy="false">(</mo><msup><mi>p</mi><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow></msup><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">p = (p^{1/n})^n</annotation></semantics></math></span>, we have <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false">(</mo><msup><mi>p</mi><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow></msup><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mi>I</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">I(p^{1/n}) = \frac{1}{n} I(p)</annotation></semantics></math></span>. Put both together, and for every fraction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>,</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo stretchy="false">(</mo><msup><mi>p</mi><mi>r</mi></msup><mo stretchy="false">)</mo><mo>=</mo><mi>r</mi><mtext> </mtext><mi>I</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">I(p^r) = r\,I(p)</annotation></semantics></math></span>
+<p>Because <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math></span> has no jumps, this holds for every positive <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>, not only fractions. Now write any probability as a power of one half, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><msup><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">p = \left(\tfrac{1}{2}\right)^r</annotation></semantics></math></span>, which means <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mfrac><mn>1</mn><mi>p</mi></mfrac></mrow><annotation encoding="application/x-tex">r = \log_2\frac{1}{p}</annotation></semantics></math></span>. Then</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mi>r</mi><mtext> </mtext><mi>I</mi><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo fence="true">)</mo></mrow><mo>=</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mfrac><mn>1</mn><mi>p</mi></mfrac><mo>⋅</mo><mi>I</mi><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">I(p) = r\,I\!\left(\tfrac{1}{2}\right) = \log_2\frac{1}{p} \cdot I\!\left(\tfrac{1}{2}\right)</annotation></semantics></math></span>
+<p>The only freedom left is the unit. Say that a fair coin flip carries 1 bit, and you are done:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext> </mtext><mi>I</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mfrac><mn>1</mn><mi>p</mi></mfrac><mo>=</mo><mo>−</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>p</mi><mtext> </mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\,I(p) = \log_2\frac{1}{p} = -\log_2 p\,}</annotation></semantics></math></span>
+<h3>Entropy</h3>
+<p>The entropy of a distribution <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> is its expected surprise:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">H(p) = -\sum_i p_i \log_2 p_i</annotation></semantics></math></span>
+<p>Outcomes with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_i = 0</annotation></semantics></math></span> contribute nothing, since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>log</mi><mo>⁡</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">p\log p</annotation></semantics></math></span> goes to 0 as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> does. For a yes-or-no question with chance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> this becomes</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>p</mi><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>p</mi><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H(p) = -p\log_2 p - (1-p)\log_2(1-p)</annotation></semantics></math></span>
+<p>which is 0 at both ends and reaches 1 bit at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">p = \tfrac{1}{2}</annotation></semantics></math></span>.</p>
+<h3>Cross-Entropy: The Price of a Wrong Belief</h3>
+<p>Suppose you forecast a chance of rain <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span>. The actual chance is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>. Your forecast determines the loss on a rainy day. The actual chance determines how often you pay it.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>p</mi><mo separator="true">,</mo><mi>q</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><msub><mi>q</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">H(p, q) = -\sum_i p_i \log_2 q_i</annotation></semantics></math></span>
+<p>This is the <strong>cross-entropy</strong>. Move your forecast and try to bring the orange bar down to nothing:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Nothing you believe can push the average surprise below the entropy of the weather itself. And the curve rises without limit at the far ends, because being certain and wrong is infinitely surprising.</p>
+<h3>KL Divergence, and Why It Is Never Negative</h3>
+<p>The orange bar is the extra cost, cross-entropy minus entropy:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>p</mi><mtext> </mtext><mi mathvariant="normal">∥</mi><mtext> </mtext><mi>q</mi><mo stretchy="false">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false">(</mo><mi>p</mi><mo separator="true">,</mo><mi>q</mi><mo stretchy="false">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mfrac><msub><mi>p</mi><mi>i</mi></msub><msub><mi>q</mi><mi>i</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">D(p \,\|\, q) = H(p, q) - H(p) = \sum_i p_i \log_2\frac{p_i}{q_i}</annotation></semantics></math></span>
+<p>This is the KL divergence. It is never negative, and it is zero only when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">q = p</annotation></semantics></math></span>. The proof needs one fact about the natural logarithm: the curve <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ln</mi><mo>⁡</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\ln x</annotation></semantics></math></span> lies below the line <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x - 1</annotation></semantics></math></span>, and touches it only at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x = 1</annotation></semantics></math></span>. [sidenote: To see this, look at f(x) = x − 1 − ln x. Its slope, 1 − 1/x, is negative before 1 and positive after it, so the lowest point is f(1) = 0.]</p>
+<p>Use it with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>q</mi><mi>i</mi></msub><mi mathvariant="normal">/</mi><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x = q_i / p_i</annotation></semantics></math></span>, adding up over the outcomes with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_i &gt; 0</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><mi>ln</mi><mo>⁡</mo><mfrac><msub><mi>p</mi><mi>i</mi></msub><msub><mi>q</mi><mi>i</mi></msub></mfrac><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><mi>ln</mi><mo>⁡</mo><mfrac><msub><mi>q</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mfrac><mo>≤</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>p</mi><mi>i</mi></msub><mrow><mo fence="true">(</mo><mfrac><msub><mi>q</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mfrac><mo>−</mo><mn>1</mn><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">-\sum_i p_i \ln\frac{p_i}{q_i} = \sum_i p_i \ln\frac{q_i}{p_i} \leq \sum_i p_i\left(\frac{q_i}{p_i} - 1\right)</annotation></semantics></math></span>
+<p>The right side is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>q</mi><mi>i</mi></msub><mo>−</mo><mo>∑</mo><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum q_i - \sum p_i</annotation></semantics></math></span>, which is at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1 - 1 = 0</annotation></semantics></math></span>. So <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D \geq 0</annotation></semantics></math></span>. Switching from natural logs to bits only multiplies everything by a positive constant. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">■</mi></mrow><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></span></p>
+<p>Two results follow immediately:</p>
+<ul>
+<li><strong>Equal chances are the most uncertain.</strong> Take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">q_i = 1/n</annotation></semantics></math></span>. Then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>n</mi><mo>−</mo><mi>H</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D = \log_2 n - H(p) \geq 0</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>≤</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>n</mi></mrow><annotation encoding="application/x-tex">H(p) \leq \log_2 n</annotation></semantics></math></span>.</li>
+<li><strong>No code beats the entropy.</strong> A code word of length <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℓ</mi></mrow><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span> uses up a share <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mo>−</mo><mi mathvariant="normal">ℓ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">2^{-\ell}</annotation></semantics></math></span> of the branches in the code tree, so the shares add up to at most 1. Treat them as beliefs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>i</mi></msub><mo>=</mo><msup><mn>2</mn><mrow><mo>−</mo><msub><mi mathvariant="normal">ℓ</mi><mi>i</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">q_i = 2^{-\ell_i}</annotation></semantics></math></span>. The average length is then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>p</mi><mi>i</mi></msub><msub><mi mathvariant="normal">ℓ</mi><mi>i</mi></msub><mo>=</mo><mi>H</mi><mo stretchy="false">(</mo><mi>p</mi><mo separator="true">,</mo><mi>q</mi><mo stretchy="false">)</mo><mo>≥</mo><mi>H</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sum p_i \ell_i = H(p,q) \geq H(p)</annotation></semantics></math></span>. [sidenote: The proof above still works when the beliefs add up to less than 1, which is the case for codes that waste some branches.]</li>
+</ul>
+<h3>Cross-Entropy as a Loss</h3>
+<p>A classifier looks at example <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> and gives a probability to each class. The truth is simply the correct class, with probability 1.</p>
+<p>Every other term in the cross-entropy disappears, and what remains is the surprise at the right answer. Averaged over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> examples:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mi>ln</mi><mo>⁡</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mrow><mi>i</mi><mo separator="true">,</mo><mtext> </mtext><mtext>correct</mtext></mrow></msub></mrow><annotation encoding="application/x-tex">\mathcal{L} = -\frac{1}{m}\sum_{i=1}^{m} \ln \hat{y}_{i,\,\text{correct}}</annotation></semantics></math></span>
+<p>For two classes, with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i</annotation></semantics></math></span> equal to 0 or 1 and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\hat{y}_i</annotation></semantics></math></span> the predicted chance of 1, this is the familiar <strong>log loss</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">[</mo><msub><mi>y</mi><mi>i</mi></msub><mi>ln</mi><mo>⁡</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">]</mo></mrow><annotation encoding="application/x-tex">\mathcal{L} = -\frac{1}{m}\sum_{i=1}^{m}\Big[y_i\ln\hat{y}_i + (1-y_i)\ln(1-\hat{y}_i)\Big]</annotation></semantics></math></span>
+<p>It is also the negative log-likelihood of the data, divided by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span>. So making a classifier less surprised and finding the <a href="/topic/probability-article">most likely</a> model are the same thing. <a href="/topic/logistic-regression-article">Logistic regression</a> is trained exactly this way.</p>
+<h3>Information Gain</h3>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> be a group of examples with mixed labels, so its entropy is above zero. Ask a question that splits <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> into smaller groups <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>S</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">S_1, \dots, S_k</annotation></semantics></math></span>. The <strong>information gain</strong> is the drop in average entropy:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>gain</mtext><mo>=</mo><mi>H</mi><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo><mo>−</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>S</mi><mi>j</mi></msub><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">∣</mi><mi>S</mi><mi mathvariant="normal">∣</mi></mrow></mfrac><mtext> </mtext><mi>H</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{gain} = H(S) - \sum_{j=1}^{k}\frac{|S_j|}{|S|}\,H(S_j)</annotation></semantics></math></span>
+<p>Here is Quinlan&#x27;s own example from 1986: fourteen Saturday mornings, each marked as suitable or not for some activity. Which question tells you the most?</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Outlook wins, largely because every overcast morning is a yes. It becomes the first question in the tree, and the same step is repeated inside each group.</p>
+<h3>Work it out by hand</h3>
+<p>Two of the splits from Quinlan&#x27;s data, by hand. Nine mornings are yes and five are no.</p>
+<p><strong>Step 1: entropy before asking.</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo>=</mo><mo>−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>9</mn><mn>14</mn></mfrac></mstyle><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>9</mn><mn>14</mn></mfrac></mstyle><mo>−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>5</mn><mn>14</mn></mfrac></mstyle><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>5</mn><mn>14</mn></mfrac></mstyle><mo>=</mo><mn>0.940</mn></mrow><annotation encoding="application/x-tex">H = -\tfrac{9}{14}\log_2\tfrac{9}{14} - \tfrac{5}{14}\log_2\tfrac{5}{14} = 0.940</annotation></semantics></math></span>
+<p><strong>Step 2: split by outlook.</strong></p>
+<table><thead><tr><th>Outlook</th><th>Yes</th><th>No</th><th>Entropy</th></tr></thead><tbody><tr><td>Sunny</td><td>2</td><td>3</td><td>0.971</td></tr><tr><td>Overcast</td><td>4</td><td>0</td><td>0</td></tr><tr><td>Rain</td><td>3</td><td>2</td><td>0.971</td></tr></tbody></table>
+<p><strong>Step 3: average the groups, weighted by size.</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>5</mn><mn>14</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>0.971</mn><mo stretchy="false">)</mo><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>4</mn><mn>14</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>5</mn><mn>14</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>0.971</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.694</mn></mrow><annotation encoding="application/x-tex">\tfrac{5}{14}(0.971) + \tfrac{4}{14}(0) + \tfrac{5}{14}(0.971) = 0.694</annotation></semantics></math></span>
+<p><strong>Step 4: the gain.</strong></p>
+<p>With four decimals, to avoid rounding twice: [sidenote: Quinlan&#x27;s paper prints 0.246, because he subtracted rounded values.]</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0.9403</mn><mo>−</mo><mn>0.6935</mn><mo>=</mo><mn>0.247</mn></mrow><annotation encoding="application/x-tex">0.9403 - 0.6935 = 0.247</annotation></semantics></math></span>
+<p><strong>Step 5: split by wind instead.</strong> The 8 calm mornings have 6 yes and 2 no, with entropy 0.811. The 6 windy ones are split 3 and 3, with entropy 1.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>8</mn><mn>14</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>0.811</mn><mo stretchy="false">)</mo><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>6</mn><mn>14</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.892</mn></mrow><annotation encoding="application/x-tex">\tfrac{8}{14}(0.811) + \tfrac{6}{14}(1) = 0.892</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0.940</mn><mo>−</mo><mn>0.892</mn><mo>=</mo><mn>0.048</mn></mrow><annotation encoding="application/x-tex">0.940 - 0.892 = 0.048</annotation></semantics></math></span>
+<p><strong>Step 6: compare.</strong> Outlook removes about five times as much uncertainty as wind, so the tree asks about outlook first.</p>
+<p><strong>Step 7.</strong> Every overcast day has the same answer. The sunny and rainy groups each have 0.971 bits of entropy. That’s higher than the original 0.940. The weighted average across all three groups still falls.</p>
+<h3>How much information did a split add?</h3>
+<p>A parent contains eight points, evenly divided between two classes. Its entropy is one bit. A split leaves two pure points on the left and two positives among six points on the right.</p>
+<p>The left entropy is zero. The right entropy is about 0.918 bits. Weighting by the number of rows gives 0.75 × 0.918 = 0.689 bits of remaining uncertainty.</p>
+<p>The gain is 1 − 0.689 = 0.311 bits. Averaging the two entropies equally would make the tiny pure branch look more useful than it is.</p>
+<h2>In Practice</h2>
+<h3>Gini or Entropy?</h3>
+<p>A <a href="/topic/tree-based-methods-article">decision tree</a> needs a score for how mixed a group is. Many tools, including scikit-learn, use <strong>Gini impurity</strong> by default. It is the chance that two random picks from the group have different labels:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo>=</mo><mn>1</mn><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>p</mi><mi>i</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">G = 1 - \sum_i p_i^2</annotation></semantics></math></span>
+<p>The two are closer than their formulas suggest. Gini is doubled here so that the peaks line up:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>In practice they usually lead to similar trees. Gini avoids a logarithm, so it is a little faster. Entropy punishes small impurities slightly more.</p>
+<p>The dashed line shows why plain error rate is a poor choice for growing trees. Take 80 examples, half of each class, and two possible questions:</p>
+<table><thead><tr><th>Question</th><th>Groups (yes, no)</th><th>Error rate</th><th>Gini</th><th>Entropy</th></tr></thead><tbody><tr><td>First</td><td>(30, 10) and (10, 30)</td><td>0.25</td><td>0.375</td><td>0.811</td></tr><tr><td>Second</td><td>(20, 40) and (20, 0)</td><td>0.25</td><td>0.333</td><td>0.689</td></tr></tbody></table>
+<p>The error rate sees a tie. Gini and entropy both prefer the second question, because it produces a group that is completely pure and needs no more work. The curved shape is what rewards this.</p>
+<h3>Confident and Wrong</h3>
+<p>Log loss grows slowly at first and then very fast. This is the cost of one example, in natural units:</p>
+<table><thead><tr><th>Chance given to the right answer</th><th>Log loss</th></tr></thead><tbody><tr><td>0.9</td><td>0.11</td></tr><tr><td>0.5</td><td>0.69</td></tr><tr><td>0.1</td><td>2.30</td></tr><tr><td>0.01</td><td>4.61</td></tr><tr><td>0.001</td><td>6.91</td></tr><tr><td>0</td><td>infinite</td></tr></tbody></table>
+<p>One mislabeled example can dominate the average if the model is very sure of itself. Libraries avoid infinity by keeping predictions slightly away from 0 and 1.</p>
+<h3>Things That Trip People Up</h3>
+<table><thead><tr><th>Trap</th><th>What to remember</th></tr></thead><tbody><tr><td>Bits or nats</td><td>Base 2 gives bits. The natural log gives nats. One nat is 1.443 bits. Machine learning mostly uses nats</td></tr><tr><td>KL is not a distance</td><td>Swapping the two distributions changes the answer</td></tr><tr><td>Information is not meaning</td><td>Random noise has the highest entropy of all, and nothing to say</td></tr><tr><td>Questions with many answers</td><td>An ID number splits the data perfectly and predicts nothing. Quinlan&#x27;s gain ratio corrects for this</td></tr><tr><td>Continuous variables</td><td>The formula with an integral can be negative, so it does not count questions any more</td></tr></tbody></table>
+<p>For the second row: if the truth is a fair coin and you believe 90% heads, the cost is 0.74 bits. If the truth is 90% heads and you believe it is fair, the cost is 0.53 bits.</p>
+<h3>Reading the Loss of a Language Model</h3>
+<p>A language model is a classifier over the next word, so its loss is a cross-entropy. People often report <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mtext>loss</mtext></msup></mrow><annotation encoding="application/x-tex">e^{\text{loss}}</annotation></semantics></math></span>, called <strong>perplexity</strong>. A perplexity of 20 means the model is, on average, as unsure as if it were choosing between 20 equally likely words.</p>
+<h3>Watch a high-cardinality column</h3>
+<p>An identifier can separate every training row into a pure group. That gives impressive information gain and no rule for a new identifier. Require enough observations per group and measure gain on data the split never saw.</p>
+<h2>Implementation</h2>
+<h3>Entropy, Cross-Entropy and Huffman Codes</h3>
+<p>The definitions in a few lines, then Huffman&#x27;s method checked against Shannon&#x27;s limit:</p>
+<pre><code class="language-python">import heapq
+import numpy as np
+
+def entropy(p):
+    p = np.array(p, dtype=float)
+    p = p[p &gt; 0]
+    return float(np.sum(p * np.log2(1 / p)))
+
+def cross_entropy(p, q):
+    p, q = np.array(p, dtype=float), np.array(q, dtype=float)
+    used = p &gt; 0
+    return float(-np.sum(p[used] * np.log2(q[used])))
+
+rain, forecast = [0.7, 0.3], [0.2, 0.8]
+print(&quot;entropy:      &quot;, round(entropy(rain), 3))
+print(&quot;cross-entropy:&quot;, round(cross_entropy(rain, forecast), 3))
+print(&quot;KL divergence:&quot;, round(cross_entropy(rain, forecast) - entropy(rain), 3))
+
+def huffman(freq):
+    # Each heap item: (probability, tie-breaker, {symbol: code so far})
+    heap = [(p, i, {s: &quot;&quot;}) for i, (s, p) in enumerate(freq.items())]
+    heapq.heapify(heap)
+    count = len(heap)
+    while len(heap) &gt; 1:
+        p1, _, rare = heapq.heappop(heap)
+        p2, _, next_rare = heapq.heappop(heap)
+        merged = {s: &quot;0&quot; + c for s, c in next_rare.items()}
+        merged.update({s: &quot;1&quot; + c for s, c in rare.items()})
+        heapq.heappush(heap, (p1 + p2, count, merged))
+        count += 1
+    return heap[0][2]
+
+freq = {&quot;A&quot;: 0.40, &quot;B&quot;: 0.20, &quot;C&quot;: 0.15, &quot;D&quot;: 0.15, &quot;E&quot;: 0.10}
+code = huffman(freq)
+print(&quot;\ncodes:&quot;, dict(sorted(code.items())))
+print(&quot;average length:&quot;, round(sum(freq[s] * len(c) for s, c in code.items()), 3))
+print(&quot;entropy limit: &quot;, round(entropy(list(freq.values())), 3))
+</code></pre>
+<p>The codes may differ from the picture, because ties can be broken either way. The average length is the same.</p>
+<h3>Growing a Tree by Information Gain</h3>
+<p>Quinlan&#x27;s table, then a comparison of entropy and Gini on real data:</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import cross_val_score
+from sklearn.tree import DecisionTreeClassifier
+
+rows = &quot;&quot;&quot;sunny hot high calm no
+sunny hot high windy no
+overcast hot high calm yes
+rain mild high calm yes
+rain cool normal calm yes
+rain cool normal windy no
+overcast cool normal windy yes
+sunny mild high calm no
+sunny cool normal calm yes
+rain mild normal calm yes
+sunny mild normal windy yes
+overcast mild high windy yes
+overcast hot normal calm yes
+rain mild high windy no&quot;&quot;&quot;
+data = np.array([r.split() for r in rows.split(&quot;\n&quot;)])
+X, y = data[:, :4], data[:, 4]
+
+def entropy(labels):
+    _, counts = np.unique(labels, return_counts=True)
+    p = counts / counts.sum()
+    return np.sum(p * np.log2(1 / p))
+
+def gain(column, labels):
+    left = sum(np.mean(column == v) * entropy(labels[column == v]) for v in np.unique(column))
+    return entropy(labels) - left
+
+for j, name in enumerate([&quot;outlook&quot;, &quot;temperature&quot;, &quot;humidity&quot;, &quot;wind&quot;]):
+    print(f&quot;{name:12s} gain = {gain(X[:, j], y):.3f}&quot;)
+
+# Does the choice of measure matter? 569 tumors, 30 measurements each
+A, b = load_breast_cancer(return_X_y=True)
+print()
+for measure in [&quot;gini&quot;, &quot;entropy&quot;]:
+    tree = DecisionTreeClassifier(criterion=measure, max_depth=4, random_state=0)
+    print(f&quot;{measure:8s} accuracy = {cross_val_score(tree, A, b, cv=10).mean():.3f}&quot;)
+</code></pre>
+<p>The gains match Quinlan&#x27;s, up to rounding. On the real data the two measures finish close together.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Why is surprise measured with a logarithm?</p>
+<p>Which source of weather has the highest entropy?</p>
+<p>The cross-entropy of your forecasts equals the entropy of the weather. What does that tell you?</p>
+<p>A tree may split on a customer ID that is different for every row. What does information gain say about it?</p>
+<p>Which split gives the same entropy as eight yes and two no votes?</p>
+</blockquote>
+<h2>Summary</h2>
+<p><strong>Core ideas:</strong></p>
+<ul>
+<li>The surprise of an event is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\log_2(1/p)</annotation></semantics></math></span>, the only choice for which independent surprises add</li>
+<li>Entropy is the average surprise, and the least number of yes-or-no questions needed on average</li>
+<li>Cross-entropy is your average surprise when your beliefs are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span> and the world is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span></li>
+<li>KL divergence is the difference. It is never negative, and zero only when your beliefs are right</li>
+</ul>
+<p><strong>In practice:</strong></p>
+<ul>
+<li>Log loss is cross-entropy, so training a classifier means making it less surprised by the truth</li>
+<li>Being confident and wrong is very costly</li>
+<li>Gini and entropy give similar trees, and both beat plain error rate for choosing splits</li>
+</ul>
+<p><strong>Where to go next:</strong></p>
+<ul>
+<li><a href="/topic/logistic-regression-article">Logistic Regression</a>, the simplest model trained with cross-entropy</li>
+<li><a href="/topic/tree-based-methods-article">Tree-Based Methods</a>, to see splits turned into a full model</li>
+<li><a href="/topic/probability-article">Probability</a>, for likelihood and the rules used here</li>
+</ul>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Bit</strong>. The information in one equally likely binary choice.</li>
+<li><strong>Entropy</strong>. The average information in an outcome.</li>
+</ul>
+<h2>References</h2>
+<h3>The Originals</h3>
+<ul>
+<li>
+<p>Shannon, C. E. (1948). <a href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">A Mathematical Theory of Communication</a>. <em>Bell System Technical Journal</em>, 27(3), 379-423. <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf">Free copy (PDF)</a>. <strong>Start here:</strong> the first ten pages are very readable. Section 6 derives entropy.</p>
+</li>
+<li>
+<p>Hartley, R. V. L. (1928). <a href="https://doi.org/10.1002/j.1538-7305.1928.tb01236.x">Transmission of Information</a>. <em>Bell System Technical Journal</em>, 7(3), 535-563.</p>
+</li>
+<li>
+<p>Kullback, S., &amp; Leibler, R. A. (1951). <a href="https://doi.org/10.1214/aoms/1177729694">On Information and Sufficiency</a>. <em>The Annals of Mathematical Statistics</em>, 22(1), 79-86.</p>
+</li>
+<li>
+<p>Huffman, D. A. (1952). <a href="https://doi.org/10.1109/JRPROC.1952.273898">A Method for the Construction of Minimum-Redundancy Codes</a>. <em>Proceedings of the IRE</em>, 40(9), 1098-1101. Four pages.</p>
+</li>
+<li>
+<p>Quinlan, J. R. (1986). <a href="https://doi.org/10.1007/BF00116251">Induction of Decision Trees</a>. <em>Machine Learning</em>, 1(1), 81-106. The source of the fourteen mornings.</p>
+</li>
+</ul>
+<h3>Going Further</h3>
+<ul>
+<li>
+<p>Jaynes, E. T. (1957). <a href="https://doi.org/10.1103/PhysRev.106.620">Information Theory and Statistical Mechanics</a>. <em>Physical Review</em>, 106(4), 620-630. Joins Shannon&#x27;s entropy back to physics.</p>
+</li>
+<li>
+<p>Raileanu, L. E., &amp; Stoffel, K. (2004). <a href="https://doi.org/10.1023/B:AMAI.0000018580.96245.c6">Theoretical Comparison between the Gini Index and Information Gain Criteria</a>. <em>Annals of Mathematics and Artificial Intelligence</em>, 41(1), 77-93.</p>
+</li>
+</ul>
+<h3>The History</h3>
+<ul>
+<li>
+<p>Uffink, J. <a href="https://plato.stanford.edu/entries/statphys-Boltzmann/">Boltzmann&#x27;s Work in Statistical Physics</a>. <em>Stanford Encyclopedia of Philosophy</em>.</p>
+</li>
+<li>
+<p>The story of the term paper is told in <a href="https://www.cs.nmsu.edu/historical-projects/Projects/18920140825Huffman.pdf">this teaching project on Huffman coding (PDF)</a> from New Mexico State University.</p>
+</li>
+</ul>
+<h2>Related Concepts</h2>
+<p><a href="/topic/tree-based-methods-article">Tree-Based Methods</a> · <a href="/topic/loss-functions-article">Loss Functions</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

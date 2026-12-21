@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Random Forests — Pratyaksha</title>
+    <!--seo-head--><title>Random Forests — Pratyaksha</title>
     <meta name="description" content="Train several trees on the same table. Which rows does each tree see? Where do their predictions disagree?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/random-forests-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Random Forests — Pratyaksha" />
     <meta property="og:description" content="Train several trees on the same table. Which rows does each tree see? Where do their predictions disagree?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/random-forests-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/random-forests-article","description":"Train several trees on the same table. Which rows does each tree see? Where do their predictions disagree?","dateModified":"2026-12-21","headline":"Random Forests","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/forest.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Random Forests","item":"https://www.pratyaksha.in/topic/random-forests-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,160 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Random Forests</h1><p>Train several trees on the same table. Which rows does each tree see? Where do their predictions disagree?</p><h2>Prerequisites</h2>
+<p><a href="/topic/tree-based-methods-article">Decision Trees</a> · <a href="/topic/training-test-data-article">Training and Test Data</a></p>
+<h2>Evolution</h2>
+<h3>1996: Ask a Crowd</h3>
+<p>One weakness remained. Change a few rows of data and you may get a completely different tree. Breiman turned that into a strength with <strong>bagging</strong>: train many trees on resampled data, and average them. Move the slider from one tree to a hundred:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Breiman put it this way: &quot;The vital element is the instability of the prediction method.&quot; If the trees all agreed, averaging would change nothing.</p>
+<h3>2001: Give Each Split a Different Choice</h3>
+<p>Tin Kam Ho, and also Yali Amit and Donald Geman, had tried giving each tree only some of the features. In 2001 Breiman combined that with bagging and called the result <strong>random forests</strong>. Trees that see different features make different mistakes, so the average improves further.</p>
+<h3>What Grew From It</h3>
+<table><thead><tr><th>Problem left over</th><th>What came next</th></tr></thead><tbody><tr><td>Averaging cannot fix a mistake that all trees share</td><td>Gradient boosting, 2001: each tree corrects the ones before it</td></tr><tr><td>Boosting is slow on large data</td><td>XGBoost, 2016</td></tr><tr><td>A forest is hard to explain</td><td>Feature importance, and single pruned trees</td></tr></tbody></table>
+<h2>Intuition</h2>
+<h3>Grow four trees</h3>
+<p>Follow one applicant through the four trees. Start with the sample drawer. Look for a row that appears twice and another that disappears.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Each tree draws eight times from eight applicants. After each draw the row goes back into the pool. This is a <strong>bootstrap sample</strong>. Training several trees on separate samples and combining their predictions is called <strong>bagging</strong>.</p>
+<p>At each split, a tree in this example can ask about two of the four columns. The next split gets a fresh choice. This gives a weaker predictor a chance when one strong feature would otherwise win every time.</p>
+<h3>How to read the vote</h3>
+<p>The diagram gives each tree one vote. If three trees choose A and one chooses B, A wins. Some implementations average the leaf probabilities. Three close votes for A can lose to one confident vote for B.</p>
+<p>For regression, average the predicted numbers. Trees predicting 4, 7 and 10 give a forest prediction of 7.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How often does a row get left out?</h3>
+<p>Pick one of the eight rows. The chance of missing it on the first draw is 7/8. Each draw starts with all eight rows available. The chance of missing it eight times is therefore <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>7</mn><mi mathvariant="normal">/</mi><mn>8</mn><msup><mo stretchy="false">)</mo><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">(7/8)^8</annotation></semantics></math></span>, about 34%.</p>
+<p>With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> rows and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> draws, the probability is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>n</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(1-1/n)^n</annotation></semantics></math></span>. As <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> grows this approaches <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">1/e</annotation></semantics></math></span>, about 36.8%. A row left out of a tree’s sample is <strong>out of bag</strong> for that tree.</p>
+<h3>How out-of-bag error works</h3>
+<p>A bootstrap sample leaves out about a third of the rows on average. For each row, collect votes from the trees that left it out. The fraction of rows these votes classify incorrectly is the <strong>out-of-bag error</strong>.</p>
+<p>[sidenote: OOB estimates rely on rows being interchangeable. For grouped or time-ordered data, validate on separate groups or future periods.]</p>
+<p>Here is a real forest, small enough to see whole: eight past applicants, seven trees. Each tree gets its own bootstrap sample and two randomly chosen features, and learns a single question from them.</p>
+<p>Press the button to grow a different forest:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>A row drawn twice into one tree&#x27;s bootstrap means some other row was left out. With 8 rows, each tree misses about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>7</mn><mi mathvariant="normal">/</mi><mn>8</mn><msup><mo stretchy="false">)</mo><mn>8</mn></msup><mo>≈</mo><mn>34</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">(7/8)^8 \approx 34\%</annotation></semantics></math></span> of them, which is where &quot;roughly a third&quot; comes from.</p>
+<p>With only eight rows and one-question trees, the out-of-bag error jumps around from one forest to the next. With hundreds of rows and trees it settles down, which is what makes it a useful estimate.</p>
+<h3>Why Averaging Helps</h3>
+<p>Suppose each tree produces a numerical score with variance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math></span>, and each pair of scores has correlation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\rho</annotation></semantics></math></span>.</p>
+<p>For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> trees, the variance of their average adds <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> variance terms and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false">(</mo><mi>T</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">T(T-1)</annotation></semantics></math></span> covariance terms, then divides by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>T</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">T^2</annotation></semantics></math></span>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo><mo stretchy="false">(</mo><mover accent="true"><mi>f</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mrow><mo fence="true">(</mo><mi>ρ</mi><mo>+</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow><mi>T</mi></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{Var}(\bar f)=\sigma^2\left(\rho+\frac{1-\rho}{T}\right)</annotation></semantics></math></span>
+<p>For example, ten independent scores with variance 1 give an average with variance 0.1. If their pairwise correlation is 0.5, the result is 0.55. When every tree is a copy, the variance stays at 1.</p>
+<p>This calculation describes the spread of the average score. Use validation data to measure classification errors.</p>
+<h3>What does another hundred trees contribute?</h3>
+<p>Suppose tree predictions each have variance 9 and pairwise correlation 0.4. The variance shared across the forest is 3.6. The other 5.4 is divided among the trees when you average their predictions.</p>
+<p>Ten trees give a variance of 4.14. A hundred give 3.654. Two hundred give 3.627. The last hundred trees save only 0.027 under these assumptions.</p>
+<p>Reducing correlation to 0.2 with a hundred trees would give 1.872 if individual variance stayed fixed. More feature randomness may also weaken each tree. Measure the resulting error on new rows.</p>
+<h2>In Practice</h2>
+<h3>How many trees do you need?</h3>
+<p>The plot trains on 150 simulated loans. Each split considers one of two features. The shading shows how strongly the trees agree. Compare the scores on the same 1,000 new examples as you add trees.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Look for the point where adding trees has little effect. Record how long prediction takes there. Double the tree count and check whether the extra work helps.</p>
+<h3>Which settings matter?</h3>
+<ul>
+<li><strong>max_features</strong> controls how many columns compete at a split. Too few choices can weaken each tree.</li>
+<li><strong>min_samples_leaf</strong> keeps a prediction from relying on just one training row.</li>
+<li><strong>n_estimators</strong> determines the number of trees. More trees take more memory and prediction time.</li>
+</ul>
+<h3>When the estimate can mislead you</h3>
+<p>If several rows belong to one customer, a tree may see that customer even when a particular row is out of bag. Keep whole customers together during validation.</p>
+<p>A feature with many possible cuts gets many chances to reduce impurity. Shuffle it on held-out rows and measure how far the score falls. A correlated feature can hide the effect.</p>
+<h3>One Tree or a Forest?</h3>
+<table><thead><tr><th>Property</th><th>Single tree</th><th>Random forest</th></tr></thead><tbody><tr><td>Interpretability</td><td>Excellent (readable)</td><td>Limited (hundreds of trees)</td></tr><tr><td>Accuracy</td><td>Can work well for simple rules</td><td>Often improves on an unstable tree</td></tr><tr><td>Variance</td><td>High</td><td>Low</td></tr><tr><td>Use when</td><td>You must explain every decision</td><td>You need a strong tabular baseline</td></tr></tbody></table>
+<p><strong>Takeaway.</strong> Start with a shallow tree you can inspect. Compare a forest on the same validation rows. For operations such as routing support tickets, weigh any accuracy improvement against the cost of explaining a routing decision.</p>
+<h3>Check whether the votes are reliable probabilities</h3>
+<p>Group out-of-fold predictions into probability ranges. Among cases receiving about 80% positive votes, check the observed positive rate. A vote fraction can rank examples well even when its numerical probability needs calibration.</p>
+<h2>Implementation</h2>
+<h3>A Random Forest with OOB Scoring</h3>
+<pre><code class="language-python">from sklearn.datasets import load_breast_cancer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+import numpy as np
+
+data = load_breast_cancer()
+X, y = data.data, data.target
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+forest = RandomForestClassifier(
+    n_estimators=300,
+    max_features=&quot;sqrt&quot;,   # random subset of features per split
+    oob_score=True,        # free validation from out-of-bag rows
+    random_state=42,
+)
+forest.fit(X_train, y_train)
+
+print(f&quot;OOB accuracy:  {forest.oob_score_:.3f}&quot;)
+print(f&quot;Test accuracy: {forest.score(X_test, y_test):.3f}&quot;)
+
+# Which features does the forest rely on?
+importances = forest.feature_importances_
+top = np.argsort(importances)[::-1][:5]
+print(&quot;\nTop 5 features:&quot;)
+for i in top:
+    print(f&quot;  {data.feature_names[i]:&lt;25} {importances[i]:.3f}&quot;)
+</code></pre>
+<p><strong>Takeaway.</strong> A single prediction visits one node per level in each tree. Scikit-learn averages the trees’ class probabilities before selecting the class. The majority-vote demonstration uses one vote per tree, which can differ when leaves are mixed.</p>
+<h3>Compare tree predictions in a regression forest</h3>
+<pre><code class="language-python">from sklearn.ensemble import RandomForestRegressor
+from sklearn.datasets import load_diabetes
+from sklearn.model_selection import train_test_split
+import numpy as np
+
+X, y = load_diabetes(return_X_y=True)
+train, test, labels, truth = train_test_split(X, y, random_state=42)
+forest = RandomForestRegressor(n_estimators=50, random_state=7).fit(train, labels)
+values = [tree.predict(test[:1])[0] for tree in forest.estimators_]
+print(&quot;First five trees&quot;, values[:5])
+print(&quot;Mean&quot;, np.mean(values), &quot;Forest&quot;, forest.predict(test[:1])[0])
+print(&quot;Mean absolute error&quot;, np.abs(forest.predict(test) - truth).mean())
+</code></pre>
+<h2>Test Yourself</h2>
+<p>Which trees can evaluate a row that appeared twice in tree 1 and never in tree 2? Check your answer in the out-of-bag diagram.</p>
+<blockquote>
+<p>What does bootstrapping provide in a random forest?</p>
+<p>Out-of-bag error is computed from:</p>
+<p>Compared with a single tree, a random forest usually has:</p>
+<p>A row appears twice in one bootstrap sample. Can that tree vote for its out-of-bag prediction?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>A random forest varies the rows each tree sees and the features available at each split. Combining the predictions helps most when the errors differ across trees.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Bootstrap sample</strong>. A sample drawn with replacement.</li>
+<li><strong>Out of bag</strong>. A training row left out of a particular tree’s sample.</li>
+<li><strong>Feature subsampling</strong>. Choosing a fresh subset of candidate columns at a split.</li>
+</ul>
+<h2>References</h2>
+<ul>
+<li>
+<p>Breiman, L. (1996). <a href="https://doi.org/10.1007/BF00058655">Bagging Predictors</a>. <em>Machine Learning</em>, 24(2), 123-140.</p>
+</li>
+<li>
+<p>Ho, T. K. (1998). <a href="https://doi.org/10.1109/34.709601">The Random Subspace Method for Constructing Decision Forests</a>. <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 20(8), 832-844.</p>
+</li>
+<li>
+<p>Breiman, L. (2001). <a href="https://doi.org/10.1023/A:1010933404324">Random Forests</a>. <em>Machine Learning</em>, 45(1), 5-32. <a href="https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf">Free copy (PDF)</a>.</p>
+</li>
+<li>
+<p>Friedman, J. H. (2001). <a href="https://doi.org/10.1214/aos/1013203451">Greedy Function Approximation: A Gradient Boosting Machine</a>. <em>The Annals of Statistics</em>, 29(5), 1189-1232.</p>
+</li>
+<li>
+<p>Chen, T., &amp; Guestrin, C. (2016). <a href="https://arxiv.org/abs/1603.02754">XGBoost: A Scalable Tree Boosting System</a>. <em>KDD</em>.</p>
+</li>
+</ul>
+<h2>Related Concepts</h2>
+<p><a href="/topic/tree-based-methods-article">Decision Trees</a> · <a href="/topic/gradient-boosting-article">Gradient Boosting</a> · <a href="/topic/feature-selection-article">Feature Selection</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

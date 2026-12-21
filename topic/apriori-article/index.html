@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Apriori and Association Rules — Pratyaksha</title>
+    <!--seo-head--><title>Apriori and Association Rules — Pratyaksha</title>
     <meta name="description" content="Does buying bread tell you much about buying milk?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/apriori-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Apriori and Association Rules — Pratyaksha" />
     <meta property="og:description" content="Does buying bread tell you much about buying milk?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/apriori-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/apriori-article","description":"Does buying bread tell you much about buying milk?","dateModified":"2026-12-21","headline":"Apriori and Association Rules","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/apriori.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Apriori and Association Rules","item":"https://www.pratyaksha.in/topic/apriori-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,78 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Apriori and Association Rules</h1><p>Does buying bread tell you much about buying milk?</p><h2>Prerequisites</h2>
+<p><a href="/topic/probability-article">Probability: Putting Numbers on What You Don&#x27;t Know</a></p>
+<h2>Evolution</h2>
+<h3>1993: Association rules in baskets</h3>
+<p>Mining large transaction tables raised a practical question. How can an analyst find useful item combinations without listing every possible basket?</p>
+<h3>1994: Pruning candidate itemsets</h3>
+<p>Apriori used the fact that an infrequent subset cannot have a frequent superset. This lets a search discard entire families of candidates.</p>
+<h2>Intuition</h2>
+<p>Bread and milk often appear on the same receipt. Milk may simply be popular with everyone. Compare the chance of finding milk in a bread basket with its chance in the store as a whole.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Does buying bread tell you much about buying milk?</h3>
+<p>Of 100 baskets, 40 contain bread and 50 contain milk. Vary the number containing both. Compare milk frequency among bread buyers with milk frequency overall.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Build a rule from frequent sets</h3>
+<p>Suppose a store keeps itemsets with support of at least 25%. Bread occurs in 40 baskets and milk in 50. Both pass the first round. If only 20 baskets contain both, drop the pair and every larger candidate containing it.</p>
+<p>At 30 shared baskets the pair survives. Of 40 bread buyers, 30 also bought milk. The confidence of bread to milk is 0.75. Reversing the rule gives 30/50 = 0.60.</p>
+<p>Divide the first confidence by the milk base rate of 0.5. Lift is 1.5. Reversing the direction gives 0.60/0.40, also 1.5. The association has no built-in ordering in time.</p>
+<p>The numerator measures support for both products. The denominator is the joint frequency expected under independence. Lift above one indicates more shared baskets than this reference predicts.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">lift</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>A</mi><mo>→</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\operatorname{lift}(A\to B)=\frac{P(A\cap B)}{P(A)P(B)}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Apriori in practice</h3>
+<p>Count frequent singletons, join candidates, then prune any set with an infrequent subset. Generate rules and check support and lift on later transactions.</p>
+<h3>Where it can go wrong</h3>
+<p>High confidence is easy for a common item. A striking lift from two baskets can disappear on the next day.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>baskets with both</strong>. Each line prints the input, the measurements (Confidence, Base rate) and the result (lift).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [x / 40, 50 / 100]
+    result = bars[0] / bars[1]
+    return bars, result
+
+for x in [0, 5, 10, 15, 20, 25, 30, 35, 40]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The example enumerates small combinations and tests their subsets before counting. Raise the minimum count from two to three in both places. Track how many candidates never need a scan because a subset failed.</p>
+<pre><code class="language-python">from itertools import combinations
+baskets = list(map(set, [&quot;ABC&quot;, &quot;AB&quot;, &quot;AC&quot;, &quot;ABC&quot;, &quot;BC&quot;, &quot;AD&quot;]))
+def count(items):
+    return sum(set(items) &lt;= b for b in baskets)
+level = {(a,) for a in &quot;ABCD&quot; if count(a) &gt;= 2}
+size = 1
+while level:
+    print([(p, count(p)) for p in sorted(level)])
+    candidates = combinations(&quot;ABCD&quot;, size+1)
+    level = {p for p in candidates
+             if all(s in level for s in combinations(p, size)) and count(p) &gt;= 2}
+    size += 1
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>At how many shared baskets is lift one?</p>
+<p>In the experiment, set “Baskets with both” to 20. Which value do you get for “Lift” (rounded)?</p>
+<p>A pair occurs in twenty baskets. Could a triple containing it occur in thirty?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Apriori can skip a candidate as soon as one subset is too rare. Adding another item can only maintain or reduce the number of matching baskets.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Support</strong> — The fraction of transactions containing every item in a set.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://rasbt.github.io/mlxtend/user_guide/frequent_patterns/apriori/">rasbt.github.io · Apriori and Association Rules</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/fp-growth-article">FP-Growth</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

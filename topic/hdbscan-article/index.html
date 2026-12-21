@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>HDBSCAN — Pratyaksha</title>
+    <!--seo-head--><title>HDBSCAN — Pratyaksha</title>
     <meta name="description" content="Can a sparse bridge keep two dense groups together?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/hdbscan-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="HDBSCAN — Pratyaksha" />
     <meta property="og:description" content="Can a sparse bridge keep two dense groups together?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/hdbscan-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/hdbscan-article","description":"Can a sparse bridge keep two dense groups together?","dateModified":"2026-12-21","headline":"HDBSCAN","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/hdbscan.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"HDBSCAN","item":"https://www.pratyaksha.in/topic/hdbscan-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,74 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>HDBSCAN</h1><p>Can a sparse bridge keep two dense groups together?</p><h2>Prerequisites</h2>
+<p><a href="/topic/optics-article">OPTICS</a></p>
+<h2>Evolution</h2>
+<h3>1996: Density-connected regions</h3>
+<p>DBSCAN linked observations through neighborhoods containing enough points. Sparse observations could remain outside every cluster.</p>
+<h3>1999: Ordering by reachability</h3>
+<p>OPTICS recorded an ordering and reachability values to expose density structure over a range of distances. Valleys in the ordering can reveal nested groups.</p>
+<h3>2013: A hierarchy of densities</h3>
+<p>Their hierarchical density method built clusters across density levels. Stability offered a way to choose groups that persist over a meaningful part of the hierarchy.</p>
+<h2>Intuition</h2>
+<p>A short chain of scattered observations can connect two clouds. HDBSCAN asks how dense the neighborhood is at both ends of a connection before it trusts that short link.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Can a sparse bridge keep two dense groups together?</h3>
+<p>Two nearby points are one unit apart. The first has core distance two. Make the second point more isolated. Its neighborhood starts to determine the cost of their connection.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Turn a sparse link into an expensive edge</h3>
+<p>The two points are one unit apart. The first needs a radius of two to find enough neighbors. If the second needs four, a radius of two is insufficient for that endpoint.</p>
+<p>Taking the largest of the three distances gives four. A minimum spanning tree connects the observations using these adjusted costs. Cutting its longest edges first separates groups supported only by sparse links.</p>
+<p>Track branches as the density requirement increases. Small fragments drop out when the hierarchy is condensed. A long-lived group with many members can earn more stability than several short-lived descendants.</p>
+<p>The core distances c depend on the chosen minimum sample count. Taking the maximum over both endpoints and their separation makes this cost symmetric.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>d</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">r</mi></mrow></msub><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mi>c</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">d_{\rm mr}(a,b)=\max\{c(a),c(b),d(a,b)\}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>HDBSCAN in practice</h3>
+<p>Condense the hierarchy using a minimum cluster size. Select groups that persist across density levels. Inspect noise labels and membership strengths before naming clusters.</p>
+<h3>Where it can go wrong</h3>
+<p>Many small groups can disappear when minimum cluster size is large. Membership strengths depend on the fitted hierarchy.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>second core distance</strong>. Each line prints the input, the measurements (Direct, Core A, Core B) and the result (mutual reachability).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [1, 2, x]
+    result = max(bars)
+    return bars, result
+
+for x in [0.5, 1, 1.5, 2, 3, 4, 5, 6]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Compare labels and model.probabilities_ after changing the minimum cluster size. A weak membership signals that a row leaves its cluster early. A noise label alone cannot establish a data error.</p>
+<pre><code class="language-python">from sklearn.datasets import make_blobs
+X, labels = make_blobs(n_samples=90, centers=3, cluster_std=0.5, random_state=42)
+from sklearn.cluster import HDBSCAN
+from collections import Counter
+model = HDBSCAN(min_cluster_size=8)
+print(Counter(model.fit_predict(X).tolist()))  # -1 means noise
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Which endpoint can raise the edge cost?</p>
+<p>In the experiment, set “Second core distance” to 3. Which value do you get for “Mutual reachability” (rounded)?</p>
+<p>A close pair has one endpoint in a very sparse area. What can make their edge expensive?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>HDBSCAN builds a hierarchy from density-adjusted distances. It condenses small branches and scores how long groups persist across density levels.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Mutual reachability</strong> — A symmetric distance that accounts for density at both endpoints.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/clustering.html">scikit-learn.org · HDBSCAN</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/mean-shift-article">Mean Shift</a> · <a href="/topic/spectral-clustering-article">Spectral Clustering</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

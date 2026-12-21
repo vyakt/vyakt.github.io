@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Missing Values and Imputation — Pratyaksha</title>
+    <!--seo-head--><title>Missing Values and Imputation — Pratyaksha</title>
     <meta name="description" content="A sensor drops one reading. What should fill the gap?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/imputation-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Missing Values and Imputation — Pratyaksha" />
     <meta property="og:description" content="A sensor drops one reading. What should fill the gap?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/imputation-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/imputation-article","description":"A sensor drops one reading. What should fill the gap?","dateModified":"2026-12-21","headline":"Missing Values and Imputation","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/imputation.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Missing Values and Imputation","item":"https://www.pratyaksha.in/topic/imputation-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,72 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Missing Values and Imputation</h1><p>A sensor drops one reading. What should fill the gap?</p><h2>Prerequisites</h2>
+<p><a href="/topic/eda-article">Exploratory Data Analysis</a></p>
+<h2>Evolution</h2>
+<h3>1976: Why a value went missing</h3>
+<p>Rubin distinguished different mechanisms that make observations go missing. Whether the probability of a blank depends on the unseen value changes what an analyst can infer.</p>
+<h3>1987: Several plausible completions</h3>
+<p>Multiple Imputation for Nonresponse in Surveys developed a way to carry uncertainty about the blanks into the final estimates by comparing several completed datasets.</p>
+<p><a href="https://onlinelibrary.wiley.com/doi/book/10.1002/9780470316696">Donald Rubin</a></p>
+<h2>Intuition</h2>
+<p>A sensor log has a blank reading. Deleting the row would also discard a timestamp and a valid pressure measurement. Filling the gap keeps them, at the cost of making an assumption about the missing value.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>A sensor drops one reading. What should fill the gap?</h3>
+<p>The observed readings are 10, 12 and a changing high value. Estimate a fourth reading from their mean or median. Compare the replacements as the highest reading rises.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>A replacement can shrink the spread</h3>
+<p>Set the largest reading to 20. The three observations sum to 42. Filling with 14 leaves the mean unchanged. The gap of the inserted value from the mean is zero.</p>
+<p>The original squared gaps add to 16 + 4 + 36 = 56. Population variance falls from 56/3 to 56/4 when you insert the mean. The extra row makes the readings look more consistent.</p>
+<p>A median fill gives 12 instead. That choice resists a single extreme reading. Neither method can recover the true peaks if the sensor systematically switches off above a threshold.</p>
+<p>O is the set of observed training rows. Its size is the number of readings available to estimate the fill. A completely blank training column needs a separate policy.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi mathvariant="normal">∣</mi><mi>O</mi><mi mathvariant="normal">∣</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>O</mi></mrow></munder><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\hat x_{\rm missing}=\frac{1}{|O|}\sum_{i\in O}x_i</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Imputation in practice</h3>
+<p>Fit the replacement inside each training fold. Keep a binary missingness flag when a failed measurement may carry useful information. Compare with a neighbor-based imputer.</p>
+<h3>Where it can go wrong</h3>
+<p>A sensor that fails only during extreme heat leaves a biased sample. Neither simple replacement recovers those extremes.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>largest reading</strong>. Each line prints the input, the measurements (Mean fill, Median fill) and the result (mean replacement).</p>
+<pre><code class="language-python">def experiment(x):
+    observed = [10, 12, x]
+    bars = [sum(observed) / 3, sorted(observed)[1]]
+    result = bars[0]
+    return bars, result
+
+for x in [12, 14, 16, 20, 30, 50, 100]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The indicator column marks the rows that received a replacement. Hide a few known training values and measure the recovery error. Use separate checks for outages caused by high readings.</p>
+<pre><code class="language-python">from sklearn.impute import SimpleImputer
+fill = SimpleImputer(strategy=&quot;median&quot;, add_indicator=True)
+fill.fit([[1], [3], [20], [float(&quot;nan&quot;)]])
+print(fill.transform([[float(&quot;nan&quot;)], [4]]))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Where should a validation row get its fill value?</p>
+<p>In the experiment, set “Largest reading” to 20. Which value do you get for “Mean replacement” (rounded)?</p>
+<p>Why does a mean-filled column look more consistent?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>A missing reading can carry information. Compare a model that uses the filled column alone with one that also knows which readings were missing.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Missingness indicator</strong> — A feature set to one when the original cell was empty.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/impute.html">scikit-learn.org · Missing Values and Imputation</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/categorical-encoding-article">Categorical Encoding</a> · <a href="/topic/feature-scaling-article">Normalization and Standardization</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

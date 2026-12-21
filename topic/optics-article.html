@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>OPTICS — Pratyaksha</title>
+    <!--seo-head--><title>OPTICS — Pratyaksha</title>
     <meta name="description" content="Why does a reachability plot have valleys?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/optics-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="OPTICS — Pratyaksha" />
     <meta property="og:description" content="Why does a reachability plot have valleys?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/optics-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/optics-article","description":"Why does a reachability plot have valleys?","dateModified":"2026-12-21","headline":"OPTICS","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/optics.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"OPTICS","item":"https://www.pratyaksha.in/topic/optics-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,72 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>OPTICS</h1><p>Why does a reachability plot have valleys?</p><h2>Prerequisites</h2>
+<p><a href="/topic/dbscan-article">DBSCAN</a></p>
+<h2>Evolution</h2>
+<h3>1996: Density-connected regions</h3>
+<p>DBSCAN linked observations through neighborhoods containing enough points. Sparse observations could remain outside every cluster.</p>
+<h3>1999: Ordering by reachability</h3>
+<p>OPTICS recorded an ordering and reachability values to expose density structure over a range of distances. Valleys in the ordering can reveal nested groups.</p>
+<h2>Intuition</h2>
+<p>A dense town and a sparse village may need different neighborhood radii. OPTICS visits points in an order that records the cost of reaching them. You can examine several density levels from the same ordering.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Why does a reachability plot have valleys?</h3>
+<p>A core point has core distance two. Move a candidate neighbor away. The proposed reachability stays flat until the gap exceeds two.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Why the larger distance wins</h3>
+<p>A point becomes a core point once its neighborhood contains the required number of observations. In this example that takes a radius of two. A candidate one unit away still needs a radius of two for this core to reach it.</p>
+<p>Move the candidate to three units. Now the radius must cover the separation as well. The proposal is three. If another processed core offers a smaller proposal, keep the smaller value.</p>
+<p>Visit the unprocessed candidate with the lowest current proposal and update its neighbors. A sequence of low values forms a valley in the reachability plot. A jump suggests a boundary.</p>
+<p>Point p must be a core point for this proposal. Its core distance c sets a floor on the reachability of q. Reversing the direction can change that floor.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>r</mi><mo stretchy="false">(</mo><mi>q</mi><mo>∣</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mi>c</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">(</mo><mi>p</mi><mo separator="true">,</mo><mi>q</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">r(q\mid p)=\max\{c(p),d(p,q)\}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>OPTICS in practice</h3>
+<p>Plot reachability in visit order. Low stretches suggest dense regions. Extract clusters using a distance cut or a steep-change rule. Compare several minimum sample counts.</p>
+<h3>Where it can go wrong</h3>
+<p>This chart shows one proposal. The full ordering depends on other core points. Tall values can mark transitions as well as isolated observations.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>neighbor distance</strong>. Each line prints the input, the measurements (Core distance, Direct distance) and the result (candidate reachability).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [2, x]
+    result = max(bars)
+    return bars, result
+
+for x in [0, 0.5, 1, 1.5, 2, 3, 4, 5, 6]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Inspect model.reachability_[model.ordering_] in visit order. Vary the extraction radius while holding the minimum sample count fixed. Watch which low valleys remain distinct and which points get the noise label.</p>
+<pre><code class="language-python">from sklearn.datasets import make_blobs
+X, labels = make_blobs(n_samples=90, centers=3, cluster_std=0.5, random_state=42)
+from sklearn.cluster import OPTICS
+from collections import Counter
+model = OPTICS(min_samples=6, cluster_method=&quot;dbscan&quot;, eps=1.2)
+print(Counter(model.fit_predict(X).tolist()))  # -1 means noise
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>At direct distance one what value does this source propose?</p>
+<p>In the experiment, set “Neighbor distance” to 2. Which value do you get for “Candidate reachability” (rounded)?</p>
+<p>A second core can reach a pending point at cost three instead of five. Which proposal survives?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>OPTICS orders points by density connectivity. Valleys in its reachability plot suggest clusters and a horizontal cut extracts groups at one scale.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Reachability</strong> — A distance to a candidate constrained by the source density.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/clustering.html">scikit-learn.org · OPTICS</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/hdbscan-article">HDBSCAN</a> · <a href="/topic/mean-shift-article">Mean Shift</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

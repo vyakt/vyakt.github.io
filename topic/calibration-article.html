@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Probability Calibration — Pratyaksha</title>
+    <!--seo-head--><title>Probability Calibration — Pratyaksha</title>
     <meta name="description" content="Do eight out of ten likely events happen?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/calibration-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Probability Calibration — Pratyaksha" />
     <meta property="og:description" content="Do eight out of ten likely events happen?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/calibration-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/calibration-article","description":"Do eight out of ten likely events happen?","dateModified":"2026-12-21","headline":"Probability Calibration","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/calibration.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Probability Calibration","item":"https://www.pratyaksha.in/topic/calibration-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,76 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Probability Calibration</h1><p>Do eight out of ten likely events happen?</p><h2>Prerequisites</h2>
+<p><a href="/topic/logistic-regression-article">Logistic Regression: From Probability to Prediction</a></p>
+<h2>Evolution</h2>
+<h3>1950: Scoring probability forecasts</h3>
+<p>Brier proposed scoring forecasts by squared differences between probabilities and observed events. It gave forecasters a way to assess more than the final yes-or-no decision.</p>
+<p><a href="https://library.virginia.edu/data/articles/a-brief-on-brier-scores">Glenn Brier</a></p>
+<h3>2005: Comparing calibrated classifiers</h3>
+<p>The authors compared the probability estimates produced by several learning algorithms and studied how calibration changed their quality.</p>
+<h2>Intuition</h2>
+<p>A weather app issues ten forecasts with an 80% chance of rain. It rains six times. The app sounds too confident. How much can ten observations really tell us?</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Do eight out of ten likely events happen?</h3>
+<p>Ten forecasts each give a probability of 0.8. Change the number of events that actually happen. The signed gap separates overconfidence from underprediction.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Turn a forecast into a frequency</h3>
+<p>Group forecasts with similar probabilities. In this group the average prediction is 0.8. Six rainy days give an observed frequency of 0.6. The signed gap is +0.2.</p>
+<p>Even a perfectly calibrated forecast has sampling variation. With independent days and probability 0.8, the count has standard deviation √(10 × 0.8 × 0.2), about 1.26 days.</p>
+<p>Repeat with many groups and plot average prediction against observed frequency. Points near the diagonal indicate agreement. Show the group sizes so readers can judge the amount of evidence.</p>
+<p>Among cases assigned probability p, the positive fraction should approach p. With continuous forecasts, group nearby scores to estimate this relationship.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo>∣</mo><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">P(Y=1\mid\hat p=p)=p</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Calibration in practice</h3>
+<p>Fit a sigmoid or isotonic calibration map using predictions held out from base-model fitting. Check calibration and log loss on a separate set.</p>
+<h3>Where it can go wrong</h3>
+<p>Small bins fluctuate. A constant forecast equal to prevalence can be calibrated while giving no useful ranking.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>observed events</strong>. Each line prints the input, the measurements (Forecast, Observed) and the result (forecast minus frequency).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [0.8, x / 10]
+    result = bars[0] - bars[1]
+    return bars, result
+
+for x in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The returned arrays put observed fractions first and average predictions second. Empty bins disappear. Fit any recalibration map on predictions from held-out folds, then check it on fresh examples.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.model_selection import train_test_split
+X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
+from sklearn.linear_model import LogisticRegression
+from sklearn.calibration import calibration_curve
+model = LogisticRegression().fit(X, y == 1)
+score = model.predict_proba(test)[:, 1]
+print(calibration_curve(truth == 1, score))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>When is this bin exactly calibrated in the sample?</p>
+<p>In the experiment, set “Observed events” to 5. Which value do you get for “Forecast minus frequency” (rounded)?</p>
+<p>Do six rainy days among ten forecasts of 80% prove the model is miscalibrated?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Among many cases assigned a probability close to 0.8, about eight in ten should be positive. Check several probability ranges separately.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Reliability diagram</strong> — A graph of observed frequency against average predicted probability.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/calibration.html">scikit-learn.org · Probability Calibration</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/self-training-article">Self-Training and Pseudo-Labels</a> · <a href="/topic/bias-variance-article">Bias–Variance Tradeoff</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

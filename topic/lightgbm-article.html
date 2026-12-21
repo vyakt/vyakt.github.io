@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>LightGBM — Pratyaksha</title>
+    <!--seo-head--><title>LightGBM — Pratyaksha</title>
     <meta name="description" content="Which branch gets the next split?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/lightgbm-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="LightGBM — Pratyaksha" />
     <meta property="og:description" content="Which branch gets the next split?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/lightgbm-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/lightgbm-article","description":"Which branch gets the next split?","dateModified":"2026-12-21","headline":"LightGBM","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/lightgbm.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"LightGBM","item":"https://www.pratyaksha.in/topic/lightgbm-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,86 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>LightGBM</h1><p>Which branch gets the next split?</p><h2>Prerequisites</h2>
+<p><a href="/topic/gradient-boosting-article">Gradient Boosting</a></p>
+<h2>Evolution</h2>
+<h3>2001: Boosting as optimization</h3>
+<p>Gradient boosting fits successive corrections using the derivative of a loss. The same procedure can address different tasks by changing the loss and the resulting training targets.</p>
+<h3>2017: Efficient boosted trees</h3>
+<p>The LightGBM paper described sampling based on gradient size and bundling features that rarely take nonzero values together. Both address the cost of searching large tables for good splits.</p>
+<p><a href="https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html">Guolin Ke and colleagues</a></p>
+<h2>Intuition</h2>
+<p>Your tree has room for one more split. A shallow branch contains thousands of easy cases. A deeper branch still makes large errors. Which branch should get the remaining budget?</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Which branch gets the next split?</h3>
+<p>Three leaves offer different reductions in loss. Change the best candidate on the deepest branch. The largest bar gets the next split.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Spend one split where it helps most</h3>
+<p>Sort each numerical feature into a limited set of bins. For the rows reaching one leaf, add up the gradients and curvatures inside each bin. A running total then gives the statistics to the left of every bin boundary.</p>
+<p>For each boundary, compare the score of two children with the score of their parent. Keep the largest valid gain for that leaf. The bars show three such winners, one per leaf.</p>
+<p>At a deep gain of 4, the right branch wins with 5. Raise it to 7 and the deep branch wins. Only the chosen leaf needs replacing. The other candidate gains stay available for the next decision.</p>
+<p>For each eligible leaf j, ΔL is the best reduction it can offer. The argmax returns the identity of the winning leaf. The graph displays the size of that reduction.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>j</mi><mo>∗</mo></msup><mo>=</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>j</mi><mo>∈</mo><mi mathvariant="script">L</mi></mrow></munder><mi mathvariant="normal">Δ</mi><msub><mi>L</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">j^*=\arg\max_{j\in\mathcal L}\Delta L_j</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>LightGBM in practice</h3>
+<p>Control the number of leaves and the minimum examples per leaf. Compare validation loss at a fixed training time against another boosting implementation.</p>
+<h3>Where it can go wrong</h3>
+<p>Leaf-wise growth can make a long, fragile branch on a small sample. Coarse bins may merge nearby values with different outcomes.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>deep leaf gain</strong>. Each line prints the input, the measurements (Left, Right, Deep) and the result (chosen gain).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [3, 5, x]
+    result = max(bars)
+    return bars, result
+
+for x in [0, 1, 2, 3, 4, 5, 6, 7, 8]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The browser exercise uses scikit-learn’s histogram booster to study leaf budgets. It shares the binning and best-first ideas. Compare held-out errors at 2, 8 and 30 leaves. More leaves can fit noise in the small training sample.</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.metrics import mean_absolute_error
+rng = np.random.default_rng(9)
+X = rng.random((500, 2))
+y = 4*(X[:, 0] &gt; 0.4) + X[:, 1]**2 + rng.normal(0, 0.2, len(X))
+for leaves in [2, 8, 30]:
+    model = HistGradientBoostingRegressor(max_leaf_nodes=leaves, random_state=9)
+    model.fit(X[:400], y[:400])
+    print(leaves, mean_absolute_error(y[400:], model.predict(X[400:])))
+</code></pre>
+<h3>Fit the full model locally</h3>
+<p>Run the preceding dataset example first in the same Python session. This example needs the lightgbm package in your local Python environment.</p>
+<pre><code class="language-python:static">from lightgbm import LGBMRegressor
+for leaves in [2, 8, 30]:
+    tree = LGBMRegressor(num_leaves=leaves, n_estimators=100, verbosity=-1,
+                         random_state=9, n_jobs=1)
+    tree.fit(X[:400], y[:400])
+    print(leaves, mean_absolute_error(y[400:], tree.predict(X[400:])))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Does every leaf at the same depth split together?</p>
+<p>In the experiment, set “Deep leaf gain” to 4. Which value do you get for “Chosen gain” (rounded)?</p>
+<p>A promising split leaves one observation in a child. Which setting directly limits this behavior?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>LightGBM can split a deep leaf while a shallow one waits. A minimum leaf size prevents tiny groups from growing into long chains of rules.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Leaf-wise growth</strong> — Expanding the eligible leaf offering the largest improvement.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://lightgbm.readthedocs.io/en/latest/Features.html">lightgbm.readthedocs.io · LightGBM</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/bagging-article">Bagging and Bootstrap Sampling</a> · <a href="/topic/extra-trees-article">Extremely Randomized Trees (Extra Trees)</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

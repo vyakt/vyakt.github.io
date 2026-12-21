@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>LIME and Local Surrogate Models — Pratyaksha</title>
+    <!--seo-head--><title>LIME and Local Surrogate Models — Pratyaksha</title>
     <meta name="description" content="Why can two local explanations disagree?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/lime-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="LIME and Local Surrogate Models — Pratyaksha" />
     <meta property="og:description" content="Why can two local explanations disagree?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/lime-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/lime-article","description":"Why can two local explanations disagree?","dateModified":"2026-12-21","headline":"LIME and Local Surrogate Models","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/lime.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"LIME and Local Surrogate Models","item":"https://www.pratyaksha.in/topic/lime-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,81 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>LIME and Local Surrogate Models</h1><p>Why can two local explanations disagree?</p><h2>Prerequisites</h2>
+<p><a href="/topic/linear-regression-article">Linear Regression: The Line That Started It All</a></p>
+<h2>Evolution</h2>
+<h3>2016: Explaining a single prediction</h3>
+<p>LIME fitted a simple model around an individual case by emphasizing nearby examples. The resulting explanation depends on how those nearby examples are defined.</p>
+<p><a href="https://arxiv.org/abs/1602.04938">Ribeiro, Singh and Guestrin</a></p>
+<h3>2017: Additive feature attributions</h3>
+<p>SHAP connected several local explanation methods to a common additive framework. The baseline and the feature contributions reconstruct the explained output.</p>
+<p><a href="https://arxiv.org/abs/1705.07874">Scott Lundberg and Su-In Lee</a></p>
+<h2>Intuition</h2>
+<p>A curved model can behave almost like a straight line near one input. LIME fits that small explanation using nearby samples. A different input may need a line with the opposite slope.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Why can two local explanations disagree?</h3>
+<p>A model returns t². Fit a line to the same five points but move the center of the neighborhood. The bars show the weights given to nearby samples.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Fit the neighborhood around zero</h3>
+<p>The model squares its input. At −2, −1, 0, 1 and 2 it returns 4, 1, 0, 1 and 4. Give points near the chosen center larger weights.</p>
+<p>At zero, equal and opposite inputs have equal weights and identical predictions. Their contributions to the weighted covariance cancel. The fitted slope is zero even though the outputs vary.</p>
+<p>Move the center to one. Positive points now count more. Compute the weighted mean of inputs, subtract it from each input and divide the weighted cross product with predictions by the weighted sum of squared gaps.</p>
+<p>The original prediction f is compared with the local approximation g on sampled inputs. Each w measures proximity. The extra term Ω can discourage a complicated explanation. This example fits an unpenalized line.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>g</mi></munder><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">[</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>−</mo><mi>g</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><msup><mo stretchy="false">]</mo><mn>2</mn></msup><mo>+</mo><mi mathvariant="normal">Ω</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\min_g\sum_i w_i[f(x_i)-g(x_i)]^2+\Omega(g)</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>LIME in practice</h3>
+<p>Check how closely the surrogate reproduces the model near the selected row. Vary kernel width and random seed. Keep perturbations realistic.</p>
+<h3>Where it can go wrong</h3>
+<p>A local slope can reverse elsewhere. Independent perturbations of correlated features can create impossible inputs.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>center</strong>. Each line prints the input, the measurements (At −2, At −1, At 0, At 1, At 2) and the result (local slope).</p>
+<pre><code class="language-python">from math import exp
+
+def experiment(x):
+    t = [-2, -1, 0, 1, 2]
+    bars = [exp(-(v - x) ** 2) for v in t]
+    m = sum((w * v for w, v in zip(bars, t))) / sum(bars)
+    result = sum((w * (v - m) * v * v for w, v in zip(bars, t))) / sum((w * (v - m) ** 2 for w, v in zip(bars, t)))
+    return bars, result
+
+for x in [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Vary the neighborhood width. Compare the fitted value at the center with its true square. If a line misses the very point you want to explain, its coefficients deserve little trust.</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.linear_model import LinearRegression
+X = np.linspace(-2, 2, 101)[:, None]
+y = X[:, 0]**2
+for center in [-1, 0, 1]:
+    for width in [0.2, 2]:
+        w = np.exp(-((X[:, 0] - center)/width)**2)
+        local = LinearRegression().fit(X, y, sample_weight=w)
+        print(center, width, local.coef_[0], local.predict([[center]])[0])
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Which samples receive the most weight?</p>
+<p>In the experiment, set “Center” to 0. Which value do you get for “Local slope” (rounded)?</p>
+<p>The local line misses the original model at the case being explained. Which check matters first?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>LIME fits a simple approximation around one case. Move the center and the local explanation can change even when the original model stays fixed.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Surrogate</strong> — A simpler model fitted to reproduce another model’s outputs.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://christophm.github.io/interpretable-ml-book/lime.html">christophm.github.io · LIME and Local Surrogate Models</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/feature-importance-article">Feature Importance in Trees</a> · <a href="/topic/permutation-importance-article">Permutation Importance</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

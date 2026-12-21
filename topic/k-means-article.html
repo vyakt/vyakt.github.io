@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>K-Means Clustering — Pratyaksha</title>
+    <!--seo-head--><title>K-Means Clustering — Pratyaksha</title>
     <meta name="description" content="Where would you put three pickup points? Move each one closer to the people who use it." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/k-means-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="K-Means Clustering — Pratyaksha" />
     <meta property="og:description" content="Where would you put three pickup points? Move each one closer to the people who use it." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/k-means-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/k-means-article","description":"Where would you put three pickup points? Move each one closer to the people who use it.","dateModified":"2026-12-21","headline":"K-Means Clustering","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/k-means.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"K-Means Clustering","item":"https://www.pratyaksha.in/topic/k-means-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,85 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>K-Means Clustering</h1><p>Where would you put three pickup points? Move each one closer to the people who use it.</p><h2>Prerequisites</h2>
+<p><a href="/topic/vectors-matrices-article">Vectors Matrices</a> · <a href="/topic/ml-concepts-article">Ml Concepts</a></p>
+<h2>Evolution</h2>
+<h3>1957: Least squares quantization</h3>
+<p>Lloyd worked on representing many signal levels with a few values. Assigning each level to its nearest representative and averaging the assignments gave a way to improve those values.</p>
+<h3>1967: The name k-means</h3>
+<p>MacQueen described a sequential procedure that updates a group mean when a new observation joins it. The experiment here updates the centers in batches.</p>
+<h2>Intuition</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Follow one delivery</h3>
+<p>Each dot is a delivery address. Each cross is a pickup point. A line connects an address to its nearest pickup point.</p>
+<p>Click <strong>Next step</strong>. Each cross moves to the average location of its assigned addresses. A few addresses may now have a closer option. Watch their lines change.</p>
+<p>Keep stepping until the centers settle. Record the sum of squared distances. Use <strong>New start</strong> and repeat. Did both runs finish at the same cost?</p>
+<h3>What does k control?</h3>
+<p>Set Groups to 2. Now the upper island has to compete with the two lower groups for a center. Try 4 and see where the extra center goes. The faraway address at (9, 6) has a strong pull.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Why the average?</h3>
+<p>Start with addresses at 1, 2 and 3. A center at 1 costs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">0+1+4=5</annotation></semantics></math></span>. A center at 2 costs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1+0+1=2</annotation></semantics></math></span>.</p>
+<p>For one group, write the cost of putting its center at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">J(c)=\sum_i (x_i-c)^2</annotation></semantics></math></span>
+<p>Its slope is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false">(</mo><mi>c</mi><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2\sum_i(c-x_i)</annotation></semantics></math></span>. Set it to zero and you get <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>c</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">nc=\sum_i x_i</annotation></semantics></math></span>. The best center is the mean. In two dimensions we take the mean of each coordinate.</p>
+<h3>Why the cost falls</h3>
+<p>For each point <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_i</annotation></semantics></math></span>, let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">z_i</annotation></semantics></math></span> be its group and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">c_j</annotation></semantics></math></span> the center of group <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mi mathvariant="normal">∥</mi><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>c</mi><msub><mi>z</mi><mi>i</mi></msub></msub><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">J=\sum_i\|x_i-c_{z_i}\|^2</annotation></semantics></math></span>
+<p>Choosing the nearest center minimizes each term for fixed centers. Moving each center to its group mean minimizes the cost for fixed assignments. Either step can keep the cost unchanged. Neither can raise it.</p>
+<p>This explains why the procedure settles. A different start can still find a better solution. The demo leaves an empty center where it is.</p>
+<h3>How much does one distant address move a center?</h3>
+<p>One cluster has four addresses with horizontal average 3. Their coordinates sum to 12. Add an address at 13 and the average becomes 25/5 = 5. Four existing addresses must share a two-unit shift.</p>
+<p>In general the new center equals the old center plus the displacement to the incoming point divided by the new count. A small group moves more than a large group in response to the same new address.</p>
+<p>If two equally good centers are available, the assignment rule breaks ties. Empty groups have no mean. Implementations need a policy such as restarting an empty center at a poorly represented point.</p>
+<h2>In Practice</h2>
+<h3>Pick a useful number of groups</h3>
+<p>Fit several values of k. Record the cost, the size of the smallest group and the stability across starting points. The cost can reach zero if every distinct address gets its own center. Would that be a useful delivery plan?</p>
+<h3>Try two arcs</h3>
+<p>Select Two arcs and two groups. Try several starts. A nearest-center rule cuts the plane with a straight boundary between two centers. Switch to DBSCAN and follow the bends.</p>
+<p>Distances depend on the units. Standardize features with unrelated units. For a map in kilometers, keep both axes in kilometers. Check whether travel time would make more sense than straight-line distance.</p>
+<h3>Check the proposed pickup locations</h3>
+<p>A centroid can fall across a river or inside a private building. Snap it to an actual candidate pickup site and recompute travel costs. If the representative must be an observed location, compare a medoid-based solution.</p>
+<h2>Implementation</h2>
+<h3>Compare starts on the same addresses</h3>
+<pre><code class="language-python">import numpy as np
+X = np.array([[1,1],[1,2],[2,1],[2,2],[3,1],[4,2],[5,1],[6,2],
+              [7,1],[7,2],[8,1],[8,2],[4,5],[5,5],[4,6],[5,6],[9,6]])
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+for k in (2, 3, 4, 5):
+    model = KMeans(n_clusters=k, n_init=20, random_state=7).fit(X)
+    labels = model.labels_
+    print(k, round(model.inertia_, 2), np.bincount(labels),
+          round(silhouette_score(X, labels), 3))
+    if k == 3:
+        print(model.cluster_centers_)
+        print(&quot;Group for (4, 5)&quot;, model.predict([[4, 5]]))
+</code></pre>
+<p>The browser begins with consecutive addresses. This code samples several starts and keeps the lowest cost. Compare positions and memberships. The numbering of the clusters can change.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Which center minimizes squared distances for 1, 2 and 3?</p>
+<p>The cost stopped falling. What do you know?</p>
+<p>One input changes from meters to centimeters. What could change?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Assign each point to the nearest center. Recompute the means. Repeat until the assignments settle. Check how the result changes with k, scale and initialization.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Centroid</strong>. The mean of the points in a group.</li>
+<li><strong>Inertia</strong>. The sum of squared distances to assigned centers.</li>
+<li><strong>Initialization</strong>. The choice of centers before the first assignment.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/clustering.html">Scikit-learn guide to K-Means Clustering</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/hierarchical-clustering-article">Hierarchical Clustering</a> · <a href="/topic/dbscan-article">DBSCAN</a> · <a href="/topic/gaussian-mixtures-article">Gaussian Mixtures</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

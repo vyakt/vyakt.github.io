@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Hierarchical Clustering — Pratyaksha</title>
+    <!--seo-head--><title>Hierarchical Clustering — Pratyaksha</title>
     <meta name="description" content="Which towns would you join first? Change the distance rule and follow the branches of the merge tree." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/hierarchical-clustering-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Hierarchical Clustering — Pratyaksha" />
     <meta property="og:description" content="Which towns would you join first? Change the distance rule and follow the branches of the merge tree." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/hierarchical-clustering-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/hierarchical-clustering-article","description":"Which towns would you join first? Change the distance rule and follow the branches of the merge tree.","dateModified":"2026-12-21","headline":"Hierarchical Clustering","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/hierarchical-clustering.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Hierarchical Clustering","item":"https://www.pratyaksha.in/topic/hierarchical-clustering-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,82 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Hierarchical Clustering</h1><p>Which towns would you join first? Change the distance rule and follow the branches of the merge tree.</p><h2>Prerequisites</h2>
+<p><a href="/topic/vectors-matrices-article">Vectors Matrices</a> · <a href="/topic/k-means-article">K Means</a></p>
+<h2>Evolution</h2>
+<h3>1958: Grouping by similarity</h3>
+<p>Average linkage measures separation using all pairs across two groups. This gave researchers a way to organize observations into nested groups.</p>
+<h3>1963: Minimum variance</h3>
+<p>Ward proposed choosing the merge that adds the least within-group squared error. This connects the tree of merges to the objective used by k-means.</p>
+<h2>Intuition</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the tree from the bottom</h3>
+<p>Start with the dots. Each one begins in its own group. The closest pair joins first. A horizontal branch records the distance at which two groups joined.</p>
+<p>Set Groups to 6. Reduce it to 5. Find the two groups that now share a color. Keep going until two groups remain.</p>
+<h3>What counts as close?</h3>
+<p>Select Single. One short connection can join two large groups. Try Complete on the same points. Look at the chain connecting the lower islands. Does it still bring them together?</p>
+<p>The merge tree is a <strong>dendrogram</strong>. The chart colors the groups after a chosen number of merges. When distances tie, the demo uses the first pair in data order.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Work through one merge</h3>
+<p>Take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">A=\{1,2\}</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false">{</mo><mn>6</mn><mo separator="true">,</mo><mn>8</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">B=\{6,8\}</annotation></semantics></math></span>. The four distances across groups are 5, 7, 4 and 6.</p>
+<ul>
+<li><strong>Single linkage</strong> uses the smallest distance, 4.</li>
+<li><strong>Complete linkage</strong> uses the largest, 7.</li>
+<li><strong>Average linkage</strong> uses <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>5</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>6</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>4</mn><mo>=</mo><mn>5.5</mn></mrow><annotation encoding="application/x-tex">(5+7+4+6)/4=5.5</annotation></semantics></math></span>.</li>
+</ul>
+<p>Move the rightmost point from 8 to 12. The closest pair stays at 2 and 6. The largest distance rises to 11. Those two methods can now choose different merges.</p>
+<h3>What Ward measures</h3>
+<p>For groups of sizes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">n_A</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">n_B</annotation></semantics></math></span> with means <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">c_A</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">c_B</annotation></semantics></math></span>, the increase in squared error is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><mfrac><mrow><msub><mi>n</mi><mi>A</mi></msub><msub><mi>n</mi><mi>B</mi></msub></mrow><mrow><msub><mi>n</mi><mi>A</mi></msub><mo>+</mo><msub><mi>n</mi><mi>B</mi></msub></mrow></mfrac><mi mathvariant="normal">∥</mi><msub><mi>c</mi><mi>A</mi></msub><mo>−</mo><msub><mi>c</mi><mi>B</mi></msub><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\Delta=\frac{n_A n_B}{n_A+n_B}\|c_A-c_B\|^2.</annotation></semantics></math></span>
+<p>Here both groups have size 2. Their means are 1.5 and 7. The increase is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>5.5</mn><mn>2</mn></msup><mo>=</mo><mn>30.25</mn></mrow><annotation encoding="application/x-tex">5.5^2=30.25</annotation></semantics></math></span>. Ward chooses the smallest increase. Software may rescale it when drawing branch heights.</p>
+<h3>Can one point join two distant groups?</h3>
+<p>Put observations at 0, 1, 4, 7 and 8. The pairs at each end merge first. The middle observation is three units from its nearest neighbor in either pair.</p>
+<p>With single linkage, after joining one pair the new group is still three units from the other pair. All five observations can join at height three. With complete linkage the last merge must span the full eight units.</p>
+<p>The same observations and the same distance metric can therefore produce different groups at a cut of five. The rule for measuring distances between groups decides whether a bridge can join them.</p>
+<h2>In Practice</h2>
+<h3>Decide where to cut</h3>
+<p>Imagine organizing a product catalog. A high cut gives broad departments. Lower cuts divide them into smaller families. Check whether neighboring products really belong together.</p>
+<p>A large jump between successive merge distances suggests a place to cut. Examine nearby cuts as well. Early merges are permanent, so a single bridge point can change most of the tree.</p>
+<h3>Cost and distance</h3>
+<p>A full pairwise distance table grows quadratically with the row count. Try a sample first. Ward uses Euclidean geometry. For another distance, consider average or complete linkage.</p>
+<h3>Check whether the hierarchy survives a missing row</h3>
+<p>Remove the middle observation and draw the tree again. Compare the last merge height with the original one. A hierarchy that depends heavily on one observation deserves an explanation before it becomes a permanent taxonomy.</p>
+<h2>Implementation</h2>
+<h3>Compare three trees</h3>
+<pre><code class="language-python">import numpy as np
+X = np.array([[1,1],[1,2],[2,1],[2,2],[3,1],[4,2],[5,1],[6,2],
+              [7,1],[7,2],[8,1],[8,2],[4,5],[5,5],[4,6],[5,6],[9,6]])
+from scipy.cluster.hierarchy import linkage, cut_tree
+
+for method in (&quot;single&quot;, &quot;complete&quot;, &quot;average&quot;):
+    tree = linkage(X, method=method)
+    print(method, &quot;last merge distances&quot;, tree[-3:, 2])
+    print(&quot;Three groups&quot;, cut_tree(tree, n_clusters=3).ravel())
+</code></pre>
+<p>Each row of the linkage matrix records two children, the merge height and the number of observations in the new group. Tied distances can produce a different valid merge order.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>What is single linkage for groups [1, 2] and [6, 8]?</p>
+<p>How many merges turn 17 singletons into 3 groups?</p>
+<p>What can cause a chain under single linkage?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>The distance rule determines which groups merge. A cut through the resulting tree gives a partition. Read the branch heights to see how far apart the merged groups were.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Linkage</strong>. The rule for measuring distance between groups.</li>
+<li><strong>Dendrogram</strong>. A tree that records the order and heights of merges.</li>
+<li><strong>Agglomeration</strong>. Growing larger groups by merging smaller ones.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/clustering.html">Scikit-learn guide to Hierarchical Clustering</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/dbscan-article">DBSCAN</a> · <a href="/topic/gaussian-mixtures-article">Gaussian Mixtures</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

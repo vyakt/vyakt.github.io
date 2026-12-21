@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Naive Bayes — Pratyaksha</title>
+    <!--seo-head--><title>Naive Bayes — Pratyaksha</title>
     <meta name="description" content="How much does one word change a spam prediction? Build a message and follow the counts." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/naive-bayes-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Naive Bayes — Pratyaksha" />
     <meta property="og:description" content="How much does one word change a spam prediction? Build a message and follow the counts." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/naive-bayes-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/naive-bayes-article","description":"How much does one word change a spam prediction? Build a message and follow the counts.","dateModified":"2026-12-21","headline":"Naive Bayes","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/naive-bayes.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Naive Bayes","item":"https://www.pratyaksha.in/topic/naive-bayes-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,77 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Naive Bayes</h1><p>How much does one word change a spam prediction? Build a message and follow the counts.</p><h2>Prerequisites</h2>
+<p><a href="/topic/probability-article">Probability</a> · <a href="/topic/learning-from-examples-article">Learning From Examples</a></p>
+<h2>Evolution</h2>
+<h3>1763: Updating a probability</h3>
+<p>Bayes’ work provided a way to update a probability after seeing evidence. The class frequency supplies our starting point.</p>
+<h3>1961: Indexing documents</h3>
+<p>Maron used word occurrences to assign subject categories to documents. A similar idea lets us classify a short message from token counts.</p>
+<h2>Intuition</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the training counts</h3>
+<p>The bars show ten spam tokens and ten regular tokens. Seven of the spam tokens say <strong>offer</strong>. The same word appears once in regular mail.</p>
+<p>Start with one offer. Add meeting. The regular score rises relative to the spam score. Add today. The scores get smaller together. Why does the probability stay the same?</p>
+<p>Both classes give today the same probability. Its contribution cancels when we compare the scores. The diagram uses equal class priors.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How do we handle an unseen word?</h3>
+<p>Meeting never appeared in the spam sample. A zero factor would erase the evidence from every other word. Add <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span> to each count and add <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>α</mi></mrow><annotation encoding="application/x-tex">3\alpha</annotation></semantics></math></span> to the total for our three-word vocabulary.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>w</mi><mo>∣</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msub><mi>N</mi><mrow><mi>w</mi><mi>c</mi></mrow></msub><mo>+</mo><mi>α</mi></mrow><mrow><msub><mi>N</mi><mi>c</mi></msub><mo>+</mo><mi>α</mi><mi>V</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(w\mid c)=\frac{N_{wc}+\alpha}{N_c+\alpha V}</annotation></semantics></math></span>
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha=1</annotation></semantics></math></span>, the spam probabilities for offer and meeting are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi mathvariant="normal">/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">8/13</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">1/13</annotation></semantics></math></span>. In regular mail they are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">2/13</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi mathvariant="normal">/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">7/13</annotation></semantics></math></span>.</p>
+<h3>Score the whole message</h3>
+<p>Multinomial Naive Bayes treats the token draws as independent once the class is known. Multiply their probabilities by the class prior. The common count factor cancels.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mi>c</mi></msub><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><munder><mo>∏</mo><mi>w</mi></munder><mi>P</mi><mo stretchy="false">(</mo><mi>w</mi><mo>∣</mo><mi>c</mi><msup><mo stretchy="false">)</mo><msub><mi>n</mi><mi>w</mi></msub></msup></mrow><annotation encoding="application/x-tex">s_c=P(c)\prod_w P(w\mid c)^{n_w}</annotation></semantics></math></span>
+<p>For “offer meeting”, the common denominator and equal priors cancel. Spam gets 8 and regular gets 14. The spam probability is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>8</mn><mo>+</mo><mn>14</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.364</mn></mrow><annotation encoding="application/x-tex">8/(8+14)=0.364</annotation></semantics></math></span>. For long documents, add log probabilities to avoid rounding tiny products to zero.</p>
+<h3>Why a repeated word counts twice</h3>
+<p>Take two classes with equal priors. Suppose the probability of a particular word is 0.4 in spam and 0.1 in regular mail. Seeing it once multiplies the prior odds by four.</p>
+<p>In the multinomial model two occurrences contribute a factor of sixteen. The posterior probability is 16/17 if no other tokens are present. In a presence-only model the repeated word contributes no second vote.</p>
+<p>In long messages the product of many tiny probabilities can underflow. Add their logarithms instead. Subtract the largest log score before exponentiating if you need normalized probabilities.</p>
+<h2>In Practice</h2>
+<h3>Choose a version</h3>
+<p>Use Multinomial NB for token counts. Bernoulli NB records whether each word appears and accounts for absent words. Gaussian NB estimates a mean and variance for each continuous feature within each class.</p>
+<h3>What goes wrong?</h3>
+<p>Repeated phrases can count the same clue several times. Check predicted probabilities against observed frequencies. For a spam filter, measure how many genuine messages land in the spam folder.</p>
+<p>Split before fitting a vocabulary. Keep replies to the same conversation together. Compare smoothing values using validation messages.</p>
+<h3>Test phrases and duplicate evidence</h3>
+<p>Compare the predictions for a short message and a version that repeats a slogan ten times. If confidence rises sharply while the meaning stays the same, try binary word indicators and assess calibration on held-out messages.</p>
+<h2>Implementation</h2>
+<h3>Recreate the bars</h3>
+<pre><code class="language-python">from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.pipeline import make_pipeline
+
+docs = [&quot;offer &quot; * 7 + &quot;today &quot; * 3,
+        &quot;offer &quot; + &quot;meeting &quot; * 6 + &quot;today &quot; * 3]
+model = make_pipeline(CountVectorizer(), MultinomialNB(alpha=1))
+model.fit(docs, [&quot;spam&quot;, &quot;regular&quot;])
+print(model.classes_)
+print(model.predict_proba([&quot;offer&quot;, &quot;offer meeting&quot;, &quot;offer meeting today&quot;]))
+</code></pre>
+<p>Read the column labeled spam. The last two rows have the same probability. These two training documents are enough to check the arithmetic. Use separate messages to measure performance.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>How many tokens are in the smoothed denominator for spam at α = 1?</p>
+<p>What happens when you add today to this message?</p>
+<p>What does the independence assumption condition on?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Count tokens per class. Smooth the counts and combine the evidence with the class prior. Normalize the scores to compare classes.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Prior</strong>. The starting probability of a class.</li>
+<li><strong>Likelihood</strong>. How probable the observed evidence is under a class.</li>
+<li><strong>Smoothing</strong>. Adding a small count to keep unseen tokens possible.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/naive_bayes.html">Scikit-learn guide to Naive Bayes</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/logistic-regression-article">Logistic Regression</a> · <a href="/topic/knn-article">K-Nearest Neighbors</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

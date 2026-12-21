@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Exponential Smoothing — Pratyaksha</title>
+    <!--seo-head--><title>Exponential Smoothing — Pratyaksha</title>
     <meta name="description" content="How quickly should a forecast follow a sudden jump?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/exponential-smoothing-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Exponential Smoothing — Pratyaksha" />
     <meta property="og:description" content="How quickly should a forecast follow a sudden jump?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/exponential-smoothing-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/exponential-smoothing-article","description":"How quickly should a forecast follow a sudden jump?","dateModified":"2026-12-21","headline":"Exponential Smoothing","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/exponential-smoothing.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Exponential Smoothing","item":"https://www.pratyaksha.in/topic/exponential-smoothing-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,74 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Exponential Smoothing</h1><p>How quickly should a forecast follow a sudden jump?</p><h2>Prerequisites</h2>
+<p><a href="/topic/mean-variance-article">Mean, Variance and Standard Deviation</a></p>
+<h2>Evolution</h2>
+<h3>1959: Forecasting for inventory</h3>
+<p>Brown described exponential smoothing for inventory decisions. A running estimate could respond to recent demand without storing every older observation.</p>
+<h3>1960: Seasonal smoothing</h3>
+<p>Winters described a forecasting procedure that tracked seasonality alongside level and trend. A repeating peak could be handled separately from a change in the underlying level.</p>
+<h2>Intuition</h2>
+<p>Weekly demand suddenly doubles. A long average will lag behind. Using only the latest week can make a temporary rush look permanent. Exponential smoothing lets you choose how rapidly the old level fades.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How quickly should a forecast follow a sudden jump?</h3>
+<p>Start at 20 and observe 20, 20, 40, 40. Change the smoothing weight. The four bars show the level estimate after each observation.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Track the weight of the first forecast</h3>
+<p>Start at 20. The first two observations are both 20, so neither produces an error. With weight 0.5 the first observation of 40 moves the estimate halfway to 30.</p>
+<p>The second 40 moves the estimate halfway again, to 35. Each update multiplies the remaining gap by 1−α. After two updates the original gap of 20 has shrunk to 20(1−α)².</p>
+<p>Expand the recurrence one step further. The latest observation has weight α, the preceding one has α(1−α), and the one before that has α(1−α)². This geometric decay gives the method its name.</p>
+<p>The level ℓ combines the latest observation y with the previous level. At weight one the new observation takes over. At zero the initial level never changes.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">ℓ</mi><mi>t</mi></msub><mo>=</mo><mi>α</mi><msub><mi>y</mi><mi>t</mi></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><msub><mi mathvariant="normal">ℓ</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">\ell_t=\alpha y_t+(1-\alpha)\ell_{t-1}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Smoothing in practice</h3>
+<p>Use simple smoothing for a level without persistent trend or seasonality.</p>
+<p>Holt adds a trend. Holt–Winters adds a seasonal component. Compare forecasts at the horizon you actually need.</p>
+<h3>Where it can go wrong</h3>
+<p>A large weight follows noise closely. A small one can lag behind a lasting change. Use time-ordered validation to choose it.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>smoothing weight</strong>. Each line prints the input, the measurements (Day 1, Day 2, Day 3, Day 4) and the result (final level).</p>
+<pre><code class="language-python">def experiment(x):
+    third = 20 + 20 * x
+    bars = [20, 20, third, x * 40 + (1 - x) * third]
+    result = bars[-1]
+    return bars, result
+
+for x in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Compare the three forecasts after the later observations fluctuate. Score each weight by rolling one-step errors. For persistent growth or repeating seasons, consider a model with explicit trend or seasonal components.</p>
+<pre><code class="language-python">from statsmodels.tsa.holtwinters import SimpleExpSmoothing
+train = [20, 20, 40, 40, 38, 39, 45, 46]
+for alpha in [0.1, 0.5, 0.9]:
+    fit = SimpleExpSmoothing(train, initialization_method=&quot;known&quot;,
+                             initial_level=20).fit(smoothing_level=alpha, optimized=False)
+    print(alpha, &quot;Next forecast&quot;, fit.forecast(1)[0])
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>At weight one, what determines the next simple forecast?</p>
+<p>In the experiment, set “Smoothing weight” to 0.5. Which value do you get for “Final level” (rounded)?</p>
+<p>What fraction of the original level remains after two updates at weight 0.5?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>A larger smoothing weight makes the level respond faster to a new observation. A smaller weight keeps more of the earlier estimate.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Level</strong> — The smoothed estimate of the current baseline of a series.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://otexts.com/fpp3/exponential-smoothing.html">otexts.com · Exponential Smoothing</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/arima-article">ARIMA Forecasting</a> · <a href="/topic/sarima-article">Seasonal ARIMA (SARIMA)</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

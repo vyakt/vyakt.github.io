@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Attention Is All You Need: Understanding the Transformer Architecture — Pratyaksha</title>
+    <!--seo-head--><title>Attention Is All You Need: Understanding the Transformer Architecture — Pratyaksha</title>
     <meta name="description" content="How does a Transformer decide which words to use? Change one score and follow its effect on the output." />
     <link rel="canonical" href="https://www.pratyaksha.in/article/attention-is-all-you-need" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Attention Is All You Need: Understanding the Transformer Architecture — Pratyaksha" />
     <meta property="og:description" content="How does a Transformer decide which words to use? Change one score and follow its effect on the output." />
     <meta property="og:url" content="https://www.pratyaksha.in/article/attention-is-all-you-need" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/article/attention-is-all-you-need","description":"How does a Transformer decide which words to use? Change one score and follow its effect on the output.","dateModified":"2026-12-21","headline":"Attention Is All You Need: Understanding the Transformer Architecture","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/attention.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://www.pratyaksha.in/articles"},{"@type":"ListItem","position":3,"name":"Attention Is All You Need: Understanding the Transformer Architecture","item":"https://www.pratyaksha.in/article/attention-is-all-you-need"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,289 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Attention Is All You Need: Understanding the Transformer Architecture</h1><p>How does a Transformer decide which words to use? Change one score and follow its effect on the output.</p><h2>Prerequisites</h2>
+<p><a href="/topic/vectors-matrices-article">Vectors and Matrices</a> · <a href="/topic/probability-article">Probability</a></p>
+<h2>Intuition</h2>
+<h3>Which word matters here?</h3>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Imagine reading “river bank”. Increase the score for river. The bar shows how much of the output now comes from that word.</p>
+<p>We gave river, bank and loan the values 8, 4 and 0. At equal scores the result is their average, 4. These scores are yours to choose. A Transformer learns how to produce them from context.</p>
+<p>The values in a real head are vectors.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the graph</h3>
+<p>Three words have scores of 0, 0 and 0. Exponentiating gives three ones. Each word receives a third of the weight.</p>
+<p>Set the first score to about 0.69. Its exponential is close to 2. The first weight is now <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">2/(2+1+1)=0.5</annotation></semantics></math></span>. The other two words share the remaining half.</p>
+<h3>How a head finds a match</h3>
+<p>Each token supplies a <strong>query</strong>. We compare that query with each <strong>key</strong> using a dot product. Divide each score by the square root of the key dimension. This keeps large dot products from making the softmax too sharp.</p>
+<p>Softmax turns each row of scores into weights that add up to one. Multiply those weights by the <strong>values</strong> to get the output for that query.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Attention</mtext><mo stretchy="false">(</mo><mi>Q</mi><mo separator="true">,</mo><mi>K</mi><mo separator="true">,</mo><mi>V</mi><mo stretchy="false">)</mo><mo>=</mo><mtext>softmax</mtext><mrow><mo fence="true">(</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mi>T</mi></msup></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mfrac><mo fence="true">)</mo></mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V</annotation></semantics></math></span>
+<p>Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span> hold the queries, keys and values. Each key has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">d_k</annotation></semantics></math></span> components.</p>
+<h3>Multiple heads</h3>
+<p>Each head learns its own projections. The model concatenates their outputs and learns how to combine them.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>MultiHead</mtext><mo stretchy="false">(</mo><mi>Q</mi><mo separator="true">,</mo><mi>K</mi><mo separator="true">,</mo><mi>V</mi><mo stretchy="false">)</mo><mo>=</mo><mtext>Concat</mtext><mo stretchy="false">(</mo><msub><mtext>head</mtext><mn>1</mn></msub><mo separator="true">,</mo><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><mo separator="true">,</mo><msub><mtext>head</mtext><mi>h</mi></msub><mo stretchy="false">)</mo><msup><mi>W</mi><mi>O</mi></msup></mrow><annotation encoding="application/x-tex">\text{MultiHead}(Q, K, V) = \text{Concat}(\text{head}_1, ..., \text{head}_h)W^O</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Encoder-Decoder Structure</h3>
+<p>The original Transformer follows an <strong>encoder-decoder</strong> architecture:</p>
+<p><strong>Encoder</strong> (left side):</p>
+<ul>
+<li>Processes the input sequence</li>
+<li>Stack of N=6 identical layers</li>
+<li>Each layer: Multi-Head Self-Attention → Feed-Forward Network</li>
+</ul>
+<p><strong>Decoder</strong> (right side):</p>
+<ul>
+<li>Generates the output sequence autoregressively</li>
+<li>Stack of N=6 identical layers</li>
+<li>Each layer: Masked Self-Attention → Cross-Attention → Feed-Forward Network</li>
+</ul>
+<h3>Positional Encoding</h3>
+<p>Since Transformers have no recurrence, we must inject position information. The paper uses <strong>sinusoidal positional encodings</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mrow><mo stretchy="false">(</mo><mi>p</mi><mi>o</mi><mi>s</mi><mo separator="true">,</mo><mn>2</mn><mi>i</mi><mo stretchy="false">)</mo></mrow></msub><mo>=</mo><mi>sin</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mfrac><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><msup><mn>10000</mn><mrow><mn>2</mn><mi>i</mi><mi mathvariant="normal">/</mi><msub><mi>d</mi><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi></mrow></msub></mrow></msup></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">PE_{(pos, 2i)} = \sin\left(\frac{pos}{10000^{2i/d_{model}}}\right)</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mrow><mo stretchy="false">(</mo><mi>p</mi><mi>o</mi><mi>s</mi><mo separator="true">,</mo><mn>2</mn><mi>i</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msub><mo>=</mo><mi>cos</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mfrac><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><msup><mn>10000</mn><mrow><mn>2</mn><mi>i</mi><mi mathvariant="normal">/</mi><msub><mi>d</mi><mrow><mi>m</mi><mi>o</mi><mi>d</mi><mi>e</mi><mi>l</mi></mrow></msub></mrow></msup></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">PE_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{2i/d_{model}}}\right)</annotation></semantics></math></span>
+<p>This allows the model to:</p>
+<ol>
+<li>Learn to attend to <strong>relative positions</strong> (since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi><mo>+</mo><mi>k</mi></mrow></msub></mrow><annotation encoding="application/x-tex">PE_{pos+k}</annotation></semantics></math></span> can be represented as a linear function of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">PE_{pos}</annotation></semantics></math></span>)</li>
+<li>Extrapolate to sequence lengths not seen during training</li>
+</ol>
+<h3>Feed-Forward Networks</h3>
+<p>Each layer includes a position-wise feed-forward network:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>FFN</mtext><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>x</mi><msub><mi>W</mi><mn>1</mn></msub><mo>+</mo><msub><mi>b</mi><mn>1</mn></msub><mo stretchy="false">)</mo><msub><mi>W</mi><mn>2</mn></msub><mo>+</mo><msub><mi>b</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\text{FFN}(x) = \max(0, xW_1 + b_1)W_2 + b_2</annotation></semantics></math></span>
+<p>This is applied identically to each position, providing:</p>
+<ul>
+<li><strong>Non-linearity</strong> (via ReLU)</li>
+<li><strong>Increased capacity</strong> (inner dimension is typically 4× the model dimension)</li>
+</ul>
+<h3>Layer Normalization &amp; Residual Connections</h3>
+<p>Every sub-layer uses:</p>
+<ol>
+<li><strong>Residual connection</strong>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mtext>Sublayer</mtext><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x + \text{Sublayer}(x)</annotation></semantics></math></span></li>
+<li><strong>Layer normalization</strong>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>LayerNorm</mtext><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mtext>Sublayer</mtext><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{LayerNorm}(x + \text{Sublayer}(x))</annotation></semantics></math></span></li>
+</ol>
+<p>This enables training very deep networks by:</p>
+<ul>
+<li>Allowing gradients to flow directly through skip connections</li>
+<li>Stabilizing activations at each layer</li>
+</ul>
+<h3>Self-Attention (Encoder)</h3>
+<p>In the encoder, all queries, keys, and values come from the same sequence:</p>
+<ul>
+<li>Each position can attend to all positions in the input</li>
+<li>Captures bidirectional context</li>
+</ul>
+<h3>Masked Self-Attention (Decoder)</h3>
+<p>In the decoder, we use <strong>causal masking</strong> to prevent attending to future positions:</p>
+<ul>
+<li>Position <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> can only attend to positions <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">\leq i</annotation></semantics></math></span></li>
+<li>Essential for autoregressive generation</li>
+</ul>
+<h3>Cross-Attention (Decoder)</h3>
+<p>The decoder also has <strong>cross-attention</strong> layers:</p>
+<ul>
+<li>Queries come from the decoder</li>
+<li>Keys and values come from the encoder output</li>
+<li>Allows the decoder to &quot;look at&quot; the encoded input</li>
+</ul>
+<h3>Parallelization</h3>
+<p>During training, a Transformer can process all positions in a layer in parallel. Generating a sequence one token at a time still requires sequential steps.</p>
+<ul>
+<li>RNN: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span> sequential operations</li>
+<li>Transformer: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span> sequential operations (with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math></span> parallelizable work)</li>
+</ul>
+<p>This enables efficient training on modern GPUs/TPUs.</p>
+<h3>Attention Complexity</h3>
+<p>The self-attention operation has complexity <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo>⋅</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^2 \cdot d)</annotation></semantics></math></span>:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> = sequence length</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> = model dimension</li>
+</ul>
+<p>For very long sequences, this becomes a bottleneck, leading to variants like:</p>
+<ul>
+<li><strong>Sparse Attention</strong> (Longformer, BigBird)</li>
+<li><strong>Linear Attention</strong> (Performers, Linear Transformers)</li>
+<li><strong>Flash Attention</strong> (memory-efficient exact attention)</li>
+</ul>
+<h2>Implementation</h2>
+<h3>Verify the three weights</h3>
+<pre><code class="language-python">import numpy as np
+
+def scaled_dot_product_attention(Q, K, V, mask=None):
+    &quot;&quot;&quot;
+    Compute scaled dot-product attention.
+
+    Args:
+        Q: Queries (batch, seq_len, d_k)
+        K: Keys (batch, seq_len, d_k)
+        V: Values (batch, seq_len, d_v)
+
+    Returns:
+        Attention output and attention weights
+    &quot;&quot;&quot;
+    d_k = Q.shape[-1]
+
+    # Compute attention scores
+    scores = np.matmul(Q, K.swapaxes(-2, -1)) / np.sqrt(d_k)
+
+    if mask is not None:
+        scores = scores + mask
+
+    # Apply softmax to get attention weights
+    attention_weights = softmax(scores, axis=-1)
+
+    # Weighted sum of values
+    output = np.matmul(attention_weights, V)
+
+    return output, attention_weights
+
+def softmax(x, axis=-1):
+    exp_x = np.exp(x - np.max(x, axis=axis, keepdims=True))
+    return exp_x / np.sum(exp_x, axis=axis, keepdims=True)
+Q = np.array([[1.]])
+K = np.array([[np.log(2)], [0.], [0.]])
+V = np.array([[8.], [4.], [0.]])
+print(scaled_dot_product_attention(Q, K, V))
+</code></pre>
+<h3>Combine heads and apply a mask</h3>
+<pre><code class="language-python">import numpy as np
+
+def scaled_dot_product_attention(Q, K, V, mask=None):
+    &quot;&quot;&quot;
+    Compute scaled dot-product attention.
+
+    Args:
+        Q: Queries (batch, seq_len, d_k)
+        K: Keys (batch, seq_len, d_k)
+        V: Values (batch, seq_len, d_v)
+
+    Returns:
+        Attention output and attention weights
+    &quot;&quot;&quot;
+    d_k = Q.shape[-1]
+
+    # Compute attention scores
+    scores = np.matmul(Q, K.swapaxes(-2, -1)) / np.sqrt(d_k)
+
+    if mask is not None:
+        scores = scores + mask
+
+    # Apply softmax to get attention weights
+    attention_weights = softmax(scores, axis=-1)
+
+    # Weighted sum of values
+    output = np.matmul(attention_weights, V)
+
+    return output, attention_weights
+
+def softmax(x, axis=-1):
+    exp_x = np.exp(x - np.max(x, axis=axis, keepdims=True))
+    return exp_x / np.sum(exp_x, axis=axis, keepdims=True)
+
+def create_causal_mask(seq_len):
+    &quot;&quot;&quot;
+    Create a causal attention mask.
+    Returns a matrix where mask[i,j] = -inf if j &gt; i, else 0
+    &quot;&quot;&quot;
+    mask = np.triu(np.ones((seq_len, seq_len)) * float(&#x27;-inf&#x27;), k=1)
+    return mask
+
+class MultiHeadAttention:
+    def __init__(self, d_model, num_heads):
+        self.num_heads = num_heads
+        self.d_model = d_model
+        self.d_k = d_model // num_heads
+
+        # Projection matrices
+        self.W_q = np.random.randn(d_model, d_model) * 0.02
+        self.W_k = np.random.randn(d_model, d_model) * 0.02
+        self.W_v = np.random.randn(d_model, d_model) * 0.02
+        self.W_o = np.random.randn(d_model, d_model) * 0.02
+
+    def split_heads(self, x):
+        &quot;&quot;&quot;Split the last dimension into (num_heads, d_k)&quot;&quot;&quot;
+        batch_size, seq_len, _ = x.shape
+        x = x.reshape(batch_size, seq_len, self.num_heads, self.d_k)
+        return x.transpose(0, 2, 1, 3)  # (batch, heads, seq_len, d_k)
+
+    def forward(self, Q, K, V, mask=None):
+        # Linear projections
+        Q = np.matmul(Q, self.W_q)
+        K = np.matmul(K, self.W_k)
+        V = np.matmul(V, self.W_v)
+
+        # Split into multiple heads
+        Q = self.split_heads(Q)
+        K = self.split_heads(K)
+        V = self.split_heads(V)
+
+        # Scaled dot-product attention for each head
+        attention_output, _ = scaled_dot_product_attention(Q, K, V, mask)
+
+        # Concatenate heads
+        batch_size, _, seq_len, _ = attention_output.shape
+        attention_output = attention_output.transpose(0, 2, 1, 3)
+        attention_output = attention_output.reshape(batch_size, seq_len, self.d_model)
+
+        # Final linear projection
+        output = np.matmul(attention_output, self.W_o)
+        return output
+
+np.random.seed(7)
+x = np.random.randn(1, 3, 8)
+print(MultiHeadAttention(8, 2).forward(x, x, x, create_causal_mask(3)).shape)
+</code></pre>
+<h3>Add position information</h3>
+<pre><code class="language-python">import numpy as np
+def positional_encoding(max_len, d_model):
+    &quot;&quot;&quot;
+    Generate sinusoidal positional encodings.
+
+    Args:
+        max_len: Maximum sequence length
+        d_model: Model dimension
+
+    Returns:
+        Positional encoding matrix (max_len, d_model)
+    &quot;&quot;&quot;
+    pe = np.zeros((max_len, d_model))
+    position = np.arange(max_len)[:, np.newaxis]
+
+    # Compute the div_term
+    div_term = np.exp(np.arange(0, d_model, 2) * -(np.log(10000.0) / d_model))
+
+    # Apply sin to even indices, cos to odd indices
+    pe[:, 0::2] = np.sin(position * div_term)
+    pe[:, 1::2] = np.cos(position * div_term)
+
+    return pe
+
+# Visualize positional encodings
+pe = positional_encoding(100, 512)
+print(f&quot;Positional encoding shape: {pe.shape}&quot;)
+print(f&quot;First position encoding (first 10 dims): {pe[0, :10]}&quot;)
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>If a head gives weights 0.5, 0.25 and 0.25 to values 8, 4 and 0, what does it return?</p>
+<p>Why divide scores by the square root of the key dimension?</p>
+<p>Why use several heads?</p>
+<p>What tells the original Transformer about word order?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Three words have scores of 0, 0 and 0. Exponentiating gives three ones. Each word receives a third of the weight.</p>
+<p>Set the first score to about 0.69. Its exponential is close to 2. The first weight is now <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">2/(2+1+1)=0.5</annotation></semantics></math></span>. The other two words share the remaining half.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Query</strong>. The vector a token uses to look for matches.</li>
+<li><strong>Key</strong>. The vector compared with a query to compute a score.</li>
+</ul>
+<h2>References</h2>
+<p>Vaswani et al. (2017). <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>.</p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/vectors-matrices-article">Vectors and Matrices</a> · <a href="/topic/probability-article">Probability</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

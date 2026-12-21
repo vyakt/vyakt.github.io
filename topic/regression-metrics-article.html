@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Regression Metrics: MAE, MSE, RMSE, R² and MAPE — Pratyaksha</title>
+    <!--seo-head--><title>Regression Metrics: MAE, MSE, RMSE, R² and MAPE — Pratyaksha</title>
     <meta name="description" content="How much should one large error matter?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/regression-metrics-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Regression Metrics: MAE, MSE, RMSE, R² and MAPE — Pratyaksha" />
     <meta property="og:description" content="How much should one large error matter?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/regression-metrics-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/regression-metrics-article","description":"How much should one large error matter?","dateModified":"2026-12-21","headline":"Regression Metrics: MAE, MSE, RMSE, R² and MAPE","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/regression-metrics.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Regression Metrics: MAE, MSE, RMSE, R² and MAPE","item":"https://www.pratyaksha.in/topic/regression-metrics-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,77 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Regression Metrics: MAE, MSE, RMSE, R² and MAPE</h1><p>How much should one large error matter?</p><h2>Prerequisites</h2>
+<p><a href="/topic/loss-functions-article">Loss Functions: What Counts as a Mistake?</a></p>
+<h2>Evolution</h2>
+<h3>1805: Least squares in print</h3>
+<p>Legendre published a method for reconciling inconsistent measurements. Squaring each discrepancy prevented positive and negative errors from cancelling when choosing a fit.</p>
+<h3>1809: A model of measurement error</h3>
+<p>Gauss connected a bell-shaped model of errors with least squares. Under independent errors with a shared normal distribution centered at zero, the most likely fit minimizes squared discrepancies.</p>
+<h2>Intuition</h2>
+<p>Two route planners have different weaknesses. One is always a few minutes late. The other is usually right and occasionally very wrong. The error measure determines which planner you would choose.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How much should one large error matter?</h3>
+<p>Actual travel times are 10, 20 and 30 minutes. Forecasts are 11, 19 and a final time you control. Both bars are measured in minutes.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Compare the same three misses</h3>
+<p>Set the final forecast to 40. The errors are 1, −1 and 10. Signed errors can cancel. Taking absolute values gives an average of 12/3 = 4 minutes.</p>
+<p>Squaring instead gives 1 + 1 + 100 = 102. Divide by three and take the square root. RMSE is √34, or 5.83 minutes. The last ride supplies nearly all the squared error.</p>
+<p>The actual times have mean 20 and total squared deviation 200. Relative to that constant prediction the model explains 1 − 102/200 = 0.49 of the variation. On new data this score can fall below zero.</p>
+<p>Each e is a prediction minus its observation. All three scores average over n predictions. For MSE the units are squared, so the square root is needed to report minutes again.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mi>A</mi><mi>E</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><mi mathvariant="normal">∣</mi><msub><mi>e</mi><mi>i</mi></msub><mi mathvariant="normal">∣</mi></mrow><mi>n</mi></mfrac><mo separator="true">,</mo><mspace width="1em"></mspace><mi>M</mi><mi>S</mi><mi>E</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><msubsup><mi>e</mi><mi>i</mi><mn>2</mn></msubsup></mrow><mi>n</mi></mfrac><mo separator="true">,</mo><mspace width="1em"></mspace><mi>R</mi><mi>M</mi><mi>S</mi><mi>E</mi><mo>=</mo><msqrt><mrow><mi>M</mi><mi>S</mi><mi>E</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">MAE=\frac{\sum|e_i|}{n},\quad MSE=\frac{\sum e_i^2}{n},\quad RMSE=\sqrt{MSE}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Regression scores in practice</h3>
+<p>R² compares squared errors with predicting the observed mean.</p>
+<p>Here it is 1 − 102/200 = 0.49. MAPE averages absolute errors divided by absolute actuals. Here the three percentages are 10%, 5% and about 33.3%.</p>
+<h3>Where it can go wrong</h3>
+<p>MAPE is undefined at zero actuals. R² can be negative on new data. Compare against a practical baseline in the units people use.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>final forecast</strong>. Each line prints the input, the measurements (MAE, RMSE) and the result (rmse in minutes).</p>
+<pre><code class="language-python">from math import e, sqrt
+
+def experiment(x):
+    errors = [1, -1, x - 30]
+    mse = sum((e * e for e in errors)) / 3
+    bars = [sum(map(abs, errors)) / 3, sqrt(mse)]
+    result = bars[1]
+    return bars, result
+
+for x in [15, 20, 25, 28, 29, 30, 31, 32, 35, 40, 45]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The two forecasts in the second example reverse their ranking under MAE and RMSE. Write down the cost of one nine-minute delay and compare it with four three-minute delays before choosing a metric.</p>
+<pre><code class="language-python">from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+truth = [10, 20, 30, 40]
+for pred in [[13, 23, 33, 43], [10, 20, 30, 49]]:
+    print(&quot;MAE&quot;, mean_absolute_error(truth, pred))
+    print(&quot;RMSE&quot;, mean_squared_error(truth, pred)**0.5)
+    print(&quot;R squared&quot;, r2_score(truth, pred))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Which score has squared units?</p>
+<p>In the experiment, set “Final forecast” to 30. Which value do you get for “RMSE in minutes” (rounded)?</p>
+<p>One planner misses by 3 on four trips. Another misses by 9 once and gets three trips right. Which has smaller MAE?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Squaring errors makes RMSE sensitive to occasional large misses. MAE reports the average size of a miss in the original units.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Residual magnitude</strong> — The absolute gap between a prediction and its observed target.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/model_evaluation.html">scikit-learn.org · Regression Metrics: MAE, MSE, RMSE, R² and MAPE</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/bias-variance-article">Bias–Variance Tradeoff</a> · <a href="/topic/cross-validation-article">Cross-Validation</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

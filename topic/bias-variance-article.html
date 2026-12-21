@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Bias–Variance Tradeoff — Pratyaksha</title>
+    <!--seo-head--><title>Bias–Variance Tradeoff — Pratyaksha</title>
     <meta name="description" content="Why can a more flexible predictor get worse?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/bias-variance-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Bias–Variance Tradeoff — Pratyaksha" />
     <meta property="og:description" content="Why can a more flexible predictor get worse?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/bias-variance-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/bias-variance-article","description":"Why can a more flexible predictor get worse?","dateModified":"2026-12-21","headline":"Bias–Variance Tradeoff","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/bias-variance.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Bias–Variance Tradeoff","item":"https://www.pratyaksha.in/topic/bias-variance-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,83 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Bias–Variance Tradeoff</h1><p>Why can a more flexible predictor get worse?</p><h2>Prerequisites</h2>
+<p><a href="/topic/overfitting-article">Overfitting: Learning the Noise by Heart</a></p>
+<h2>Evolution</h2>
+<h3>1918: Variance as a quantity to divide</h3>
+<p>Fisher used variance to separate sources of variation. Squaring the deviations made it possible to add the contributions of uncorrelated components.</p>
+<h3>1992: The bias and variance dilemma</h3>
+<p>The authors analyzed why flexible predictors need enough observations to control variation across training samples. A model can fit an individual sample very well and still vary widely on the next sample.</p>
+<h3>1996: Bagging predictors</h3>
+<p>Breiman trained predictors on bootstrap samples and combined their outputs. The procedure helped most when small changes in training rows led to different predictions.</p>
+<h2>Intuition</h2>
+<p>Train the same kind of model on fifty different samples. Ask all fifty models for the price of the same house. The average prediction can miss its value, and individual predictions can disagree with each other. These are different problems.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Why can a more flexible predictor get worse?</h3>
+<p>Imagine fitting many training samples. In this illustration flexibility lowers systematic error but increases variation between fits. The measurement noise stays fixed.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Separate the two sources of error</h3>
+<p>Suppose the true average price is 100 and three fitted models predict 90, 96 and 102. Their mean is 96, so the squared bias is 16.</p>
+<p>The deviations from 96 are −6, 0 and 6. Their mean square is 24. Against the true mean, the three squared errors average (100+16+4)/3 = 40. That equals 16 + 24.</p>
+<p>The cross term disappears because the deviations sum to zero. If individual sales add independent noise with variance 1, the expected squared error for a new sale rises to 41.</p>
+<p>The expectation covers fresh training samples and a new outcome at the same input. Here σ² is the variation in that outcome even when its true conditional mean is known.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mi>Y</mi><mo>−</mo><mover accent="true"><mi>f</mi><mo>^</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo><mo>=</mo><mi mathvariant="normal">Bias</mi><mo>⁡</mo><mo stretchy="false">(</mo><mover accent="true"><mi>f</mi><mo>^</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mi mathvariant="normal">Var</mi><mo>⁡</mo><mo stretchy="false">(</mo><mover accent="true"><mi>f</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E[(Y-\hat f)^2]=\operatorname{Bias}(\hat f)^2+\operatorname{Var}(\hat f)+\sigma^2</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Bias and variance in practice</h3>
+<p>Refit shallow and deep trees on bootstrap samples. At the same input, compare the range of predictions. Check held-out loss before increasing depth.</p>
+<h3>Where it can go wrong</h3>
+<p>Repeated predictions reveal instability. Estimating bias also requires a reference for the true mean. The three curves here illustrate one possible tradeoff.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>flexibility</strong>. Each line prints the input, the measurements (Bias squared, Variance, Noise) and the result (expected squared error).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [16 / x ** 2, x * x / 8, 1]
+    result = sum(bars)
+    return bars, result
+
+for x in [1, 2, 3, 4, 5, 6, 7, 8]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The simulation gives us the true curve. That lets us estimate both terms over sixty fits. Real data rarely supplies the curve, so use repeated validation and examine how much predictions vary across fits.</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.tree import DecisionTreeRegressor
+rng = np.random.default_rng(2)
+test = np.linspace(0, 1, 101)[:, None]
+truth = np.sin(6*test[:, 0])
+for depth in [1, 4, 10]:
+    predictions = []
+    for run in range(60):
+        X = rng.random((45, 1))
+        y = np.sin(6*X[:, 0]) + rng.normal(0, 0.3, 45)
+        model = DecisionTreeRegressor(max_depth=depth, random_state=run).fit(X, y)
+        predictions.append(model.predict(test))
+    bias = np.mean(predictions, axis=0) - truth
+    print(depth, &quot;Squared bias&quot;, np.mean(bias**2),
+          &quot;Variance&quot;, np.var(predictions, axis=0).mean())
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>If the mean prediction is correct, can test error still be high?</p>
+<p>In the experiment, set “Flexibility” to 5. Which value do you get for “Expected squared error” (rounded)?</p>
+<p>A predictor always returns 96 for a target mean of 100. What is its squared bias?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Bias describes a systematic miss. Variance describes how much a prediction moves when you replace the training sample. Both contribute to expected squared error.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Irreducible noise</strong> — Variation in the outcome that remains even with the true conditional mean.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/auto_examples/ensemble/plot_bias_variance.html">scikit-learn.org · Bias–Variance Tradeoff</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/learning-curves-article">Learning Curves and Validation Curves</a> · <a href="/topic/cross-validation-article">Cross-Validation</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

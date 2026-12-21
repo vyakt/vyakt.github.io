@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Learning Curves and Validation Curves — Pratyaksha</title>
+    <!--seo-head--><title>Learning Curves and Validation Curves — Pratyaksha</title>
     <meta name="description" content="Would more training examples help?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/learning-curves-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Learning Curves and Validation Curves — Pratyaksha" />
     <meta property="og:description" content="Would more training examples help?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/learning-curves-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/learning-curves-article","description":"Would more training examples help?","dateModified":"2026-12-21","headline":"Learning Curves and Validation Curves","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/learning-curves.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Learning Curves and Validation Curves","item":"https://www.pratyaksha.in/topic/learning-curves-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,78 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Learning Curves and Validation Curves</h1><p>Would more training examples help?</p><h2>Prerequisites</h2>
+<p><a href="/topic/bias-variance-article">Bias–Variance Tradeoff</a></p>
+<h2>Evolution</h2>
+<h3>1992: The bias and variance dilemma</h3>
+<p>The authors analyzed why flexible predictors need enough observations to control variation across training samples. A model can fit an individual sample very well and still vary widely on the next sample.</p>
+<h3>1995: Resampling for model selection</h3>
+<p>Kohavi compared cross-validation and bootstrap estimates on classification problems. Fold construction and sample size affected the reliability of estimated accuracy.</p>
+<h2>Intuition</h2>
+<p>Would another month of data help? Refit the same model using progressively larger training subsets. Reserve comparable validation rows at each size so that a change in the score has a clear meaning.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Would more training examples help?</h3>
+<p>An illustrative learner fits small samples closely and struggles on fresh rows. Increase the training size and compare the two error rates.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read a gap in percentage points</h3>
+<p>The illustrative training error is 0.15 minus 0.6 divided by √n. The validation error is 0.15 plus 1 divided by √n. At 100 rows they are 9% and 25%.</p>
+<p>Subtract the two expressions. The shared 0.15 disappears and the gap becomes 1.6/√n. Quadrupling the sample from 100 to 400 halves the gap from 16 to 8 percentage points.</p>
+<p>This rate was chosen to illustrate the shape. Real curves can flatten early or jump when a rare class first appears. Repeat across several splits and report the variation.</p>
+<p>Each E is an error measured at training size n. If you switch to a score where larger is better, reverse the subtraction to keep the usual positive sign for a training advantage.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">gap</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>E</mi><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>E</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{gap}(n)=E_{\rm validation}(n)-E_{\rm train}(n)</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Learning curves in practice</h3>
+<p>For a learning curve vary sample size. For a validation curve keep the data fixed and vary one setting such as tree depth. Plot the spread across folds.</p>
+<h3>Where it can go wrong</h3>
+<p>When both errors stay high and close together, investigate features and model capacity. More data alone may have little effect.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>training rows</strong>. Each line prints the input, the measurements (Training error, Validation error) and the result (generalization gap).</p>
+<pre><code class="language-python">from math import sqrt
+
+def experiment(x):
+    bars = [0.15 - 0.6 / sqrt(x), 0.15 + 1 / sqrt(x)]
+    result = bars[1] - bars[0]
+    return bars, result
+
+for x in [25, 50, 100, 200, 400, 800, 1600]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The code returns accuracy, so higher is better. Convert it to error with one minus accuracy to compare with the diagram. Hold sample size fixed and vary depth for a separate validation curve.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.model_selection import train_test_split
+X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
+from sklearn.tree import DecisionTreeClassifier
+tree = DecisionTreeClassifier(max_depth=3, random_state=42)
+from sklearn.model_selection import learning_curve
+n, train, valid = learning_curve(tree, X, y, cv=4, shuffle=True, random_state=42)
+for size, a, b in zip(n, train, valid):
+    print(size, a.mean(), b.mean())
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Which plot would you use to compare tree depths?</p>
+<p>In the experiment, set “Training rows” to 200. Which value do you get for “Generalization gap” (rounded)?</p>
+<p>Which variable changes along the horizontal axis of a learning curve in this lesson?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Plot training and validation performance against sample size. A persistent gap and a validation score that keeps improving suggest more rows could help.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Validation curve</strong> — Training and validation scores traced across values of one hyperparameter.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/learning_curve.html">scikit-learn.org · Learning Curves and Validation Curves</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/cross-validation-article">Cross-Validation</a> · <a href="/topic/data-leakage-article">Data Leakage</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

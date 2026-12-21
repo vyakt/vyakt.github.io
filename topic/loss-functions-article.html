@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Loss Functions: What Counts as a Mistake? — Pratyaksha</title>
+    <!--seo-head--><title>Loss Functions: What Counts as a Mistake? — Pratyaksha</title>
     <meta name="description" content="Four trips took less than half an hour. The fifth took 58 minutes. What travel time would you predict for tomorrow?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/loss-functions-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Loss Functions: What Counts as a Mistake? — Pratyaksha" />
     <meta property="og:description" content="Four trips took less than half an hour. The fifth took 58 minutes. What travel time would you predict for tomorrow?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/loss-functions-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/loss-functions-article","description":"Four trips took less than half an hour. The fifth took 58 minutes. What travel time would you predict for tomorrow?","dateModified":"2026-12-21","headline":"Loss Functions: What Counts as a Mistake?","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/trips.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Loss Functions: What Counts as a Mistake?","item":"https://www.pratyaksha.in/topic/loss-functions-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,285 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Loss Functions: What Counts as a Mistake?</h1><p>Four trips took less than half an hour. The fifth took 58 minutes. What travel time would you predict for tomorrow?</p><h2>Prerequisites</h2>
+<p><a href="/topic/probability-article">Probability</a></p>
+<h2>Evolution</h2>
+<h3>1774: The Middle Value</h3>
+<p>An astronomer measures the same thing several times and gets several answers. Which value should go in the table? Pierre-Simon Laplace asked for the one with the smallest <strong>expected error</strong>, counting errors as positive whichever way they go. The answer turned out to be the middle value, with equal probability on either side: the <strong>median</strong>. It was a good principle, but the calculations were hard.</p>
+<h3>1805: Least Squares</h3>
+<p>Adrien-Marie Legendre squared the errors instead. That turns the problem into simple linear equations, and least squares spread quickly. <a href="/topic/linear-regression-article">Linear Regression</a> tells that story in full.</p>
+<h3>1821: Error as a Losing Game</h3>
+<p>Why squares, and not something else? Carl Friedrich Gauss gave a surprisingly modern answer. Measuring, he wrote, is like</p>
+<blockquote>
+<p>&quot;a game in which there is a loss to be feared and no gain to be expected; each error being likened to a loss incurred&quot; (Gauss, 1821, English version on Wikisource)</p>
+</blockquote>
+<p>So what should the loss be? Not the error itself, or a negative error would count as a win. It must always be positive, and among the many functions that qualify, the simplest is the square.</p>
+<p>He knew that Laplace had used the size of the error, and called that choice &quot;no less arbitrary than ours&quot;.</p>
+<p>How bad a double error is compared with two single ones, he said, is a question on which &quot;mathematical arguments have no bearing&quot;.</p>
+<p>That is still the situation. <strong>Mathematics tells you what follows from a loss. It does not tell you which loss to want.</strong></p>
+<h3>1939: Decisions Under a Loss</h3>
+<p>For a century, statisticians mostly used squares out of habit. In 1939 Abraham Wald pointed out that the two big problems of statistics, estimating a quantity and testing a hypothesis, are the same problem: make a decision, and pay a loss that depends on the truth. The average loss he called the <strong>risk</strong>. His 1950 book <em>Statistical Decision Functions</em> built the whole subject on this idea, and machine learning inherited the vocabulary.</p>
+<h3>1952: The Logarithmic Score</h3>
+<p>Suppose you pay a weather forecaster for each forecast. How should the fee work, so that the forecaster earns most by saying what they really believe? The statistician I. J. Good proposed the <strong>logarithm</strong> of the probability given to what actually happened. Turn the fee upside down and you have the log loss, the loss behind logistic regression and behind most neural networks that choose between categories.</p>
+<p>Try it. Set how often it really rains, then what you announce:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Log loss and squared loss are lowest when you tell the truth. Absolute loss rewards <strong>exaggeration</strong>: if rain is more likely than not, you do best by swearing it will rain. [sidenote: A score that is best when you report your true belief is called a proper scoring rule. The squared version for probabilities is known as the Brier score, after Glenn Brier&#x27;s 1950 paper on weather forecasts.]</p>
+<h3>1964: Huber Loss</h3>
+<p>Squared loss is excellent when errors are well behaved, and terrible when a few are wild. Absolute loss is the reverse. Peter Huber joined the two: a parabola in the middle and straight lines outside.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The right-hand chart is the one to study. Under squared loss, a far point pulls harder the farther it goes, with no limit. Huber puts a ceiling on the pull.</p>
+<h3>1978: Quantile Regression</h3>
+<p>Quantile regression charges different prices for guessing too high and too low. It lets you estimate a percentile directly.</p>
+<h3>1995: Soft-Margin SVM</h3>
+<p>For yes-or-no answers, Corinna Cortes and Vladimir Vapnik&#x27;s support vector machine charged nothing for points that are safely on the right side, and a steadily rising price for the rest.</p>
+<p>Plotted, it looks like a door hinge, which gave the loss its name. Mathematics compares it with its rivals.</p>
+<h2>Intuition</h2>
+<h3>One Guess, Five Trips</h3>
+<p>Five mornings, the same drive to work: 20, 22, 24, 26 and 58 minutes. On the last one there was an accident. You must sum up the drive in <strong>one number</strong>. Which number is best?</p>
+<p>It depends on how you charge for being wrong. Move your guess, then switch the loss:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>With <strong>squared loss</strong> the best guess is 30 minutes, a time that none of the five trips came close to. With <strong>absolute loss</strong> it is 24, an ordinary morning. Neither is a mistake. They answer different questions.</p>
+<h3>The Definition</h3>
+<p>A loss function takes a prediction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math></span> and the right answer <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>, and returns how bad the prediction is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">ℓ</mi><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\ell(\hat{y}, y) \geq 0</annotation></semantics></math></span>
+<p>Zero means nothing to complain about. Training adds up the loss over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> examples and looks for the weights that make the average smallest:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mi mathvariant="normal">ℓ</mi><mo stretchy="false">(</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{L}(w) = \frac{1}{m}\sum_{i=1}^{m} \ell(\hat{y}_i, y_i)</annotation></semantics></math></span>
+<h3>The Ones You Will Meet</h3>
+<table><thead><tr><th>Name</th><th>Used for</th><th>In words</th></tr></thead><tbody><tr><td>Squared loss</td><td>Numbers</td><td>Double the miss, four times the cost</td></tr><tr><td>Absolute loss</td><td>Numbers</td><td>Double the miss, double the cost</td></tr><tr><td>Huber loss</td><td>Numbers</td><td>Squared when close, absolute when far</td></tr><tr><td>0-1 loss</td><td>Categories</td><td>One point for each wrong answer</td></tr><tr><td>Log loss</td><td>Probabilities</td><td>Charges heavily for confident mistakes</td></tr><tr><td>Hinge loss</td><td>Categories</td><td>Charges until you are right with room to spare</td></tr></tbody></table>
+<p>Open a year on the timeline to see the problem that led to each loss.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the graph</h3>
+<p>Start with a guess of 24 minutes. The long trip alone contributes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>58</mn><mo>−</mo><mn>24</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>1156</mn></mrow><annotation encoding="application/x-tex">(58-24)^2=1156</annotation></semantics></math></span> to the sum of squared errors.</p>
+<p>Try 30 minutes. The long trip now contributes 784. Three of the shorter trips cost more. The total still falls. The best guess depends on how we charge for each error.</p>
+<h3>What Does Each Loss Aim At?</h3>
+<p>Here is a trick for understanding any loss. Remove the features, so the model can only give <strong>one constant answer</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> for everyone. Which constant does the loss choose? A real model does the same thing, separately for each kind of input.</p>
+<table><thead><tr><th>Loss</th><th>Best constant answer</th></tr></thead><tbody><tr><td>Squared</td><td>The mean</td></tr><tr><td>Absolute</td><td>The median</td></tr><tr><td>Huber</td><td>Between the two, usually</td></tr><tr><td>0-1</td><td>The most common value</td></tr><tr><td>Log loss</td><td>The true share of &quot;yes&quot;</td></tr><tr><td>Different prices for high and low</td><td>A quantile</td></tr></tbody></table>
+<p>The proofs are short, and worth doing once.</p>
+<h3>Squared Loss Gives the Mean</h3>
+<p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">\bar{y}</annotation></semantics></math></span> for the mean, and split each miss into two parts:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y_i - c = (y_i - \bar{y}) + (\bar{y} - c)</annotation></semantics></math></span>
+<p>Square and add up. The cross term contains <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sum_i (y_i - \bar{y})</annotation></semantics></math></span>, which is zero, so</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mi>m</mi><mtext> </mtext><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sum_{i=1}^m (y_i - c)^2 = \sum_{i=1}^m (y_i - \bar{y})^2 + m\,(\bar{y} - c)^2</annotation></semantics></math></span>
+<p>The first part doesn&#x27;t depend on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span>. The second is never negative and vanishes only at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">c = \bar{y}</annotation></semantics></math></span>. So the mean is the unique best answer.</p>
+<h3>Absolute Loss Gives the Median</h3>
+<p>Move <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> up by a tiny step <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>. Every point below <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> gets farther away by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>, and every point above gets closer by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>. So the total changes by</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo>×</mo><mo stretchy="false">(</mo><mtext>points below</mtext><mo>−</mo><mtext>points above</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h \times (\text{points below} - \text{points above})</annotation></semantics></math></span>
+<p>While more points lie above, moving up helps. While more lie below, moving down helps. You stop when the two sides balance, and that is the median. The distances never appear. Only the <strong>count</strong> on each side matters, which is why the 58-minute trip could become 580 without changing the answer.</p>
+<h3>Huber Loss Sits in Between</h3>
+<p>For a miss <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span> and a limit <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">ℓ</mi><mi>δ</mi></msub><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mn>2</mn></msup></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mi mathvariant="normal">∣</mi><mi>e</mi><mi mathvariant="normal">∣</mi><mo>≤</mo><mi>δ</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>δ</mi><mrow><mo fence="true">(</mo><mi mathvariant="normal">∣</mi><mi>e</mi><mi mathvariant="normal">∣</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>δ</mi><mo fence="true">)</mo></mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mi mathvariant="normal">∣</mi><mi>e</mi><mi mathvariant="normal">∣</mi><mo>&gt;</mo><mi>δ</mi></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\ell_\delta(e) = \begin{cases} \frac{1}{2}e^2 &amp; \text{if } |e| \leq \delta \\[4pt] \delta\left(|e| - \frac{1}{2}\delta\right) &amp; \text{if } |e| &gt; \delta \end{cases}</annotation></semantics></math></span>
+<p>The constants are chosen so the two pieces meet smoothly: at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>e</mi><mi mathvariant="normal">∣</mi><mo>=</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">|e| = \delta</annotation></semantics></math></span> both give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>δ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\frac{1}{2}\delta^2</annotation></semantics></math></span> and both have slope <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span>. With a huge <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span> nothing is ever &quot;far&quot;, and you get the mean.</p>
+<p>With a tiny <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span> almost everything is far, and you get close to the median.</p>
+<h3>Log Loss Gives the True Probability</h3>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span> be the true share of &quot;yes&quot;, and let the model always say <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>. The average log loss is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>q</mi><mi>log</mi><mo>⁡</mo><mi>p</mi><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L(p) = -q\log p - (1 - q)\log(1 - p)</annotation></semantics></math></span>
+<p>Set the slope to zero:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>L</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mi>q</mi><mi>p</mi></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>q</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac><mo>=</mo><mn>0</mn><mspace width="1em"></mspace><mo>⟹</mo><mspace width="1em"></mspace><mi>p</mi><mo>=</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">L&#x27;(p) = -\frac{q}{p} + \frac{1 - q}{1 - p} = 0 \quad\Longrightarrow\quad p = q</annotation></semantics></math></span>
+<p>The second derivative is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>q</mi><msup><mi>p</mi><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>q</mi></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{q}{p^2} + \frac{1-q}{(1-p)^2} &gt; 0</annotation></semantics></math></span>, so this is the minimum. Honest probabilities win.</p>
+<p>Compare absolute loss, where the average is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo stretchy="false">)</mo><mi>p</mi><mo>=</mo><mi>q</mi><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>q</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>p</mi></mrow><annotation encoding="application/x-tex">q(1 - p) + (1 - q)p = q + (1 - 2q)\,p</annotation></semantics></math></span>. That is a straight line in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>, so its lowest point is always at an end: 0 or 1. This is the exaggeration you saw in the chart.</p>
+<p>Log loss also punishes false confidence without limit. Give 1% to something that happens and it costs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>log</mi><mo>⁡</mo><mn>0.01</mn><mo>≈</mo><mn>4.6</mn></mrow><annotation encoding="application/x-tex">-\log 0.01 \approx 4.6</annotation></semantics></math></span>. Give it 0% and the cost is infinite. [sidenote: The smallest average log loss you can reach is not zero. It is the entropy of the labels, the uncertainty that no model can remove. The Entropy lesson picks this up.]</p>
+<h3>Where Do Losses Come From?</h3>
+<p>There is a second route to the same formulas. Assume a kind of noise, then ask for the weights that make the data most likely. The loss is the negative logarithm of that likelihood:</p>
+<table><thead><tr><th>Assumed noise</th><th>Loss you get</th></tr></thead><tbody><tr><td>Bell curve</td><td>Squared</td></tr><tr><td>Laplace (heavier tails)</td><td>Absolute</td></tr><tr><td>Coin toss with probability p</td><td>Log loss</td></tr></tbody></table>
+<p>So choosing a loss quietly states a belief about how the data goes wrong. <a href="/topic/linear-regression-article">Linear Regression</a> works out the bell-curve case, and <a href="/topic/logistic-regression-article">Logistic Regression</a> the coin toss.</p>
+<h3>Yes or No: Why Not Just Count Mistakes?</h3>
+<p>For categories, the obvious loss is one point per mistake. The trouble is that it&#x27;s <strong>flat</strong>. Move the boundary slightly and usually no prediction changes, so the count stays the same. The slope is zero almost everywhere, and <a href="/topic/gradient-descent-article">gradient descent</a> has nothing to follow. Finding the line with the fewest mistakes is, in general, a very hard search problem.</p>
+<p>So we train on a smoother stand-in. Write the answer as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y = +1</annotation></semantics></math></span> or <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span> and let the model give a score <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span>. The <strong>margin</strong> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mtext> </mtext><mi>s</mi></mrow><annotation encoding="application/x-tex">y\,s</annotation></semantics></math></span>: positive when the model is right, and large when it is confidently right.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">ℓ</mi><mtext>hinge</mtext></msub><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mtext> </mtext><mn>1</mn><mo>−</mo><mi>y</mi><mtext> </mtext><mi>s</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi mathvariant="normal">ℓ</mi><mtext>log</mtext></msub><mo>=</mo><mi>log</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>y</mi><mtext> </mtext><mi>s</mi></mrow></msup><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ell_{\text{hinge}} = \max(0,\ 1 - y\,s), \qquad \ell_{\text{log}} = \log\left(1 + e^{-y\,s}\right)</annotation></semantics></math></span>
+<p>Slide the margin from wrong to right:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Hinge and log loss never go below the count of mistakes, so pushing them down pushes the mistakes down too. [sidenote: The chart draws log loss in base 2, so that it equals 1 at a margin of zero. Changing the base only rescales the curve.] Both curve the right way: they are <strong>convex</strong>, with no false valleys when the score is linear in the weights. They differ in one habit. Hinge stops caring once the margin passes 1. Log loss always wants a little more.</p>
+<p>The dashed curve shows why squared loss is an awkward choice here. A point that is right by a wide margin is charged as if it were wrong.</p>
+<h3>Work it out by hand</h3>
+<h3>Part 1: Numbers</h3>
+<p>The five trips again: 20, 22, 24, 26, 58.</p>
+<p><strong>Squared loss.</strong> The mean is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>150</mn><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">150 / 5 = 30</annotation></semantics></math></span>. <strong>Absolute loss.</strong> The median is the third value, 24. Compare the totals:</p>
+<table><thead><tr><th>Trip</th><th>Miss from 30</th><th>Squared</th><th>Miss from 24</th><th>Squared</th></tr></thead><tbody><tr><td>20</td><td>−10</td><td>100</td><td>−4</td><td>16</td></tr><tr><td>22</td><td>−8</td><td>64</td><td>−2</td><td>4</td></tr><tr><td>24</td><td>−6</td><td>36</td><td>0</td><td>0</td></tr><tr><td>26</td><td>−4</td><td>16</td><td>2</td><td>4</td></tr><tr><td>58</td><td>28</td><td>784</td><td>34</td><td>1156</td></tr><tr><td>Total, ignoring signs</td><td>56</td><td>1000</td><td>42</td><td>1180</td></tr></tbody></table>
+<p>Each guess wins on its own loss: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1000</mn><mo>&lt;</mo><mn>1180</mn></mrow><annotation encoding="application/x-tex">1000 &lt; 1180</annotation></semantics></math></span> for squares, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>42</mn><mo>&lt;</mo><mn>56</mn></mrow><annotation encoding="application/x-tex">42 &lt; 56</annotation></semantics></math></span> for sizes. Under squared loss, the single late trip supplies 784 of the 1000.</p>
+<p><strong>Huber loss with</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\delta = 6</annotation></semantics></math></span>. At the best guess <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span>, the pulls must cancel. Suppose the four normal trips are within 6 of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span>, and the late one is beyond it, so its pull is cut to 6:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mn>20</mn><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>22</mn><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>24</mn><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>26</mn><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo>+</mo><mn>6</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(20 - c) + (22 - c) + (24 - c) + (26 - c) + 6 = 0</annotation></semantics></math></span>
+<p>This gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>98</mn><mo>=</mo><mn>4</mn><mi>c</mi></mrow><annotation encoding="application/x-tex">98 = 4c</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>24.5</mn></mrow><annotation encoding="application/x-tex">c = 24.5</annotation></semantics></math></span>. Check the assumption: the farthest normal trip is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24.5</mn><mo>−</mo><mn>20</mn><mo>=</mo><mn>4.5</mn></mrow><annotation encoding="application/x-tex">24.5 - 20 = 4.5</annotation></semantics></math></span> away, which is inside the limit. The late trip moved the answer by half a minute instead of six.</p>
+<h3>Part 2: Probabilities</h3>
+<p>It rained on all three days. Two forecasters had said:</p>
+<table><thead><tr><th>Day</th><th>Ana said</th><th>Ana&#x27;s loss</th><th>Ben said</th><th>Ben&#x27;s loss</th></tr></thead><tbody><tr><td>1</td><td>0.9</td><td>0.105</td><td>0.6</td><td>0.511</td></tr><tr><td>2</td><td>0.8</td><td>0.223</td><td>0.6</td><td>0.511</td></tr><tr><td>3</td><td>0.3</td><td>1.204</td><td>0.6</td><td>0.511</td></tr><tr><td>Average</td><td>0.667</td><td>0.511</td><td>0.6</td><td>0.511</td></tr></tbody></table>
+<p>Each loss is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>log</mi><mo>⁡</mo></mrow><annotation encoding="application/x-tex">-\log</annotation></semantics></math></span> of the probability given to rain. The averages are exactly equal, because</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0.9</mn><mo>×</mo><mn>0.8</mn><mo>×</mo><mn>0.3</mn><mo>=</mo><mn>0.216</mn><mo>=</mo><msup><mn>0.6</mn><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">0.9 \times 0.8 \times 0.3 = 0.216 = 0.6^3</annotation></semantics></math></span>
+<p>and adding logarithms is the same as multiplying probabilities. Yet if &quot;above 0.5&quot; counts as predicting rain, Ana was right on 2 days of 3 and Ben on all 3.</p>
+<p>Log loss sees that Ana was better on two days and badly wrong on one. Accuracy sees only the count.</p>
+<h3>Compare two forecasts on exactly the same mistakes</h3>
+<p>For demand of 2, 2 and 8, a forecast of 2 misses by 0, 0 and 6. A forecast of 4 misses by 2, 2 and 4 in absolute value.</p>
+<p>The first forecast has total absolute loss 6 versus 8 for the second. Squaring reverses the choice. The totals become 36 versus 24.</p>
+<p>The single large demand changes which constant forecast wins. A learning algorithm inherits this preference every time it compares two proposed updates.</p>
+<h2>In Practice</h2>
+<h3>When the Two Sides Cost Different Amounts</h3>
+<p>A bakery bakes before it knows how many customers will come. A leftover loaf wastes 1. A missed sale loses 3. How many should it bake? Not the average number wanted:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Suppose a missed sale costs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>u</mi></msub></mrow><annotation encoding="application/x-tex">c_u</annotation></semantics></math></span> and a leftover costs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">c_o</annotation></semantics></math></span>. Bake one more loaf. With probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(n)</annotation></semantics></math></span> demand was already met and you lose <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">c_o</annotation></semantics></math></span>. Otherwise you save <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>u</mi></msub></mrow><annotation encoding="application/x-tex">c_u</annotation></semantics></math></span>. The two balance when</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msub><mi>c</mi><mi>u</mi></msub><mrow><msub><mi>c</mi><mi>u</mi></msub><mo>+</mo><msub><mi>c</mi><mi>o</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">F(n) = \frac{c_u}{c_u + c_o}</annotation></semantics></math></span>
+<p>Here that is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{3}{4}</annotation></semantics></math></span>: bake enough for 75% of days. The best plan is a <strong>quantile</strong> of demand, and the median is just the case where both costs are equal. This is called the quantile loss or pinball loss. It answers questions like &quot;what delivery time can we promise and keep nine times out of ten?&quot;</p>
+<h3>The Loss Is Not the Goal</h3>
+<p>People often use one number to train and another to judge. Keep them apart:</p>
+<table><thead><tr><th>Compare</th><th>Loss</th><th>Metric</th></tr></thead><tbody><tr><td>Read by</td><td>The training algorithm</td><td>People</td></tr><tr><td>Must be</td><td>Smooth enough to follow</td><td>Easy to understand</td></tr><tr><td>Examples</td><td>Log loss, squared loss</td><td>Accuracy, average miss in minutes</td></tr></tbody></table>
+<p>Look at the two forecasters in the worked example. They have the same log loss. One gets 67% of the labels right. The other gets 100%.</p>
+<h3>Choosing One</h3>
+<table><thead><tr><th>Situation</th><th>Start with</th></tr></thead><tbody><tr><td>Predicting a number, no strange values</td><td>Squared loss</td></tr><tr><td>Some readings are plainly wrong</td><td>Huber or absolute loss</td></tr><tr><td>Too low is worse than too high, or the reverse</td><td>Quantile loss</td></tr><tr><td>Yes or no, and you need a probability</td><td>Log loss</td></tr><tr><td>Yes or no, and only the decision matters</td><td>Hinge or log loss</td></tr><tr><td>One class is rare but important</td><td>Log loss with heavier weights on that class</td></tr></tbody></table>
+<h3>What Can Go Wrong</h3>
+<p><strong>Treating real extremes as errors.</strong> If a house really sold for ten million, absolute loss will shrug it off. Find out whether an outlier is a mistake or the most important row you have.</p>
+<p><strong>Adding up medians.</strong> Absolute loss predicts a typical value, not an average. If you need the total of many predictions to come out right, such as next month&#x27;s sales, use squared loss.</p>
+<p><strong>Measuring what is easy.</strong> A video site that trains on clicks gets titles that attract clicks. The model isn&#x27;t broken. It is doing exactly what the loss says, so when a model behaves strangely, read the loss before you blame the data.</p>
+<h3>Measure the loss in business units</h3>
+<p>If unused stock costs one unit per item and missed sales cost four, compare predictions using those two rates. A smaller squared error need not reduce the actual cost of running the shop.</p>
+<h2>Implementation</h2>
+<h3>Let the Computer Find Each Best Guess</h3>
+<p>This searches for the best constant without being told about means or medians:</p>
+<pre><code class="language-python">import numpy as np
+from scipy.optimize import minimize_scalar
+
+trips = np.array([20, 22, 24, 26, 58])
+
+def huber(e, limit=6):
+    small = np.abs(e) &lt;= limit
+    return np.where(small, e**2 / 2, limit * (np.abs(e) - limit / 2))
+
+losses = {
+    &quot;squared&quot;:  lambda e: e**2,
+    &quot;absolute&quot;: lambda e: np.abs(e),
+    &quot;huber&quot;:    huber,
+}
+for name, loss in losses.items():
+    best = minimize_scalar(lambda c: loss(trips - c).sum(), bounds=(0, 100), method=&quot;bounded&quot;)
+    print(f&quot;{name:&lt;9} best guess {best.x:.2f}&quot;)
+print(&quot;mean&quot;, trips.mean(), &quot; median&quot;, np.median(trips))
+
+# Log loss: the best constant probability is the share of &quot;yes&quot;
+rain = np.array([1, 1, 0, 1, 0, 1, 1, 0, 1, 1])
+log_loss = lambda p: -np.mean(rain * np.log(p) + (1 - rain) * np.log(1 - p))
+best = minimize_scalar(log_loss, bounds=(0.001, 0.999), method=&quot;bounded&quot;)
+print(&quot;log loss  best probability&quot;, round(best.x, 3), &quot; share of rainy days&quot;, rain.mean())
+</code></pre>
+<h3>Same Data, Four Losses</h3>
+<p>A sensor follows the line <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>5</mn><mo>+</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">y=5+2x</annotation></semantics></math></span>. Above <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">x=8</annotation></semantics></math></span> it occasionally reads zero. Which of the four losses handles those errors best?</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.linear_model import LinearRegression, HuberRegressor, QuantileRegressor
+from sklearn.metrics import mean_absolute_error
+
+rng = np.random.default_rng(0)
+x = rng.uniform(0, 10, (200, 1))
+y = 5 + 2 * x[:, 0] + rng.normal(0, 1, 200)
+spoiled = (x[:, 0] &gt; 8) &amp; (rng.random(200) &lt; 0.5)
+y[spoiled] = 0                                  # a sensor that sometimes reads zero
+print(spoiled.sum(), &quot;of 200 readings spoiled&quot;)
+
+x_new = rng.uniform(0, 10, (1000, 1))
+y_new = 5 + 2 * x_new[:, 0] + rng.normal(0, 1, 1000)
+
+models = {
+    &quot;squared loss&quot;:  LinearRegression(),
+    &quot;huber loss&quot;:    HuberRegressor(),
+    &quot;absolute loss&quot;: QuantileRegressor(quantile=0.5, alpha=0),
+    &quot;aim high, 90%&quot;: QuantileRegressor(quantile=0.9, alpha=0),
+}
+for name, model in models.items():
+    model.fit(x, y)
+    guess = model.predict(x_new)
+    print(f&quot;{name:&lt;14} y = {model.intercept_:.2f} + {model.coef_[0]:.2f} x&quot;
+          f&quot;   typical miss {mean_absolute_error(y_new, guess):.2f}&quot;
+          f&quot;   above the truth {np.mean(guess &gt; y_new):.0%}&quot;)
+</code></pre>
+<p>Squared loss drags the line towards the 19 bad readings and gets the slope badly wrong. Huber and absolute loss mostly ignore them.</p>
+<p>The last model does what it was asked: it draws a line that sits above most readings, as a cautious planner would want.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Salaries in a company are 30, 32, 35, 40 and 400 (thousands). Which loss leads to a prediction of 35?</p>
+<p>Why don&#x27;t we train classifiers by directly minimizing the number of mistakes?</p>
+<p>Running out of a medicine costs 9 times as much as having one unit left over. How much should a clinic stock?</p>
+<p>An event happens 70% of the time. Which announced probability has the lowest average log loss?</p>
+<p>Which guess minimizes the mean squared error on these five trips?</p>
+</blockquote>
+<h2>Summary</h2>
+<p><strong>Core ideas:</strong></p>
+<ul>
+<li>A loss turns &quot;how bad is this prediction?&quot; into a number, and training makes it smaller</li>
+<li>Squared loss aims at the mean, absolute loss at the median, and log loss at the true probability</li>
+<li>Huber loss limits how hard one point can pull</li>
+<li>Counting mistakes gives no slope to follow, so classifiers train on hinge or log loss instead</li>
+<li>No theorem tells you which loss to want</li>
+</ul>
+<p><strong>In practice:</strong></p>
+<ul>
+<li>Ask what each kind of mistake costs before choosing a model</li>
+<li>If too high and too low cost different amounts, aim for a quantile</li>
+<li>Train with a loss and report a metric that people understand</li>
+</ul>
+<p><strong>Where to go next:</strong></p>
+<ul>
+<li><a href="/topic/gradient-descent-article">Gradient Descent</a>, for how to make the loss smaller</li>
+<li><a href="/topic/entropy-article">Entropy</a>, for where log loss gets its meaning</li>
+<li><a href="/topic/overfitting-article">Overfitting</a>, for what happens when the training loss gets too small</li>
+</ul>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Residual</strong>. The observed value minus the prediction.</li>
+<li><strong>Loss</strong>. The cost assigned to a prediction error.</li>
+</ul>
+<h2>References</h2>
+<h3>The Originals</h3>
+<ul>
+<li>
+<p>Laplace, P.-S. (1774). <a href="https://doi.org/10.1214/ss/1177013621">Memoir on the Probability of the Causes of Events</a>. English translation by S. M. Stigler, <em>Statistical Science</em>, 1(3), 364-378, 1986.</p>
+</li>
+<li>
+<p>Gauss, C. F. (1821). <em>Theoria combinationis observationum erroribus minimis obnoxiae</em>. <a href="https://en.wikisource.org/wiki/Translation:Theoria_combinationis_observationum_erroribus_minimis_obnoxiae">English version on Wikisource</a>. <strong>Start here:</strong> article 6 is one page, and it contains the whole debate.</p>
+</li>
+<li>
+<p>Wald, A. (1939). <a href="https://doi.org/10.1214/aoms/1177732144">Contributions to the Theory of Statistical Estimation and Testing Hypotheses</a>. <em>The Annals of Mathematical Statistics</em>, 10(4), 299-326.</p>
+</li>
+<li>
+<p>Good, I. J. (1952). <a href="https://doi.org/10.1111/j.2517-6161.1952.tb00104.x">Rational Decisions</a>. <em>Journal of the Royal Statistical Society, Series B</em>, 14(1), 107-114.</p>
+</li>
+<li>
+<p>Huber, P. J. (1964). <a href="https://doi.org/10.1214/aoms/1177703732">Robust Estimation of a Location Parameter</a>. <em>The Annals of Mathematical Statistics</em>, 35(1), 73-101.</p>
+</li>
+</ul>
+<h3>What Came After</h3>
+<ul>
+<li>
+<p>Koenker, R., &amp; Bassett, G. (1978). <a href="https://doi.org/10.2307/1913643">Regression Quantiles</a>. <em>Econometrica</em>, 46(1), 33-50.</p>
+</li>
+<li>
+<p>Cortes, C., &amp; Vapnik, V. (1995). <a href="https://doi.org/10.1007/BF00994018">Support-Vector Networks</a>. <em>Machine Learning</em>, 20(3), 273-297.</p>
+</li>
+<li>
+<p>Gneiting, T., &amp; Raftery, A. E. (2007). <a href="https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf">Strictly Proper Scoring Rules, Prediction, and Estimation (PDF)</a>. <em>Journal of the American Statistical Association</em>, 102(477), 359-378. Everything about scores that reward honesty.</p>
+</li>
+<li>
+<p>Gneiting, T. (2011). <a href="https://arxiv.org/abs/0912.0902">Making and Evaluating Point Forecasts</a>. <em>Journal of the American Statistical Association</em>, 106(494), 746-762. Which loss goes with which kind of answer.</p>
+</li>
+</ul>
+<h3>The History</h3>
+<ul>
+<li>
+<p>Stigler, S. M. (1986). <a href="https://doi.org/10.1214/ss/1177013620">Laplace&#x27;s 1774 Memoir on Inverse Probability</a>. <em>Statistical Science</em>, 1(3), 359-363.</p>
+</li>
+<li>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Wald/">Abraham Wald</a>, MacTutor History of Mathematics.</p>
+</li>
+</ul>
+<h2>Related Concepts</h2>
+<p><a href="/topic/linear-regression-article">Linear Regression</a> · <a href="/topic/gradient-descent-article">Gradient Descent</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

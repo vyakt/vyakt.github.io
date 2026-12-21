@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Voting Ensembles — Pratyaksha</title>
+    <!--seo-head--><title>Voting Ensembles — Pratyaksha</title>
     <meta name="description" content="Can one confident classifier overturn two weak votes?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/voting-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Voting Ensembles — Pratyaksha" />
     <meta property="og:description" content="Can one confident classifier overturn two weak votes?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/voting-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/voting-article","description":"Can one confident classifier overturn two weak votes?","dateModified":"2026-12-21","headline":"Voting Ensembles","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/voting.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Voting Ensembles","item":"https://www.pratyaksha.in/topic/voting-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,77 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Voting Ensembles</h1><p>Can one confident classifier overturn two weak votes?</p><h2>Prerequisites</h2>
+<p><a href="/topic/logistic-regression-article">Logistic Regression: From Probability to Prediction</a></p>
+<h2>Evolution</h2>
+<h3>1996: Bagging predictors</h3>
+<p>Breiman trained predictors on bootstrap samples and combined their outputs. The procedure helped most when small changes in training rows led to different predictions.</p>
+<h3>2001: Random forests</h3>
+<p>Randomly limiting the features available at a split helps trees make different errors. Breiman also examined how prediction quality changed when a variable was scrambled.</p>
+<h2>Intuition</h2>
+<p>Three forecasts arrive before an outdoor event. Two barely favor dry weather and the third is almost certain it will rain. A show of hands and an average of the probabilities give different answers.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Can one confident classifier overturn two weak votes?</h3>
+<p>Three models estimate the chance of rain. Two give 0.45 and 0.48. Change the third forecast. Compare a majority of binary calls with the mean probability.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Find the tipping point</h3>
+<p>With the third forecast at 0.9, the models vote dry, dry and wet. Hard voting picks dry. The mean rain probability is (0.45 + 0.48 + 0.9)/3 = 0.61.</p>
+<p>To reach a mean of 0.5 the three probabilities must sum to 1.5. The first two contribute 0.93. The third needs to supply at least 0.57 if ties count as rain.</p>
+<p>Weighted voting replaces the simple average with a weighted sum divided by the total weight. Choose weights on held-out predictions. Overconfident forecasts can dominate a vote even when they are unreliable.</p>
+<p>Each model supplies a probability p and a nonnegative weight w. Divide by the sum of weights to keep the combined probability on the same scale. At least one weight must be positive.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub><msub><mi>p</mi><mi>j</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\hat p=\frac{\sum_j w_jp_j}{\sum_j w_j}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Voting in practice</h3>
+<p>Calibrate probabilities on unseen rows. Select weights on validation data and compare against the strongest single model.</p>
+<h3>Where it can go wrong</h3>
+<p>A highly confident but poorly calibrated classifier can dominate the average. Several copies of one model effectively give it extra votes.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>third forecast</strong>. Each line prints the input, the measurements (Model A, Model B, Model C) and the result (soft vote).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [0.45, 0.48, x]
+    result = sum(bars) / 3
+    return bars, result
+
+for x in [0, 0.2, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Try voting=&quot;hard&quot; and inspect the individual predictions for disagreements. Compare soft voting only after checking how well each model’s probabilities track observed frequencies.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.model_selection import train_test_split
+X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
+from sklearn.ensemble import VotingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+members = [(&quot;linear&quot;, LogisticRegression(max_iter=500)),
+           (&quot;tree&quot;, DecisionTreeClassifier(max_depth=3, random_state=42))]
+model = VotingClassifier(members, voting=&quot;soft&quot;).fit(X, y)
+print(&quot;Test accuracy&quot;, model.score(test, truth))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>At 0.9 for model C, which method calls rain?</p>
+<p>In the experiment, set “Third forecast” to 0.6. Which value do you get for “Soft vote” (rounded)?</p>
+<p>Two models give 0.45 and 0.48. A third gives 0.90. Which rule predicts rain at 0.5?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>A mean gives each forecast a vote proportional to its weight. For classification, soft voting averages class probabilities before choosing a label.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Soft voting</strong> — Combining predicted probabilities before selecting a class.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/ensemble.html">scikit-learn.org · Voting Ensembles</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/bagging-article">Bagging and Bootstrap Sampling</a> · <a href="/topic/extra-trees-article">Extremely Randomized Trees (Extra Trees)</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>CatBoost and Ordered Target Statistics — Pratyaksha</title>
+    <!--seo-head--><title>CatBoost and Ordered Target Statistics — Pratyaksha</title>
     <meta name="description" content="How do you encode a city without reading its own answer?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/catboost-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="CatBoost and Ordered Target Statistics — Pratyaksha" />
     <meta property="og:description" content="How do you encode a city without reading its own answer?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/catboost-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/catboost-article","description":"How do you encode a city without reading its own answer?","dateModified":"2026-12-21","headline":"CatBoost and Ordered Target Statistics","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/catboost.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"CatBoost and Ordered Target Statistics","item":"https://www.pratyaksha.in/topic/catboost-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,93 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>CatBoost and Ordered Target Statistics</h1><p>How do you encode a city without reading its own answer?</p><h2>Prerequisites</h2>
+<p><a href="/topic/categorical-encoding-article">Categorical Encoding</a></p>
+<h2>Evolution</h2>
+<h3>2001: Boosting as optimization</h3>
+<p>Gradient boosting fits successive corrections using the derivative of a loss. The same procedure can address different tasks by changing the loss and the resulting training targets.</p>
+<h3>2018: Ordered boosting</h3>
+<p>The CatBoost paper examined prediction shift caused by target leakage. Using permutations lets training examples receive statistics computed from earlier rows.</p>
+<p><a href="https://papers.nips.cc/paper_files/paper/2018/file/14491b756b3a51daac41c24863285549-Paper.pdf">Liudmila Prokhorenkova and colleagues</a></p>
+<h2>Intuition</h2>
+<p>A shop has a category that appears only once. Replacing that category with its average sale would hand the model the exact answer for that row. CatBoost uses a training order to keep the current answer out of the statistic.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How do you encode a city without reading its own answer?</h3>
+<p>A city appears repeatedly in a shuffled training table. Reveal earlier outcomes one at a time. Start with a prior rate of 0.5 carrying the weight of two examples.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the table one row at a time</h3>
+<p>Take the city outcomes in this order, 1, 1, 0, 1, 0, 0. Before the first visit there are no observations. A starting guess equivalent to one success and one failure gives 1/2.</p>
+<p>Before visit three we have two earlier successes. Add one from the prior and divide by two visits plus two prior observations. The feature for visit three is 3/4. Only after encoding that visit may we use its zero.</p>
+<p>Before visit four the feature becomes 3/5. The ordered encodings are one part of CatBoost. Its ordered boosting approach also estimates training gradients using models built from earlier examples in a permutation.</p>
+<p>For row i, count earlier visits with category c and sum their labels. The weight a sets the number of virtual visits at prior rate p. Here two such visits contribute one success.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>i</mi><mo separator="true">,</mo><mtext> </mtext><msub><mi>c</mi><mi>j</mi></msub><mo>=</mo><msub><mi>c</mi><mi>i</mi></msub></mrow></munder><msub><mi>y</mi><mi>j</mi></msub><mo>+</mo><mi>a</mi><mi>p</mi></mrow><mrow><msub><mi>n</mi><mrow><mo>&lt;</mo><mi>i</mi></mrow></msub><mo>+</mo><mi>a</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">s_i=\frac{\sum_{j&lt;i,\ c_j=c_i}y_j+a p}{n_{&lt;i}+a}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>CatBoost in practice</h3>
+<p>Pass categorical columns to the learner and validate on rows split by the real prediction setting. Use chronological splits for future events.</p>
+<h3>Where it can go wrong</h3>
+<p>A target mean computed on all rows leaks the answer for a unique city. Even an ordered encoding cannot repair a feature recorded after the event.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>earlier visits</strong>. Each line prints the input, the measurements (Earlier positives, Prior positives) and the result (smoothed city rate).</p>
+<pre><code class="language-python">def experiment(x):
+    past = [1, 1, 0, 1, 0, 0][:x]
+    bars = [sum(past), 1]
+    result = sum(bars) / (x + 2)
+    return bars, result
+
+for x in [0, 1, 2, 3, 4, 5, 6]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Read the two outputs in original row order. The same city gets a different estimate when the permutation changes. For genuinely time-ordered data, make sure every feature would have been available at prediction time.</p>
+<pre><code class="language-python">from collections import Counter
+cities = [&quot;A&quot;, &quot;A&quot;, &quot;B&quot;, &quot;A&quot;, &quot;B&quot;, &quot;C&quot;]
+labels = [1, 0, 0, 1, 1, 0]
+def encode(order):
+    seen, hits = Counter(), Counter()
+    result = [0.0]*len(labels)
+    for i in order:
+        key = cities[i]
+        result[i] = (hits[key]+1)/(seen[key]+2)
+        hits[key] += labels[i]
+        seen[key] += 1
+    return result
+print(encode(range(6)))
+print(encode([3, 1, 0, 4, 2, 5]))
+</code></pre>
+<h3>Fit the full model locally</h3>
+<p>This example needs the catboost package in your local Python environment.</p>
+<pre><code class="language-python:static">from catboost import CatBoostClassifier
+X = [[city, day % 7] for day, city in enumerate([&quot;A&quot;, &quot;A&quot;, &quot;B&quot;, &quot;C&quot;] * 30)]
+y = [int(city == &quot;A&quot; or weekday &gt;= 5) for city, weekday in X]
+model = CatBoostClassifier(iterations=40, depth=3, random_seed=4,
+                           verbose=False, allow_writing_files=False)
+model.fit(X[:96], y[:96], cat_features=[0])
+print(model.score(X[96:], y[96:]))
+print(model.predict_proba([[&quot;D&quot;, 2]]))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>What is the score for a completely new city here?</p>
+<p>In the experiment, set “Earlier visits” to 3. Which value do you get for “Smoothed city rate” (rounded)?</p>
+<p>A city appears for the first time in the permutation. What supplies its ordered rate?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Ordered target statistics use earlier examples in a permutation. A row cannot reveal its own target through its encoded category.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Prior weight</strong> — The number of equivalent observations supplied by the baseline rate.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://catboost.ai/docs/en/concepts/algorithm-main-stages_cat-to-numberic">catboost.ai · CatBoost and Ordered Target Statistics</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/bagging-article">Bagging and Bootstrap Sampling</a> · <a href="/topic/extra-trees-article">Extremely Randomized Trees (Extra Trees)</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

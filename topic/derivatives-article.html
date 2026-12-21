@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Derivatives: What Happens If I Nudge It? — Pratyaksha</title>
+    <!--seo-head--><title>Derivatives: What Happens If I Nudge It? — Pratyaksha</title>
     <meta name="description" content="If you change a weight a little, will the loss rise or fall? Read the slope before you move." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/derivatives-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Derivatives: What Happens If I Nudge It? — Pratyaksha" />
     <meta property="og:description" content="If you change a weight a little, will the loss rise or fall? Read the slope before you move." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/derivatives-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/derivatives-article","description":"If you change a weight a little, will the loss rise or fall? Read the slope before you move.","dateModified":"2026-12-21","headline":"Derivatives: What Happens If I Nudge It?","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/slope.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Derivatives: What Happens If I Nudge It?","item":"https://www.pratyaksha.in/topic/derivatives-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,331 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Derivatives: What Happens If I Nudge It?</h1><p>If you change a weight a little, will the loss rise or fall? Read the slope before you move.</p><h2>Prerequisites</h2>
+<p><a href="/topic/vectors-matrices-article">Vectors and Matrices</a></p>
+<h2>Evolution</h2>
+<h3>1666: Fluxions</h3>
+<h4>1630s: Fermat Looks for Flat Places</h4>
+<p>Pierre de Fermat wanted to find where a quantity is as large or as small as possible.</p>
+<p>He noticed that at the top or bottom of a curve the tangent is level, and he found such points with what is in effect our method today: look for where the slope is zero.</p>
+<p>He sent his method to mathematicians in Paris. It stayed out of print during his lifetime.</p>
+<h4>1666 to 1684: One Idea, Two Inventors</h4>
+<p>Isaac Newton thought about motion. He imagined points moving along curves and called their rates of change <em>fluxions</em>. He wrote a tract on them in October 1666, showed it to others, and did not publish it.</p>
+<p>Gottfried Wilhelm Leibniz came to the subject later, from sums and differences, and invented the notation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math></span> that we still use. He was first to print, in 1684.</p>
+<p>His private notes show how hard it was. On 11 November 1675 he asked whether the difference of a product is just the product of the differences, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo stretchy="false">(</mo><mi>x</mi><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mi>d</mi><mi>x</mi><mtext> </mtext><mi>d</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">d(xy) = dx\,dy</annotation></semantics></math></span>.</p>
+<p>He tried an example, misjudged it, and concluded that it was. A few lines later he ran into nonsense and wrote:</p>
+<blockquote>
+<p>&quot;This is a difficult point.&quot; (Leibniz, 1675, translated by Child)</p>
+</blockquote>
+<p>Then he tested <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> times <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> and saw that the two sides were &quot;quite a different thing&quot;. The correct rule appears in his later papers with a short proof, which we use in Mathematics.</p>
+<p>If the product rule ever confused you, you are in good company.</p>
+<h3>1675: The Product Rule Puzzle</h3>
+<p>Try differentiating a product like <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>×</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x\times x</annotation></semantics></math></span>. Each copy changes as you move x. The product rule accounts for both changes.</p>
+<h3>1684: Calculus in Print</h3>
+<p>Leibniz published his method of differentials. The notation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>y</mi><mi mathvariant="normal">/</mi><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dy/dx</annotation></semantics></math></span> still tells us which variable we are changing.</p>
+<h3>1823: A Solid Definition</h3>
+<h4>1734 to 1823: What Is &quot;Infinitely Small&quot;?</h4>
+<p>What exactly was <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">dx</annotation></semantics></math></span>? Mathematicians divided by it in one step and discarded it in the next. George Berkeley questioned this reasoning in <em>The Analyst</em> in 1734.</p>
+<p>A good answer took almost a century. In 1823 Augustin-Louis Cauchy defined the derivative as the limit of the ratio</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>i</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mi>i</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{f(x+i) - f(x)}{i}</annotation></semantics></math></span>
+<p>as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> goes to zero, and then proved theorems from that definition. Nothing is ever infinitely small. We only ask which number the ratio approaches.</p>
+<p>The historian Judith Grabiner summed up this long story neatly: the derivative was first used, then discovered, then explored and developed, and only then defined.</p>
+<h3>1847: Gradient Descent</h3>
+<p>Cauchy used the direction of steepest decrease to search for a minimum. You can try his idea in <a href="/topic/gradient-descent-article">Gradient Descent</a>.</p>
+<h3>1970: Reverse Mode</h3>
+<h4>1970 to 1986: The Backward Pass</h4>
+<p>Computers brought a new problem. A model may have millions of weights, and nudging each one separately means running the model millions of times.</p>
+<p>Seppo Linnainmaa&#x27;s 1970 master&#x27;s thesis in Helsinki is often cited as the first published description of a much better way: run the calculation once forwards, then once <em>backwards</em>, and collect every slope on the way.</p>
+<p>In 1986 David Rumelhart, Geoffrey Hinton and Ronald Williams used this idea to train networks with hidden layers. They called it <strong>back-propagation</strong>, and wrote that the method</p>
+<blockquote>
+<p>&quot;repeatedly adjusts the weights of the connections in the network so as to minimize a measure of the difference between the actual output vector of the net and the desired output vector.&quot; (Rumelhart, Hinton &amp; Williams, 1986)</p>
+</blockquote>
+<p>The calculus it relies on was three centuries old.</p>
+<h4>What Grew From It</h4>
+<table><thead><tr><th>Question</th><th>What came next</th></tr></thead><tbody><tr><td>Which way should all the weights move?</td><td>Gradient descent, 1847</td></tr><tr><td>When can we jump straight to the bottom?</td><td>Least squares and other solvable losses</td></tr><tr><td>Can a program find its own derivatives?</td><td>Automatic differentiation</td></tr><tr><td>What if the function has corners?</td><td>Subgradients, used for ReLU and SVMs</td></tr></tbody></table>
+<h3>1986: Backpropagation</h3>
+<p>Backpropagation made it practical to calculate how each weight in a neural network contributed to the output error.</p>
+<h2>Intuition</h2>
+<h3>Nudge a Weight</h3>
+<p>This curve is a real loss. It comes from the five points in the <a href="/topic/linear-regression-article">Linear Regression</a> lesson, with the intercept fixed at 2.2. Every weight <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span> gives a different line, and the height is that line&#x27;s average squared miss.</p>
+<p>Pick a weight, then nudge it by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>. The orange line joins the two points. Now shrink the nudge:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>As <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> gets smaller, the orange line settles onto the dashed one, which just touches the curve. Its slope is the derivative at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>. The sign tells you which way to move, and the size tells you how much the loss cares.</p>
+<h3>The Definition</h3>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></munder><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mi>h</mi></mfrac></mrow><annotation encoding="application/x-tex">f&#x27;(x) = \lim_{h \to 0}\frac{f(x+h) - f(x)}{h}</annotation></semantics></math></span>
+<p>Read it as &quot;change in output divided by change in input, for a nudge too small to matter&quot;. You will also see it written <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>f</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{df}{dx}</annotation></semantics></math></span>, which looks like that fraction.</p>
+<p>A useful way to hold it in your head is as a <em>prediction</em>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>≈</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>h</mi></mrow><annotation encoding="application/x-tex">f(x + h) \approx f(x) + f&#x27;(x)\,h</annotation></semantics></math></span>
+<p>Zoom in far enough on a smooth curve and it looks straight. The derivative is the slope of that straight piece.</p>
+<h3>Many Weights, Many Nudges</h3>
+<p>A model with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> weights has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> such slopes, one for each weight while the others stay fixed. Put them in a list and you have the <strong>gradient</strong>. This lesson shows how to compute it. <a href="/topic/gradient-descent-article">Gradient Descent</a> shows how to use it.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the graph</h3>
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=2</annotation></semantics></math></span>, the square is 4. Nudge <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> to 2.01 and the square becomes 4.0401.</p>
+<p>Divide the change in the square by the size of the nudge. We get <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.0401</mn><mi mathvariant="normal">/</mi><mn>0.01</mn><mo>=</mo><mn>4.01</mn></mrow><annotation encoding="application/x-tex">0.0401/0.01=4.01</annotation></semantics></math></span>. Smaller nudges bring that ratio closer to 4. The graph shows this limiting slope at each position.</p>
+<h3>The Slope Is a Function Too</h3>
+<p>The derivative has a value at every point, so it is a function in its own right. Slide along the curve and watch the lower plot draw itself:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p><strong>A first rule, from the definition.</strong> For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x) = x^2</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mi>h</mi></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi><mi>h</mi><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup></mrow><mi>h</mi></mfrac><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>h</mi><mtext>  </mtext><mo>⟶</mo><mtext>  </mtext><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">\frac{(x+h)^2 - x^2}{h} = \frac{2xh + h^2}{h} = 2x + h \;\longrightarrow\; 2x</annotation></semantics></math></span>
+<p>The same steps work for other powers and give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mtext> </mtext><msup><mi>x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">n\,x^{n-1}</annotation></semantics></math></span>. These few cover most of machine learning:</p>
+<table><thead><tr><th>Function</th><th>Derivative</th><th>Where you meet it</th></tr></thead><tbody><tr><td>x²</td><td>2x</td><td>Squared error</td></tr><tr><td>log x</td><td>1 / x</td><td>Cross-entropy</td></tr><tr><td>eˣ</td><td>eˣ</td><td>Softmax</td></tr><tr><td>σ(x), the sigmoid</td><td>σ(x) (1 − σ(x))</td><td>Logistic regression</td></tr><tr><td>max(0, x), or ReLU</td><td>0 if x &lt; 0, 1 if x &gt; 0</td><td>Neural networks</td></tr></tbody></table>
+<h3>Sums and Products</h3>
+<p>Sums are simple: nudge both parts and add the changes, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>f</mi><mo>+</mo><mi>g</mi><msup><mo stretchy="false">)</mo><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>+</mo><msup><mi>g</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">(f + g)&#x27; = f&#x27; + g&#x27;</annotation></semantics></math></span>. A constant factor just stays in front.</p>
+<p>Products need care. Think of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>⋅</mo><mi>g</mi></mrow><annotation encoding="application/x-tex">f \cdot g</annotation></semantics></math></span> as the area of a rectangle with sides <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span>. Nudge <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>, and the sides grow by small amounts <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\Delta f</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">\Delta g</annotation></semantics></math></span>. The area grows by two strips and a tiny corner:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo stretchy="false">(</mo><mi>f</mi><mi>g</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>g</mi><mo>+</mo><mi>g</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>f</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>f</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">\Delta(fg) = f\,\Delta g + g\,\Delta f + \Delta f\,\Delta g</annotation></semantics></math></span>
+<p>Divide by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>. The two strips approach <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><msup><mi>g</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">f g&#x27;</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">g f&#x27;</annotation></semantics></math></span>. The corner is a product of two small numbers divided by one small number, so it goes to zero:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>f</mi><mi>g</mi><msup><mo stretchy="false">)</mo><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>f</mi><mtext> </mtext><msup><mi>g</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>+</mo><mi>g</mi><mtext> </mtext><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">(fg)&#x27; = f\,g&#x27; + g\,f&#x27;</annotation></semantics></math></span>
+<p>Leibniz&#x27;s first guess kept only the corner, the one part that disappears.</p>
+<h3>The Chain Rule</h3>
+<p>Models are built in steps: the output of one is the input of the next. Suppose <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u = g(x)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y = f(u)</annotation></semantics></math></span>. Nudge <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>, follow the nudge through both steps, and compare the sizes of the orange pieces:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The first step multiplies the nudge by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>g</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g&#x27;(x)</annotation></semantics></math></span>. The second multiplies whatever it receives by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f&#x27;(u)</annotation></semantics></math></span>. So the slopes multiply:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext>  </mtext><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>u</mi></mrow></mfrac><mo>⋅</mo><mfrac><mrow><mi>d</mi><mi>u</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mtext>  </mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\;\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}\;}</annotation></semantics></math></span>
+<p><strong>Why it is true.</strong> Being differentiable means that small changes are almost proportional, with an error that shrinks faster than the change:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>y</mi><mo>=</mo><mrow><mo fence="true">(</mo><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>ε</mi><mn>1</mn></msub><mo fence="true">)</mo></mrow><mi mathvariant="normal">Δ</mi><mi>u</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi mathvariant="normal">Δ</mi><mi>u</mi><mo>=</mo><mrow><mo fence="true">(</mo><msup><mi>g</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>ε</mi><mn>2</mn></msub><mo fence="true">)</mo></mrow><mi mathvariant="normal">Δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\Delta y = \left(f&#x27;(u) + \varepsilon_1\right)\Delta u, \qquad \Delta u = \left(g&#x27;(x) + \varepsilon_2\right)\Delta x</annotation></semantics></math></span>
+<p>Both <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\varepsilon_1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\varepsilon_2</annotation></semantics></math></span> go to zero as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\Delta x</annotation></semantics></math></span> does. Substitute the second into the first, divide by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\Delta x</annotation></semantics></math></span>, and take the limit. The errors vanish and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mtext> </mtext><msup><mi>g</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f&#x27;(u)\,g&#x27;(x)</annotation></semantics></math></span> is left.</p>
+<h3>Backpropagation on a Tiny Network</h3>
+<p>Here is the smallest useful network: one input, one weight, one bias and a sigmoid. The input is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">x = 1.5</annotation></semantics></math></span> and the target is 1. Teal numbers are computed forwards.</p>
+<p>Press the button to send slopes backwards, one step at a time:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Every node needs to know only its own small rule:</p>
+<ul>
+<li>A <strong>sum</strong> passes the incoming slope to both inputs unchanged</li>
+<li>A <strong>product</strong> gives each input the slope times the <em>other</em> input</li>
+<li>A <strong>function</strong> multiplies the slope by its own derivative</li>
+</ul>
+<p>If a value is used in several places, the slopes that come back from each place are added together. That is the whole algorithm. A network with a billion weights uses the same three rules many more times.</p>
+<p><strong>Why go backwards?</strong> Each weight affects the same loss. Working backwards lets the network reuse derivatives it has already computed. One pass gives the gradient for all the weights.</p>
+<h3>Partial Derivatives and the Gradient</h3>
+<p>With several inputs, nudge one and hold the others still. That gives a <strong>partial derivative</strong>, written <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\partial f}{\partial x_1}</annotation></semantics></math></span>. All of them together form the gradient:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∇</mi><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac></mstyle></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi mathvariant="normal">⋮</mi><mpadded height="0em" voffset="0em"><mspace mathbackground="black" width="0em" height="1.5em"></mspace></mpadded></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi>x</mi><mi>d</mi></msub></mrow></mfrac></mstyle></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\nabla f(x) = \begin{bmatrix} \dfrac{\partial f}{\partial x_1} \\ \vdots \\ \dfrac{\partial f}{\partial x_d} \end{bmatrix}</annotation></semantics></math></span>
+<p>For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo fence="true">(</mo><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><mn>3</mn><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x_1, x_2) = \frac{1}{2}\left(x_1^2 + 3x_2^2\right)</annotation></semantics></math></span> the gradient is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><mtext> </mtext><mn>3</mn><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x_1,\ 3x_2)</annotation></semantics></math></span>. That surface is drawn below.</p>
+<h3>Why the Gradient Is the Steepest Way Up</h3>
+<p>You stand at the black dot and can walk in any direction. Turn the orange arrow and watch the slope you would feel:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The slope in each direction follows a wave, with its peak exactly along the gradient. Here is the reason. Walk from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> in the direction of a vector <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> of length 1. After a distance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span>, the height is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>t</mi><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x + tv)</annotation></semantics></math></span>.</p>
+<p>By the chain rule, with every coordinate contributing,</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>t</mi><mi>v</mi><mo stretchy="false">)</mo><mo fence="true">∣</mo></mrow><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></munderover><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>f</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi>x</mi><mi>j</mi></msub></mrow></mfrac><mtext> </mtext><msub><mi>v</mi><mi>j</mi></msub><mo>=</mo><mi mathvariant="normal">∇</mi><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>⋅</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">\left.\frac{d}{dt}f(x + tv)\right|_{t=0} = \sum_{j=1}^d \frac{\partial f}{\partial x_j}\,v_j = \nabla f(x)\cdot v</annotation></semantics></math></span>
+<p>That is a <a href="/topic/vectors-matrices-article">dot product</a>, so it equals</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∥</mi><mi mathvariant="normal">∇</mi><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><mtext> </mtext><mi mathvariant="normal">∥</mi><mi>v</mi><mi mathvariant="normal">∥</mi><mi>cos</mi><mo>⁡</mo><mi>θ</mi><mo>=</mo><mi mathvariant="normal">∥</mi><mi mathvariant="normal">∇</mi><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><mi>cos</mi><mo>⁡</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\|\nabla f(x)\|\,\|v\|\cos\theta = \|\nabla f(x)\|\cos\theta</annotation></semantics></math></span>
+<p>The cosine is largest at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\theta = 0</annotation></semantics></math></span>, when you walk along the gradient. It is smallest in the opposite direction, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi mathvariant="normal">∇</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">-\nabla f</annotation></semantics></math></span> is the steepest way down.</p>
+<p>At a right angle the cosine is zero, which means the gradient is always perpendicular to the contour lines.</p>
+<h3>Curvature: The Slope of the Slope</h3>
+<p>Take the derivative again and you get the <strong>second derivative</strong>, which says how fast the slope itself changes. It improves the straight-line prediction:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>≈</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>h</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>f</mi><mrow><mo mathvariant="normal">′</mo><mo mathvariant="normal">′</mo></mrow></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext> </mtext><msup><mi>h</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f(x+h) \approx f(x) + f&#x27;(x)\,h + \tfrac{1}{2}f&#x27;&#x27;(x)\,h^2</annotation></semantics></math></span>
+<p>Where the slope is zero, the sign of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mrow><mo mathvariant="normal">′</mo><mo mathvariant="normal">′</mo></mrow></msup></mrow><annotation encoding="application/x-tex">f&#x27;&#x27;</annotation></semantics></math></span> decides what you have found. Positive means a valley, negative means a hilltop. With many inputs the second derivatives fill a matrix, the <strong>Hessian</strong>, and a flat point can be a valley in one direction and a hilltop in another. That is a <em>saddle point</em>.</p>
+<p>Curvature also limits how far you can trust a slope. Where the surface bends sharply, the straight-line prediction fails quickly, and steps must be short.</p>
+<h3>Work it out by hand</h3>
+<p>We will compute every slope in the small network from Mathematics by hand. The input is 1.5, the target is 1, and the weights are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">w = 0.8</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo>−</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">b = -0.2</annotation></semantics></math></span>.</p>
+<p><strong>Step 1: go forwards.</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0.8</mn><mo>×</mo><mn>1.5</mn><mo>−</mo><mn>0.2</mn><mo>=</mo><mn>1.0</mn></mrow><annotation encoding="application/x-tex">z = 0.8 \times 1.5 - 0.2 = 1.0</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>σ</mi><mo stretchy="false">(</mo><mn>1.0</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>0.7311</mn></mrow><annotation encoding="application/x-tex">\hat{y} = \sigma(1.0) = \frac{1}{1 + e^{-1}} = 0.7311</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mo stretchy="false">(</mo><mn>0.7311</mn><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>0.0723</mn></mrow><annotation encoding="application/x-tex">\mathcal{L} = (0.7311 - 1)^2 = 0.0723</annotation></semantics></math></span>
+<p><strong>Step 2: the slope at the loss.</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><mi mathvariant="script">L</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow></mfrac><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>0.5379</mn></mrow><annotation encoding="application/x-tex">\frac{\partial \mathcal{L}}{\partial \hat{y}} = 2(\hat{y} - 1) = -0.5379</annotation></semantics></math></span>
+<p>It is negative, so a larger prediction would lower the loss. That makes sense, because the target is 1.</p>
+<p><strong>Step 3: back through the sigmoid.</strong> Its own slope is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo>=</mo><mn>0.7311</mn><mo>×</mo><mn>0.2689</mn><mo>=</mo><mn>0.1966</mn></mrow><annotation encoding="application/x-tex">\hat{y}(1 - \hat{y}) = 0.7311 \times 0.2689 = 0.1966</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><mi mathvariant="script">L</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>z</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mn>0.5379</mn><mo>×</mo><mn>0.1966</mn><mo>=</mo><mo>−</mo><mn>0.1058</mn></mrow><annotation encoding="application/x-tex">\frac{\partial \mathcal{L}}{\partial z} = -0.5379 \times 0.1966 = -0.1058</annotation></semantics></math></span>
+<p><strong>Step 4: back through the sum and the product.</strong> The sum passes the slope on as it is. The product multiplies it by the other input, 1.5:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><mi mathvariant="script">L</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mn>0.1058</mn><mo separator="true">,</mo><mspace width="2em"></mspace><mfrac><mrow><mi mathvariant="normal">∂</mi><mi mathvariant="script">L</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>w</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mn>0.1058</mn><mo>×</mo><mn>1.5</mn><mo>=</mo><mo>−</mo><mn>0.1586</mn></mrow><annotation encoding="application/x-tex">\frac{\partial \mathcal{L}}{\partial b} = -0.1058, \qquad \frac{\partial \mathcal{L}}{\partial w} = -0.1058 \times 1.5 = -0.1586</annotation></semantics></math></span>
+<p><strong>Step 5: check by nudging.</strong> Increase each weight by 0.01 and compute the loss again:</p>
+<table><thead><tr><th>Nudge</th><th>New loss</th><th>Actual change</th><th>Predicted: slope × 0.01</th></tr></thead><tbody><tr><td>w to 0.81</td><td>0.070757</td><td>−0.001572</td><td>−0.001586</td></tr><tr><td>b to −0.19</td><td>0.071278</td><td>−0.001051</td><td>−0.001058</td></tr></tbody></table>
+<p>The predictions are within 1% of the truth. The small gap comes from curvature, and it shrinks with the nudge.</p>
+<p><strong>What to do with it.</strong> Both slopes are negative, so both numbers should grow. The weight&#x27;s slope is 1.5 times larger, so it should move further. Doing this again and again is <a href="/topic/gradient-descent-article">gradient descent</a>.</p>
+<h3>Check a slope without a symbolic rule</h3>
+<p>Take the loss (w−3)² at w = 1. A forward step of 0.1 changes the loss from 4 to 3.61. The estimated slope is −3.9.</p>
+<p>Now compare 1.1 with 0.9. The second loss is 4.41. The central estimate is (3.61−4.41)/0.2 = −4. The squared terms cancel in this symmetric difference.</p>
+<p>At a corner the same trick can mislead. The central difference of the absolute value at zero is zero. The left and right slopes are −1 and 1. There is no single derivative there.</p>
+<h2>In Practice</h2>
+<h3>Three Ways to Get a Derivative</h3>
+<table><thead><tr><th>Method</th><th>How it works</th><th>Good for</th></tr></thead><tbody><tr><td>By hand or symbolic</td><td>Apply the rules to a formula</td><td>Short formulas, proofs</td></tr><tr><td>Numerical</td><td>Nudge each input and compare</td><td>Checking other methods</td></tr><tr><td>Automatic</td><td>Apply the chain rule to each step of the program</td><td>Training models</td></tr></tbody></table>
+<p>Libraries such as PyTorch and JAX use the third. It does not approximate and it does not print out a formula.</p>
+<p>It computes the exact rule for each small operation and multiplies the numbers as it goes, accurate up to rounding.</p>
+<h3>The Smallest Nudge Is Not the Best</h3>
+<p>On paper, smaller is always better. On a computer there are only about 16 digits. Here is the error when estimating the slope of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">e^x</annotation></semantics></math></span> at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x = 1</annotation></semantics></math></span>:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Move the slider to the left. At first the error falls. Then it climbs again, because <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x+h)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math></span> agree in nearly all their digits and the subtraction leaves mostly rounding noise.</p>
+<p>Nudging both ways, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>h</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{f(x+h) - f(x-h)}{2h}</annotation></semantics></math></span>, is far more accurate for the same <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>, because the main error on one side cancels the one on the other. A nudge near <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10^{-5}</annotation></semantics></math></span> is a good default for it.</p>
+<h3>Gradient Checking</h3>
+<p>If you write a gradient by hand, test it. Compute it once with your formula and once with two-sided nudges at a random point. If the numbers match to six or more digits, your formula is almost certainly right.</p>
+<p>This habit catches most sign errors and forgotten factors.</p>
+<h3>What Can Go Wrong</h3>
+<table><thead><tr><th>Symptom</th><th>Likely cause</th><th>What to try</th></tr></thead><tbody><tr><td>Early layers hardly learn</td><td>Many slopes below 1 multiply to almost zero</td><td>ReLU instead of sigmoid, skip connections</td></tr><tr><td>The loss becomes NaN</td><td>Many slopes above 1 multiply to a huge number</td><td>Smaller steps, limit the gradient&#x27;s size</td></tr><tr><td>The gradient is exactly zero</td><td>The input is on the flat side of a ReLU, or the loss counts errors</td><td>Use a loss with a slope everywhere it matters</td></tr><tr><td>Gradients grow on every step</td><td>The library adds new gradients to old ones</td><td>Reset them before each backward pass</td></tr></tbody></table>
+<p>The first row is easy to see with numbers. The sigmoid&#x27;s slope is never above 0.25. Through ten sigmoids in a row, the factor from those slopes alone is at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.25</mn><mn>10</mn></msup></mrow><annotation encoding="application/x-tex">0.25^{10}</annotation></semantics></math></span>, which is less than one millionth.</p>
+<h3>A Derivative Is Local</h3>
+<p>A slope describes only the spot where you stand. It does not know about a deeper valley behind the next hill, and it does not promise anything about a large step. It is a very good compass, not a map.</p>
+<h3>When a gradient check fails</h3>
+<p>Hold the data and any random choices fixed. Check one coordinate at a time. Try a few step sizes. Very small differences between floating-point numbers can lose precision even when the analytic derivative is correct.</p>
+<h2>Implementation</h2>
+<h3>The Chain Rule Against a Nudge</h3>
+<p>This repeats the worked example and then computes the gradient of a whole linear model. The last line shows that it vanishes at the best fit:</p>
+<pre><code class="language-python">import numpy as np
+
+def sigmoid(z):
+    return 1 / (1 + np.exp(-z))
+
+x, y = 1.5, 1.0            # one example
+w, b = 0.8, -0.2           # the current weights
+
+def loss(w, b):
+    return (sigmoid(w * x + b) - y) ** 2
+
+# 1. By hand: the chain rule, from the loss backwards
+p = sigmoid(w * x + b)
+dL_dp = 2 * (p - y)
+dL_dz = dL_dp * p * (1 - p)
+grad = np.array([dL_dz * x, dL_dz])
+print(&quot;chain rule:   &quot;, grad.round(6))
+
+# 2. By nudging: two-sided differences
+h = 1e-5
+nudged = np.array([
+    (loss(w + h, b) - loss(w - h, b)) / (2 * h),
+    (loss(w, b + h) - loss(w, b - h)) / (2 * h),
+])
+print(&quot;nudging:      &quot;, nudged.round(6))
+print(&quot;biggest gap:  &quot;, np.abs(grad - nudged).max() &lt; 1e-9)
+
+# 3. The gradient of a whole linear model in one line
+X = np.column_stack([np.ones(5), [1, 2, 3, 4, 5]])
+t = np.array([2, 4, 5, 4, 5])
+mse_grad = lambda v: 2 / len(t) * X.T @ (X @ v - t)
+print(&quot;at (0, 0):    &quot;, mse_grad(np.array([0.0, 0.0])))
+print(&quot;at (2.2, 0.6):&quot;, mse_grad(np.array([2.2, 0.6])).round(10) + 0)
+</code></pre>
+<h3>Automatic Differentiation in 40 Lines</h3>
+<p>Each <code>Value</code> remembers which numbers it came from and the local slopes. The <code>backward</code> method then walks through them in reverse:</p>
+<pre><code class="language-python">import math
+
+class Value:
+    &quot;&quot;&quot;A number that remembers how it was made.&quot;&quot;&quot;
+    def __init__(self, data, parents=()):
+        self.data, self.grad = data, 0.0
+        self.parents = parents          # pairs of (input, local slope)
+
+    def __add__(self, other):
+        other = other if isinstance(other, Value) else Value(other)
+        return Value(self.data + other.data, [(self, 1.0), (other, 1.0)])
+
+    def __mul__(self, other):
+        other = other if isinstance(other, Value) else Value(other)
+        return Value(self.data * other.data, [(self, other.data), (other, self.data)])
+
+    def sigmoid(self):
+        s = 1 / (1 + math.exp(-self.data))
+        return Value(s, [(self, s * (1 - s))])
+
+    def backward(self):
+        order, seen = [], set()
+        def visit(v):
+            if v not in seen:
+                seen.add(v)
+                for parent, _ in v.parents:
+                    visit(parent)
+                order.append(v)
+        visit(self)
+        self.grad = 1.0
+        for v in reversed(order):       # from the loss back to the inputs
+            for parent, slope in v.parents:
+                parent.grad += v.grad * slope
+
+w, b = Value(0.8), Value(-0.2)
+prediction = (w * 1.5 + b).sigmoid()
+miss = prediction + (-1.0)
+loss = miss * miss
+loss.backward()
+
+print(f&quot;prediction {prediction.data:.4f}, loss {loss.data:.4f}&quot;)
+print(f&quot;dL/dw = {w.grad:.6f}&quot;)
+print(f&quot;dL/db = {b.grad:.6f}&quot;)
+</code></pre>
+<p>We never told the program the derivative of the loss. It knew three local rules, for a sum, a product and a sigmoid, and the chain rule did the rest.</p>
+<p>Large libraries work on the same principle, with arrays instead of single numbers.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>The derivative of the loss with respect to a weight is −3. What should you expect if you increase that weight by 0.01?</p>
+<p>Step one multiplies a small change by 4. Step two multiplies it by −0.5. What is the slope of the two steps together?</p>
+<p>Why does backpropagation start at the loss and work backwards?</p>
+<p>You estimate a slope with a nudge of 10 to the power −15 and get a poor answer. Why?</p>
+<p>What slope would you expect at x = 4 for the square function?</p>
+</blockquote>
+<h2>Summary</h2>
+<p><strong>Core ideas:</strong></p>
+<ul>
+<li>A derivative is the change in output per unit of a very small change in input</li>
+<li>Through several steps, slopes multiply: that is the chain rule</li>
+<li>Backpropagation applies the chain rule from the loss backwards, so one pass gives every slope</li>
+<li>The gradient collects all the slopes and points in the steepest way up</li>
+<li>The second derivative tells you how long a slope can be trusted</li>
+</ul>
+<p><strong>In practice:</strong></p>
+<ul>
+<li>Let a library compute gradients, and check your own with two-sided nudges</li>
+<li>Do not make the nudge too small</li>
+<li>Watch for long chains of slopes far from 1</li>
+</ul>
+<p><strong>Where to go next:</strong></p>
+<ul>
+<li><a href="/topic/gradient-descent-article">Gradient Descent</a>, which turns slopes into learning</li>
+<li><a href="/topic/loss-functions-article">Loss Functions</a>, the thing we take derivatives of</li>
+<li><a href="/topic/linear-regression-article">Linear Regression</a>, where setting the gradient to zero solves everything</li>
+</ul>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Derivative</strong>. The local rate of change of a function.</li>
+<li><strong>Gradient</strong>. A vector of partial derivatives, one per input.</li>
+</ul>
+<h2>References</h2>
+<h3>The Originals</h3>
+<ul>
+<li>
+<p>Leibniz, G. W. (1675 to 1680). <a href="https://archive.org/details/earlymathematic01gerhgoog">The Early Mathematical Manuscripts of Leibniz</a>, translated by J. M. Child. The product rule puzzle is in the manuscript of 11 November 1675, pages 100 to 102.</p>
+</li>
+<li>
+<p>Leibniz, G. W. (1684). <a href="https://www.people.iup.edu/gsstoudt/history/images/novamethodus.html">Nova methodus pro maximis et minimis</a>. <em>Acta Eruditorum</em>, 467-473. The first printed paper on the differential calculus, in Latin.</p>
+</li>
+<li>
+<p>Linnainmaa, S. (1976). <a href="https://doi.org/10.1007/BF01931367">Taylor Expansion of the Accumulated Rounding Error</a>. <em>BIT Numerical Mathematics</em>, 16(2), 146-160. A journal paper that grew out of his 1970 thesis.</p>
+</li>
+<li>
+<p>Rumelhart, D. E., Hinton, G. E., &amp; Williams, R. J. (1986). <a href="https://doi.org/10.1038/323533a0">Learning Representations by Back-Propagating Errors</a>. <em>Nature</em>, 323, 533-536. <strong>Start here:</strong> four pages that changed the field.</p>
+</li>
+</ul>
+<h3>What Came After</h3>
+<ul>
+<li>Baydin, A. G., Pearlmutter, B. A., Radul, A. A., &amp; Siskind, J. M. (2018). <a href="https://jmlr.org/papers/v18/17-468.html">Automatic Differentiation in Machine Learning: a Survey</a>. <em>Journal of Machine Learning Research</em>, 18(153), 1-43. Clear, with a careful history.</li>
+</ul>
+<h3>The History</h3>
+<ul>
+<li>
+<p>Grabiner, J. V. (1983). <a href="https://doi.org/10.1080/0025570X.1983.11977043">The Changing Concept of Change: The Derivative from Fermat to Weierstrass</a>. <em>Mathematics Magazine</em>, 56(4), 195-206.</p>
+</li>
+<li>
+<p>Grabiner, J. V. (1978). <a href="https://doi.org/10.1016/0315-0860%2878%2990208-2">The Origins of Cauchy&#x27;s Theory of the Derivative</a>. <em>Historia Mathematica</em>, 5(4), 379-409.</p>
+</li>
+<li>
+<p><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/The_rise_of_calculus/">The Rise of Calculus</a>, MacTutor History of Mathematics. Covers Fermat, Newton, Leibniz and Berkeley.</p>
+</li>
+</ul>
+<h2>Related Concepts</h2>
+<p><a href="/topic/gradient-descent-article">Gradient Descent</a> · <a href="/topic/loss-functions-article">Loss Functions</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

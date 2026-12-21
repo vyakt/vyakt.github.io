@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>The Confusion Matrix — Pratyaksha</title>
+    <!--seo-head--><title>The Confusion Matrix — Pratyaksha</title>
     <meta name="description" content="Which mistakes change when a spam filter gets stricter?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/confusion-matrix-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="The Confusion Matrix — Pratyaksha" />
     <meta property="og:description" content="Which mistakes change when a spam filter gets stricter?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/confusion-matrix-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/confusion-matrix-article","description":"Which mistakes change when a spam filter gets stricter?","dateModified":"2026-12-21","headline":"The Confusion Matrix","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/confusion-matrix.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"The Confusion Matrix","item":"https://www.pratyaksha.in/topic/confusion-matrix-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,78 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>The Confusion Matrix</h1><p>Which mistakes change when a spam filter gets stricter?</p><h2>Prerequisites</h2>
+<p><a href="/topic/logistic-regression-article">Logistic Regression: From Probability to Prediction</a></p>
+<h2>Evolution</h2>
+<h3>1982: What an ROC area means</h3>
+<p>The authors explained area under the ROC curve in terms of ranking a randomly chosen positive and negative example. The interpretation is useful even when no threshold has been selected.</p>
+<h3>2006: ROC and precision–recall curves</h3>
+<p>The authors related points and dominance in the two spaces. A false-positive rate that looks small can still translate into many unwanted alerts when negatives are abundant.</p>
+<p><a href="https://pages.cs.wisc.edu/~shavlik/abstracts/davis.icml06.abstract.html">Jesse Davis and Mark Goadrich</a></p>
+<h2>Intuition</h2>
+<p>A spam filter makes two kinds of mistakes. Junk can reach the inbox and an important message can go missing. Each complaint points to a different cell of the confusion matrix.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Which mistakes change when a spam filter gets stricter?</h3>
+<p>Six messages receive scores 0.1, 0.3, 0.4, 0.6, 0.8 and 0.9. The actual spam messages are the third, fourth and sixth. Raise the threshold to let more mail through.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Sort the six messages by hand</h3>
+<p>At a threshold of 0.5 the scores 0.6, 0.8 and 0.9 trigger the filter. The first and last are spam. The middle one is legitimate. That gives two true positives and one false positive.</p>
+<p>Of the remaining messages the one at 0.4 is spam. It is the only false negative. The scores 0.1 and 0.3 contribute two true negatives. The diagonal contains four correct decisions.</p>
+<p>Raise the threshold to 0.85. Now only the 0.9 message is flagged. There are still four correct decisions. The false alarm disappears and the number of missed messages grows to two.</p>
+<p>Every example contributes to exactly one cell. TP and TN count the two kinds of correct decision. FP counts false alarms and FN counts missed cases. The four counts must add to the dataset size.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><mo>=</mo><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi><mo>+</mo><mi>T</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">N=TP+FP+FN+TN</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Confusion matrix in practice</h3>
+<p>Put actual classes on the rows and predicted classes on the columns. Read along the actual spam row to find missed messages. Confirm the class order in your library.</p>
+<h3>Where it can go wrong</h3>
+<p>A filter can improve accuracy while blocking important mail. Attach a cost to each kind of error and inspect examples.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>threshold</strong>. Each line prints the input, the measurements (True positives, False positives, False negatives, True negatives) and the result (correct decisions).</p>
+<pre><code class="language-python">def experiment(x):
+    scores = [0.1, 0.3, 0.4, 0.6, 0.8, 0.9]
+    truth = [0, 0, 1, 1, 0, 1]
+    pairs = list(zip(truth, [int(s &gt;= x) for s in scores]))
+    bars = [pairs.count(p) for p in [(1, 1), (0, 1), (1, 0), (0, 0)]]
+    result = bars[0] + bars[3]
+    return bars, result
+
+for x in [0, 0.2, 0.35, 0.5, 0.7, 0.85, 1]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The code uses three flower classes. Read each row as the true class and each column as a prediction. For any chosen class, sum the off-diagonal entries in its row to find how often it was missed.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.model_selection import train_test_split
+X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
+from sklearn.tree import DecisionTreeClassifier
+tree = DecisionTreeClassifier(max_depth=3, random_state=42)
+from sklearn.metrics import confusion_matrix
+print(confusion_matrix(truth, tree.fit(X, y).predict(test)))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Which count includes legitimate mail marked as spam?</p>
+<p>In the experiment, set “Threshold” to 0.5. Which value do you get for “Correct decisions” (rounded)?</p>
+<p>Can two thresholds get four messages right but miss different numbers of spam messages?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>A confusion matrix keeps false alarms separate from missed cases. Moving the threshold changes which mistakes you make.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>False positive</strong> — A negative observation that receives a positive prediction.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/model_evaluation.html">scikit-learn.org · The Confusion Matrix</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/classification-metrics-article">Accuracy, Precision, Recall and F1</a> · <a href="/topic/roc-auc-article">ROC Curves and AUC</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

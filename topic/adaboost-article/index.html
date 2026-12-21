@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>AdaBoost — Pratyaksha</title>
+    <!--seo-head--><title>AdaBoost — Pratyaksha</title>
     <meta name="description" content="Four of twenty examples fooled the first tree. How much influence should they have on the next tree?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/adaboost-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="AdaBoost — Pratyaksha" />
     <meta property="og:description" content="Four of twenty examples fooled the first tree. How much influence should they have on the next tree?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/adaboost-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/adaboost-article","description":"Four of twenty examples fooled the first tree. How much influence should they have on the next tree?","dateModified":"2026-12-21","headline":"AdaBoost","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/adaboost.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"AdaBoost","item":"https://www.pratyaksha.in/topic/adaboost-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,73 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>AdaBoost</h1><p>Four of twenty examples fooled the first tree. How much influence should they have on the next tree?</p><h2>Prerequisites</h2>
+<p><a href="/topic/tree-based-methods-article">Decision Trees</a> · <a href="/topic/loss-functions-article">Loss Functions</a></p>
+<h2>Evolution</h2>
+<h3>1990: Combining weak rules</h3>
+<p>Boosting began with a question about whether several rules that barely beat chance could form an accurate classifier.</p>
+<h3>1997: Adaptive boosting</h3>
+<p>AdaBoost adjusted the importance of training examples after each classifier. A new learner could concentrate on recurring errors.</p>
+<h2>Intuition</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Train a second stump</h3>
+<p>Give twenty examples equal weight. Each starts at 0.05. A tree with one split gets four wrong. Those four carry 0.2 of the total weight.</p>
+<p>In the textbook binary update with full learning rate, the four errors share half the new weight. Each gets 0.125. The sixteen correct rows share the other half, about 0.031 each.</p>
+<p>Change the error count to one. A single row now carries as much weight as all nineteen others together. What if its label is wrong?</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How much should one stump count?</h3>
+<p>Encode both answers as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></span>. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span> be the total normalized weight of the errors. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>e</mi><mo>&lt;</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">0&lt;e&lt;0.5</annotation></semantics></math></span> the signed binary vote weight is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>e</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">a=\tfrac12\log((1-e)/e).</annotation></semantics></math></span>
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">e=0.2</annotation></semantics></math></span> the weight is about 0.693. A correct row gets multiplied by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi></mrow></msup><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">e^{-a}=0.5</annotation></semantics></math></span> where the exponential uses Euler’s number. A wrong row gets multiplied by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>a</mi></msup><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">e^a=2</annotation></semantics></math></span>.</p>
+<p>The two totals are now <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8</mn><mo stretchy="false">(</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">0.8(0.5)=0.4</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.2</mn><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">0.2(2)=0.4</annotation></semantics></math></span>. Normalize them to sum to one. That explains the equal halves in Intuition.</p>
+<p>Add the weighted predictions and take the sign. A perfect learner can stop training. A chance-level binary learner gets zero weight.</p>
+<h3>Derive the vote from its effect on the loss</h3>
+<p>For a proposed vote of size a, the correctly classified weight is 1−e and the incorrect weight is e. The exponential loss after the update is (1−e) exp(−a) + e exp(a).</p>
+<p>At the minimum the downward slope of the first term balances the upward slope of the second. Rearranging gives exp(2a) = (1−e)/e. Taking the logarithm and halving recovers the plotted vote.</p>
+<p>At e = 0.2 the minimized loss factor is 0.8. A learner that misses half the current weight cannot reduce this loss at all. A later weak learner faces a different distribution even though the rows stay the same.</p>
+<h2>In Practice</h2>
+<h3>Watch the hard examples</h3>
+<p>Inspect rows that keep attracting weight. They may represent a rare group or a labeling error. Compare performance across boosting rounds on validation data.</p>
+<p>Try depth-one trees first. Reduce the learning rate if the predictions become unstable. The exact half-weight calculation above uses the full binary update. Multiclass implementations can report different weight scales.</p>
+<h3>Inspect the disagreements between rounds</h3>
+<p>Log the row identifiers that the first three stumps miss. Persistent errors can expose a feature the model needs or a mislabeled observation. Correct only verified labelling mistakes and evaluate subsequent rounds on untouched data.</p>
+<h2>Implementation</h2>
+<h3>Follow the validation score</h3>
+<pre><code class="language-python">from sklearn.datasets import make_moons
+from sklearn.ensemble import AdaBoostClassifier
+from sklearn.model_selection import train_test_split
+X, y = make_moons(n_samples=500, noise=0.25, random_state=7)
+Xtr, Xv, ytr, yv = train_test_split(X, y, random_state=7)
+model = AdaBoostClassifier(n_estimators=60, learning_rate=0.5, random_state=7)
+model.fit(Xtr, ytr)
+for i, accuracy in enumerate(model.staged_score(Xv, yv), 1):
+    if i == 1 or i % 10 == 0:
+        print(i, round(accuracy, 3))
+</code></pre>
+<p>Find a stopping round on validation data. Reserve a separate set for reporting final performance.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Four of twenty equally weighted points are wrong. What is the error weight?</p>
+<p>Which rows gain relative weight?</p>
+<p>What happens at binary error 0.5?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>AdaBoost trains a sequence of classifiers. Each update shifts weight toward previous mistakes. The final classifier combines weighted votes.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Stump</strong>. A decision tree with a single split.</li>
+<li><strong>Weighted error</strong>. The fraction of total weight assigned to mistakes.</li>
+<li><strong>Ensemble</strong>. A prediction formed from several models.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/ensemble.html">Scikit-learn guide to AdaBoost</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/gradient-boosting-article">Gradient Boosting</a> · <a href="/topic/random-forests-article">Random Forests</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

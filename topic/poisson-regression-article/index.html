@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Poisson Regression — Pratyaksha</title>
+    <!--seo-head--><title>Poisson Regression — Pratyaksha</title>
     <meta name="description" content="How does doubling exposure affect a count forecast?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/poisson-regression-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Poisson Regression — Pratyaksha" />
     <meta property="og:description" content="How does doubling exposure affect a count forecast?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/poisson-regression-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/poisson-regression-article","description":"How does doubling exposure affect a count forecast?","dateModified":"2026-12-21","headline":"Poisson Regression","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/poisson-regression.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Poisson Regression","item":"https://www.pratyaksha.in/topic/poisson-regression-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,73 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Poisson Regression</h1><p>How does doubling exposure affect a count forecast?</p><h2>Prerequisites</h2>
+<p><a href="/topic/linear-regression-article">Linear Regression: The Line That Started It All</a></p>
+<h2>Evolution</h2>
+<h3>1922: A theory of estimation</h3>
+<p>Fisher organized a theory of estimation around the likelihood of the observed sample. The data stay fixed while different parameter values compete to explain them.</p>
+<h3>1972: Generalized linear models</h3>
+<p>A link function connected the expected response to a linear predictor. Count and binary outcomes could share a fitting framework while keeping distinct probability models.</p>
+<h2>Intuition</h2>
+<p>A three-hour shift received more calls than a one-hour shift. Before you blame the staffing pattern, account for how long the phones were open. Rates describe activity per unit time. Counts accumulate over the shift.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How does doubling exposure affect a count forecast?</h3>
+<p>A repair shop expects two calls per hour at baseline.</p>
+<p>Each additional technician on duty marks a busier shift with a fitted rate ratio of 1.25. Compare one hour and three hours of exposure.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Turn a rate into a count</h3>
+<p>A Poisson model describes a nonnegative integer count with mean μ. The model can predict 7.5 calls even though no individual shift receives half a call.</p>
+<p>Start with log rate = log 2 + x log 1.25. Exponentiating gives 2 times 1.25 raised to the number of extra technicians. At two extra technicians the rate is 3.125 per hour.</p>
+<p>For a three-hour shift multiply by three to get 9.375. In the log equation this amounts to adding log 3 with a fixed coefficient of one. That term is called an exposure offset.</p>
+<p>The exposure t must be positive. The intercept β₀ is the log rate at zero extra technicians. Exponentiating β₁ gives the rate ratio for one additional technician.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>log</mi><mo>⁡</mo><mi>E</mi><mo stretchy="false">[</mo><mi>Y</mi><mo>∣</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">]</mo><mo>=</mo><mi>log</mi><mo>⁡</mo><mi>t</mi><mo>+</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mi>x</mi></mrow><annotation encoding="application/x-tex">\log E[Y\mid x,t]=\log t+\beta_0+\beta_1x</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Poisson regression in practice</h3>
+<p>Use a log exposure offset for unequal periods. Compare fitted counts with observed totals in bins of predicted rate.</p>
+<h3>Where it can go wrong</h3>
+<p>The Poisson model ties conditional variance to the mean. Excess variability can call for a negative binomial model. Staffing here reflects demand and need not cause calls.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>extra technicians</strong>. Each line prints the input, the measurements (One hour, Three hours) and the result (expected calls in three hours).</p>
+<pre><code class="language-python">def experiment(x):
+    rate = 2 * 1.25 ** x
+    bars = [rate, 3 * rate]
+    result = bars[1]
+    return bars, result
+
+for x in [0, 1, 2, 3, 4, 5, 6]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The code uses equal exposure for every row. With unequal exposures, fit rates using exposure as the sample weight, then multiply predictions by future exposure. Check for extra variability within groups with similar predicted rates.</p>
+<pre><code class="language-python">from sklearn.linear_model import PoissonRegressor
+X = [[1], [2], [3], [4], [5], [6]]
+y = [1, 3, 2, 4, 7, 9]
+model = PoissonRegressor(alpha=0.1).fit(X, y)
+print(model.predict([[3.5], [8]]))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>If exposure doubles at a fixed rate, what happens to the expected count?</p>
+<p>In the experiment, set “Extra technicians” to 3. Which value do you get for “Expected calls in three hours” (rounded)?</p>
+<p>At a fixed hourly rate, what happens when the observation window doubles?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>The log link turns each unit increase in a feature into a multiplier on the expected count. A coefficient of 0.69 roughly doubles that expectation.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Offset</strong> — A known contribution to the linear predictor with coefficient fixed at one.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/linear_model.html">scikit-learn.org · Poisson Regression</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/gaussian-processes-article">Gaussian Processes</a> · <a href="/topic/bayesian-regression-article">Bayesian Linear Regression</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

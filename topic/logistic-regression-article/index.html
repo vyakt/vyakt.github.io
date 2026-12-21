@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Logistic Regression: From Probability to Prediction — Pratyaksha</title>
+    <!--seo-head--><title>Logistic Regression: From Probability to Prediction — Pratyaksha</title>
     <meta name="description" content="How do you turn a line into a probability? Move a point across the boundary and watch its score." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/logistic-regression-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Logistic Regression: From Probability to Prediction — Pratyaksha" />
     <meta property="og:description" content="How do you turn a line into a probability? Move a point across the boundary and watch its score." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/logistic-regression-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/logistic-regression-article","description":"How do you turn a line into a probability? Move a point across the boundary and watch its score.","dateModified":"2026-12-21","headline":"Logistic Regression: From Probability to Prediction","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/odds.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Logistic Regression: From Probability to Prediction","item":"https://www.pratyaksha.in/topic/logistic-regression-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,292 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Logistic Regression: From Probability to Prediction</h1><p>How do you turn a line into a probability? Move a point across the boundary and watch its score.</p><h2>Prerequisites</h2>
+<p><a href="/topic/linear-regression-article">Linear Regression</a> · <a href="/topic/probability-article">Probability</a></p>
+<h2>Evolution</h2>
+<h3>1838: Logistic Function</h3>
+<p>The S-curve at the heart of logistic regression began as a model of population. Malthus had described populations that grow by the same percentage every year.</p>
+<p>The Belgian statistician Adolphe Quetelet knew that this could not go on forever, and asked his pupil Pierre-François Verhulst to look into it.</p>
+<p>Verhulst let growth slow down as the population <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span> approaches a ceiling <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mi>r</mi><mtext> </mtext><mi>P</mi><mrow><mo fence="true">(</mo><mn>1</mn><mo>−</mo><mfrac><mi>P</mi><mi>K</mi></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{dP}{dt} = r\,P\left(1 - \frac{P}{K}\right)</annotation></semantics></math></span>
+<p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>P</mi><mi mathvariant="normal">/</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">p = P/K</annotation></semantics></math></span> for the fraction of the ceiling reached. The solution is exactly the sigmoid, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>r</mi><mi>t</mi><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p = 1/(1 + e^{-(a + rt)})</annotation></semantics></math></span>.</p>
+<p>He published it in a short note in 1838, and in 1845 he named the curve <em>logistique</em>, without saying why.</p>
+<h4>1920: Found Again</h4>
+<p>Verhulst&#x27;s work was forgotten. In 1920 Raymond Pearl and Lowell Reed, studying the population of the United States, arrived at the same curve on their own. They drew it through three censuses.</p>
+<p>Try it yourself with the real counts:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Their fit up to 1910 looked excellent, and its ceiling was far too low. A curve can match the past closely and still be wrong about the limit. [sidenote: The chart solves for the curve through the first, middle and last census in your range, which is the three-point method they used. The census figures are later official ones, so the ceiling differs slightly from theirs.]</p>
+<h3>1944: The Logit</h3>
+<p>Meanwhile, biologists had a different question: at a given dose, what fraction of insects dies? In 1934 Chester Bliss named his tool the <strong>probit</strong>. It used the cumulative bell curve to turn a dose into a probability.</p>
+<p>Joseph Berkson had earlier worked with Reed on S-curves in chemistry. In 1944 he proposed using the logistic curve in place of the bell curve, and called it the <strong>logit</strong>, by analogy with Bliss&#x27;s word. The two curves are nearly the same shape:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>So why argue? Supporters of the probit said it had a theory behind it: each insect has its own tolerance, and tolerances follow a bell curve. The logit was seen as a convenient stand-in.</p>
+<p>But it was much easier to calculate by hand, and its log-odds have a direct meaning. The debate went on for decades.</p>
+<h3>1958: Modern Formulation</h3>
+<p>David Cox turned the idea into a general method. In <em>The Regression Analysis of Binary Sequences</em> he studied how the probability of a yes-or-no outcome depends on other variables.</p>
+<p>The same approach now works for any mix of features, not only a dose.</p>
+<p>In 1972 John Nelder and Robert Wedderburn showed that linear, logistic and several other regressions are members of one family, the <strong>generalized linear models</strong>, and can all be fitted by one procedure. By 1970, the word &quot;logit&quot; had caught up with &quot;probit&quot; in statistics journals. Afterwards it pulled far ahead.</p>
+<h4>What Grew From It</h4>
+<table><thead><tr><th>Problem left over</th><th>What came next</th></tr></thead><tbody><tr><td>Patients compared in matched pairs or groups</td><td>Conditional logistic regression, 1978</td></tr><tr><td>Thousands of features, most of them useless</td><td>L1 penalty, analysed by Andrew Ng in 2004</td></tr><tr><td>More than two classes</td><td>Softmax regression</td></tr><tr><td>Boundaries that are not straight</td><td>Kernels, trees and neural networks</td></tr></tbody></table>
+<p>The last row has a twist. A neural network classifier usually ends in a logistic or softmax layer, so this model sits at the end of networks many times its size.</p>
+<p>You can continue with <a href="/topic/entropy-article">Entropy</a>, where the loss comes from, or <a href="/topic/svm-article">Support Vector Machines</a>, a different answer to the same problem.</p>
+<h3>1972: Generalized Linear Models</h3>
+<p>Generalized linear models connected linear and logistic regression. The response distribution and link function determine how to interpret the linear score.</p>
+<h3>1978: Conditional Logistic</h3>
+<p>Conditional logistic regression compares alternatives within a group. This is useful for matched observations.</p>
+<h3>2004: L1 Regularization</h3>
+<p>An absolute-value penalty can give some coefficients a value of zero. This lets a logistic model select features as it trains.</p>
+<h2>Intuition</h2>
+<h3>Can a line predict a probability?</h3>
+<p>Each point has a label of zero or one. Click <strong>Add Outlier</strong>. Where does the fitted line cross 0.5?</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>A straight line can predict a negative probability or one above 1. An unusual input can also move the crossing point. We need a way to keep every probability between zero and one.</p>
+<h3>From odds to probability</h3>
+<p>Suppose three out of four emails are spam. The probability of spam is 0.75. The odds are three to one. In general, we divide the probability of an event by the probability that it doesn’t happen.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>odds</mtext><mo>=</mo><mfrac><mi>p</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{odds} = \frac{p}{1 - p}</annotation></semantics></math></span>
+<p>When the two outcomes are equally likely, the odds are one to one.</p>
+<p>Compare odds of 3 and ⅓. Swapping the two outcomes turns one into the other.</p>
+<p>Take the natural logarithm of the odds.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>log-odds</mtext><mo>=</mo><mi>log</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mfrac><mi>p</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\text{log-odds} = \log\!\left(\frac{p}{1 - p}\right)</annotation></semantics></math></span>
+<p>We call this number the <strong>logit</strong>. A probability of 0.75 gives a logit of about 1.10. Change the probability to 0.25 and the logit becomes −1.10.</p>
+<p>Move the slider through 0.5. What happens to the sign of the logit?</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Notice: as probability approaches 0 or 1, the odds go to 0 or ∞. But log-odds? It covers the full range from −∞ to +∞. This is exactly what linear regression outputs.</p>
+<p>Here&#x27;s the key insight: <strong>model the log-odds as a linear function of the input features</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>log</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>P</mi><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">)</mo></mrow></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><msup><mi>w</mi><mi>T</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\log\left(\frac{P(y=1|x)}{1-P(y=1|x)}\right) = w^T x + b</annotation></semantics></math></span>
+<p>Now solve for P. The algebra gives us:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mo stretchy="false">(</mo><msup><mi>w</mi><mi>T</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(y=1|x) = \frac{1}{1 + e^{-(w^T x + b)}}</annotation></semantics></math></span>
+<p>This is the <strong>sigmoid function</strong>. It converts a linear score into a probability.</p>
+<h3>The Sigmoid Emerges</h3>
+<p>Click <strong>Transform</strong> below to watch a linear function morph into the sigmoid. This is what happens when you solve log-odds = z back for probability:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Follow a point from the line to the curve. Even a large positive score maps to a probability below 1.</p>
+<p>[sidenote: The sigmoid function has a beautiful property: its derivative σ&#x27;(z) = σ(z)(1-σ(z)), which makes gradient computation elegant and efficient.]</p>
+<p>Now explore how the parameters affect the shape. <strong>a</strong> controls steepness (how confident the model is), <strong>b</strong> shifts the decision point left or right:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>The Complete Model</h3>
+<p>Logistic regression combines a linear function with the sigmoid:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>σ</mi><mo stretchy="false">(</mo><msup><mi>w</mi><mi>T</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mo stretchy="false">(</mo><msup><mi>w</mi><mi>T</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(y=1|x) = \sigma(w^T x + b) = \frac{1}{1 + e^{-(w^T x + b)}}</annotation></semantics></math></span>
+<p>The <strong>decision boundary</strong> occurs where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">P(y=1|x) = 0.5</annotation></semantics></math></span>, which happens when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mi>T</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w^T x + b = 0</annotation></semantics></math></span>.</p>
+<p>So logistic regression is really just linear regression on log-odds, mapped back to probability through the sigmoid.</p>
+<p>The word “regression” refers to the linear model we fit to the log odds.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the graph</h3>
+<p>At a score of zero, the odds are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e^0=1</annotation></semantics></math></span>. Both classes have the same probability.</p>
+<p>A score of about 1.10 gives odds near 3 to 1. That’s three chances in four, or 75%. Move to −1.10 and the probability drops to about 25%.</p>
+<h3>Interpreting Coefficients</h3>
+<p>Before we learn how to find the best weights, let&#x27;s understand what they mean. Since we model log-odds as a linear function, each weight has a clean interpretation.</p>
+<p>A one-unit increase in feature <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">x_j</annotation></semantics></math></span> adds <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">w_j</annotation></semantics></math></span> to the log-odds. In terms of odds:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>odds ratio</mtext><mo>=</mo><msup><mi>e</mi><msub><mi>w</mi><mi>j</mi></msub></msup></mrow><annotation encoding="application/x-tex">\text{odds ratio} = e^{w_j}</annotation></semantics></math></span>
+<table><thead><tr><th>Coefficient w</th><th>Odds ratio (e to the w)</th><th>Interpretation</th></tr></thead><tbody><tr><td>-1.0</td><td>0.37</td><td>Each unit increase reduces odds by 63%</td></tr><tr><td>0</td><td>1.0</td><td>No effect on odds</td></tr><tr><td>0.5</td><td>1.65</td><td>Each unit increase raises odds by 65%</td></tr><tr><td>1.0</td><td>2.72</td><td>Each unit increase nearly triples the odds</td></tr></tbody></table>
+<p>[sidenote: This interpretability is one of logistic regression&#x27;s biggest practical advantages over black-box models. You can tell a doctor: &quot;each 10-year increase in age doubles the odds of the disease.&quot;]</p>
+<h3>Finding the Best Weights</h3>
+<p>We have the model shape. Now: how do we find weights that fit the data?</p>
+<p>We could minimize squared error after applying the sigmoid. The resulting objective can have local minima.</p>
+<p>Another approach is to ask which weights make the observed labels most likely.</p>
+<p>This is <strong>maximum likelihood estimation</strong>. For independent observations, multiply the probabilities the model assigns to the observed labels.</p>
+<p>For a single example <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x_i, y_i)</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mi mathvariant="normal">∣</mi><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">;</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mover accent="true"><mi>p</mi><mo>^</mo></mover><mi>i</mi><msub><mi>y</mi><mi>i</mi></msub></msubsup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mover accent="true"><mi>p</mi><mo>^</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mrow><mn>1</mn><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">P(y_i | x_i; w) = \hat{p}_i^{y_i} (1-\hat{p}_i)^{1-y_i}</annotation></semantics></math></span>
+<p>[note: When y=1, this becomes just p̂. When y=0, it becomes (1-p̂). A compact way to write &quot;probability of the correct label.&quot;]</p>
+<p>Drag the weight slider below. Watch how the sigmoid shifts, and how the likelihood (product of correct-label probabilities) changes. The best weight is where the likelihood peaks:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Cross-Entropy Loss</h3>
+<p>Take the negative logarithm of the likelihood. The result is <strong>cross-entropy loss</strong>. For a linear logit this loss is convex. Different weights can still give the same minimum if some features repeat information.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mrow><mo fence="true">[</mo><msub><mi>y</mi><mi>i</mi></msub><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mover accent="true"><mi>p</mi><mo>^</mo></mover><mi>i</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mover accent="true"><mi>p</mi><mo>^</mo></mover><mi>i</mi></msub><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{L}(w) = -\frac{1}{m}\sum_{i=1}^m \left[ y_i \log(\hat{p}_i) + (1-y_i)\log(1-\hat{p}_i) \right]</annotation></semantics></math></span>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p><strong>Intuition</strong>: When <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math></span>, we punish low predictions severely (blue curve shoots up). When <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y=0</annotation></semantics></math></span>, we punish high predictions severely (red curve). The punishment grows without bound as predictions approach the wrong extreme.</p>
+<h3>Gradient Descent</h3>
+<p>Unlike linear regression, there&#x27;s no closed-form solution for the optimal weights. We use <strong>gradient descent</strong>: start with random weights, compute the gradient of the loss, and take a small step downhill. Repeat.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>:</mo><mo>=</mo><mi>w</mi><mo>−</mo><mi>α</mi><msub><mi mathvariant="normal">∇</mi><mi>w</mi></msub><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">w := w - \alpha \nabla_w \mathcal{L}(w)</annotation></semantics></math></span>
+<p>The gradient has a remarkably simple form:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">∇</mi><mi>w</mi></msub><mi mathvariant="script">L</mi><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo stretchy="false">(</mo><msub><mover accent="true"><mi>p</mi><mo>^</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">)</mo><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\nabla_w \mathcal{L} = \frac{1}{m} \sum_{i=1}^m (\hat{p}_i - y_i) x_i</annotation></semantics></math></span>
+<p>[sidenote: This is the same form as linear regression&#x27;s gradient! The difference is that p̂ passes through the sigmoid instead of being linear.]</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Try different learning rates. Too small (0.05): the ball crawls. Too large (2.0+): it overshoots and bounces. The sweet spot depends on the problem.</p>
+<h3>How does one coefficient change a probability?</h3>
+<p>Suppose a feature adds log 2 to the fitted score. Exponentiating gives a multiplier of two on the odds. A starting probability of 0.2 corresponds to odds of 1/4.</p>
+<p>Doubling those odds gives 1/2. Convert back by dividing the odds by one plus the odds. The new probability is 1/3. Starting at 0.8 instead gives odds of 4 and then 8, or probability 8/9.</p>
+<p>The same coefficient changes probability by different amounts at different starting scores. A linear term in the log odds gives a curved change on the probability scale.</p>
+<h2>In Practice</h2>
+<h3>Decision Boundary</h3>
+<p>We have probabilities. Now we need to decide: class 0 or class 1? The decision boundary is where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">P(y=1|x) = 0.5</annotation></semantics></math></span>.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>[sidenote: The white boundary marks a probability of 0.5. Darker red means a higher probability of class 1. Darker blue means a lower probability.]</p>
+<h3>Threshold Tuning</h3>
+<p>Imagine you’re building a spam filter. What would happen if you raised the threshold from 0.5 to 0.9? Count how many real messages you save and how much spam gets through.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Probability Calibration</h3>
+<p>Group the predictions near 70%. What fraction actually belongs to class 1? A well-calibrated model should get about 70% positives in this group. Check this on held-out data.</p>
+<p>This plot uses illustrative values.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Regularization</h3>
+<p>When features outnumber samples or when features are correlated, logistic regression can overfit. Regularization adds a penalty for large weights:</p>
+<p><strong>L2 Regularization (Ridge)</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi>L</mi><mn>2</mn></mrow></msub><mo>=</mo><mi mathvariant="script">L</mi><mo>+</mo><mfrac><mi>λ</mi><mn>2</mn></mfrac><mi mathvariant="normal">∥</mi><mi>w</mi><msubsup><mi mathvariant="normal">∥</mi><mn>2</mn><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathcal{L}_{L2} = \mathcal{L} + \frac{\lambda}{2}\|w\|_2^2</annotation></semantics></math></span>
+<p><strong>L1 Regularization (Lasso)</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="script">L</mi><mrow><mi>L</mi><mn>1</mn></mrow></msub><mo>=</mo><mi mathvariant="script">L</mi><mo>+</mo><mi>λ</mi><mi mathvariant="normal">∥</mi><mi>w</mi><msub><mi mathvariant="normal">∥</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\mathcal{L}_{L1} = \mathcal{L} + \lambda\|w\|_1</annotation></semantics></math></span>
+<p>[note: L1 can set a weight to zero. L2 usually keeps a small weight on each feature.]</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Raise the penalty and watch the small weights. Which ones reach zero first? Correlated features can share the work, so individual weights may move in either direction.</p>
+<p>This plot uses illustrative values.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Multi-class Classification</h3>
+<p>For K classes, the <strong>One-vs-Rest (OvR)</strong> approach trains K binary classifiers, each distinguishing one class from all others:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p><strong>Multinomial logistic regression</strong> gives each of the K classes a score. Softmax converts those scores into probabilities.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo><mi>k</mi><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msup><mi>e</mi><mrow><msubsup><mi>w</mi><mi>k</mi><mi>T</mi></msubsup><mi>x</mi></mrow></msup><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msup><mi>e</mi><mrow><msubsup><mi>w</mi><mi>j</mi><mi>T</mi></msubsup><mi>x</mi></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(y=k|x) = \frac{e^{w_k^T x}}{\sum_{j=1}^K e^{w_j^T x}}</annotation></semantics></math></span>
+<p>The denominator adds up the contributions of all the classes. The resulting probabilities sum to one.</p>
+<p>[sidenote: Softmax ensures all class probabilities sum to 1, and the math naturally handles the multi-class case without training separate classifiers.]</p>
+<p>This plot uses illustrative values.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>When to Use Logistic Regression</h3>
+<table><thead><tr><th>Scenario</th><th>Recommendation</th></tr></thead><tbody><tr><td>Need interpretable model</td><td>Excellent choice</td></tr><tr><td>Need probability estimates</td><td>Excellent choice</td></tr><tr><td>Linear decision boundary sufficient</td><td>Good choice</td></tr><tr><td>High-dimensional sparse data (text)</td><td>Very effective</td></tr><tr><td>Complex non-linear patterns</td><td>Consider other methods</td></tr><tr><td>Very large dataset (&gt;1M samples)</td><td>Fast and scalable</td></tr></tbody></table>
+<p>This plot uses illustrative values.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p><strong>Feature Engineering Tips</strong>:</p>
+<ol>
+<li><strong>Scale features</strong>: Logistic regression is sensitive to feature scales when using regularization</li>
+<li><strong>Handle missing values</strong>: Impute or create indicator features</li>
+<li><strong>Encode categoricals</strong>: One-hot encoding for nominal, ordinal encoding for ordered categories</li>
+<li><strong>Polynomial features</strong>: Add x² or x₁x₂ terms for non-linear boundaries</li>
+</ol>
+<p>[sidenote: Adding polynomial features lets logistic regression learn non-linear boundaries while keeping interpretability of coefficients in the expanded feature space.]</p>
+<h3>When classes separate perfectly</h3>
+<p>On a perfectly separated training set, making an unpenalized coefficient larger can keep improving the likelihood. If a fit gives extreme coefficients, inspect separation, leakage and feature scale before raising the iteration limit.</p>
+<h2>Implementation</h2>
+<h3>Fit a logistic model with scikit-learn</h3>
+<p>Run this complete example: generate data, fit a model, examine coefficients, and visualize the decision boundary.</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, classification_report
+from sklearn.datasets import make_classification
+import matplotlib.pyplot as plt
+
+# Generate 2D data for visualization
+X, y = make_classification(n_samples=300, n_features=2, n_informative=2,
+                           n_redundant=0, n_clusters_per_class=1,
+                           random_state=42)
+
+# Split and scale
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)
+X_test_s = scaler.transform(X_test)
+
+# Fit model
+model = LogisticRegression(C=1.0, random_state=42)
+model.fit(X_train_s, y_train)
+
+# Results
+y_pred = model.predict(X_test_s)
+print(f&quot;Accuracy: {accuracy_score(y_test, y_pred):.3f}&quot;)
+print(f&quot;\nCoefficients: {model.coef_[0].round(3)}&quot;)
+print(f&quot;Intercept: {model.intercept_[0]:.3f}&quot;)
+print(f&quot;Odds ratios: {np.exp(model.coef_[0]).round(3)}&quot;)
+print(f&quot;\n{classification_report(y_test, y_pred)}&quot;)
+
+# Decision boundary plot
+fig, ax = plt.subplots(1, 1, figsize=(8, 6))
+xx, yy = np.meshgrid(np.linspace(X_train_s[:,0].min()-1, X_train_s[:,0].max()+1, 200),
+                      np.linspace(X_train_s[:,1].min()-1, X_train_s[:,1].max()+1, 200))
+Z = model.predict_proba(np.c_[xx.ravel(), yy.ravel()])[:, 1].reshape(xx.shape)
+ax.contourf(xx, yy, Z, levels=20, cmap=&#x27;RdBu_r&#x27;, alpha=0.6)
+ax.contour(xx, yy, Z, levels=[0.5], colors=&#x27;black&#x27;, linewidths=2)
+ax.scatter(X_train_s[:,0], X_train_s[:,1], c=y_train, cmap=&#x27;RdBu_r&#x27;,
+           edgecolors=&#x27;white&#x27;, s=50, zorder=5)
+ax.set_title(&#x27;Logistic Regression Decision Boundary&#x27;)
+ax.set_xlabel(&#x27;Feature 1 (scaled)&#x27;)
+ax.set_ylabel(&#x27;Feature 2 (scaled)&#x27;)
+plt.tight_layout()
+plt.show()
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>What is the output of the sigmoid function when z = 0?</p>
+<p>If a coefficient w_j = 0.7, what does e^0.7 ≈ 2.0 tell us?</p>
+<p>Why do we use cross-entropy loss instead of squared error for logistic regression?</p>
+<p>Which regularization type can drive coefficients to exactly zero?</p>
+<p>When would you lower the classification threshold below 0.5?</p>
+<p>What probability corresponds to odds of 4 to 1?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>At a score of zero, the odds are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mn>0</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e^0=1</annotation></semantics></math></span>. Both classes have the same probability.</p>
+<p>A score of about 1.10 gives odds near 3 to 1. That’s three chances in four, or 75%. Move to −1.10 and the probability drops to about 25%.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Odds</strong>. The probability of an event divided by the probability of its complement.</li>
+<li><strong>Logit</strong>. The natural logarithm of the odds.</li>
+</ul>
+<h2>References</h2>
+<h3>The Originals</h3>
+<ul>
+<li>
+<p>Cox, D. R. (1958). <a href="https://doi.org/10.1111/j.2517-6161.1958.tb00292.x">The Regression Analysis of Binary Sequences</a>. <em>Journal of the Royal Statistical Society, Series B</em>, 20(2), 215-232.</p>
+</li>
+<li>
+<p>Berkson, J. (1944). <a href="https://doi.org/10.1080/01621459.1944.10500699">Application of the Logistic Function to Bio-Assay</a>. <em>Journal of the American Statistical Association</em>, 39(227), 357-365. The paper that introduced the word &quot;logit&quot;.</p>
+</li>
+<li>
+<p>Bliss, C. I. (1934). <a href="https://doi.org/10.1126/science.79.2037.38">The Method of Probits</a>. <em>Science</em>, 79(2037), 38-39. The rival.</p>
+</li>
+</ul>
+<h3>What Came After</h3>
+<ul>
+<li>
+<p>Nelder, J. A., &amp; Wedderburn, R. W. M. (1972). <a href="https://doi.org/10.2307/2344614">Generalized Linear Models</a>. <em>Journal of the Royal Statistical Society, Series A</em>, 135(3), 370-384.</p>
+</li>
+<li>
+<p>Breslow, N. E., Day, N. E., Halvorsen, K. T., Prentice, R. L., &amp; Sabai, C. (1978). <a href="https://doi.org/10.1093/oxfordjournals.aje.a112623">Estimation of Multiple Relative Risk Functions in Matched Case-Control Studies</a>. <em>American Journal of Epidemiology</em>, 108(4), 299-307.</p>
+</li>
+<li>
+<p>Ng, A. Y. (2004). <a href="https://ai.stanford.edu/~ang/papers/icml04-l1l2.pdf">Feature Selection, L1 vs. L2 Regularization, and Rotational Invariance (PDF)</a>. <em>Proceedings of the 21st International Conference on Machine Learning</em>. Shows that with an L1 penalty, the data needed grows only with the logarithm of the number of useless features.</p>
+</li>
+</ul>
+<h3>The History</h3>
+<ul>
+<li>Cramer, J. S. (2002). <a href="https://papers.tinbergen.nl/02119.pdf">The Origins of Logistic Regression (PDF)</a>. Tinbergen Institute Discussion Paper 2002-119. <strong>Start here:</strong> short, readable, and the main source for the timeline.</li>
+</ul>
+<h2>Related Concepts</h2>
+<p><a href="/topic/loss-functions-article">Loss Functions</a> · <a href="/topic/regularization-article">Regularization</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

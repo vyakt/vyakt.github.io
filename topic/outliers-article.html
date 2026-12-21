@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Outlier Detection and Treatment — Pratyaksha</title>
+    <!--seo-head--><title>Outlier Detection and Treatment — Pratyaksha</title>
     <meta name="description" content="When should a long delivery trigger a review?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/outliers-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Outlier Detection and Treatment — Pratyaksha" />
     <meta property="og:description" content="When should a long delivery trigger a review?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/outliers-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/outliers-article","description":"When should a long delivery trigger a review?","dateModified":"2026-12-21","headline":"Outlier Detection and Treatment","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/outliers.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Outlier Detection and Treatment","item":"https://www.pratyaksha.in/topic/outliers-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,74 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Outlier Detection and Treatment</h1><p>When should a long delivery trigger a review?</p><h2>Prerequisites</h2>
+<p><a href="/topic/eda-article">Exploratory Data Analysis</a></p>
+<h2>Evolution</h2>
+<h3>1977: Exploring before modelling</h3>
+<p>Exploratory Data Analysis collected practical ways to inspect shape, spread and unusual values. A resistant summary can keep one extreme measurement from dominating the first description.</p>
+<h3>2000: Local outlier factors</h3>
+<p>LOF compared the local reachability density of each observation with that of its neighbors. A sparse region could have a different standard of normality from a dense one.</p>
+<h2>Intuition</h2>
+<p>Most rides take less than half an hour. One lasts an hour. Should it set the price of a normal ride? Should a delay predictor learn from it? Those questions can lead to different decisions about the same row.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>When should a long delivery trigger a review?</h3>
+<p>Historical delivery times have lower and upper quartiles of 12 and 20 minutes. Compare a new trip with the upper fence. The readout shows the signed gap above it.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Build a fence from the middle half</h3>
+<p>The first and third quartiles of the reference trips are 12 and 20 minutes. The interquartile range is their difference, 8. It describes the width of the middle half.</p>
+<p>Extend the upper quartile by 1.5 such widths. The upper fence lands at 32. A ride lasting 36 is four minutes beyond it. A ride at exactly 32 stays inside.</p>
+<p>Capping replaces every flagged value with 32. The 36-minute ride loses four minutes and the 60-minute ride loses 28. If your goal is to measure delays, those lost minutes are important.</p>
+<p>Q₁ and Q₃ are the lower and upper quartiles. Compare the upper fence U with the corresponding lower fence Q₁ − 1.5 IQR. A flag on either side is a reason to investigate.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mi>Q</mi><mi>R</mi><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>1</mn></msub><mo separator="true">,</mo><mspace width="2em"></mspace><mi>U</mi><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>+</mo><mn>1.5</mn><mtext> </mtext><mi>I</mi><mi>Q</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">IQR=Q_3-Q_1,\qquad U=Q_3+1.5\,IQR</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Outliers in practice</h3>
+<p>Validate units and duplicate rows. Compare a robust model with and without capping at a training-derived bound. Keep the original observation for auditing.</p>
+<h3>Where it can go wrong</h3>
+<p>A genuine late delivery may be the event you care about most. Automatically discarding it hides the cost of delays.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>trip minutes</strong>. Each line prints the input, the measurements (Observed, Upper fence, Capped) and the result (gap from fence).</p>
+<pre><code class="language-python">def experiment(x):
+    fence = 20 + 1.5 * (20 - 12)
+    bars = [x, fence, min(x, fence)]
+    result = x - fence
+    return bars, result
+
+for x in [12, 20, 24, 28, 32, 36, 40, 60]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The code learns quartiles from five reference trips. Compare the two means on later trips. Keep the original values and a flag so you can audit the effect of capping.</p>
+<pre><code class="language-python">import numpy as np
+train = [8, 12, 15, 20, 25]
+q1, q3 = np.percentile(train, [25, 75])
+fence = q3 + 1.5*(q3-q1)
+future = np.array([15, 32, 36, 60])
+print(&quot;Flag&quot;, future &gt; fence)
+print(&quot;Mean before and after capping&quot;, future.mean(), np.minimum(future, fence).mean())
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Does crossing the fence prove a data error?</p>
+<p>In the experiment, set “Trip minutes” to 32. Which value do you get for “Gap from fence” (rounded)?</p>
+<p>A 60-minute ride is genuine and the task is predicting severe delays. What evidence does capping at 32 remove?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Before removing an unusual trip, check the route and time. A genuine delay may be exactly the event the model needs to predict.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Interquartile range</strong> — The spread between the 25th and 75th percentiles.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://www.itl.nist.gov/div898/handbook/eda/eda.htm">itl.nist.gov · Outlier Detection and Treatment</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/imputation-article">Missing Values and Imputation</a> · <a href="/topic/categorical-encoding-article">Categorical Encoding</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

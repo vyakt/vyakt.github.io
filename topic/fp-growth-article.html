@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>FP-Growth — Pratyaksha</title>
+    <!--seo-head--><title>FP-Growth — Pratyaksha</title>
     <meta name="description" content="How much work can a shared basket prefix save?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/fp-growth-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="FP-Growth — Pratyaksha" />
     <meta property="og:description" content="How much work can a shared basket prefix save?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/fp-growth-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/fp-growth-article","description":"How much work can a shared basket prefix save?","dateModified":"2026-12-21","headline":"FP-Growth","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/fp-growth.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"FP-Growth","item":"https://www.pratyaksha.in/topic/fp-growth-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,76 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>FP-Growth</h1><p>How much work can a shared basket prefix save?</p><h2>Prerequisites</h2>
+<p><a href="/topic/apriori-article">Apriori and Association Rules</a></p>
+<h2>Evolution</h2>
+<h3>1994: Pruning candidate itemsets</h3>
+<p>Apriori used the fact that an infrequent subset cannot have a frequent superset. This lets a search discard entire families of candidates.</p>
+<h3>2000: Frequent pattern growth</h3>
+<p>FP-growth compressed ordered baskets into a prefix tree and mined conditional paths. Repeated prefixes could be counted once and reused during the search.</p>
+<h2>Intuition</h2>
+<p>A store sells the same bundle several thousand times a week. Scanning those receipts for every proposed combination repeats a lot of work. A counted tree lets shared purchases reuse part of a path.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How much work can a shared basket prefix save?</h3>
+<p>Three transaction types are ABC, ABD and AE in a fixed global item order. Repeat the first type. Compare storing each item occurrence with storing a counted prefix tree.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Mine a pattern ending in C</h3>
+<p>Set ABC transactions to three. The five baskets are ABC, ABC, ABC, ABD and AE. The prefix A has count five. Its child B has count four. Under B the children C and D have counts three and one.</p>
+<p>Follow C back toward the root. Its prefix AB carries a count of three. That one path supplies the counts of AC, BC and ABC. At minimum count three all of them qualify.</p>
+<p>With more branches, collect every path that leads to C, each weighted by the count at C. Drop infrequent prefix items and grow a smaller tree. Repeat with a longer suffix until no qualifying extension remains.</p>
+<p>Each ABC transaction contributes three item occurrences. ABD adds three more and AE adds two. The denominator is the five distinct item nodes, excluding the empty root.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Occurrences per node</mtext><mo>=</mo><mfrac><mrow><mn>3</mn><msub><mi>n</mi><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow></msub><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn></mrow><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">\text{Occurrences per node}=\frac{3n_{ABC}+3+2}{5}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>FP-Growth in practice</h3>
+<p>Remove infrequent items, order the rest by global frequency and insert counted paths.</p>
+<p>To mine patterns ending in C, collect the prefixes leading to C with their counts and mine that conditional tree.</p>
+<h3>Where it can go wrong</h3>
+<p>This example fixes item order. With little prefix sharing, compression is weaker. A low support cutoff can still produce an enormous output.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>abc transactions</strong>. Each line prints the input, the measurements (Raw occurrences, Tree nodes) and the result (item occurrences per node).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [3 * x + 3 + 2, 5]
+    result = bars[0] / bars[1]
+    return bars, result
+
+for x in [1, 2, 3, 4, 5, 8, 10, 15]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The program stores each counted prefix as a string so you can inspect it. Add a basket AC and compare the paths leading to C. A full implementation links nodes for the same item to avoid searching the tree for each suffix.</p>
+<pre><code class="language-python">from collections import Counter
+paths = Counter()
+for basket in [&quot;ABC&quot;, &quot;ABD&quot;, &quot;AE&quot;, &quot;ABC&quot;, &quot;ABC&quot;]:
+    for end in range(1, len(basket)+1):
+        paths[basket[:end]] += 1
+print(&quot;Prefix tree&quot;, paths)
+base = {path[:-1]: n for path, n in paths.items() if path.endswith(&quot;C&quot;)}
+print(&quot;Conditional paths for C&quot;, base)
+print(&quot;AC support&quot;, sum(n for path, n in base.items() if &quot;A&quot; in path)/5)
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>What changes when one identical basket is inserted again?</p>
+<p>In the experiment, set “ABC transactions” to 5. Which value do you get for “Item occurrences per node” (rounded)?</p>
+<p>What happens to the prefix count at A when another ABC basket arrives?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Identical baskets reuse the same prefix path. Counts grow while the shape of the tree stays fixed.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Conditional pattern base</strong> — The counted prefix paths associated with a particular suffix.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://rasbt.github.io/mlxtend/user_guide/frequent_patterns/fpgrowth/">rasbt.github.io · FP-Growth</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/ml-concepts-article">A Visual Tour of Machine Learning Concepts</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

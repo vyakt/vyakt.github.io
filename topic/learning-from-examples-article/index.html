@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Learning from Examples: Rules Nobody Wrote — Pratyaksha</title>
+    <!--seo-head--><title>Learning from Examples: Rules Nobody Wrote — Pratyaksha</title>
     <meta name="description" content="Can a rule learned from a few flowers identify the next one? Draw a line and test it on more examples." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/learning-from-examples-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Learning from Examples: Rules Nobody Wrote — Pratyaksha" />
     <meta property="og:description" content="Can a rule learned from a few flowers identify the next one? Draw a line and test it on more examples." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/learning-from-examples-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/learning-from-examples-article","description":"Can a rule learned from a few flowers identify the next one? Draw a line and test it on more examples.","dateModified":"2026-12-21","headline":"Learning from Examples: Rules Nobody Wrote","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/errors.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Learning from Examples: Rules Nobody Wrote","item":"https://www.pratyaksha.in/topic/learning-from-examples-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,300 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Learning from Examples: Rules Nobody Wrote</h1><p>Can a rule learned from a few flowers identify the next one? Draw a line and test it on more examples.</p><h2>Prerequisites</h2>
+<p><a href="/topic/ml-concepts-article">A Visual Tour of Machine Learning Concepts</a></p>
+<h2>Evolution</h2>
+<h3>1936: Measuring Flowers</h3>
+<p>The botanist Edgar Anderson had measured the flowers of irises: the length and width of the petals, and of the sepals, the leaf-like parts around them. Ronald Fisher used 50 plants from each species to answer a practical question. No single measurement separated the species reliably, so how should they be <strong>combined</strong>?</p>
+<p>Fisher looked for a weighted sum of the four measurements:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>3</mn></msub><msub><mi>x</mi><mn>3</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>4</mn></msub><msub><mi>x</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">X = \lambda_1 x_1 + \lambda_2 x_2 + \lambda_3 x_3 + \lambda_4 x_4</annotation></semantics></math></span>
+<p>and chose the weights that push the species&#x27; averages as far apart as possible, compared with the spread inside each species. The weights came from the data and not from a botanist&#x27;s opinion. [sidenote: The two species in the chart above are versicolor and virginica. Fisher noted that the virginica flowers did not come from the same natural colony as the others. The paper appeared in the Annals of Eugenics, a journal tied to a discredited movement that Fisher supported.]</p>
+<h3>1951: Nearest Neighbors</h3>
+<p>Evelyn Fix and Joseph Hodges suggested something that barely looks like learning. Keep all the examples. When a new case arrives, find the known cases closest to it and copy their answer.</p>
+<p>Drag the orange diamond, then increase the number of neighbors:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>With one neighbor, the border is ragged, with small islands around unusual flowers. With many, it becomes smooth. No formula was ever written down: <strong>the examples are the rule</strong>.</p>
+<h3>1958: The Perceptron</h3>
+<p>Frank Rosenblatt, a psychologist at the Cornell Aeronautical Laboratory, wanted a machine that learned the way he thought a brain might. In July 1958 the U.S. Office of Naval Research showed it to the press.</p>
+<p>An IBM 704, a computer the size of a room, was fed punch cards marked on the left or on the right. After 50 trials it could tell them apart.</p>
+<p>His idea was to learn <strong>only from mistakes</strong>. Start with a rule that knows nothing. Show it one example at a time. If it is right, change nothing. If it is wrong, nudge the weights towards the right answer. Here it is on two iris species that a straight line can separate. Step through it, and notice that a correction can make things worse before they get better:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The reporting got carried away. Rosenblatt called it &quot;the first machine which is capable of having an original idea&quot;. In fact it could only draw straight boundaries, which is a real limit. But correcting a model a little after every mistake is still how neural networks are trained, with <a href="/topic/gradient-descent-article">gradient descent</a> deciding the size and direction of the nudge.</p>
+<h3>1959: Machine Learning</h3>
+<p>At IBM, Arthur Samuel had been teaching a computer to play checkers. He gave it the rules and a list of things that might matter, without saying how much. After 8 to 10 hours of play it was better than he was.</p>
+<p>He explained why anyone should care:</p>
+<blockquote>
+<p>&quot;Programming computers to learn from experience should eventually eliminate the need for much of this detailed programming effort.&quot; (Samuel, 1959)</p>
+</blockquote>
+<p>His paper put the words <em>machine learning</em> in its title. [sidenote: Samuel&#x27;s program was not purely supervised. It learned partly by playing against itself, with no teacher marking each move. That branch is now called reinforcement learning.]</p>
+<h3>1967: How Good Is the Nearest Neighbor?</h3>
+<p>Nearest neighbors looked too simple to be good. Thomas Cover and Peter Hart proved otherwise. With unlimited examples, its error rate is never more than <strong>twice</strong> that of the best possible classifier, whatever the data looks like. As they put it, half the classification information is contained in the nearest neighbor. Mathematics has the proof.</p>
+<h3>1991: Risk Minimization</h3>
+<p>By then there were many learning algorithms and no shared account of what they were for.</p>
+<p>Vladimir Vapnik, working at Bell Labs on theory he had been developing for decades, summed it up for the neural network community. The goal is a small expected loss on <em>all</em> cases.</p>
+<p>The only thing we can measure is the loss on our examples. Learning theory is about the gap between the two.</p>
+<h4>What Grew From It</h4>
+<table><thead><tr><th>Question left open</th><th>Where it led</th></tr></thead><tbody><tr><td>How wrong is a wrong answer?</td><td>Loss functions</td></tr><tr><td>How do we know the rule works on new cases?</td><td>Training and test data</td></tr><tr><td>What if the rule just memorizes?</td><td>Overfitting, regularization</td></tr><tr><td>Which separating line is best?</td><td>Support vector machines</td></tr><tr><td>What if no straight line works?</td><td>Trees, kernels, neural networks</td></tr></tbody></table>
+<h3>1995: Support Vector Machines</h3>
+<p>A support vector machine uses the training examples nearest the margin to locate a separating boundary.</p>
+<h3>2021: Errors in the Answer Key</h3>
+<p>Even benchmark labels can be wrong. Inspecting apparent model mistakes can reveal errors in the test set.</p>
+<h2>Intuition</h2>
+<h3>Write the Rule Yourself</h3>
+<p>Each point is an iris flower. The two colors identify the species. Drag the ends of the line to separate the 100 flowers. Then compare your line with the one the computer finds.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>You just did supervised learning by hand. You had examples, you had the right answer for each one, and you adjusted a rule until it made few mistakes. The computer does the same, only faster and without getting bored.</p>
+<h3>The Vocabulary</h3>
+<p>Each flower is an <strong>example</strong>. Its measurements are the <strong>features</strong>, written <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>. The species is the <strong>label</strong>, written <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>. A collection of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> examples is the <strong>training set</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo>…</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><msub><mi>x</mi><mi>m</mi></msub><mo separator="true">,</mo><msub><mi>y</mi><mi>m</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x_1, y_1),\ (x_2, y_2),\ \dots,\ (x_m, y_m)</annotation></semantics></math></span>
+<p>The rule we are looking for is a function <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span> that takes the features of a case and returns a prediction:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{y} = f(x)</annotation></semantics></math></span>
+<p>It is called <em>supervised</em> because somebody supplied the answers.</p>
+<h3>Two Kinds of Answers</h3>
+<table><thead><tr><th>Question</th><th>Regression</th><th>Classification</th></tr></thead><tbody><tr><td>The label is</td><td>A number</td><td>One of a few categories</td></tr><tr><td>Example question</td><td>What will this house sell for?</td><td>Is this email spam?</td></tr><tr><td>A mistake is</td><td>Being off by some amount</td><td>Choosing the wrong category</td></tr><tr><td>A first method</td><td>Linear regression</td><td>Logistic regression</td></tr></tbody></table>
+<p><a href="/topic/linear-regression-article">Linear Regression</a> covers the first kind. This lesson mostly uses the second, because you can see a classifier&#x27;s mistakes at a glance.</p>
+<h3>Two Ways to Get a Rule</h3>
+<p>In ordinary programming, a person writes the rule and the computer applies it. In supervised learning, a person supplies examples and the computer writes the rule.</p>
+<p>That is a good trade when examples are easy to collect and the rule is hard to state. It is a bad trade when the rule is already known: nobody should learn sales tax from receipts.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the graph</h3>
+<p>Imagine checking a spam filter against 20 labeled messages. Three predictions disagree with the labels.</p>
+<p>Count each wrong prediction as 1 and each correct one as 0. Their average is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>20</mn><mo>=</mo><mn>0.15</mn></mrow><annotation encoding="application/x-tex">3/20=0.15</annotation></semantics></math></span>. That tells us how often the rule failed on these messages.</p>
+<h3>What We Want, and What We Can Measure</h3>
+<p>Imagine all the cases the rule will ever meet, each drawn from some unknown source. To score a prediction we need a <strong>loss</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℓ</mi><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\ell(\hat{y}, y)</annotation></semantics></math></span>, a number that says how bad it is. Here, take the simplest: 1 for a mistake and 0 for a correct answer. (<a href="/topic/loss-functions-article">Loss Functions</a> covers the others.)</p>
+<p>What we care about is the average loss over everything that could come along, the <strong>true risk</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="double-struck">E</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><mi mathvariant="normal">ℓ</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo></mrow><annotation encoding="application/x-tex">R(f) = \mathbb{E}\big[\ell(f(x), y)\big]</annotation></semantics></math></span>
+<p>We can&#x27;t compute it, because we never see everything. What we can compute is the average over our own examples, the <strong>empirical risk</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>R</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mi mathvariant="normal">ℓ</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><msub><mi>y</mi><mi>i</mi></msub><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow><annotation encoding="application/x-tex">\hat{R}(f) = \frac{1}{m}\sum_{i=1}^{m} \ell\big(f(x_i), y_i\big)</annotation></semantics></math></span>
+<p>Most supervised learning follows one recipe: choose a family of rules, then pick the one with the smallest empirical risk. The hope is that the true risk will be small too.</p>
+<h3>Why the Hope Is Reasonable</h3>
+<p>Take one fixed rule, chosen before looking at the data. Each example is like a coin toss that comes up &quot;mistake&quot; with probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R(f)</annotation></semantics></math></span>. So <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>R</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{R}(f)</annotation></semantics></math></span> is right on average, and its typical distance from the truth is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msqrt><mfrac><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mtext> </mtext><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mn>1</mn><mo>−</mo><mi>R</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow><mi>m</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{\frac{R(f)\,\big(1 - R(f)\big)}{m}}</annotation></semantics></math></span>
+<p>Four times the examples cut the error of the estimate in half.</p>
+<h3>Why the Hope Is Also Dangerous</h3>
+<p>But we don&#x27;t fix the rule first. We look at the data and choose the rule that scores best <strong>on that data</strong>. The winner is partly good and partly lucky, so its score is too flattering.</p>
+<p>Watch it happen. Below, the truth is simple: the answer is &quot;yes&quot; above 6, except that 10% of the labels are flipped at random. The computer picks the dividing line with the fewest mistakes on its sample.</p>
+<p>No rule can have a true error below 10%. Draw 50 samples at several sizes:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Small samples look <strong>better</strong> than 10% on their own examples and do <strong>worse</strong> than 10% on new ones. Here are the averages over 6,000 samples of each size:</p>
+<table><thead><tr><th>Examples</th><th>Error on the sample</th><th>True error</th></tr></thead><tbody><tr><td>5</td><td>5.9%</td><td>19.9%</td></tr><tr><td>20</td><td>8.8%</td><td>13.8%</td></tr><tr><td>100</td><td>9.8%</td><td>10.8%</td></tr><tr><td>500</td><td>9.9%</td><td>10.2%</td></tr></tbody></table>
+<p>The two columns close in on 10% from opposite sides. The distance between them is the <strong>generalization gap</strong>. It shrinks with more examples and grows with the number of rules you choose from. If the family is rich enough to memorize every example, the first column can be zero and mean nothing. That is <a href="/topic/overfitting-article">overfitting</a>, and the cure for being fooled by it is a <a href="/topic/training-test-data-article">separate test set</a>.</p>
+<h3>The Perceptron, Precisely</h3>
+<p>Write the two classes as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y = +1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y = -1</annotation></semantics></math></span>. The rule is a weighted sum and a sign:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mtext>sign</mtext><mo stretchy="false">(</mo><msup><mi>w</mi><mi>T</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{y} = \text{sign}(w^Tx + b)</annotation></semantics></math></span>
+<p>A prediction is correct when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mtext> </mtext><mo stretchy="false">(</mo><msup><mi>w</mi><mi>T</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y\,(w^Tx + b) &gt; 0</annotation></semantics></math></span>. On a mistake, update:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>←</mo><mi>w</mi><mo>+</mo><mi>y</mi><mtext> </mtext><mi>x</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi>b</mi><mo>←</mo><mi>b</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">w \leftarrow w + y\,x, \qquad b \leftarrow b + y</annotation></semantics></math></span>
+<p>Why does that help? Look at the same example again after the update:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mrow><mo fence="true">(</mo><mo stretchy="false">(</mo><mi>w</mi><mo>+</mo><mi>y</mi><mi>x</mi><msup><mo stretchy="false">)</mo><mi>T</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>y</mi><mo fence="true">)</mo></mrow><mo>=</mo><mi>y</mi><mtext> </mtext><mo stretchy="false">(</mo><msup><mi>w</mi><mi>T</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo>+</mo><mi mathvariant="normal">∥</mi><mi>x</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y\left((w + yx)^Tx + b + y\right) = y\,(w^Tx + b) + \|x\|^2 + 1</annotation></semantics></math></span>
+<p>because <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y^2 = 1</annotation></semantics></math></span>. The score moved in the right direction by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>x</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\|x\|^2 + 1</annotation></semantics></math></span>. It may have spoiled the score of another example, so it is not obvious that this ever ends. It does.</p>
+<h3>Proof: The Perceptron Stops</h3>
+<p>Put the intercept in with the weights: let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false">(</mo><mi>b</mi><mo separator="true">,</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v = (b, w)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">z = (1, x)</annotation></semantics></math></span>. Suppose some separating line exists, so there is a unit vector <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span> and a margin <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\gamma &gt; 0</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mtext> </mtext><msup><mi>u</mi><mi>T</mi></msup><msub><mi>z</mi><mi>i</mi></msub><mo>≥</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">y_i\,u^Tz_i \geq \gamma</annotation></semantics></math></span> for all examples.</p>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> be the length of the longest <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">z_i</annotation></semantics></math></span>. Start at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v = 0</annotation></semantics></math></span> and count <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> mistakes.</p>
+<p><strong>It keeps turning towards the answer.</strong> Each update adds <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">y z</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mi>T</mi></msup><mi>v</mi></mrow><annotation encoding="application/x-tex">u^Tv</annotation></semantics></math></span> grows by at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></span>. After <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> mistakes,</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>u</mi><mi>T</mi></msup><mi>v</mi><mo>≥</mo><mi>k</mi><mi>γ</mi></mrow><annotation encoding="application/x-tex">u^Tv \geq k\gamma</annotation></semantics></math></span>
+<p><strong>It does not grow too fast.</strong> An update happens only when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mtext> </mtext><msup><mi>v</mi><mi>T</mi></msup><mi>z</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y\,v^Tz \leq 0</annotation></semantics></math></span>, so</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>v</mi><mo>+</mo><mi>y</mi><mi>z</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>=</mo><mi mathvariant="normal">∥</mi><mi>v</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>y</mi><mtext> </mtext><msup><mi>v</mi><mi>T</mi></msup><mi>z</mi><mo>+</mo><mi mathvariant="normal">∥</mi><mi>z</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>≤</mo><mi mathvariant="normal">∥</mi><mi>v</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>+</mo><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\|v + yz\|^2 = \|v\|^2 + 2y\,v^Tz + \|z\|^2 \leq \|v\|^2 + r^2</annotation></semantics></math></span>
+<p>and after <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> mistakes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>v</mi><mi mathvariant="normal">∥</mi><mo>≤</mo><msqrt><mi>k</mi></msqrt><mtext> </mtext><mi>r</mi></mrow><annotation encoding="application/x-tex">\|v\| \leq \sqrt{k}\,r</annotation></semantics></math></span>.</p>
+<p><strong>Put them together.</strong> Since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span> has length 1, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mi>T</mi></msup><mi>v</mi><mo>≤</mo><mi mathvariant="normal">∥</mi><mi>v</mi><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">u^Tv \leq \|v\|</annotation></semantics></math></span>. So <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi>γ</mi><mo>≤</mo><msqrt><mi>k</mi></msqrt><mtext> </mtext><mi>r</mi></mrow><annotation encoding="application/x-tex">k\gamma \leq \sqrt{k}\,r</annotation></semantics></math></span>, which means</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext> </mtext><mi>k</mi><mo>≤</mo><mfrac><msup><mi>r</mi><mn>2</mn></msup><msup><mi>γ</mi><mn>2</mn></msup></mfrac><mtext> </mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\,k \leq \frac{r^2}{\gamma^2}\,}</annotation></semantics></math></span>
+<p>The number of mistakes is finite, however many examples there are. A wide gap between the classes means fast learning, an early sign that margins matter. If no separating line exists, the proof fails and the perceptron never settles. [sidenote: This result is usually credited to Albert Novikoff, 1962. The survey by Mohri and Rostamizadeh in References gives several stronger versions.]</p>
+<h3>Proof: Nearest Neighbor Is at Most Twice as Bad</h3>
+<p>Suppose there are two classes, and at the point <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> the label is class 1 with probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>. The best possible rule picks the likelier class, and is wrong with probability</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>r</mi><mo>∗</mo></msup><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>p</mi><mo separator="true">,</mo><mtext> </mtext><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">r^* = \min(p,\ 1 - p)</annotation></semantics></math></span>
+<p>With unlimited examples, the nearest neighbor sits practically on top of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>, so its label is a second, independent draw with the same <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>. The neighbor&#x27;s label is wrong for us when the two draws differ:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mtext> </mtext><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>p</mi><mo>=</mo><mn>2</mn><mtext> </mtext><msup><mi>r</mi><mo>∗</mo></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><mo>∗</mo></msup><mo stretchy="false">)</mo><mo>≤</mo><mn>2</mn><mtext> </mtext><msup><mi>r</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">p\,(1 - p) + (1 - p)\,p = 2\,r^*(1 - r^*) \leq 2\,r^*</annotation></semantics></math></span>
+<p>Average over all <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> and the bound follows. If the best possible error is 5%, one nearest neighbor gets at most 9.5%. [sidenote: Averaging needs one more step. Since r(1 − r) is a concave function, the average of 2r(1 − r) is at most 2R(1 − R), where R is the best possible overall error.]</p>
+<p>The catch is &quot;unlimited examples&quot;. With many features, even a large dataset leaves every point far from its nearest neighbor.</p>
+<h3>Work it out by hand</h3>
+<p>A tiny spam filter. For each email we count exclamation marks (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_1</annotation></semantics></math></span>) and links (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_2</annotation></semantics></math></span>). Spam is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></span> and normal mail is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span>.</p>
+<table><thead><tr><th>Email</th><th>Exclamation marks</th><th>Links</th><th>Label</th></tr></thead><tbody><tr><td>A</td><td>3</td><td>2</td><td>+1 (spam)</td></tr><tr><td>B</td><td>1</td><td>0</td><td>−1 (normal)</td></tr><tr><td>C</td><td>4</td><td>4</td><td>+1 (spam)</td></tr><tr><td>D</td><td>0</td><td>1</td><td>−1 (normal)</td></tr></tbody></table>
+<p>Start with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b = 0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w_1 = 0</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w_2 = 0</annotation></semantics></math></span>. A score of exactly zero counts as a mistake.</p>
+<p><strong>Round 1.</strong></p>
+<table><thead><tr><th>Email</th><th>Score</th><th>Correct?</th><th>New b</th><th>New w₁</th><th>New w₂</th></tr></thead><tbody><tr><td>A</td><td>0</td><td>No, add A</td><td>1</td><td>3</td><td>2</td></tr><tr><td>B</td><td>1 + 3 = 4</td><td>No, subtract B</td><td>0</td><td>2</td><td>2</td></tr><tr><td>C</td><td>8 + 8 = 16</td><td>Yes</td><td>0</td><td>2</td><td>2</td></tr><tr><td>D</td><td>2</td><td>No, subtract D</td><td>−1</td><td>2</td><td>1</td></tr></tbody></table>
+<p><strong>Round 2.</strong></p>
+<table><thead><tr><th>Email</th><th>Score</th><th>Correct?</th><th>New b</th><th>New w₁</th><th>New w₂</th></tr></thead><tbody><tr><td>A</td><td>−1 + 6 + 2 = 7</td><td>Yes</td><td>−1</td><td>2</td><td>1</td></tr><tr><td>B</td><td>−1 + 2 = 1</td><td>No, subtract B</td><td>−2</td><td>1</td><td>1</td></tr><tr><td>C</td><td>−2 + 4 + 4 = 6</td><td>Yes</td><td>−2</td><td>1</td><td>1</td></tr><tr><td>D</td><td>−2 + 1 = −1</td><td>Yes</td><td>−2</td><td>1</td><td>1</td></tr></tbody></table>
+<p><strong>Round 3.</strong> The scores are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo separator="true">,</mo><mtext> </mtext><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mtext> </mtext><mn>6</mn><mo separator="true">,</mo><mtext> </mtext><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3,\ -1,\ 6,\ -1</annotation></semantics></math></span>. All four signs are right, so it stops after 4 corrections. The learned rule is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mtext>sign</mtext><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{y} = \text{sign}(x_1 + x_2 - 2)</annotation></semantics></math></span>
+<p>In words: more than two exclamation marks and links together means spam. Nobody wrote that rule.</p>
+<p><strong>A new email</strong> has 1 exclamation mark and 2 links. The perceptron&#x27;s score is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1 + 2 - 2 = 1</annotation></semantics></math></span>, so it says <strong>spam</strong>.</p>
+<p><strong>Now ask the nearest neighbor.</strong> The squared distances are:</p>
+<table><thead><tr><th>Compare with</th><th>Calculation</th><th>Squared distance</th></tr></thead><tbody><tr><td>A (spam)</td><td>2² + 0²</td><td>4</td></tr><tr><td>B (normal)</td><td>0² + 2²</td><td>4</td></tr><tr><td>C (spam)</td><td>3² + 2²</td><td>13</td></tr><tr><td>D (normal)</td><td>1² + 1²</td><td>2</td></tr></tbody></table>
+<p>D is closest, so it says <strong>normal</strong>. Both learners are perfect on the four examples, and they disagree about the fifth. The training data cannot settle it. Every learner has to assume something about the cases it has not seen: the perceptron assumes a straight border, the neighbor assumes that similar emails get similar labels.</p>
+<h3>How much can a few labels change a score?</h3>
+<p>A classifier gets 18 of 20 examples right. Its observed accuracy is 90%. One corrected label can move this score by five percentage points.</p>
+<p>For 900 successes in 1,000 examples the same correction moves accuracy by only 0.1 percentage points. Both datasets give the same headline accuracy before the correction.</p>
+<p>If predictions are held fixed and examples are independent, the estimated standard error is √(p(1−p)/n). At p = 0.9 this is about 0.067 for twenty examples and 0.0095 for a thousand.</p>
+<h2>In Practice</h2>
+<h3>The Labels Are the Lesson</h3>
+<p>A model cannot tell a fact from a labeling mistake. It learns whatever the labels say. But not all mistakes do the same damage. Below are 300 cases where the right answer is &quot;yes&quot; above 6.</p>
+<p>Spoil some labels, first at random and then all on one side:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p><strong>Scattered mistakes</strong> mostly cancel. The learned line barely moves, though you need more data to find it. <strong>Consistent mistakes</strong> do not cancel. If the person labeling always says &quot;no&quot; to borderline cases, the model learns that habit, and more data makes it more certain.</p>
+<p>This is how bias gets in. A model trained on past hiring decisions does not learn who would do the job well. It learns who was hired. Before training, ask what the label really records, and who decided it.</p>
+<h3>Even the Answer Keys Are Wrong</h3>
+<p>In 2021 Curtis Northcutt and colleagues checked the test sets of ten widely used datasets. They estimated that at least 3.3% of the labels were wrong on average, and at least 6% in the ImageNet validation set.</p>
+<p>That can be enough to change which model looks best.</p>
+<h3>Before You Train</h3>
+<table><thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody><tr><td>Will the features be known when you predict?</td><td>A feature recorded after the answer gives it away</td></tr><tr><td>Do the examples look like future cases?</td><td>A rule learned in one place may fail in another</td></tr><tr><td>Who made the labels, and do they agree?</td><td>Disagreement between people limits what any model can do</td></tr><tr><td>How common is each class?</td><td>If 99% are &quot;no&quot;, always saying &quot;no&quot; is 99% accurate</td></tr><tr><td>What does a trivial rule score?</td><td>Your model has to beat it</td></tr></tbody></table>
+<h3>Choosing a First Learner</h3>
+<table><thead><tr><th>Compare</th><th>Nearest neighbors</th><th>Perceptron and other linear rules</th></tr></thead><tbody><tr><td>Training</td><td>Store the examples</td><td>Adjust the weights</td></tr><tr><td>Prediction</td><td>Slow: compare with all examples</td><td>Fast: one weighted sum</td></tr><tr><td>Boundary</td><td>Any shape</td><td>Straight</td></tr><tr><td>Scale of features</td><td>Matters a lot: rescale first</td><td>Matters less</td></tr><tr><td>Many features</td><td>Suffers badly</td><td>Copes better</td></tr></tbody></table>
+<p>If one feature is in millimeters and another in kilometers, the nearest neighbor is decided almost entirely by the one with bigger numbers.</p>
+<h3>Look for repeated examples</h3>
+<p>A thousand images from one short video contain less independent evidence than a thousand images from separate sessions. Split by recording session before comparing learners and report the number of independent sessions.</p>
+<h2>Implementation</h2>
+<h3>Both Learners, From Scratch</h3>
+<p>The perceptron and the nearest neighbor on real irises, tested on 30 flowers they have not seen:</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.datasets import load_iris
+from sklearn.linear_model import Perceptron
+from sklearn.neighbors import KNeighborsClassifier
+
+iris = load_iris()
+keep = iris.target &lt; 2                      # setosa and versicolor
+X = iris.data[keep][:, 2:]                  # petal length and width
+y = np.where(iris.target[keep] == 1, 1, -1)
+
+rng = np.random.default_rng(0)
+order = rng.permutation(len(y))
+train, test = order[:70], order[70:]
+
+# The perceptron: fix one mistake at a time
+w, b, updates = np.zeros(2), 0.0, 0
+while True:
+    mistakes = 0
+    for i in train:
+        if y[i] * (X[i] @ w + b) &lt;= 0:
+            w, b = w + y[i] * X[i], b + y[i]
+            mistakes += 1
+    updates += mistakes
+    if mistakes == 0:
+        break
+print(&quot;perceptron:&quot;, updates, &quot;corrections, w =&quot;, w.round(2), &quot; b =&quot;, b)
+print(&quot;  right on new flowers:&quot;, np.mean(np.sign(X[test] @ w + b) == y[test]))
+
+# The nearest neighbor: keep everything, compare later
+def nearest(x):
+    return y[train][np.argmin(((X[train] - x) ** 2).sum(axis=1))]
+print(&quot;1-NN, by hand:         &quot;, np.mean([nearest(x) == t for x, t in zip(X[test], y[test])]))
+
+# The same two learners from scikit-learn
+for model in [Perceptron(), KNeighborsClassifier(n_neighbors=1)]:
+    print(type(model).__name__, model.fit(X[train], y[train]).score(X[test], y[test]))
+</code></pre>
+<p>These two species are easy to separate, so all four score 100%. Change <code>iris.target &lt; 2</code> to <code>iris.target &gt; 0</code> and the <code>== 1</code> to <code>== 2</code> to try the harder pair from Intuition. No straight line separates those, so the loop would never stop: replace <code>while True</code> with <code>for _ in range(100)</code> first.</p>
+<h3>Two Kinds of Wrong Labels</h3>
+<p>Both label sets below are 15% wrong. The true line is at 6:</p>
+<pre><code class="language-python">import numpy as np
+
+rng = np.random.default_rng(1)
+
+def learn(x, label):
+    &quot;&quot;&quot;Threshold with the fewest mistakes on the given labels.&quot;&quot;&quot;
+    order = np.argsort(x)
+    x, label = x[order], label[order]
+    # mistakes if we cut before position i: yes-labels on the left, no-labels on the right
+    errors = np.concatenate([[0], np.cumsum(label)]) + np.concatenate([np.cumsum((1 - label)[::-1])[::-1], [0]])
+    i = np.argmin(errors)
+    return np.concatenate([x, [10]])[i]
+
+for m in [100, 1000, 10000]:
+    scattered, one_sided = [], []
+    for _ in range(200):
+        x = rng.uniform(0, 10, m)
+        truth = (x &gt; 6).astype(int)
+
+        flip = rng.random(m) &lt; 0.15                   # 15% wrong, anywhere
+        scattered.append(learn(x, np.where(flip, 1 - truth, truth)))
+
+        one_sided.append(learn(x, (x &gt; 7.5).astype(int)))   # 15% wrong, all &quot;yes&quot; marked &quot;no&quot;
+    print(f&quot;m = {m:&lt;6} scattered: {np.mean(scattered):.2f} (spread {np.std(scattered):.2f})&quot;
+          f&quot;   one-sided: {np.mean(one_sided):.2f} (spread {np.std(one_sided):.2f})&quot;)
+</code></pre>
+<p>With scattered mistakes, the answer settles on 6.00 as the data grows. With one-sided mistakes it settles just as firmly on 7.50, which is wrong. More data fixes noise. It does not fix bias.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>What is the real goal of supervised learning?</p>
+<p>When does the perceptron change its weights?</p>
+<p>A labeler always marks borderline cases as &#x27;no&#x27;. You collect ten times as many examples from the same person. What happens?</p>
+<p>The best possible classifier is wrong 10% of the time. With unlimited examples, what can you promise about one nearest neighbor?</p>
+<p>How far does the error rate move after one more mistake on the same 20 messages?</p>
+</blockquote>
+<h2>Summary</h2>
+<p><strong>Core ideas:</strong></p>
+<ul>
+<li>Supervised learning finds a rule from examples that come with the right answers</li>
+<li>Regression predicts numbers, and classification predicts categories</li>
+<li>The goal is a small error on new cases, not on the training examples</li>
+<li>A rule picked because it fits the sample looks better there than it really is</li>
+<li>Every learner makes an assumption about cases it has not seen</li>
+</ul>
+<p><strong>In practice:</strong></p>
+<ul>
+<li>Inspect the labels before the model: who made them, and what do they record?</li>
+<li>Scattered label mistakes cost you data, and consistent ones teach the wrong rule</li>
+<li>Compare with a trivial rule before celebrating</li>
+</ul>
+<p><strong>Where to go next:</strong></p>
+<ul>
+<li><a href="/topic/loss-functions-article">Loss Functions</a>, for how to score a mistake</li>
+<li><a href="/topic/training-test-data-article">Training and Test Data</a>, for how to measure the true error honestly</li>
+</ul>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Label</strong>. The answer recorded for a training example.</li>
+<li><strong>Empirical risk</strong>. The average loss on a particular sample.</li>
+</ul>
+<h2>References</h2>
+<h3>The Originals</h3>
+<ul>
+<li>
+<p>Fisher, R. A. (1936). <a href="https://doi.org/10.1111/j.1469-1809.1936.tb02137.x">The Use of Multiple Measurements in Taxonomic Problems</a>. <em>Annals of Eugenics</em>, 7(2), 179-188. The irises and the weighted sum.</p>
+</li>
+<li>
+<p>Fix, E., &amp; Hodges, J. L. (1951). <em>Discriminatory Analysis. Nonparametric Discrimination: Consistency Properties</em>. Technical report, <a href="https://doi.org/10.2307/1403797">reprinted in 1989</a> in the <em>International Statistical Review</em>, 57(3), 238-247.</p>
+</li>
+<li>
+<p>Rosenblatt, F. (1958). <a href="https://doi.org/10.1037/h0042519">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>. <em>Psychological Review</em>, 65(6), 386-408.</p>
+</li>
+<li>
+<p>Samuel, A. L. (1959). <a href="https://people.csail.mit.edu/brooks/idocs/Samuel.pdf">Some Studies in Machine Learning Using the Game of Checkers (PDF)</a>. <em>IBM Journal of Research and Development</em>, 3(3), 210-229. <strong>Start here:</strong> the first pages are clear and still fresh.</p>
+</li>
+<li>
+<p>Cover, T. M., &amp; Hart, P. E. (1967). <a href="https://gwern.net/doc/ai/nn/retrieval/1967-cover.pdf">Nearest Neighbor Pattern Classification (PDF)</a>. <em>IEEE Transactions on Information Theory</em>, 13(1), 21-27.</p>
+</li>
+</ul>
+<h3>The Theory</h3>
+<ul>
+<li>
+<p>Vapnik, V. (1991). <a href="https://proceedings.neurips.cc/paper/1991/hash/ff4d5fbbafdf976cfdc032e3bde78de5-Abstract.html">Principles of Risk Minimization for Learning Theory</a>. <em>Advances in Neural Information Processing Systems</em>, 4. Short, and the source of the risk formulas in Mathematics.</p>
+</li>
+<li>
+<p>Mohri, M., &amp; Rostamizadeh, A. (2013). <a href="https://arxiv.org/abs/1305.0208">Perceptron Mistake Bounds</a>. A survey of the proof above and its extensions.</p>
+</li>
+</ul>
+<h3>Data and Labels</h3>
+<ul>
+<li>Northcutt, C. G., Athalye, A., &amp; Mueller, J. (2021). <a href="https://arxiv.org/abs/2103.14749">Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks</a>. <em>NeurIPS Datasets and Benchmarks</em>.</li>
+</ul>
+<h3>The History</h3>
+<ul>
+<li>Lefkowitz, M. (2019). <a href="https://news.cornell.edu/node/313946">Professor&#x27;s perceptron paved the way for AI, 60 years too soon</a>. <em>Cornell Chronicle</em>. The source for the 1958 demonstration.</li>
+</ul>
+<h2>Related Concepts</h2>
+<p><a href="/topic/training-test-data-article">Training and Test Data</a> · <a href="/topic/loss-functions-article">Loss Functions</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

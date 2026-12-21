@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>ROC Curves and AUC — Pratyaksha</title>
+    <!--seo-head--><title>ROC Curves and AUC — Pratyaksha</title>
     <meta name="description" content="Can a ranking improve without a change in accuracy?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/roc-auc-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="ROC Curves and AUC — Pratyaksha" />
     <meta property="og:description" content="Can a ranking improve without a change in accuracy?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/roc-auc-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/roc-auc-article","description":"Can a ranking improve without a change in accuracy?","dateModified":"2026-12-21","headline":"ROC Curves and AUC","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/roc-auc.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"ROC Curves and AUC","item":"https://www.pratyaksha.in/topic/roc-auc-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,76 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>ROC Curves and AUC</h1><p>Can a ranking improve without a change in accuracy?</p><h2>Prerequisites</h2>
+<p><a href="/topic/confusion-matrix-article">The Confusion Matrix</a></p>
+<h2>Evolution</h2>
+<h3>1982: What an ROC area means</h3>
+<p>The authors explained area under the ROC curve in terms of ranking a randomly chosen positive and negative example. The interpretation is useful even when no threshold has been selected.</p>
+<h3>2006: ROC and precision–recall curves</h3>
+<p>The authors related points and dominance in the two spaces. A false-positive rate that looks small can still translate into many unwanted alerts when negatives are abundant.</p>
+<p><a href="https://pages.cs.wisc.edu/~shavlik/abstracts/davis.icml06.abstract.html">Jesse Davis and Mark Goadrich</a></p>
+<h2>Intuition</h2>
+<p>A review team sorts cases by score. Put one genuine case and one ordinary case side by side. How often does the genuine case appear first? That ranking question leads directly to AUC.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Can a ranking improve without a change in accuracy?</h3>
+<p>Two positives score 0.9 and a value you choose. Two negatives score 0.3 and 0.7. Each bar is one positive’s share of wins against the negatives, counting ties as half.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Rank four pairs</h3>
+<p>Set the second positive score to 0.5. The positive at 0.9 beats both negatives, 0.3 and 0.7. The positive at 0.5 beats only the first. That makes three wins from four comparisons.</p>
+<p>To trace the ROC curve, start above the highest score and lower the threshold. Each positive moves the curve up by one half. Each negative moves it right by one half.</p>
+<p>In this order the first horizontal step sits at height 0.5 and the second at height 1. Their combined area is 0.25 + 0.5 = 0.75. Tied pairs receive half a win.</p>
+<p>S+ is a score drawn from the positive group and S− comes from the negative group. The two probabilities count strict wins and ties separately.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mo>+</mo></msub><mo>&gt;</mo><msub><mi>S</mi><mo>−</mo></msub><mo stretchy="false">)</mo><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>P</mi><mo stretchy="false">(</mo><msub><mi>S</mi><mo>+</mo></msub><mo>=</mo><msub><mi>S</mi><mo>−</mo></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{AUC}=P(S_+&gt;S_-)+\tfrac12 P(S_+=S_-)</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>ROC and AUC in practice</h3>
+<p>Compare rankings on the same test population. Inspect the region of false positive rates you can actually afford before choosing a threshold.</p>
+<h3>Where it can go wrong</h3>
+<p>AUC does not tell you whether a score of 0.8 means an 80% event rate. Check calibration separately.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>second positive score</strong>. Each line prints the input, the measurements (First positive, Second positive) and the result (roc auc).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [sum(((p &gt; n) + 0.5 * (p == n) for n in [0.3, 0.7])) / 2 for p in [0.9, x]]
+    result = sum(bars) / 2
+    return bars, result
+
+for x in [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Use the continuous scores in the example. Squaring nonnegative probabilities preserves their ordering and AUC. Compare the actual probabilities afterward to see how much calibration can change.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.model_selection import train_test_split
+X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+model = LogisticRegression().fit(X, y == 1)
+score = model.predict_proba(test)[:, 1]
+print(roc_auc_score(truth == 1, score))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>With the second positive at 0.6, what is AUC?</p>
+<p>In the experiment, set “Second positive score” to 0.5. Which value do you get for “ROC AUC” (rounded)?</p>
+<p>What happens to AUC when every probability in the example is squared?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>AUC counts how often a randomly chosen positive ranks above a randomly chosen negative. A tie earns half credit.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>False positive rate</strong> — False alarms divided by the total number of negatives.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/model_evaluation.html">scikit-learn.org · ROC Curves and AUC</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/bias-variance-article">Bias–Variance Tradeoff</a> · <a href="/topic/cross-validation-article">Cross-Validation</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

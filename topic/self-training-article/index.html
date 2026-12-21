@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Self-Training and Pseudo-Labels — Pratyaksha</title>
+    <!--seo-head--><title>Self-Training and Pseudo-Labels — Pratyaksha</title>
     <meta name="description" content="Which unlabeled examples should a classifier teach itself?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/self-training-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Self-Training and Pseudo-Labels — Pratyaksha" />
     <meta property="og:description" content="Which unlabeled examples should a classifier teach itself?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/self-training-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/self-training-article","description":"Which unlabeled examples should a classifier teach itself?","dateModified":"2026-12-21","headline":"Self-Training and Pseudo-Labels","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/self-training.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Self-Training and Pseudo-Labels","item":"https://www.pratyaksha.in/topic/self-training-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,78 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Self-Training and Pseudo-Labels</h1><p>Which unlabeled examples should a classifier teach itself?</p><h2>Prerequisites</h2>
+<p><a href="/topic/calibration-article">Probability Calibration</a></p>
+<h2>Evolution</h2>
+<h3>1995: Learning from a few word senses</h3>
+<p>Yarowsky used reliable initial cues to label word occurrences and then learned additional cues from those assignments. This illustrates the feedback loop behind self-training.</p>
+<p><a href="https://aclanthology.org/P95-1026/">David Yarowsky</a></p>
+<h3>2002: Learning with label propagation</h3>
+<p>Their report described passing labels through a similarity graph. Labeled examples act as fixed sources of information for their unlabeled neighbors.</p>
+<h2>Intuition</h2>
+<p>A small set of labelled photos can train a first classifier. It can then propose labels for the rest. A wrong proposal that gets accepted becomes part of the evidence used in the next fit.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Which unlabeled examples should a classifier teach itself?</h3>
+<p>The largest class probabilities for five rows are 0.52, 0.64, 0.78, 0.91 and 0.98. Raise the cutoff. A bar of one means the row joins the next training round.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Count which predictions become labels</h3>
+<p>At a cutoff of 0.8, only probabilities 0.91 and 0.98 qualify. Assign each row its highest-scoring class and move it into the training set. Refit before considering the remaining rows.</p>
+<p>If those probabilities are reliable, the expected number of wrong labels in the pair is 0.09 + 0.02 = 0.11. Accepting the 0.78 row adds another 0.22 in expected mistakes.</p>
+<p>The chart uses a strict greater-than test. A score equal to the cutoff stays unlabeled. Stop when no more cases qualify, all rows have labels or the iteration budget runs out.</p>
+<p>The argmax picks a class label. The maximum is the probability assigned to it. Only the second quantity is compared with the cutoff τ.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mo>=</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>c</mi></munder><mi>p</mi><mo stretchy="false">(</mo><mi>c</mi><mo>∣</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"></mspace><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>c</mi></munder><mi>p</mi><mo stretchy="false">(</mo><mi>c</mi><mo>∣</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>&gt;</mo><mi>τ</mi></mrow><annotation encoding="application/x-tex">\hat y_i=\arg\max_c p(c\mid x_i),\qquad \max_c p(c\mid x_i)&gt;\tau</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Self-training in practice</h3>
+<p>Reserve a genuinely labeled validation set. Track confidence and error by class. Compare with the same model trained only on original labels.</p>
+<h3>Where it can go wrong</h3>
+<p>Confident mistakes can reinforce themselves. A model that favors the majority class may keep adding mostly majority examples.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>confidence cutoff</strong>. Each line prints the input, the measurements (Row A, Row B, Row C, Row D, Row E) and the result (rows accepted).</p>
+<pre><code class="language-python">def experiment(x):
+    scores = [0.52, 0.64, 0.78, 0.91, 0.98]
+    bars = [int(p &gt; x) for p in scores]
+    result = sum(bars)
+    return bars, result
+
+for x in [0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 0.99]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The code hides all but fifteen training labels. A shallow tree can give very confident scores from tiny leaves. Compare the first model with the final one on the untouched test rows and inspect which classes gained labels.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.model_selection import train_test_split
+X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
+from sklearn.semi_supervised import SelfTrainingClassifier
+from sklearn.tree import DecisionTreeClassifier
+partial = y.copy()
+partial[15:] = -1  # keep only 15 training labels
+model = SelfTrainingClassifier(DecisionTreeClassifier(max_depth=3, random_state=42)).fit(X, partial)
+print(&quot;Test accuracy&quot;, model.score(test, truth))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>At a cutoff of 0.95 how many rows enter?</p>
+<p>In the experiment, set “Confidence cutoff” to 0.8. Which value do you get for “Rows accepted” (rounded)?</p>
+<p>A confidence equals the cutoff exactly. Does this example accept the row?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Self-training adds confident predictions to the labelled set and fits again. Check the quality of the accepted labels at several cutoffs.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Pseudo-label</strong> — A training target supplied by a model prediction.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/semi_supervised.html">scikit-learn.org · Self-Training and Pseudo-Labels</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/label-propagation-article">Label Propagation</a> · <a href="/topic/label-spreading-article">Label Spreading</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

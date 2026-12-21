@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Maximum Likelihood Estimation — Pratyaksha</title>
+    <!--seo-head--><title>Maximum Likelihood Estimation — Pratyaksha</title>
     <meta name="description" content="A machine makes three good parts and one faulty part. What success rate fits the run?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/maximum-likelihood-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Maximum Likelihood Estimation — Pratyaksha" />
     <meta property="og:description" content="A machine makes three good parts and one faulty part. What success rate fits the run?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/maximum-likelihood-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/maximum-likelihood-article","description":"A machine makes three good parts and one faulty part. What success rate fits the run?","dateModified":"2026-12-21","headline":"Maximum Likelihood Estimation","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/maximum-likelihood.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Maximum Likelihood Estimation","item":"https://www.pratyaksha.in/topic/maximum-likelihood-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,76 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Maximum Likelihood Estimation</h1><p>A machine makes three good parts and one faulty part. What success rate fits the run?</p><h2>Prerequisites</h2>
+<p><a href="/topic/distributions-article">Probability Distributions</a></p>
+<h2>Evolution</h2>
+<h3>1809: A model of measurement error</h3>
+<p>Gauss connected a bell-shaped model of errors with least squares. Under independent errors with a shared normal distribution centered at zero, the most likely fit minimizes squared discrepancies.</p>
+<h3>1922: A theory of estimation</h3>
+<p>Fisher organized a theory of estimation around the likelihood of the observed sample. The data stay fixed while different parameter values compete to explain them.</p>
+<h2>Intuition</h2>
+<p>Imagine choosing between two factories. One claims a 50% pass rate. The other claims 90%. You inspect the first four parts in order and see three passes followed by a failure. Which claim makes that sequence easier to explain?</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>A machine makes three good parts and one faulty part. What success rate fits the run?</h3>
+<p>Try different rates. Each bar shows the probability the proposed rate assigns to one observed result. A rate of one makes the fault impossible.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Turn four observations into one score</h3>
+<p>At 0.5 each result contributes a factor of one half, so the sequence has probability 0.0625. At 0.9 the three passes help, but the failure contributes only 0.1. The product is 0.0729.</p>
+<p>Write the log score as 3 log p + log(1−p). Increasing p helps the first term and hurts the second. Balancing their slopes gives 3/p = 1/(1−p).</p>
+<p>Solving gives p = 3/4. Both endpoints assign probability zero to the run. If only the count mattered, four arrangements would be possible. That extra constant factor would leave the best p unchanged.</p>
+<p>L is the likelihood of the ordered run. The prime on ℓ denotes the slope of its logarithm for probabilities strictly between zero and one.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>p</mi><mn>3</mn></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"></mspace><msup><mi mathvariant="normal">ℓ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mi mathvariant="normal">/</mi><mi>p</mi><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L(p)=p^3(1-p),\qquad \ell&#x27;(p)=3/p-1/(1-p)</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Likelihood in practice</h3>
+<p>Use summed log probabilities for long sequences. Multiplying thousands of tiny probabilities can underflow to zero.</p>
+<h3>Where it can go wrong</h3>
+<p>Four good parts would give an estimate of one. More observations or a prior can temper that extreme estimate.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>proposed success rate</strong>. Each line prints the input, the measurements (Good 1, Good 2, Good 3, Fault) and the result (sequence likelihood).</p>
+<pre><code class="language-python">from math import prod
+
+def experiment(x):
+    bars = [x, x, x, 1 - x]
+    result = prod(bars)
+    return bars, result
+
+for x in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.9, 1]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The program selects a rate using four training parts. Compare its log score on a second batch with a rate of 0.5. Fitting one small batch well is weak evidence about the next batch.</p>
+<pre><code class="language-python">from math import log
+train, test = [1, 1, 1, 0], [0, 0, 1, 1]
+def log_likelihood(data, p):
+    return sum(log(p if y else 1-p) for y in data)
+grid = [k/100 for k in range(1, 100)]
+best = max(grid, key=lambda p: log_likelihood(train, p))
+for p in [best, 0.5]:
+    print(p, log_likelihood(train, p), log_likelihood(test, p))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>If you double both counts, what happens to the best rate?</p>
+<p>In the experiment, set “Proposed success rate” to 0.6. Which value do you get for “Sequence likelihood” (rounded)?</p>
+<p>You remember only the count of three good parts out of four. Does the best success rate change?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Fit the parameter by asking which candidate makes the observed data most likely. With many observations, add log probabilities to avoid multiplying tiny numbers.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Likelihood</strong> — A score for a proposed parameter with the observations held fixed.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://www.itl.nist.gov/div898/handbook/apr/section4/apr412.htm">itl.nist.gov · Maximum Likelihood Estimation</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/mean-variance-article">Mean, Variance and Standard Deviation</a> · <a href="/topic/covariance-article">Covariance and Correlation</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

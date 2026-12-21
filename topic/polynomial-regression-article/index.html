@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Polynomial Regression — Pratyaksha</title>
+    <!--seo-head--><title>Polynomial Regression — Pratyaksha</title>
     <meta name="description" content="Fit a bend in a line by adding a column. How much does the new column change the error?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/polynomial-regression-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Polynomial Regression — Pratyaksha" />
     <meta property="og:description" content="Fit a bend in a line by adding a column. How much does the new column change the error?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/polynomial-regression-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/polynomial-regression-article","description":"Fit a bend in a line by adding a column. How much does the new column change the error?","dateModified":"2026-12-21","headline":"Polynomial Regression","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/polynomial-regression.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Polynomial Regression","item":"https://www.pratyaksha.in/topic/polynomial-regression-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,72 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Polynomial Regression</h1><p>Fit a bend in a line by adding a column. How much does the new column change the error?</p><h2>Prerequisites</h2>
+<p><a href="/topic/linear-regression-article">Linear Regression</a></p>
+<h2>Evolution</h2>
+<h3>1805: Least squares</h3>
+<p>Least squares can fit coefficients for any fixed set of input columns. One column can be the square of another.</p>
+<h3>1970: Stabilizing the weights</h3>
+<p>Ridge regression helps when several powers of the same input produce strongly related columns.</p>
+<h2>Intuition</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>What changes when x doubles?</h3>
+<p>Read the predictions at 1 and 2. They rise from 2 to 5. At −2 the prediction is also 5. A single straight line cannot go down to the center and rise again.</p>
+<p>Add a column containing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math></span>. A linear regression on that column can fit this particular curve. With an additional x column, the lowest point can move away from zero.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Fit the bend by hand</h3>
+<p>For inputs −2, −1, 0, 1 and 2, the observations are 5, 2, 1, 2 and 5. Fix the intercept at 1. Try a model <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>c</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1+cx^2</annotation></semantics></math></span>.</p>
+<p>The errors are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(1-c)x^2</annotation></semantics></math></span>. Square and sum them.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>SSE</mtext><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><mn>16</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>16</mn><mo stretchy="false">)</mo><mo>=</mo><mn>34</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\text{SSE}=(1-c)^2(16+1+0+1+16)=34(1-c)^2</annotation></semantics></math></span>
+<p>The minimum is at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math></span>. For a general quadratic we fit <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">b+w_1 x+w_2 x^2</annotation></semantics></math></span>. Each unknown weight still multiplies a known column. The usual least squares machinery works unchanged.</p>
+<h3>Where the extra column comes from</h3>
+<p>For a quadratic model, the observation x = −2 becomes the row (1,−2,4). The observation x = 2 becomes (1,2,4). Both rows share the squared coordinate and differ in the sign of the linear coordinate.</p>
+<p>Subtract their fitted values. Equal observed heights force the linear coefficient to zero for an exact fit. The observation at zero fixes the intercept at one. The value at two then gives 1 + 4c = 5.</p>
+<p>The solution c = 1 predicts 10 at x = 3. A higher-degree model can agree on all five training points and disagree at three. Adding any multiple of x(x²−1)(x²−4) preserves the five observed values.</p>
+<h2>In Practice</h2>
+<h3>Where a high degree hurts</h3>
+<p>Try predicting outside the training interval. A high power can produce extreme values there. Choose the degree on validation data and inspect the edges of the fitted curve.</p>
+<p>With several features, a degree-two expansion includes interactions such as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_1x_2</annotation></semantics></math></span>. Count the expanded columns before trying a high degree. Scale them before a ridge penalty.</p>
+<h3>Test the edge of the range</h3>
+<p>Hold out the largest input values and compare the prediction there with an ordinary shuffled split. If large powers overwhelm the solver, center and scale the original column before constructing the powers.</p>
+<h2>Implementation</h2>
+<h3>Inspect the expanded table</h3>
+<pre><code class="language-python">import numpy as np
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.pipeline import make_pipeline
+X = np.arange(-2, 3)[:, None]
+y = [5, 2, 1, 2, 5]
+for degree in (1, 2, 4):
+    model = make_pipeline(PolynomialFeatures(degree, include_bias=False),
+                          LinearRegression()).fit(X, y)
+    print(model[0].get_feature_names_out())
+    print(model[1].coef_.round(3), model.predict([[3]]))
+</code></pre>
+<p>Change the last observation to 6. Compare the predictions at 3 again.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>At x = −2, what does 1 + x² predict?</p>
+<p>What is the fixed-intercept squared error at c = 0?</p>
+<p>Where should you choose the degree?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Build powers and interactions, then fit the coefficients. Check the predicted shape beyond the observed range.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Degree</strong>. The largest total power in a polynomial.</li>
+<li><strong>Interaction</strong>. A term formed by multiplying different inputs.</li>
+<li><strong>Extrapolation</strong>. Predicting beyond the training range.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/preprocessing.html">Scikit-learn guide to Polynomial Regression</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/regularized-regression-article">Regularized Regression</a> · <a href="/topic/overfitting-article">Overfitting</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

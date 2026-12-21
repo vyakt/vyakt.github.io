@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Categorical Encoding — Pratyaksha</title>
+    <!--seo-head--><title>Categorical Encoding — Pratyaksha</title>
     <meta name="description" content="Is a bicycle closer to a bus than to a train?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/categorical-encoding-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Categorical Encoding — Pratyaksha" />
     <meta property="og:description" content="Is a bicycle closer to a bus than to a train?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/categorical-encoding-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/categorical-encoding-article","description":"Is a bicycle closer to a bus than to a train?","dateModified":"2026-12-21","headline":"Categorical Encoding","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/categorical-encoding.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Categorical Encoding","item":"https://www.pratyaksha.in/topic/categorical-encoding-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,78 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Categorical Encoding</h1><p>Is a bicycle closer to a bus than to a train?</p><h2>Prerequisites</h2>
+<p><a href="/topic/intro-to-data-article">From Real-World Data to Machine Learning</a></p>
+<h2>Evolution</h2>
+<h3>1972: Generalized linear models</h3>
+<p>A link function connected the expected response to a linear predictor. Count and binary outcomes could share a fitting framework while keeping distinct probability models.</p>
+<h3>2018: Ordered boosting</h3>
+<p>The CatBoost paper examined prediction shift caused by target leakage. Using permutations lets training examples receive statistics computed from earlier rows.</p>
+<p><a href="https://papers.nips.cc/paper_files/paper/2018/file/14491b756b3a51daac41c24863285549-Paper.pdf">Liudmila Prokhorenkova and colleagues</a></p>
+<h2>Intuition</h2>
+<p>A route planner sees three modes of travel. An integer fits neatly in one column, but a neighbor search will treat the difference between those integers as a physical distance.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Is a bicycle closer to a bus than to a train?</h3>
+<p>Give bicycle the code zero, bus one and train a changing code.</p>
+<p>The first bar shows the artificial gap from bicycle to train. The other shows their distance after one-hot encoding.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Make the distance independent of spelling</h3>
+<p>With bike = 0, bus = 1 and train = 3, the code gap between bike and train is three times the gap between bike and bus. Renumbering the categories changes the ranking.</p>
+<p>Give every mode its own coordinate. Bike becomes (1,0,0) and train becomes (0,0,1). Subtract to get (1,0,−1). The squared length is 2.</p>
+<p>Every pair of different one-hot vectors differs in exactly two places. This makes the distance √2 for each pair. For ordered labels such as small, medium and large you may want the order to matter.</p>
+<p>Each e is a vector with a single one. The indices i and j identify two different categories. Every remaining coordinate contributes zero to their distance.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∥</mi><msub><mi>e</mi><mi>i</mi></msub><mo>−</mo><msub><mi>e</mi><mi>j</mi></msub><msub><mi mathvariant="normal">∥</mi><mn>2</mn></msub><mo>=</mo><msqrt><mrow><msup><mn>1</mn><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mn>2</mn></msqrt><mo separator="true">,</mo><mspace width="1em"></mspace><mi>i</mi><mo mathvariant="normal">≠</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">\|e_i-e_j\|_2=\sqrt{1^2+(-1)^2}=\sqrt{2},\quad i\ne j</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Encoding in practice</h3>
+<p>Use ordinal codes when the order has meaning, such as small, medium and large.</p>
+<p>For unordered values, learn indicator columns on the training set and define how an unseen value will appear.</p>
+<h3>Where it can go wrong</h3>
+<p>A product ID with a million values creates a very wide table. Group rare values or use a sparse representation. Any target-based encoding needs out-of-fold estimates.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>train code</strong>. Each line prints the input, the measurements (Integer codes, One-hot) and the result (integer-code distance).</p>
+<pre><code class="language-python">from math import dist
+
+def experiment(x):
+    bike = [1, 0, 0]
+    train = [0, 0, 1]
+    bars = [abs(x - 0), dist(bike, train)]
+    result = bars[0]
+    return bars, result
+
+for x in [2, 3, 4, 5, 6, 7, 8]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Find the row for the unseen color. Ignoring an unknown category produces all zeros. If you also drop a reference column, that all-zero pattern can match the reference group. Decide whether you need an explicit unknown category.</p>
+<pre><code class="language-python">from sklearn.preprocessing import OneHotEncoder
+encoder = OneHotEncoder(handle_unknown=&quot;ignore&quot;)
+encoder.fit([[&quot;red&quot;], [&quot;blue&quot;], [&quot;green&quot;]])
+print(encoder.categories_)
+print(encoder.transform([[&quot;red&quot;], [&quot;orange&quot;]]).toarray())
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>What changes when two one-hot columns swap places for every row?</p>
+<p>In the experiment, set “Train code” to 5. Which value do you get for “Integer-code distance” (rounded)?</p>
+<p>What can an unseen category look like when an encoder ignores unknown values and drops a reference column?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Permuting arbitrary category codes should leave the meaning of a row unchanged. One-hot encoding gives each category its own column and removes the artificial order.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>One-hot vector</strong> — A row with one active position for its category.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/preprocessing.html">scikit-learn.org · Categorical Encoding</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/catboost-article">CatBoost and Ordered Target Statistics</a> · <a href="/topic/eda-article">Exploratory Data Analysis</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

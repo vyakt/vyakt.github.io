@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>From Real-World Data to Machine Learning — Pratyaksha</title>
+    <!--seo-head--><title>From Real-World Data to Machine Learning — Pratyaksha</title>
     <meta name="description" content="Pick a customer, a purchase or a factory batch. Follow one row through encoding and scaling until you can plot it as a point." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/intro-to-data-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="From Real-World Data to Machine Learning — Pratyaksha" />
     <meta property="og:description" content="Pick a customer, a purchase or a factory batch. Follow one row through encoding and scaling until you can plot it as a point." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/intro-to-data-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/intro-to-data-article","description":"Pick a customer, a purchase or a factory batch. Follow one row through encoding and scaling until you can plot it as a point.","dateModified":"2026-12-21","headline":"From Real-World Data to Machine Learning","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/rows.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"From Real-World Data to Machine Learning","item":"https://www.pratyaksha.in/topic/intro-to-data-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,123 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>From Real-World Data to Machine Learning</h1><p>Pick a customer, a purchase or a factory batch. Follow one row through encoding and scaling until you can plot it as a point.</p><h2>Evolution</h2>
+<h3>1979: An electronic worksheet</h3>
+<p>VisiCalc brought an interactive spreadsheet to the Apple II. Changing one input could recalculate dependent cells. A column of numbers became something people could experiment with.</p>
+<h3>2005: A common CSV format</h3>
+<p>RFC 4180 documented how to handle fields, quotation marks, commas and line breaks. A comma inside a quoted name is part of the value. Splitting every line at every comma can silently shift a whole row.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc4180">RFC 4180</a></p>
+<h2>Intuition</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>1. Industry data</h3>
+<p>Start with <strong>Banking &amp; Credit</strong>. Look at C001. Each cell tells you something about the same person. This customer is 28, earns 45,000 and works as an engineer.</p>
+<p>What would you like to predict? Suppose the bank wants to estimate a risk category. The last column contains the answer for each example. We call that answer the <strong>label</strong>. We’ll use age and income as the two <strong>features</strong> for our first graph.</p>
+<p>Keep the customer ID so you can find the person again. If we used the ID as a measurement, C001 would look closer to C002 than to C010 just because of the order in which the bank issued those IDs.</p>
+<h3>2. Data encoding</h3>
+<p>Open <strong>Data Encoding</strong>. The two tables show different operations.</p>
+<p>The first table gives each job a code. Engineer gets 0, Manager gets 1 and Student gets 2. Subtract those codes and you’ll see the problem. Is a student really twice as far from an engineer as a manager is?</p>
+<p>Try the question “Is this customer an engineer?” C001 and C009 get 1. Everyone else gets 0. Repeat this for each job and you have <strong>one-hot encoding</strong>.</p>
+<p>The second table rescales income. The sample uses 25,000 as the lower end of the axis and 120,000 as the upper end. An income of 45,000 lands about 21% of the way across that range.</p>
+<h3>3. Feature space</h3>
+<p>Select <strong>Feature Space</strong>. Find C001 in the original table and read across to the encoded table. Age becomes 0.16. Income becomes about 0.21.</p>
+<p>Start in the bottom left of the graph. Move right to 0.16. Move up to 0.21. The point where the guides meet represents C001. Every other customer gets a point by the same rule.</p>
+<p>Click C002. Which coordinates changed? Now switch the vertical axis to Credit Score. The customer is the same person. You’ve changed what the height of the dot means.</p>
+<p>For a different view, choose Employment as the vertical feature and Engineer as the category. You’ll see two bands. The top band contains engineers. The bottom band contains everyone else.</p>
+<h3>4. ML algorithms</h3>
+<p>Open <strong>ML Algorithms</strong>. The question you ask determines what you do with these rows.</p>
+<ul>
+<li><strong>Classification</strong> predicts a category. Which risk group fits a customer?</li>
+<li><strong>Regression</strong> predicts a number. How much might a customer borrow?</li>
+<li><strong>Clustering</strong> looks for groups of customers with similar features. You can do this without the risk labels.</li>
+</ul>
+<p>Try <strong>Manufacturing</strong>. A row now describes a batch. Temperature and pressure take the place of age and income. You can follow exactly the same steps.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Where did the coordinates come from?</h3>
+<p>Choose <strong>Banking &amp; Credit</strong> and select C001. Check that the axes show age and income, with scaling turned on.</p>
+<p>Age runs from 20 to 70 in this example. That gives us a span of 50 years. C001 is 8 years above the lower end. Divide 8 by 50 to get the horizontal coordinate.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>28</mn><mo>−</mo><mn>20</mn></mrow><mrow><mn>70</mn><mo>−</mo><mn>20</mn></mrow></mfrac><mo>=</mo><mn>0.16</mn></mrow><annotation encoding="application/x-tex">x_1=\frac{28-20}{70-20}=0.16</annotation></semantics></math></span>
+<p>Income runs from 25,000 to 120,000. C001 earns 20,000 above the lower end. The full span is 95,000.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>45000</mn><mo>−</mo><mn>25000</mn></mrow><mrow><mn>120000</mn><mo>−</mo><mn>25000</mn></mrow></mfrac><mo>≈</mo><mn>0.2105</mn></mrow><annotation encoding="application/x-tex">x_2=\frac{45000-25000}{120000-25000}\approx 0.2105</annotation></semantics></math></span>
+<p>Both calculations follow the same rule. Subtract the lower bound and divide by the span.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mo>=</mo><mfrac><mrow><mi>v</mi><mo>−</mo><mi>a</mi></mrow><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">u=\frac{v-a}{b-a}</annotation></semantics></math></span>
+<p>If the whole column is constant, its observed span is zero. The demo maps a constant column with no reference range to zero.</p>
+<h3>What goes into the algorithm?</h3>
+<p>Put the two numbers next to each other. That pair is C001’s <strong>feature vector</strong>. Stack the first three customers’ vectors to get a <strong>feature matrix</strong>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>X</mi><mo>≈</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0.16</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0.2105</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0.50</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0.6316</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0.06</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0.0316</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">X\approx\begin{bmatrix}0.16&amp;0.2105\\0.50&amp;0.6316\\0.06&amp;0.0316\end{bmatrix}</annotation></semantics></math></span>
+<p>The graph shows the same information as this matrix. A model can work directly with the numbers. For classification, we also supply the three risk labels in the same row order.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="bold">y</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mtext>Low</mtext></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mtext>Low</mtext></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mtext>Medium</mtext></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathbf{y}=\begin{bmatrix}\text{Low}\\\text{Low}\\\text{Medium}\end{bmatrix}</annotation></semantics></math></span>
+<p>The vertical coordinate is the second feature. The label is separate. Add credit score and each customer gets a third coordinate. The graph can still show any two columns at a time.</p>
+<h3>Trace an unfamiliar row through the same axes</h3>
+<p>Suppose a new file contains an engineer earning 72,500. Subtract the training minimum of 25,000 and divide by the original range of 95,000. The income coordinate is 0.5.</p>
+<p>Set the engineer indicator to one and the other known job indicators to zero. The model uses the same column order it saw in training. Swapping two columns would silently change the meaning of these coordinates.</p>
+<p>The picture shows two selected coordinates. The row can have many more. Changing which two appear on the axes changes the view of a point. It leaves the other features available to a model trained on the full table.</p>
+<h2>In Practice</h2>
+<h3>Try your own table</h3>
+<p>Choose <strong>Open CSV or Excel</strong>. Put a unique column name in each cell of the first row. Put one example in every following row. The demo reads the first sheet of an .xlsx workbook or a CSV, up to 2,000 rows, 60 columns and 2 MB.</p>
+<p>Choose the two measurements you want to plot in Feature Space. For an uploaded sheet, the smallest and largest observed values set the range. The demo fills blanks in numerical columns with the median. If a column contains text, you can choose a category to turn into a 0 or 1 feature.</p>
+<h3>Before training a model</h3>
+<p>The five industry examples use fixed reference ranges so you can repeat the calculations by hand. With your own data, split off the test rows first. Learn any missing-value replacements, category lists and scaling limits from the training rows. Apply those same rules to future examples.</p>
+<p>Think about when the prediction happens. If you want to predict how much a customer will borrow, remove Loan Amount from the inputs. A model that can read the answer has little reason to learn anything else.</p>
+<h3>Test the next spreadsheet</h3>
+<p>Make a second file with reordered headers, a blank income and a new occupation. Match columns by name. Record which values need a fallback. For a real prediction, keep the training ranges and category dictionary fixed across files.</p>
+<h2>Implementation</h2>
+<h3>Recreate the banking example</h3>
+<p>The code includes the same ten rows as the banking spreadsheet. You can also download the sample and read it in a notebook with <code>pd.read_csv(&quot;Banking &amp; Credit.csv&quot;)</code>. For an Excel workbook, use <code>pd.read_excel(&quot;customers.xlsx&quot;)</code>.</p>
+<pre><code class="language-python">from io import StringIO
+import pandas as pd
+
+csv = &quot;&quot;&quot;Customer ID,Age,Income,Credit Score,Employment,Loan Amount,Default Risk
+C001,28,45000,720,Engineer,15000,Low
+C002,45,85000,780,Manager,35000,Low
+C003,23,28000,650,Student,8000,Medium
+C004,52,120000,820,Director,50000,Low
+C005,35,55000,680,Teacher,20000,Medium
+C006,29,32000,590,Freelancer,12000,High
+C007,41,75000,740,Analyst,25000,Low
+C008,26,38000,610,Sales,10000,High
+C009,48,95000,790,Engineer,40000,Low
+C010,33,48000,700,Nurse,18000,Medium&quot;&quot;&quot;
+customers = pd.read_csv(StringIO(csv)).set_index(&quot;Customer ID&quot;)
+jobs = pd.get_dummies(customers[&quot;Employment&quot;], dtype=int)
+print(jobs[[&quot;Engineer&quot;, &quot;Manager&quot;]].head())
+
+X = customers[[&quot;Age&quot;, &quot;Income&quot;]].copy()
+X[&quot;Age&quot;] = (X[&quot;Age&quot;] - 20) / (70 - 20)
+X[&quot;Income&quot;] = (X[&quot;Income&quot;] - 25000) / (120000 - 25000)
+y = customers[&quot;Default Risk&quot;]
+
+print(X.round(4))
+print(&quot;C001:&quot;, X.loc[&quot;C001&quot;].round(4).tolist(), y.loc[&quot;C001&quot;])
+print(&quot;Two features:&quot;, X.shape)
+print(&quot;With job indicators:&quot;, X.join(jobs).shape)
+</code></pre>
+<p>Compare the first printed point with C001 in the graph. The last line adds one column per job. The number of customers stays the same.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>C002 is 45. The age axis spans 20 to 70. What is the horizontal coordinate?</p>
+<p>What does a 1 in the Engineer indicator mean?</p>
+<p>If you plot income against age and predict a risk category, what does the colour represent?</p>
+<p>You want to discover groups of similar customers without risk labels. Which task fits?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Each row describes one example. Each numerical feature supplies a coordinate. A graph lets you see two coordinates at a time. The model can use the whole feature vector.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Feature</strong> — one input to the model.</li>
+<li><strong>Label</strong> — the answer associated with an example.</li>
+<li><strong>Encoding</strong> — representing categories as numbers.</li>
+<li><strong>Scaling</strong> — changing the numerical range of a measurement.</li>
+<li><strong>Feature space</strong> — a coordinate system with one axis per feature.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html">Reading CSV files with pandas</a> · <a href="https://scikit-learn.org/stable/modules/preprocessing.html">Preprocessing data in scikit-learn</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/ml-concepts-article">A Visual Tour of Machine Learning Concepts</a> · <a href="/topic/vectors-matrices-article">Vectors and Matrices</a> · <a href="/topic/knn-article">K-Nearest Neighbors</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

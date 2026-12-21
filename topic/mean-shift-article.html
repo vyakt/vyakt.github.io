@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Mean Shift — Pratyaksha</title>
+    <!--seo-head--><title>Mean Shift — Pratyaksha</title>
     <meta name="description" content="Which way should a point move to find a dense patch?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/mean-shift-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Mean Shift — Pratyaksha" />
     <meta property="og:description" content="Which way should a point move to find a dense patch?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/mean-shift-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/mean-shift-article","description":"Which way should a point move to find a dense patch?","dateModified":"2026-12-21","headline":"Mean Shift","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/mean-shift.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Mean Shift","item":"https://www.pratyaksha.in/topic/mean-shift-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,73 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Mean Shift</h1><p>Which way should a point move to find a dense patch?</p><h2>Prerequisites</h2>
+<p><a href="/topic/k-means-article">K-Means Clustering</a></p>
+<h2>Evolution</h2>
+<h3>1975: Estimating a density gradient</h3>
+<p>A local average displacement can indicate where sample density increases. Repeating those displacements offers a way to find peaks without first choosing a number of clusters.</p>
+<h3>2002: Finding regions in images</h3>
+<p>A widely used mean shift treatment showed how local modes in feature space could organize image pixels into coherent regions. The window size controls what counts as a local pattern.</p>
+<h2>Intuition</h2>
+<p>Imagine picking a meeting place on a street. Each time you stop, ask the people within two blocks where they live. Move to their average address. Repeating that rule draws different starting places toward busy parts of the street.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Which way should a point move to find a dense patch?</h3>
+<p>Place a window of radius two over the positions 1, 2, 3, 7 and 8. A lit bar means that location is inside. The readout gives the next center.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Follow a window to its resting place</h3>
+<p>At position 4 the window covers 2 through 6. Only addresses 2 and 3 qualify. Their average is 2.5, a displacement of −1.5.</p>
+<p>The window around 2.5 now includes 1, 2 and 3. Their average is 2. Another step from 2 leaves the window in place. Starting at 7 finds the other group at 7.5.</p>
+<p>A flat window gives every included address the same weight. A smooth kernel can give closer addresses more influence. Merge nearby resting places to obtain a set of cluster centers.</p>
+<p>The weights here are ones inside the window and zeros outside. Their sum counts the selected addresses. If a proposed starting window is empty, move the starting point onto an observation.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">x_{\rm next}=\frac{\sum_i w_i x_i}{\sum_i w_i}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Mean Shift in practice</h3>
+<p>Start from several seeds and merge nearby converged modes. Tune bandwidth in the units of the scaled features.</p>
+<h3>Where it can go wrong</h3>
+<p>A wide window can combine distinct peaks. A narrow one can turn isolated observations into separate groups.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>window center</strong>. Each line prints the input, the measurements (At 1, At 2, At 3, At 7, At 8) and the result (next center).</p>
+<pre><code class="language-python">def experiment(x):
+    points = [1, 2, 3, 7, 8]
+    bars = [int(abs(p - x) &lt;= 2) for p in points]
+    result = sum((p * w for p, w in zip(points, bars))) / sum(bars)
+    return bars, result
+
+for x in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Change the bandwidth from 2 to 0.4 and count the resulting groups. A small window may give each local bump its own center. A very wide window can pull separate groups into one.</p>
+<pre><code class="language-python">from sklearn.datasets import make_blobs
+X, labels = make_blobs(n_samples=90, centers=3, cluster_std=0.5, random_state=42)
+from sklearn.cluster import MeanShift
+from collections import Counter
+model = MeanShift(bandwidth=2)
+print(Counter(model.fit_predict(X).tolist()))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>From a center of 8 where does this window move?</p>
+<p>In the experiment, set “Window center” to 5. Which value do you get for “Next center” (rounded)?</p>
+<p>With radius two and center five, which addresses enter the window?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Mean shift repeatedly moves a window toward the local average. Starting windows that settle on the same peak form a cluster.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Bandwidth</strong> — The distance scale that defines a local neighborhood.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/clustering.html">scikit-learn.org · Mean Shift</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/spectral-clustering-article">Spectral Clustering</a> · <a href="/topic/optics-article">OPTICS</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

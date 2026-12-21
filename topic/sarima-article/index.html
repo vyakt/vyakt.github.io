@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Seasonal ARIMA (SARIMA) — Pratyaksha</title>
+    <!--seo-head--><title>Seasonal ARIMA (SARIMA) — Pratyaksha</title>
     <meta name="description" content="How much does the same month last year matter?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/sarima-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Seasonal ARIMA (SARIMA) — Pratyaksha" />
     <meta property="og:description" content="How much does the same month last year matter?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/sarima-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/sarima-article","description":"How much does the same month last year matter?","dateModified":"2026-12-21","headline":"Seasonal ARIMA (SARIMA)","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/sarima.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Seasonal ARIMA (SARIMA)","item":"https://www.pratyaksha.in/topic/sarima-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,84 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Seasonal ARIMA (SARIMA)</h1><p>How much does the same month last year matter?</p><h2>Prerequisites</h2>
+<p><a href="/topic/arima-article">ARIMA Forecasting</a></p>
+<h2>Evolution</h2>
+<h3>1960: Seasonal smoothing</h3>
+<p>Winters described a forecasting procedure that tracked seasonality alongside level and trend. A repeating peak could be handled separately from a change in the underlying level.</p>
+<h3>1970: Time series analysis</h3>
+<p>Box and Jenkins presented an iterative approach to identification, estimation and residual checking for time series models, including seasonal structures.</p>
+<h3>2008: Automatic ARIMA modelling</h3>
+<p>Their forecasting paper described a practical search over ARIMA models. Automatic order selection still leaves the analyst responsible for evaluating future forecasts.</p>
+<p><a href="https://www.jstatsoft.org/article/view/v027i03">Rob Hyndman and Yeasmin Khandakar</a></p>
+<h2>Intuition</h2>
+<p>Sales rise every February. Subtracting January from February mixes the usual seasonal jump with genuine growth. Compare the same month in consecutive years to remove the repeating part first.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How much does the same month last year matter?</h3>
+<p>Last February recorded 120 orders. January’s year-over-year increase was 20. Treat that increase as a persistent signal after subtracting the annual cycle.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Restore the seasonal baseline</h3>
+<p>Suppose this January recorded 130 orders and last January recorded 110. The annual difference is 20. If half that extra demand persists, February should be ten orders above its own previous level.</p>
+<p>Last February recorded 120. Restore that baseline and add the forecast difference to get 130. At persistence zero we simply repeat last February. A negative coefficient predicts a reversal of the recent increase.</p>
+<p>The seasonal period is 12. Seasonal differencing subtracts a value twelve months earlier. A seasonal autoregressive coefficient instead estimates how strongly to weight a lag of twelve. These are separate choices.</p>
+<p>The difference z compares a month with the same month twelve observations earlier. In the forecast, t−11 is the same month as t+1 one year ago.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>z</mi><mi>t</mi></msub><mo>=</mo><msub><mi>y</mi><mi>t</mi></msub><mo>−</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>−</mo><mn>12</mn></mrow></msub><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>−</mo><mn>11</mn></mrow></msub><mo>+</mo><mi>ϕ</mi><msub><mi>z</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">z_t=y_t-y_{t-12},\qquad \hat y_{t+1}=y_{t-11}+\phi z_t</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>SARIMA in practice</h3>
+<p>Check the sampling frequency and look for repeated peaks. Validate over whole seasonal cycles. Compare with simply repeating the corresponding month from last year.</p>
+<h3>Where it can go wrong</h3>
+<p>Moving holidays and changing periods can defeat a fixed seasonal lag. Several full cycles help distinguish trend from seasonality.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>persistence</strong>. Each line prints the input, the measurements (Last February, Change forecast) and the result (february forecast).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [120, 20 * x]
+    result = sum(bars)
+    return bars, result
+
+for x in [-0.5, -0.25, 0, 0.25, 0.5, 0.75, 0.9]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The simulation starts with one year of sales. Each year-over-year change keeps half the previous change and adds a random shock. Fit the model without the final year. Compare its twelve forecasts with last year’s observations.</p>
+<pre><code class="language-python">import numpy as np
+from statsmodels.tsa.statespace.sarimax import SARIMAX
+rng = np.random.default_rng(5)
+y = list(50.0 + np.arange(12))
+change = 0.0
+for shock in rng.normal(size=96):
+    change = 0.5 * change + shock
+    y.append(y[-12] + change)
+y = np.asarray(y)
+fit = SARIMAX(y[:-12], order=(1, 0, 0), seasonal_order=(0, 1, 0, 12),
+              trend=&quot;n&quot;).fit(disp=False)
+print(&quot;Persistence&quot;, fit.params[0])
+print(&quot;Model MAE&quot;, np.mean(abs(y[-12:] - fit.forecast(12))))
+print(&quot;Repeat last year&quot;, np.mean(abs(y[-12:] - y[-24:-12])))
+</code></pre>
+<p>The fitted persistence is about 0.58. The simulation used 0.5. Try a second seed and compare the errors again. One good year gives you only one seasonal cycle of evidence.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Which observation anchors the February forecast?</p>
+<p>In the experiment, set “Persistence” to 0.25. Which value do you get for “February forecast” (rounded)?</p>
+<p>What does zero persistence give in the February example?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>A seasonal lag compares observations one full cycle apart. For monthly data with yearly seasonality, that means looking twelve months back.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Seasonal difference</strong> — A value minus the observation one full period earlier.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://otexts.com/fpp3/seasonal-arima.html">otexts.com · Seasonal ARIMA (SARIMA)</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/exponential-smoothing-article">Exponential Smoothing</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Permutation Importance — Pratyaksha</title>
+    <!--seo-head--><title>Permutation Importance — Pratyaksha</title>
     <meta name="description" content="Which column does a trained model rely on?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/permutation-importance-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Permutation Importance — Pratyaksha" />
     <meta property="og:description" content="Which column does a trained model rely on?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/permutation-importance-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/permutation-importance-article","description":"Which column does a trained model rely on?","dateModified":"2026-12-21","headline":"Permutation Importance","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/permutation-importance.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Permutation Importance","item":"https://www.pratyaksha.in/topic/permutation-importance-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,77 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Permutation Importance</h1><p>Which column does a trained model rely on?</p><h2>Prerequisites</h2>
+<p><a href="/topic/feature-importance-article">Feature Importance in Trees</a></p>
+<h2>Evolution</h2>
+<h3>2001: Random forests</h3>
+<p>Randomly limiting the features available at a split helps trees make different errors. Breiman also examined how prediction quality changed when a variable was scrambled.</p>
+<h3>2008: Conditional variable importance</h3>
+<p>The authors studied permutation importance when predictors are correlated. Permuting within suitable groups changes which information the shuffle removes.</p>
+<p><a href="https://link.springer.com/article/10.1186/1471-2105-9-307">Carolin Strobl and colleagues</a></p>
+<h2>Intuition</h2>
+<p>A fitted model already uses twenty features. To see how much it relies on one column, keep its values and scramble which row gets which value. Compare the score before and after the scramble.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Which column does a trained model rely on?</h3>
+<p>The model scores 0.85 on held-out rows. Shuffle one feature while keeping the model fixed. Two shuffled scores are 0.70 and 0.75. Change the third.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Estimate the damage across repeated shuffles</h3>
+<p>The original accuracy is 0.85. Two shuffles produce 0.70 and 0.75. The drops are 0.15 and 0.10. At a third score of 0.80 the final drop is 0.05.</p>
+<p>The mean drop is 0.10, or ten percentage points. Set the third score to 0.90. A negative drop on that repeat means the model did better after the shuffle. It can happen by chance.</p>
+<p>Use a score where higher is better. For an error such as MAE measure shuffled error minus original error. If two columns duplicate each other, shuffle them together to measure how much their shared information matters.</p>
+<p>The score function s uses a fixed fitted model. Each of the R repeats rearranges column j and keeps all other columns and the labels in their original order.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>j</mi></msub><mo>=</mo><mi>s</mi><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>−</mo><mfrac><mn>1</mn><mi>R</mi></mfrac><munder><mo>∑</mo><mi>r</mi></munder><mi>s</mi><mo stretchy="false">(</mo><msup><mi>X</mi><mrow><msub><mi>π</mi><mi>j</mi></msub><mo separator="true">,</mo><mi>r</mi></mrow></msup><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">I_j=s(X,y)-\frac{1}{R}\sum_r s(X^{\pi_j,r},y)</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Permutation in practice</h3>
+<p>Use a metric aligned with your decision, repeat the shuffle and report the spread. For a loss, measure the increase instead of the decrease.</p>
+<h3>Where it can go wrong</h3>
+<p>Correlated columns can substitute for one another. Shuffling a group together can reveal reliance hidden by individual shuffles.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>third shuffled score</strong>. Each line prints the input, the measurements (Repeat 1, Repeat 2, Repeat 3) and the result (mean accuracy drop).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [0.85 - v for v in [0.7, 0.75, x]]
+    result = sum(bars) / 3
+    return bars, result
+
+for x in [0.5, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 1]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Compare the reported standard deviations with the average drops. Repeated shuffles describe sensitivity to the random permutation. Repeat the whole fit to study sensitivity to training data.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.model_selection import train_test_split
+X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
+from sklearn.tree import DecisionTreeClassifier
+tree = DecisionTreeClassifier(max_depth=3, random_state=42)
+from sklearn.inspection import permutation_importance
+tree.fit(X, y)
+r = permutation_importance(tree, test, truth, n_repeats=20, random_state=42)
+print(r.importances_mean, r.importances_std)
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Do you refit after each shuffle?</p>
+<p>In the experiment, set “Third shuffled score” to 0.75. Which value do you get for “Mean accuracy drop” (rounded)?</p>
+<p>A duplicate column remains untouched during a shuffle. What can happen?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Shuffling breaks a column’s link to the outcome. The change in held-out performance measures how much this fitted model relies on that link.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Permutation</strong> — A rearrangement of values among rows that preserves the column’s observed values.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/permutation_importance.html">scikit-learn.org · Permutation Importance</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/shap-article">SHAP and Shapley Values</a> · <a href="/topic/lime-article">LIME and Local Surrogate Models</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

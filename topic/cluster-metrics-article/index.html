@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Clustering Metrics: Silhouette, ARI and Davies–Bouldin — Pratyaksha</title>
+    <!--seo-head--><title>Clustering Metrics: Silhouette, ARI and Davies–Bouldin — Pratyaksha</title>
     <meta name="description" content="Does a point fit the group it joined?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/cluster-metrics-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Clustering Metrics: Silhouette, ARI and Davies–Bouldin — Pratyaksha" />
     <meta property="og:description" content="Does a point fit the group it joined?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/cluster-metrics-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/cluster-metrics-article","description":"Does a point fit the group it joined?","dateModified":"2026-12-21","headline":"Clustering Metrics: Silhouette, ARI and Davies–Bouldin","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/cluster-metrics.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Clustering Metrics: Silhouette, ARI and Davies–Bouldin","item":"https://www.pratyaksha.in/topic/cluster-metrics-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,74 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Clustering Metrics: Silhouette, ARI and Davies–Bouldin</h1><p>Does a point fit the group it joined?</p><h2>Prerequisites</h2>
+<p><a href="/topic/k-means-article">K-Means Clustering</a></p>
+<h2>Evolution</h2>
+<h3>1974: A variance ratio for clusters</h3>
+<p>The authors used a ratio of between-group to within-group variation to evaluate partitions. A single score made different candidate cluster counts easier to compare.</p>
+<h3>1987: Silhouettes</h3>
+<p>Silhouette plots compared each observation with its own cluster and its nearest alternative. This made it possible to inspect poor individual assignments as well as the overall average.</p>
+<h2>Intuition</h2>
+<p>A point near the edge of a cluster could fit either group. Compare how far it sits from its current neighbors with how far it sits from the nearest alternative group.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Does a point fit the group it joined?</h3>
+<p>Its average distance to peers is two. Change the mean distance to the nearest other group. The sign of the silhouette tells you which group is closer on average.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Score one assignment</h3>
+<p>Measure the distance from the point to every other member of its own group. Exclude the point itself. Suppose the mean is 2. Repeat for each other cluster and keep the smallest of their mean distances.</p>
+<p>If the nearest alternative mean is 5, the gap is 3. Divide by the larger distance, 5, to get 0.6. If the alternative mean falls to 1, the score becomes −1/2.</p>
+<p>Averaging these scores gives a silhouette for the partition. Plot the distribution within each group. A large tight group can mask a small group with many negative scores.</p>
+<p>For point i, a is the mean distance within its group and b is the smallest mean distance to a different group. The usual convention assigns zero to a singleton.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub></mrow><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">s_i=\frac{b_i-a_i}{\max(a_i,b_i)}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Cluster scores in practice</h3>
+<p>With reference labels use the adjusted Rand index (ARI), which compares pair agreements after chance correction.</p>
+<p>Davies–Bouldin averages each group’s worst ratio of combined scatter to center separation. Lower is better for that ratio.</p>
+<h3>Where it can go wrong</h3>
+<p>Compactness scores may penalize valid curved groups. Decide how to treat noise points. A silhouette score needs at least two groups and fewer groups than observations.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>other-group distance</strong>. Each line prints the input, the measurements (Within, Nearest other) and the result (silhouette).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [2, x]
+    result = (x - 2) / max(bars)
+    return bars, result
+
+for x in [0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Compare the silhouette at two, three and four centers. The synthetic points form compact clouds. Repeat with curved clusters before trusting a distance-based score to choose between shapes.</p>
+<pre><code class="language-python">from sklearn.datasets import make_blobs
+X, labels = make_blobs(n_samples=90, centers=3, cluster_std=0.5, random_state=42)
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+for k in [2, 3, 4]:
+    groups = KMeans(n_clusters=k, random_state=42, n_init=10).fit_predict(X)
+    print(k, silhouette_score(X, groups))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>What does a negative silhouette suggest?</p>
+<p>In the experiment, set “Other-group distance” to 4. Which value do you get for “Silhouette” (rounded)?</p>
+<p>One point is closer on average to another cluster than its own. What sign does its silhouette have?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>A silhouette near zero means a point is about as close on average to another cluster as it is to its own. Inspect those points near the boundary.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Silhouette</strong> — A normalized comparison of within-group and nearest-other-group distances.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/clustering.html">scikit-learn.org · Clustering Metrics: Silhouette, ARI and Davies–Bouldin</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/bias-variance-article">Bias–Variance Tradeoff</a> · <a href="/topic/cross-validation-article">Cross-Validation</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

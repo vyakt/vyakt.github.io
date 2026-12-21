@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Data Leakage — Pratyaksha</title>
+    <!--seo-head--><title>Data Leakage — Pratyaksha</title>
     <meta name="description" content="Can tomorrow’s reading change yesterday’s feature?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/data-leakage-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Data Leakage — Pratyaksha" />
     <meta property="og:description" content="Can tomorrow’s reading change yesterday’s feature?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/data-leakage-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/data-leakage-article","description":"Can tomorrow’s reading change yesterday’s feature?","dateModified":"2026-12-21","headline":"Data Leakage","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/data-leakage.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Data Leakage","item":"https://www.pratyaksha.in/topic/data-leakage-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,76 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Data Leakage</h1><p>Can tomorrow’s reading change yesterday’s feature?</p><h2>Prerequisites</h2>
+<p><a href="/topic/cross-validation-article">Cross-Validation</a></p>
+<h2>Evolution</h2>
+<h3>1995: Resampling for model selection</h3>
+<p>Kohavi compared cross-validation and bootstrap estimates on classification problems. Fold construction and sample size affected the reliability of estimated accuracy.</p>
+<h3>2012: Leakage in data mining</h3>
+<p>The authors described how information about a target can enter a modelling process in ways that fail at prediction time. The time at which a field becomes available is often decisive.</p>
+<p><a href="https://cris.tau.ac.il/en/publications/leakage-in-data-mining-formulation-detection-and-avoidance-2/">Kaufman and colleagues</a></p>
+<h2>Intuition</h2>
+<p>Imagine rebuilding a weather model on Monday. If Wednesday’s reading changes the inputs you feed the model on Monday, something in the pipeline has seen the future.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Can tomorrow’s reading change yesterday’s feature?</h3>
+<p>Training temperatures are 10 and 20 degrees. A later test observation sets a new high. Watch where 20 lands if you let that future value set the scale.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Rewind the scaler to training day</h3>
+<p>The training range is 10 to 20. Subtract 10 and divide by 10. The warmest training day maps to one. A later reading of 50 should map to four under this rule.</p>
+<p>If we include that future reading while fitting the scaler, the range becomes 40. The very same training observation of 20 now maps to 0.25. Its representation depends on the test set.</p>
+<p>This is a useful audit. Freeze the training rows and perturb only the test rows. The fitted parameters, selected columns and transformed training matrix should stay fixed.</p>
+<p>M denotes the largest value seen after training. Its appearance in the second denominator is the telltale sign. The training-only result has no dependence on M.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>20</mn><mo>−</mo><mn>10</mn></mrow><mrow><mn>20</mn><mo>−</mo><mn>10</mn></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>u</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>20</mn><mo>−</mo><mn>10</mn></mrow><mrow><mi>M</mi><mo>−</mo><mn>10</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">u_{\rm train}=\frac{20-10}{20-10},\qquad u_{\rm leaked}=\frac{20-10}{M-10}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Leakage in practice</h3>
+<p>Write the prediction timestamp next to each feature.</p>
+<p>Split before fitting imputers, selectors and scalers. Ensure every record for a customer stays on the correct side of a group split.</p>
+<h3>Where it can go wrong</h3>
+<p>A field created after an outcome can reveal the answer even when the split is perfect. Audit unusually strong features with the people producing the data.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>future maximum</strong>. Each line prints the input, the measurements (Training only, All rows) and the result (leaked value of 20).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [1, 10 / (x - 10)]
+    result = bars[1]
+    return bars, result
+
+for x in [20, 25, 30, 40, 50, 60, 80]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The pipeline fits a new scaler inside each fold. Try adding feature selection inside the same pipeline. Even a transformation that never reads the labels can leak information about the future distribution.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.model_selection import cross_val_score
+model = make_pipeline(StandardScaler(), KNeighborsClassifier())
+print(cross_val_score(model, X, y, cv=5))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Does a scaler need labels to leak information?</p>
+<p>In the experiment, set “Future maximum” to 40. Which value do you get for “Leaked value of 20” (rounded)?</p>
+<p>What should happen to the training representation if only future test rows change?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Decide when a prediction would be made. Then reconstruct every input using only information available at that moment.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Leakage</strong> — Information reaching training or evaluation that would be unavailable at prediction time.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn.org · Data Leakage</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/bias-variance-article">Bias–Variance Tradeoff</a> · <a href="/topic/confusion-matrix-article">The Confusion Matrix</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

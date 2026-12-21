@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>LDA for Dimensionality Reduction — Pratyaksha</title>
+    <!--seo-head--><title>LDA for Dimensionality Reduction — Pratyaksha</title>
     <meta name="description" content="Which direction separates two labelled groups?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/lda-projection-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="LDA for Dimensionality Reduction — Pratyaksha" />
     <meta property="og:description" content="Which direction separates two labelled groups?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/lda-projection-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/lda-projection-article","description":"Which direction separates two labelled groups?","dateModified":"2026-12-21","headline":"LDA for Dimensionality Reduction","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/lda-projection.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"LDA for Dimensionality Reduction","item":"https://www.pratyaksha.in/topic/lda-projection-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,78 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>LDA for Dimensionality Reduction</h1><p>Which direction separates two labelled groups?</p><h2>Prerequisites</h2>
+<p><a href="/topic/lda-qda-article">Linear and Quadratic Discriminant Analysis</a></p>
+<h2>Evolution</h2>
+<h3>1901: Fit a line through a cloud</h3>
+<p>Pearson studied lines and planes that minimize squared perpendicular distances. This geometric view leads to the principal directions of a centered dataset.</p>
+<h3>1936: A discriminant direction</h3>
+<p>Fisher used measurements of flowers to find a linear combination that separated species relative to the variation within each species. The labels determine which differences matter.</p>
+<h2>Intuition</h2>
+<p>Two classes have noticeably different average widths. Width is also highly variable within each class. A smaller shift in a much steadier measurement might separate them more reliably.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Which direction separates two labelled groups?</h3>
+<p>The class means differ by two units horizontally and one vertically.</p>
+<p>Horizontal measurements are much noisier. Rotate the projection to trade mean separation against within-class spread.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Compare the gap with the noise</h3>
+<p>At zero degrees the projected mean gap is 2 and the within-class spread is 8. Squaring the gap and dividing gives 0.5. At 90 degrees the gap is only 1 but the spread is 1, giving a ratio of 1.</p>
+<p>With diagonal within-class scatter (8,1), divide the mean differences (2,1) by those entries. The resulting direction (0.25,1) is about 76 degrees above horizontal.</p>
+<p>The scale of the direction cancels in the ratio. Using (0.25,1) directly gives 1.5² / 1.5 = 1.5. The nearby 75-degree setting nearly reaches that value.</p>
+<p>The vector w picks a direction. The matrix S_B measures differences between class centers and S_W measures variation around those centers. Both are evaluated along w.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msup><mi>w</mi><mi mathvariant="normal">⊤</mi></msup><msub><mi>S</mi><mi>B</mi></msub><mi>w</mi></mrow><mrow><msup><mi>w</mi><mi mathvariant="normal">⊤</mi></msup><msub><mi>S</mi><mi>W</mi></msub><mi>w</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">J(w)=\frac{w^\top S_B w}{w^\top S_W w}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>LDA projection in practice</h3>
+<p>Fit the projection using training labels inside each fold. With K groups, expect at most K−1 discriminant directions. Compare with unsupervised PCA.</p>
+<h3>Where it can go wrong</h3>
+<p>Very few observations relative to the feature count can make within-group scatter singular. Consider shrinkage or an SVD solver.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>angle in degrees</strong>. Each line prints the input, the measurements (Squared gap, Within spread) and the result (fisher ratio).</p>
+<pre><code class="language-python">from math import cos, radians, sin
+
+def experiment(x):
+    u = cos(radians(x))
+    v = sin(radians(x))
+    bars = [(2 * u + v) ** 2, 8 * u * u + v * v]
+    result = bars[0] / bars[1]
+    return bars, result
+
+for x in [0, 15, 30, 45, 60, 75, 90]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The flower dataset has three classes. Centering the three class means leaves at most two independent directions. Try the same fit on two classes with one component. Evaluate on held-out rows because the labels shaped the projection.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+model = LinearDiscriminantAnalysis(n_components=2)
+Z = model.fit_transform(X, y)
+print(X.shape, Z.shape)
+print(Z[:4].round(3))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>How many discriminant directions can two classes supply?</p>
+<p>In the experiment, set “Angle in degrees” to 45. Which value do you get for “Fisher ratio” (rounded)?</p>
+<p>How many discriminant directions are possible for two classes?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Fisher’s criterion rewards a gap between class means and penalizes spread within each class. Two classes supply at most one discriminant direction.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Fisher ratio</strong> — Between-class separation relative to within-class spread.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/lda_qda.html">scikit-learn.org · LDA for Dimensionality Reduction</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/tsne-article">t-SNE</a> · <a href="/topic/umap-article">UMAP</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

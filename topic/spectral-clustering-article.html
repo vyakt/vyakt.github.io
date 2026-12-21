@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Spectral Clustering — Pratyaksha</title>
+    <!--seo-head--><title>Spectral Clustering — Pratyaksha</title>
     <meta name="description" content="What makes a bridge between groups expensive to cut?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/spectral-clustering-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Spectral Clustering — Pratyaksha" />
     <meta property="og:description" content="What makes a bridge between groups expensive to cut?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/spectral-clustering-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/spectral-clustering-article","description":"What makes a bridge between groups expensive to cut?","dateModified":"2026-12-21","headline":"Spectral Clustering","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/spectral-clustering.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Spectral Clustering","item":"https://www.pratyaksha.in/topic/spectral-clustering-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,73 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Spectral Clustering</h1><p>What makes a bridge between groups expensive to cut?</p><h2>Prerequisites</h2>
+<p><a href="/topic/eigenvectors-svd-article">Eigenvalues, Eigenvectors and SVD</a></p>
+<h2>Evolution</h2>
+<h3>2000: Normalized cuts</h3>
+<p>The authors cast image segmentation as a graph partition. Scaling the cut by the volume on either side reduces the temptation to split off a single weakly connected vertex.</p>
+<h3>2002: Clustering in spectral coordinates</h3>
+<p>Their algorithm used a set of eigenvectors of a normalized similarity matrix to represent observations. A familiar clustering algorithm could then group the transformed rows.</p>
+<h2>Intuition</h2>
+<p>Two groups of friends meet often within their group. Just one friendship connects the groups. The seating plan should keep strong friendships together even if people’s coordinates on a map tell a different story.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>What makes a bridge between groups expensive to cut?</h3>
+<p>Two triangles have unit internal edges. Join them by a single edge of adjustable weight. Watch the cost of separating the triangles as the bridge gets stronger.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>From a bridge to a graph partition</h3>
+<p>Each triangle has three internal edges. Counting the weight touching each vertex counts every internal edge twice. A bridge of weight one raises the volume of each triangle from six to seven.</p>
+<p>Cutting the bridge costs one. Divide that cost by each side’s volume and add. The normalized cut is 2/7. Isolating a corner of degree two costs 2/2 + 2/12, a much worse score.</p>
+<p>Exhaustive partition search becomes expensive. A spectral relaxation allows continuous assignments. Compute low-eigenvalue directions of the normalized graph Laplacian, represent each vertex by its row and cluster those rows.</p>
+<p>The crossing weight w counts each edge connecting A to B once. Each volume v sums all degrees on its side. An isolated vertex with degree zero needs special handling before normalization.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Ncut</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>w</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><msub><mi>v</mi><mi>A</mi></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>v</mi><mi>B</mi></msub></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{Ncut}(A,B)=w(A,B)\left(\frac{1}{v_A}+\frac{1}{v_B}\right)</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Spectral in practice</h3>
+<p>Build a similarity graph, compute a few low-frequency eigenvectors of a normalized Laplacian and cluster the embedded rows.</p>
+<p>Try curved clusters where coordinate means are misleading.</p>
+<h3>Where it can go wrong</h3>
+<p>The graph determines what counts as nearby. Too few neighbors can disconnect it. A dense graph can be costly to store.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>bridge weight</strong>. Each line prints the input, the measurements (Bridge, Internal volume) and the result (normalized triangle cut).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [x, 6]
+    result = 2 * x / sum(bars)
+    return bars, result
+
+for x in [0, 0.1, 0.25, 0.5, 1, 2, 3, 4, 6]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The nearest-neighbor graph may already contain disconnected components. Inspect them before adjusting the cluster count. Increasing the neighbor count can reconnect the graph and also introduce unwanted shortcuts.</p>
+<pre><code class="language-python">from sklearn.datasets import make_blobs
+X, labels = make_blobs(n_samples=90, centers=3, cluster_std=0.5, random_state=42)
+from sklearn.cluster import SpectralClustering
+from collections import Counter
+model = SpectralClustering(n_clusters=3, affinity=&quot;nearest_neighbors&quot;, random_state=42)
+print(Counter(model.fit_predict(X).tolist()))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>What is the triangle cut cost if the bridge disappears?</p>
+<p>In the experiment, set “Bridge weight” to 1. Which value do you get for “Normalized triangle cut” (rounded)?</p>
+<p>A bridge becomes much stronger while internal edges stay fixed. How does the normalized cost of separating the triangles change?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>The graph encodes which points belong together. Eigenvectors of its Laplacian give coordinates in which weakly connected groups are easier to separate.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Volume</strong> — The sum of weighted degrees on one side of a graph cut.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/clustering.html">scikit-learn.org · Spectral Clustering</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/mean-shift-article">Mean Shift</a> · <a href="/topic/optics-article">OPTICS</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

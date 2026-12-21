@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Normalization and Standardization — Pratyaksha</title>
+    <!--seo-head--><title>Normalization and Standardization — Pratyaksha</title>
     <meta name="description" content="What does a score of 65 mean on two scales?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/feature-scaling-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Normalization and Standardization — Pratyaksha" />
     <meta property="og:description" content="What does a score of 65 mean on two scales?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/feature-scaling-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/feature-scaling-article","description":"What does a score of 65 mean on two scales?","dateModified":"2026-12-21","headline":"Normalization and Standardization","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/feature-scaling.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Normalization and Standardization","item":"https://www.pratyaksha.in/topic/feature-scaling-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,71 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Normalization and Standardization</h1><p>What does a score of 65 mean on two scales?</p><h2>Prerequisites</h2>
+<p><a href="/topic/mean-variance-article">Mean, Variance and Standard Deviation</a></p>
+<h2>Evolution</h2>
+<h3>1967: Nearest-neighbor classification</h3>
+<p>Cover and Hart analyzed the error of assigning a query its nearest observation’s class. Their analysis highlighted the importance of the neighborhood around a query.</p>
+<h3>2011: A common modelling interface</h3>
+<p>The scikit-learn paper described a shared Python interface for fitting estimators and transforming arrays. A fitted preprocessing step could travel with the model that needed it.</p>
+<p><a href="https://scikit-learn.org/1.4/about.html">Fabian Pedregosa and colleagues</a></p>
+<h2>Intuition</h2>
+<p>A neighbor model compares salary in rupees and age in years. A difference of ₹500 can outweigh a difference of twenty years. Rescaling is one way to decide how much each column contributes.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>What does a score of 65 mean on two scales?</h3>
+<p>The training scores have minimum 20, maximum 80, mean 50 and standard deviation 15. Compare a score’s position within the range with its distance from the mean.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Choose a reference point and a unit</h3>
+<p>Subtract the minimum of 20 from a score of 65. The remaining 45 spans three quarters of the observed range of 60. The min–max score is 0.75.</p>
+<p>Now use 50 as the origin and 15 as one unit. The same score sits one standard deviation above the mean. A score of 35 has a z-score of −1.</p>
+<p>Try 95. The min–max score is 1.25. The training maximum has stayed at 80. A value above one is useful evidence that a future observation exceeded the fitted range.</p>
+<p>The training minimum a and maximum b determine the first scale. The mean μ and standard deviation σ determine the second. A constant column has a zero denominator in both rules.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>u</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>a</mi></mrow><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><mi>z</mi><mo>=</mo><mfrac><mrow><mi>x</mi><mo>−</mo><mi>μ</mi></mrow><mi>σ</mi></mfrac></mrow><annotation encoding="application/x-tex">u=\frac{x-a}{b-a},\qquad z=\frac{x-\mu}{\sigma}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Scaling in practice</h3>
+<p>Scale columns before comparing distances with KNN. For documents, normalizing a whole row to unit length serves a different purpose. It removes the effect of document length.</p>
+<h3>Where it can go wrong</h3>
+<p>Handle constant columns explicitly. Even a single extreme observation can compress most min–max values into a narrow band.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>score</strong>. Each line prints the input, the measurements (Min–max, Z-score) and the result (z-score).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [(x - 20) / 60, (x - 50) / 15]
+    result = bars[1]
+    return bars, result
+
+for x in [5, 20, 35, 50, 65, 80, 95]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The code learns its own spread from four observations. Its mean and range agree with the chart. Its standard deviation is √500, so the z-score differs. Inspect the fitted scales before applying the transformation to new data.</p>
+<pre><code class="language-python">from sklearn.preprocessing import StandardScaler, MinMaxScaler
+for scaler in [StandardScaler(), MinMaxScaler()]:
+    scaler.fit([[20], [40], [60], [80]])
+    print(scaler.transform([[65], [95]]))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Which score has z equal to zero?</p>
+<p>In the experiment, set “Score” to 50. Which value do you get for “Z-score” (rounded)?</p>
+<p>A future score exceeds the training maximum. What should you usually do at prediction time?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>A z-score of 1 places a value one training standard deviation above the mean. A min–max score of 1 puts it at the training maximum.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Z-score</strong> — The signed number of standard deviations from the training mean.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/preprocessing.html">scikit-learn.org · Normalization and Standardization</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/eda-article">Exploratory Data Analysis</a> · <a href="/topic/imputation-article">Missing Values and Imputation</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

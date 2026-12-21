@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Eigenvalues, Eigenvectors and SVD — Pratyaksha</title>
+    <!--seo-head--><title>Eigenvalues, Eigenvectors and SVD — Pratyaksha</title>
     <meta name="description" content="Which direction does a matrix stretch the most?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/eigenvectors-svd-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Eigenvalues, Eigenvectors and SVD — Pratyaksha" />
     <meta property="og:description" content="Which direction does a matrix stretch the most?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/eigenvectors-svd-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/eigenvectors-svd-article","description":"Which direction does a matrix stretch the most?","dateModified":"2026-12-21","headline":"Eigenvalues, Eigenvectors and SVD","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/eigenvectors-svd.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Eigenvalues, Eigenvectors and SVD","item":"https://www.pratyaksha.in/topic/eigenvectors-svd-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,78 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Eigenvalues, Eigenvectors and SVD</h1><p>Which direction does a matrix stretch the most?</p><h2>Prerequisites</h2>
+<p><a href="/topic/vectors-matrices-article">Vectors and Matrices: Data as Points, Models as Moves</a></p>
+<h2>Evolution</h2>
+<h3>1873: Singular directions</h3>
+<p>Beltrami studied how a change of coordinates could put a bilinear form into a simpler diagonal form. Those paired directions underlie the modern singular value decomposition.</p>
+<h3>1936: A best low-rank approximation</h3>
+<p>Eckart and Young described the closest lower-rank matrix under squared error. Keeping the largest singular values gives a precise meaning to retaining the most information under that criterion.</p>
+<h2>Intuition</h2>
+<p>Draw a circle around the origin and stretch it horizontally. It becomes an ellipse. Its long and short axes tell you which directions matter most. The same idea works when each point has hundreds of coordinates.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Which direction does a matrix stretch the most?</h3>
+<p>A map stretches horizontal steps threefold and leaves vertical steps unchanged. Rotate a unit arrow from horizontal to vertical. The bars give its transformed components.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Follow a unit vector through the map</h3>
+<p>At 45° the starting components are both 1/√2. After stretching they become 3/√2 and 1/√2. The new squared length is 9/2 + 1/2 = 5.</p>
+<p>For a square matrix an eigenvector keeps its line under the map. In this example the horizontal and vertical arrows do that. Their eigenvalues are 3 and 1.</p>
+<p>For a rectangular matrix A, compare squared lengths through AᵀA. Its eigenvalues are the squared singular values. The right singular vectors give input directions.</p>
+<p>Multiplying by A and normalizing gives output directions for nonzero stretches.</p>
+<p>Av = λv describes an eigenvector v with scale λ. In the factorization on the right, the columns of V are input directions, Σ contains the stretches and U supplies the output directions.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi>A</mi><mo>=</mo><mi>U</mi><mi mathvariant="normal">Σ</mi><msup><mi>V</mi><mi mathvariant="normal">⊤</mi></msup></mrow><annotation encoding="application/x-tex">Av=\lambda v,\qquad A=U\Sigma V^\top</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>SVD in practice</h3>
+<p>For a rectangular data table, center each feature and compute its SVD.</p>
+<p>The right singular vectors give the PCA directions. Squared singular values tell you how much spread each direction carries.</p>
+<h3>Where it can go wrong</h3>
+<p>Eigenvectors require a square matrix. Singular vectors also work for rectangular matrices. A repeated singular value can leave the choice of directions ambiguous.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>angle in degrees</strong>. Each line prints the input, the measurements (Horizontal, Vertical) and the result (output length).</p>
+<pre><code class="language-python">from math import cos, hypot, radians, sin
+
+def experiment(x):
+    angle = radians(x)
+    bars = [3 * cos(angle), sin(angle)]
+    result = hypot(*bars)
+    return bars, result
+
+for x in [0, 15, 30, 45, 60, 75, 90]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The example embeds two coordinates in three dimensions. Keep just the largest singular value and inspect the missing entry. The discarded stretch explains the reconstruction error. Add it back to recover every entry.</p>
+<pre><code class="language-python">import numpy as np
+A = np.array([[3., 0.], [0., 1.], [0., 0.]])
+U, s, Vt = np.linalg.svd(A, full_matrices=False)
+for rank in (1, 2):
+    rebuilt = (U[:, :rank] * s[:rank]) @ Vt[:rank]
+    print(rebuilt, &quot;Error&quot;, np.linalg.norm(A - rebuilt))
+print(&quot;Eigenvalues of A transpose A&quot;, np.linalg.eigvalsh(A.T @ A))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>What is the largest singular value here?</p>
+<p>In the experiment, set “Angle in degrees” to 45. Which value do you get for “Output length” (rounded)?</p>
+<p>A matrix maps two input coordinates to three outputs. Which vectors identify directions in the input plane?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>A matrix can stretch one direction much more than another. The right singular vectors give the input directions and the singular values tell you how much each stretches.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Singular value</strong> — A nonnegative stretch factor along a singular direction.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html">numpy.org · Eigenvalues, Eigenvectors and SVD</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/spectral-clustering-article">Spectral Clustering</a> · <a href="/topic/nmf-article">Non-negative Matrix Factorization (NMF)</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

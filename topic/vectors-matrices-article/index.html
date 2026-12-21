@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Vectors and Matrices: Data as Points, Models as Moves — Pratyaksha</title>
+    <!--seo-head--><title>Vectors and Matrices: Data as Points, Models as Moves — Pratyaksha</title>
     <meta name="description" content="Which two songs sound most alike? Plot their energy and dance scores to see how distance works." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/vectors-matrices-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Vectors and Matrices: Data as Points, Models as Moves — Pratyaksha" />
     <meta property="og:description" content="Which two songs sound most alike? Plot their energy and dance scores to see how distance works." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/vectors-matrices-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/vectors-matrices-article","description":"Which two songs sound most alike? Plot their energy and dance scores to see how distance works.","dateModified":"2026-12-21","headline":"Vectors and Matrices: Data as Points, Models as Moves","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/distance.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Vectors and Matrices: Data as Points, Models as Moves","item":"https://www.pratyaksha.in/topic/vectors-matrices-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,305 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Vectors and Matrices: Data as Points, Models as Moves</h1><p>Which two songs sound most alike? Plot their energy and dance scores to see how distance works.</p><h2>Prerequisites</h2>
+<p><a href="/topic/intro-to-data-article">From Real-World Data to Machine Learning</a></p>
+<h2>Evolution</h2>
+<h3>1843: Quaternions</h3>
+<h4>2,000 Years Ago: A Counting Board</h4>
+<p>The <em>Nine Chapters on the Mathematical Art</em> is a Chinese handbook of 246 practical problems. Its eighth chapter solves several equations at once, with a puzzle about bundles of grain:</p>
+<ul>
+<li>3 bundles of the first kind, 2 of the second and 1 of the third give 39 measures</li>
+<li>2 of the first, 3 of the second and 1 of the third give 34</li>
+<li>1 of the first, 2 of the second and 3 of the third give 26</li>
+</ul>
+<p>How much does one bundle of each kind give? The book places only the <em>numbers</em> on a counting board, in columns, and works on the table itself:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>We call this procedure <strong>Gaussian elimination</strong> today. The counting board predates Gauss by centuries. Keeping the numbers in a table made the same procedure work for different crops.</p>
+<h4>1843: Hamilton and the Bridge</h4>
+<p>William Rowan Hamilton knew how to add and subtract triples of numbers, which describe points in space. He could not find a good way to multiply them.</p>
+<p>Every morning his children would ask, &quot;Well, Papa, can you multiply triplets?&quot;</p>
+<p>On 16 October 1843, walking along the Royal Canal in Dublin, he saw that he needed four numbers instead of three. He carved the rule into the stone of a bridge. His <em>quaternions</em> had a strange property: the order of multiplication mattered. The next year he introduced the word <strong>vector</strong> for the part with a direction, from the Latin for &quot;to carry&quot;. [sidenote: Astronomers had used &quot;vector&quot; since at least 1704, for the line that seems to carry a planet around its center.]</p>
+<h3>1844: Linear Extension Theory</h3>
+<p>Hermann Grassmann, a German schoolteacher, published a general algebra of directed quantities in 1844.</p>
+<p>It did not stop at three dimensions, and it already contained ideas such as independence and span that now fill linear algebra courses. The book was hard to read, and few mathematicians noticed it at first.</p>
+<h3>1850: The Word &quot;Matrix&quot;</h3>
+<h4>1850 to 1858: The Table Gets a Name and an Algebra</h4>
+<p>James Joseph Sylvester needed a word for a rectangular block of numbers from which smaller square blocks could be picked. He described it like this:</p>
+<blockquote>
+<p>&quot;This will not in itself represent a determinant, but is, as it were, a Matrix out of which we may form various systems of determinants.&quot; (Sylvester, 1850)</p>
+</blockquote>
+<p><em>Matrix</em> was an old word for the place where something else begins. For Sylvester the table was only the mold. His friend Arthur Cayley saw that the table was worth studying for itself. He noticed that matrices</p>
+<blockquote>
+<p>&quot;comport themselves as single quantities; they may be added, multiplied or compounded together.&quot; (Cayley, 1858)</p>
+</blockquote>
+<p>That is why we can write a thousand equations as one short line. Cayley also warned his readers about a &quot;peculiarity&quot;: matrices &quot;are not in general convertible&quot;. In modern words, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">AB</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">BA</annotation></semantics></math></span> are usually different.</p>
+<p>You can see why in Mathematics.</p>
+<h3>1858: A Memoir on the Theory of Matrices</h3>
+<p>Cayley developed an algebra for matrices. The order of multiplication matters because each matrix can change what the next one receives.</p>
+<h3>1881: Vector Analysis</h3>
+<p>Hamilton&#x27;s four-part numbers were powerful but awkward. Josiah Willard Gibbs printed a set of notes for his physics students that dropped them and kept the two parts people used most, vectors and their products.</p>
+<p>The textbook built on his lectures appeared in 1901, and its notation is close to what we write now.</p>
+<h4>What Grew From It</h4>
+<table><thead><tr><th>Question</th><th>What came next</th></tr></thead><tbody><tr><td>What if the equations contradict each other?</td><td>Least squares, 1805</td></tr><tr><td>Can a huge table be shrunk safely?</td><td>Low-rank approximation, 1936</td></tr><tr><td>Can a model learn from distances alone?</td><td>Nearest neighbors and kernels</td></tr><tr><td>Which matrix makes good predictions?</td><td>Training, by gradient descent</td></tr></tbody></table>
+<p>You can follow the first of these in <a href="/topic/linear-regression-article">Linear Regression</a>, where a line is fitted to points that no line passes through.</p>
+<h3>1936: Best Low-Rank Approximation</h3>
+<p>A low-rank approximation keeps the directions with the largest singular values. The discarded values tell us how much squared error we introduce.</p>
+<h3>1999: When Is &quot;Nearest Neighbor&quot; Meaningful?</h3>
+<p>In many dimensions the nearest and farthest points can have similar distances. Check that a distance still separates useful neighbors in your data.</p>
+<h2>Intuition</h2>
+<h3>A Song Is a Point</h3>
+<p>Describe each song with two numbers from 0 to 10: how much energy it has, and how easy it is to dance to. The songs and scores here are made up. Now each song has an address on a map.</p>
+<p>The teal dot is a song you just played. Drag it around and watch which songs are closest:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>That is already a recommendation system, and a real method called <em>nearest neighbors</em>. It never hears the music. It only measures distances between points.</p>
+<h3>Two Objects to Know</h3>
+<p>A <strong>vector</strong> is an ordered list of numbers. The song above is the vector</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">x = \begin{bmatrix} 5 \\ 6 \end{bmatrix}</annotation></semantics></math></span>
+<p>Draw an arrow from the origin to the point. The coordinates tell you how far to move along each axis. The same calculation works for a vector with 500 coordinates.</p>
+<p>A <strong>matrix</strong> is a table of numbers with rows and columns. It plays two roles in machine learning, and it helps to keep them apart:</p>
+<table><thead><tr><th>Role</th><th>What it holds</th><th>Example</th></tr></thead><tbody><tr><td>A dataset</td><td>One example per row, one feature per column</td><td>1,000 songs with 2 scores each</td></tr><tr><td>A move</td><td>Instructions that send every point to a new point</td><td>Rotate, stretch or flatten the map</td></tr></tbody></table>
+<p>[sidenote: In these lessons the data matrix is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span>. It has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> rows, one for each example, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> columns, one for each feature.]</p>
+<h3>Why Models Are Made of This</h3>
+<p>A linear model scores an example by multiplying each feature by a weight and adding up. That is one small operation, the <strong>dot product</strong>. Scoring a whole dataset is a matrix times a vector. Each layer of a neural network is a matrix times a vector, followed by a simple bend. Learn the two operations in Mathematics and you can read most machine learning formulas.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the graph</h3>
+<p>Two songs differ by three points in energy and four in danceability. Draw a right triangle between them.</p>
+<p>The two short sides have lengths 3 and 4. Pythagoras gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>+</mo><msup><mn>4</mn><mn>2</mn></msup><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">3^2+4^2=25</annotation></semantics></math></span>. The distance is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>25</mn></msqrt><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\sqrt{25}=5</annotation></semantics></math></span>. Each extra feature adds another squared difference.</p>
+<h3>Length and Distance</h3>
+<p>The length of a vector comes from Pythagoras. With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> numbers instead of two, the pattern simply continues:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>x</mi><mi mathvariant="normal">∥</mi><mo>=</mo><msqrt><mrow><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup><mo>+</mo><mo>⋯</mo><mo>+</mo><msubsup><mi>x</mi><mi>d</mi><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\|x\| = \sqrt{x_1^2 + x_2^2 + \dots + x_d^2}</annotation></semantics></math></span>
+<p>The distance between two points is the length of their difference, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>x</mi><mo>−</mo><mi>z</mi><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|x - z\|</annotation></semantics></math></span>. For the song at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>5</mn><mo separator="true">,</mo><mn>6</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(5, 6)</annotation></semantics></math></span> and the pop single at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>7</mn><mo separator="true">,</mo><mn>7.4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(7, 7.4)</annotation></semantics></math></span> the difference is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>1.4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2, 1.4)</annotation></semantics></math></span>, and its length is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>4</mn><mo>+</mo><mn>1.96</mn></mrow></msqrt><mo>≈</mo><mn>2.44</mn></mrow><annotation encoding="application/x-tex">\sqrt{4 + 1.96} \approx 2.44</annotation></semantics></math></span>.</p>
+<h3>The Dot Product</h3>
+<p>Multiply two vectors entry by entry and add up the results:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi><mo>=</mo><msup><mi>a</mi><mi>T</mi></msup><mi>b</mi><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><msub><mi>b</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><msub><mi>b</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>a</mi><mi>d</mi></msub><msub><mi>b</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">a \cdot b = a^Tb = a_1b_1 + a_2b_2 + \dots + a_db_d</annotation></semantics></math></span>
+<p>The answer is a single number. It has a second meaning that you can see. Drag the two arrows, and watch the orange shadow that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> casts on the line through <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The dot product is the length of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> times the signed length of that shadow. If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>θ</mi></mrow><annotation encoding="application/x-tex">\theta</annotation></semantics></math></span> is the angle between the arrows, then</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext> </mtext><mi>a</mi><mo>⋅</mo><mi>b</mi><mo>=</mo><mi mathvariant="normal">∥</mi><mi>a</mi><mi mathvariant="normal">∥</mi><mtext> </mtext><mi mathvariant="normal">∥</mi><mi>b</mi><mi mathvariant="normal">∥</mi><mi>cos</mi><mo>⁡</mo><mi>θ</mi><mtext> </mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\,a \cdot b = \|a\|\,\|b\|\cos\theta\,}</annotation></semantics></math></span>
+<p><strong>Why both formulas agree.</strong> Work out the squared distance between the tips of the arrows. By algebra,</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>a</mi><mo>−</mo><mi>b</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false">)</mo><mo>⋅</mo><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">∥</mi><mi>a</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>+</mo><mi mathvariant="normal">∥</mi><mi>b</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mtext> </mtext><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\|a - b\|^2 = (a-b)\cdot(a-b) = \|a\|^2 + \|b\|^2 - 2\,a\cdot b</annotation></semantics></math></span>
+<p>The law of cosines from school geometry gives the same length another way:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>a</mi><mo>−</mo><mi>b</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>=</mo><mi mathvariant="normal">∥</mi><mi>a</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>+</mo><mi mathvariant="normal">∥</mi><mi>b</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">∥</mi><mi>a</mi><mi mathvariant="normal">∥</mi><mtext> </mtext><mi mathvariant="normal">∥</mi><mi>b</mi><mi mathvariant="normal">∥</mi><mi>cos</mi><mo>⁡</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\|a - b\|^2 = \|a\|^2 + \|b\|^2 - 2\,\|a\|\,\|b\|\cos\theta</annotation></semantics></math></span>
+<p>Compare the two lines and the dot product must equal <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>a</mi><mi mathvariant="normal">∥</mi><mi mathvariant="normal">∥</mi><mi>b</mi><mi mathvariant="normal">∥</mi><mi>cos</mi><mo>⁡</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\|a\|\|b\|\cos\theta</annotation></semantics></math></span>. This gives three uses at once:</p>
+<ul>
+<li><strong>Similarity.</strong> Divide by both lengths and you get the cosine, from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span> (opposite) to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span> (same direction). It ignores size, so a long document and a short one on the same subject can still match.</li>
+<li><strong>Right angles.</strong> Two vectors are perpendicular exactly when their dot product is 0.</li>
+<li><strong>A weighted score.</strong> If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> holds weights and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> holds features, the dot product is the output of a linear model.</li>
+</ul>
+<h3>Projection: The Closest Point on a Line</h3>
+<p>The shadow itself is a point on the line through <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>. Call it <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">ta</annotation></semantics></math></span>. The gap <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>−</mo><mi>t</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">b - ta</annotation></semantics></math></span> must be perpendicular to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>⋅</mo><mo stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>t</mi><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a \cdot (b - ta) = 0</annotation></semantics></math></span>. Solve for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow><mrow><mi>a</mi><mo>⋅</mo><mi>a</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><mtext>shadow</mtext><mo>=</mo><mfrac><mrow><mi>a</mi><mo>⋅</mo><mi>b</mi></mrow><mrow><mi>a</mi><mo>⋅</mo><mi>a</mi></mrow></mfrac><mtext>  </mtext><mi>a</mi></mrow><annotation encoding="application/x-tex">t = \frac{a \cdot b}{a \cdot a}, \qquad \text{shadow} = \frac{a \cdot b}{a \cdot a}\;a</annotation></semantics></math></span>
+<p>No other point on the line is closer to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span>. Moving along the line away from the shadow adds a second side to a right triangle, which only makes the distance longer.</p>
+<p>This is the idea behind least squares, with a line replaced by a larger flat surface.</p>
+<h3>A Matrix Is a Move</h3>
+<p>Take a matrix with two rows and two columns. It turns each point <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x_1, x_2)</annotation></semantics></math></span> into a new point:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>a</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>b</mi></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>c</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>d</mi></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>x</mi><mn>1</mn></msub></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>x</mi><mn>2</mn></msub></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>a</mi></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>c</mi></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>b</mi></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>d</mi></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = x_1\begin{bmatrix} a \\ c \end{bmatrix} + x_2\begin{bmatrix} b \\ d \end{bmatrix}</annotation></semantics></math></span>
+<p>Read the right side slowly. It says: take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_1</annotation></semantics></math></span> steps along the first column, then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_2</annotation></semantics></math></span> steps along the second. The first column is where the point <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 0)</annotation></semantics></math></span> lands, and the second is where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0, 1)</annotation></semantics></math></span> lands.</p>
+<p>Those two facts fix everything else.</p>
+<p>Drag the tips of the two arrows to design your own move:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The grid lines stay straight, parallel and evenly spaced, and the origin never moves. That is the picture of the word <em>linear</em>.</p>
+<h3>A Whole Dataset at Once</h3>
+<p>The same product can be read along the rows. Entry <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">Xw</annotation></semantics></math></span> is the dot product of row <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>. If the rows are examples and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span> holds the weights, then</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>X</mi><mi>w</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">\hat{y} = Xw + b</annotation></semantics></math></span>
+<p>scores all <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> examples in one go. The shapes must fit: an <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>×</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">m \times d</annotation></semantics></math></span> matrix times a vector with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> entries gives a vector with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> entries. [sidenote: Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> is a single number added to every score. Written this way the score is no longer strictly linear, so many texts add a column of ones to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> and treat <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> as one more weight.]</p>
+<h3>Multiplying Matrices: One Move After Another</h3>
+<p>What happens if you apply <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> and then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span>? The first basis vector goes to the first column of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> then moves that column. The same is true of every column, so the combined move has columns</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mi>A</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>B</mi><msub><mi>a</mi><mn>1</mn></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>B</mi><msub><mi>a</mi><mn>2</mn></msub></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mo lspace="0em" rspace="0em">⋯</mo></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">BA = \begin{bmatrix} B a_1 &amp; B a_2 &amp; \cdots \end{bmatrix}</annotation></semantics></math></span>
+<p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>a</mi><mn>2</mn></msub><mo separator="true">,</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">a_1, a_2, \dots</annotation></semantics></math></span> are the columns of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>. That is the definition of matrix multiplication. Entry by entry, it is row <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> dotted with column <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>. The move on the right happens first.</p>
+<p>Now Cayley&#x27;s peculiarity is easy to see. Pick two moves and compare the orders:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Rotating and then stretching sideways widens the rotated letter. Stretching first and then rotating makes it tall. So in general <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>B</mi><mo mathvariant="normal">≠</mo><mi>B</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">AB \neq BA</annotation></semantics></math></span>.</p>
+<p>Grouping does not matter, though: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>A</mi><mi>B</mi><mo stretchy="false">)</mo><mi>C</mi><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><mi>B</mi><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(AB)C = A(BC)</annotation></semantics></math></span>, because both mean &quot;do <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span>, then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span>, then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>&quot;.</p>
+<h3>Undoing a Move</h3>
+<p>The <strong>inverse</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">A^{-1}</annotation></semantics></math></span> is the move that takes every point back where it came from: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>A</mi><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">A^{-1}A = I</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math></span> is the matrix that does nothing. If it exists, the equation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax = b</annotation></semantics></math></span>, which asks &quot;which point lands on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span>?&quot;, has exactly one answer:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>b</mi></mrow><annotation encoding="application/x-tex">x = A^{-1}b</annotation></semantics></math></span>
+<p>Some moves cannot be undone. Press <strong>Flatten</strong> in the widget above. The second column is twice the first, so the whole plane is squashed onto one line. Many points land on the same place, and nothing can tell them apart again. Two numbers detect this:</p>
+<ul>
+<li>The <strong>determinant</strong>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">ad - bc</annotation></semantics></math></span> for a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2 \times 2</annotation></semantics></math></span> matrix, says how much areas are multiplied. For a flattening move it is 0.</li>
+<li>The <strong>rank</strong> is the number of independent directions that survive. Here it is 1 instead of 2.</li>
+</ul>
+<p>In a dataset, low rank means that some features can be built from others, such as a height in centimeters and the same height in inches. Then many different weights give the same predictions, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi></mrow><annotation encoding="application/x-tex">X^TX</annotation></semantics></math></span> has no inverse.</p>
+<h3>The Directions That Only Stretch</h3>
+<p>Most arrows turn when a matrix moves them. A few special ones may keep their direction and only change length. They are the <strong>eigenvectors</strong>, and the stretch is the <strong>eigenvalue</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>v</mi><mo>=</mo><mi>λ</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">Av = \lambda v</annotation></semantics></math></span>
+<p>In the widget, press <strong>Symmetric</strong> and tick the box. You will see two orange lines at right angles. One is stretched by 2, and the other is left alone. A symmetric matrix always has a full set of perpendicular directions like these, and that is the hidden structure behind bowl-shaped losses.</p>
+<p>Not every matrix has such directions. A rotation turns everything. But <em>every</em> matrix, of any shape, can be split into three simple moves:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo>=</mo><mi>U</mi><mtext> </mtext><mi mathvariant="normal">Σ</mi><mtext> </mtext><msup><mi>V</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">A = U\,\Sigma\,V^T</annotation></semantics></math></span>
+<p>First turn (and perhaps flip), then stretch along the axes, then turn again. This is the <strong>singular value decomposition</strong>, or SVD. The stretches in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi></mrow><annotation encoding="application/x-tex">\Sigma</annotation></semantics></math></span> are sorted from largest to smallest. Keep the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> largest and drop the rest, and you get the closest possible matrix of rank <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>, a result published by Eckart and Young in 1936. [sidenote: &quot;Closest&quot; here means the smallest total squared difference between the entries.]</p>
+<h3>Work it out by hand</h3>
+<p>We will solve the grain puzzle from the timeline with modern notation, then check it in two ways.</p>
+<p><strong>Step 1: write it as one equation.</strong> The unknowns are the measures in one bundle of each grain.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><munder><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo stretchy="true">⏟</mo></munder><mi>A</mi></munder><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>x</mi><mn>1</mn></msub></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>x</mi><mn>2</mn></msub></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msub><mi>x</mi><mn>3</mn></msub></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>39</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>34</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>26</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\underbrace{\begin{bmatrix} 3 &amp; 2 &amp; 1 \\ 2 &amp; 3 &amp; 1 \\ 1 &amp; 2 &amp; 3 \end{bmatrix}}_{A}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} = \begin{bmatrix} 39 \\ 34 \\ 26 \end{bmatrix}</annotation></semantics></math></span>
+<p><strong>Step 2: clear the first column.</strong> Replace row 2 by 3 × row 2 − 2 × row 1, and row 3 by 3 × row 3 − row 1:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center center" columnlines="none none solid" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>39</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>24</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>8</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>39</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">\left[\begin{array}{ccc|c} 3 &amp; 2 &amp; 1 &amp; 39 \\ 0 &amp; 5 &amp; 1 &amp; 24 \\ 0 &amp; 4 &amp; 8 &amp; 39 \end{array}\right]</annotation></semantics></math></span>
+<p><strong>Step 3: clear the second column.</strong> Replace row 3 by 5 × row 3 − 4 × row 2:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center center" columnlines="none none solid" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>3</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>39</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>24</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>36</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>99</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><annotation encoding="application/x-tex">\left[\begin{array}{ccc|c} 3 &amp; 2 &amp; 1 &amp; 39 \\ 0 &amp; 5 &amp; 1 &amp; 24 \\ 0 &amp; 0 &amp; 36 &amp; 99 \end{array}\right]</annotation></semantics></math></span>
+<p><strong>Step 4: read the answer from the bottom up.</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>=</mo><mfrac><mn>99</mn><mn>36</mn></mfrac><mo>=</mo><mn>2.75</mn></mrow><annotation encoding="application/x-tex">x_3 = \frac{99}{36} = 2.75</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>24</mn><mo>−</mo><mn>2.75</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mn>4.25</mn></mrow><annotation encoding="application/x-tex">x_2 = \frac{24 - 2.75}{5} = 4.25</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>39</mn><mo>−</mo><mn>2</mn><mo stretchy="false">(</mo><mn>4.25</mn><mo stretchy="false">)</mo><mo>−</mo><mn>2.75</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mn>9.25</mn></mrow><annotation encoding="application/x-tex">x_1 = \frac{39 - 2(4.25) - 2.75}{3} = 9.25</annotation></semantics></math></span>
+<p><strong>Step 5: check with dot products.</strong> Each row dotted with the answer must give its total:</p>
+<table><thead><tr><th>Row</th><th>Calculation</th><th>Total</th></tr></thead><tbody><tr><td>3, 2, 1</td><td>27.75 + 8.50 + 2.75</td><td>39</td></tr><tr><td>2, 3, 1</td><td>18.50 + 12.75 + 2.75</td><td>34</td></tr><tr><td>1, 2, 3</td><td>9.25 + 8.50 + 8.25</td><td>26</td></tr></tbody></table>
+<p><strong>Step 6: the same answer with the inverse.</strong> The determinant of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> is 12. It is not 0, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> can be undone:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mfrac><mn>1</mn><mn>12</mn></mfrac><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>7</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mn>4</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mn>1</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mn>5</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>8</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mn>1</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mn>4</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">A^{-1} = \frac{1}{12}\begin{bmatrix} 7 &amp; -4 &amp; -1 \\ -5 &amp; 8 &amp; -1 \\ 1 &amp; -4 &amp; 5 \end{bmatrix}</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>39</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>34</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>26</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>12</mn></mfrac><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>111</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>51</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>33</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>9.25</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4.25</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2.75</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">A^{-1}\begin{bmatrix} 39 \\ 34 \\ 26 \end{bmatrix} = \frac{1}{12}\begin{bmatrix} 111 \\ 51 \\ 33 \end{bmatrix} = \begin{bmatrix} 9.25 \\ 4.25 \\ 2.75 \end{bmatrix}</annotation></semantics></math></span>
+<p>There is a second way to see what we found. The answer tells you how to build the vector of totals from the columns of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>: 9.25 of the first, 4.25 of the second and 2.75 of the third.</p>
+<h3>Which side should the weights go on?</h3>
+<p>Two shops report visits and orders. Write their rows as (10,2) and (20,3). Suppose a visit contributes one point and an order contributes five. The weight vector contains (1,5).</p>
+<p>Take a dot product per row. The first score is 10 + 10 = 20. The second is 20 + 15 = 35. A matrix with n rows and d columns times a length-d vector always yields n scores.</p>
+<p>The reverse direction uses the transpose. If the two rows have errors of 2 and −1, multiplying the transpose by those errors yields (0,1). This gathers evidence about each feature across the rows.</p>
+<h2>In Practice</h2>
+<h3>Units Change Who Your Neighbors Are</h3>
+<p>Compare three people by height in meters and income in dollars:</p>
+<table><thead><tr><th>Person</th><th>Height (m)</th><th>Income (dollars)</th></tr></thead><tbody><tr><td>A</td><td>1.70</td><td>30,000</td></tr><tr><td>B</td><td>1.95</td><td>30,100</td></tr><tr><td>C</td><td>1.70</td><td>31,000</td></tr></tbody></table>
+<p>The distance from A to B is about 100, and from A to C it is 1,000. The 25 centimeters between A and B add almost nothing. Income decides everything, only because its numbers are bigger.</p>
+<p>Before using distances, put features on a similar scale, for example by subtracting the average of each column and dividing by its standard deviation.</p>
+<h3>High-Dimensional Space Is Strange</h3>
+<p>Our sense of near and far comes from three dimensions. Here are 400 pairs of random points. Each feature is a random number between 0 and 1. Move the slider to give the points more features:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>With many unrelated features, all points are nearly the same distance apart. Beyer and his colleagues studied this in 1999 and asked whether &quot;nearest&quot; still means anything. [sidenote: Real data is often kinder than random data. Its features are related, so the points stay close to a surface with far fewer dimensions.]</p>
+<p>This is one reason why adding features is not free. Methods that rely on distance, such as nearest neighbors, suffer most.</p>
+<h3>What Can Go Wrong</h3>
+<table><thead><tr><th>Symptom</th><th>Likely cause</th><th>What to try</th></tr></thead><tbody><tr><td>A shape error when multiplying</td><td>Columns of the first do not match rows of the second</td><td>Print both shapes, then transpose if needed</td></tr><tr><td>A warning about a singular matrix</td><td>A feature is a copy or mix of others</td><td>Drop it, or use regularization</td></tr><tr><td>A result has an unexpected shape but no error</td><td>NumPy stretched a smaller array to fit</td><td>Check shapes before and after the line</td></tr><tr><td>One feature controls every distance</td><td>Features have different units</td><td>Scale the columns</td></tr><tr><td>Huge, unstable solutions</td><td>The matrix is close to flattening</td><td>Use a least squares solver</td></tr></tbody></table>
+<h3>Solve, Don&#x27;t Invert</h3>
+<p>On paper we write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>b</mi></mrow><annotation encoding="application/x-tex">x = A^{-1}b</annotation></semantics></math></span>. In code, call a solver such as <code>np.linalg.solve</code> instead. It uses elimination, like the counting board, does less work than computing the whole inverse, and usually loses less accuracy.</p>
+<h3>Catch a transpose error</h3>
+<p>Use a tiny nonsquare test matrix and check one prediction by hand. A square matrix can let a mistaken transpose pass a shape check while giving a completely different answer.</p>
+<h2>Implementation</h2>
+<h3>The Main Operations</h3>
+<p>This repeats the worked example and the pictures from Mathematics:</p>
+<pre><code class="language-python">import numpy as np
+
+# Three grains from the Nine Chapters: bundles per equation, and the totals
+A = np.array([[3, 2, 1],
+              [2, 3, 1],
+              [1, 2, 3]])
+b = np.array([39, 34, 26])
+
+x = np.linalg.solve(A, b)
+print(&quot;solution:      &quot;, x)
+print(&quot;check A x:     &quot;, A @ x)
+print(&quot;rank, det:     &quot;, np.linalg.matrix_rank(A), round(np.linalg.det(A), 6))
+
+# Length, distance and similarity
+p, q = np.array([3.0, 1.0]), np.array([2.0, 3.0])
+print(&quot;dot product:   &quot;, p @ q)
+print(&quot;cosine:        &quot;, round(p @ q / (np.linalg.norm(p) * np.linalg.norm(q)), 4))
+print(&quot;distance:      &quot;, round(np.linalg.norm(p - q), 4))
+print(&quot;projection:    &quot;, (p @ q) / (p @ p) * p)
+
+# Order matters: rotate by 90 degrees, stretch sideways
+R = np.array([[0, -1], [1, 0]])
+S = np.array([[2, 0], [0, 1]])
+print(&quot;rotate, then stretch:\n&quot;, S @ R)
+print(&quot;stretch, then rotate:\n&quot;, R @ S)
+</code></pre>
+<h3>Shrinking a Table Without Losing Much</h3>
+<p>Three hidden signals and some noise produced these 50 features. How many large singular values do you expect?</p>
+<pre><code class="language-python">import numpy as np
+
+rng = np.random.default_rng(0)
+
+# 300 examples with 50 features, secretly driven by only 3 hidden factors
+hidden = rng.normal(size=(300, 3))
+mixing = rng.normal(size=(3, 50))
+X = hidden @ mixing + 0.3 * rng.normal(size=(300, 50))
+
+U, s, Vt = np.linalg.svd(X, full_matrices=False)
+print(&quot;largest singular values:&quot;, s[:6].round(1))
+
+for k in [1, 2, 3, 10]:
+    X_k = (U[:, :k] * s[:k]) @ Vt[:k]
+    error = np.linalg.norm(X - X_k) / np.linalg.norm(X)
+    numbers = k * (300 + 50 + 1)
+    print(f&quot;rank {k:&gt;2}: {numbers:&gt;5} numbers instead of {X.size}, relative error {error:.3f}&quot;)
+</code></pre>
+<p>The first three singular values are far larger than the rest, so rank 3 keeps the pattern while storing 1,053 numbers instead of 15,000. Going on to rank 10 costs more than three times as much and mostly stores noise.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>The dot product of two nonzero vectors is 0. What does that tell you?</p>
+<p>What does the first column of a 2 by 2 matrix tell you?</p>
+<p>In the product BA applied to a point, which move happens first?</p>
+<p>Your dataset has one column in kilograms and another with the same weights in pounds. What happens to the matrix of data?</p>
+<p>If the songs have the same energy, how far apart are they?</p>
+</blockquote>
+<h2>Summary</h2>
+<p><strong>Core ideas:</strong></p>
+<ul>
+<li>A row of data is a vector, and a vector is a point in space</li>
+<li>The dot product is a weighted sum, and also a measure of how well two directions agree</li>
+<li>The columns of a matrix show where the basis vectors land</li>
+<li>Multiplying matrices means one move after another, so the order matters</li>
+<li>A move that flattens space has determinant 0 and cannot be undone</li>
+<li>The SVD splits any matrix into a turn, a stretch and a turn</li>
+</ul>
+<p><strong>In practice:</strong></p>
+<ul>
+<li>Scale features before you compare distances</li>
+<li>Check shapes first when something breaks</li>
+<li>Use a solver, not the inverse</li>
+<li>Do not trust distances blindly when there are hundreds of features</li>
+</ul>
+<p><strong>Where to go next:</strong></p>
+<ul>
+<li><a href="/topic/derivatives-article">Derivatives</a>, the other half of the math behind training</li>
+<li><a href="/topic/linear-regression-article">Linear Regression</a>, where projection gives the best line</li>
+<li><a href="/topic/svm-article">Support Vector Machines</a>, where dot products do all the work</li>
+</ul>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Vector</strong>. An ordered list of coordinates.</li>
+<li><strong>Matrix</strong>. A rectangular array of numbers. Each row can describe one example.</li>
+</ul>
+<h2>References</h2>
+<h3>The Originals</h3>
+<ul>
+<li>
+<p>Cayley, A. (1858). <a href="https://doi.org/10.1098/rstl.1858.0002">A Memoir on the Theory of Matrices</a>. <em>Philosophical Transactions of the Royal Society</em>, 148, 17-37. <a href="https://archive.org/details/jstor-108649">Free scan</a>. <strong>Start here:</strong> the first two pages explain the whole idea in plain language.</p>
+</li>
+<li>
+<p>Sylvester, J. J. (1850). <a href="https://doi.org/10.1080/14786445008646629">Additions to the articles &quot;On a new class of theorems&quot;</a>. <em>Philosophical Magazine</em>, 37(251), 363-370. The first use of the word <em>matrix</em>.</p>
+</li>
+<li>
+<p>Eckart, C., &amp; Young, G. (1936). <a href="https://doi.org/10.1007/BF02288367">The Approximation of One Matrix by Another of Lower Rank</a>. <em>Psychometrika</em>, 1(3), 211-218.</p>
+</li>
+<li>
+<p>Beyer, K., Goldstein, J., Ramakrishnan, R., &amp; Shaft, U. (1999). <a href="https://doi.org/10.1007/3-540-49257-7_15">When Is &quot;Nearest Neighbor&quot; Meaningful?</a> <em>Database Theory, ICDT&#x27;99</em>, 217-235.</p>
+</li>
+</ul>
+<h3>The History</h3>
+<ul>
+<li>
+<p><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Nine_chapters/">The Nine Chapters on the Mathematical Art</a> and <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/">Matrices and determinants</a>, MacTutor History of Mathematics. The grain puzzle above comes from the second page.</p>
+</li>
+<li>
+<p><a href="https://mathshistory.st-andrews.ac.uk/Miller/mathword/v/">Earliest Known Uses of Some of the Words of Mathematics</a>, edited by Jeff Miller. The sources for &quot;vector&quot; and &quot;matrix&quot;.</p>
+</li>
+<li>
+<p>Grcar, J. F. (2011). <a href="https://doi.org/10.1016/j.hm.2010.06.003">How Ordinary Elimination Became Gaussian Elimination</a>. <em>Historia Mathematica</em>, 38(2), 163-218.</p>
+</li>
+<li>
+<p>Stewart, G. W. (1993). <a href="https://doi.org/10.1137/1035134">On the Early History of the Singular Value Decomposition</a>. <em>SIAM Review</em>, 35(4), 551-566.</p>
+</li>
+</ul>
+<h2>Related Concepts</h2>
+<p><a href="/topic/derivatives-article">Derivatives</a> · <a href="/topic/linear-regression-article">Linear Regression</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

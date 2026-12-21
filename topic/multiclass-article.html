@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Multiclass Classification: OvR and OvO — Pratyaksha</title>
+    <!--seo-head--><title>Multiclass Classification: OvR and OvO — Pratyaksha</title>
     <meta name="description" content="How many binary classifiers do six categories need?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/multiclass-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Multiclass Classification: OvR and OvO — Pratyaksha" />
     <meta property="og:description" content="How many binary classifiers do six categories need?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/multiclass-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/multiclass-article","description":"How many binary classifiers do six categories need?","dateModified":"2026-12-21","headline":"Multiclass Classification: OvR and OvO","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/multiclass.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Multiclass Classification: OvR and OvO","item":"https://www.pratyaksha.in/topic/multiclass-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,76 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Multiclass Classification: OvR and OvO</h1><p>How many binary classifiers do six categories need?</p><h2>Prerequisites</h2>
+<p><a href="/topic/logistic-regression-article">Logistic Regression: From Probability to Prediction</a></p>
+<h2>Evolution</h2>
+<h3>1997: Pairwise coupling</h3>
+<p>Pairwise coupling combined probabilities from two-class comparisons to estimate a distribution over several classes. Pairwise decisions need a rule that brings the separate answers together.</p>
+<p><a href="https://proceedings.neurips.cc/paper/1997/file/70feb62b69f16e0238f741fab228fec2-Paper.pdf">Trevor Hastie and Robert Tibshirani</a></p>
+<h3>2004: Revisiting one against all</h3>
+<p>The authors compared multiclass strategies using well-tuned binary classifiers. Their results made a case for keeping one-vs-rest as a serious baseline.</p>
+<p><a href="https://www.jmlr.org/papers/v5/rifkin04a.html">Ryan Rifkin and Aldebaro Klautau</a></p>
+<h2>Intuition</h2>
+<p>A parcel must go to exactly one depot. A binary classifier answers one yes-or-no question. You can reuse it by changing the question and training several classifiers.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How many binary classifiers do six categories need?</h3>
+<p>A sorter routes parcels to one of several depots. One-vs-rest learns one detector per depot. One-vs-one runs a separate contest for each pair.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Count the contests for four depots</h3>
+<p>Call the depots A, B, C and D. One-vs-rest trains A against BCD, then B against ACD, and so on. At prediction time compare the four decision scores.</p>
+<p>For one-vs-one, train AB, AC, AD, BC, BD and CD. Each model sees rows from just two depots. If A wins three contests, B wins two and C wins one, A gets the parcel.</p>
+<p>Adding a fifth depot creates four new pairs. Summing 1 + 2 + 3 + 4 gives 10. This count grows quickly, though each pairwise training set can be much smaller.</p>
+<p>K classes each have K−1 possible rivals. Multiplication counts A against B and B against A separately. Divide by two to count each trained pair once.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>K</mi><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>K</mi><mo stretchy="false">(</mo><mi>K</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">{K\choose2}=\frac{K(K-1)}{2}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>OvR and OvO in practice</h3>
+<p>Compare training time and per-class recall. Each pairwise fit sees only its two classes, which can help an expensive base estimator.</p>
+<h3>Where it can go wrong</h3>
+<p>One-vs-rest produces heavily imbalanced problems with many classes. Pairwise votes can tie. Specify how to break ties before evaluation.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>classes</strong>. Each line prints the input, the measurements (One vs rest, One vs one) and the result (pairwise models).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [x, x * (x - 1) // 2]
+    result = bars[1]
+    return bars, result
+
+for x in [2, 3, 4, 5, 6, 8, 10, 12]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Look at the decision scores for the first test parcel using model.decision_function(test[:1]). A class can win even when every binary score is negative. Decide how to route uncertain cases before deploying the sorter.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.model_selection import train_test_split
+X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
+from sklearn.multiclass import OneVsRestClassifier
+from sklearn.linear_model import LogisticRegression
+model = OneVsRestClassifier(LogisticRegression(max_iter=500)).fit(X, y)
+print(&quot;Test accuracy&quot;, model.score(test, truth))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Add a fifth class to four. How many new pairwise contests appear?</p>
+<p>In the experiment, set “Classes” to 6. Which value do you get for “Pairwise models” (rounded)?</p>
+<p>Four depots become five. How many extra pairwise classifiers are needed?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>For five classes, one-vs-rest fits five classifiers. One-vs-one needs ten because each distinct pair gets a classifier.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>One-vs-rest</strong> — A classifier per class trained against all remaining classes.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/multiclass.html">scikit-learn.org · Multiclass Classification: OvR and OvO</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/ml-concepts-article">A Visual Tour of Machine Learning Concepts</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

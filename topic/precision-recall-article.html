@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Precision–Recall Curves — Pratyaksha</title>
+    <!--seo-head--><title>Precision–Recall Curves — Pratyaksha</title>
     <meta name="description" content="How many candidates should a reviewer open?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/precision-recall-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Precision–Recall Curves — Pratyaksha" />
     <meta property="og:description" content="How many candidates should a reviewer open?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/precision-recall-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/precision-recall-article","description":"How many candidates should a reviewer open?","dateModified":"2026-12-21","headline":"Precision–Recall Curves","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/precision-recall.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Precision–Recall Curves","item":"https://www.pratyaksha.in/topic/precision-recall-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,77 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Precision–Recall Curves</h1><p>How many candidates should a reviewer open?</p><h2>Prerequisites</h2>
+<p><a href="/topic/classification-metrics-article">Accuracy, Precision, Recall and F1</a></p>
+<h2>Evolution</h2>
+<h3>2006: ROC and precision–recall curves</h3>
+<p>The authors related points and dominance in the two spaces. A false-positive rate that looks small can still translate into many unwanted alerts when negatives are abundant.</p>
+<p><a href="https://pages.cs.wisc.edu/~shavlik/abstracts/davis.icml06.abstract.html">Jesse Davis and Mark Goadrich</a></p>
+<h3>2015: Precision with rare positives</h3>
+<p>Their comparison showed why precision–recall plots are informative for imbalanced binary datasets. Precision makes the burden of reviewing false alarms visible.</p>
+<h2>Intuition</h2>
+<p>You have enough people to examine three reports today. The model ranks six reports. How many real incidents will the team find, and how much of the queue will turn out to be noise?</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How many candidates should a reviewer open?</h3>
+<p>Six records are sorted by descending score. Positions 1, 3 and 6 are relevant. Expand the review queue one record at a time.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Grow the review queue one row at a time</h3>
+<p>The first report is real. Precision starts at one and recall at one third. The next report is a false alarm. Precision falls to one half while recall stays put.</p>
+<p>At three reports there are two hits. Both precision and recall equal two thirds. Reviewing reports four and five adds work without adding a hit. The sixth report finally gives full recall.</p>
+<p>Average precision adds precision at each increase in recall, weighted by that increase. With three untied positives the result is (1 + 2/3 + 3/6)/3, about 0.722.</p>
+<p>Walk down the ranked list from highest score to lowest. At each cutoff k, multiply the increase in recall R by the precision P at that cutoff. Equal scores should enter together.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mi>P</mi><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><mo stretchy="false">(</mo><msub><mi>R</mi><mi>k</mi></msub><mo>−</mo><msub><mi>R</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><msub><mi>P</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">AP=\sum_k (R_k-R_{k-1})P_k</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>PR curves in practice</h3>
+<p>Plot precision against recall while lowering the threshold. For rare positives, compare with the prevalence baseline and report precision at the required recall.</p>
+<h3>Where it can go wrong</h3>
+<p>Precision changes when prevalence changes. Compare models on the same population. Trapezoidal area and stepwise average precision can differ.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>queue length</strong>. Each line prints the input, the measurements (Precision, Recall) and the result (precision).</p>
+<pre><code class="language-python">def experiment(x):
+    hits = sum([1, 0, 1, 0, 0, 1][:x])
+    bars = [hits / x, hits / 3]
+    result = bars[0]
+    return bars, result
+
+for x in [1, 2, 3, 4, 5, 6]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The function returns precision and recall arrays with one extra endpoint beyond the thresholds. Pair the first entries with their cutoffs. Compute the number of scores at or above each cutoff to find a feasible daily workload.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.model_selection import train_test_split
+X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import precision_recall_curve
+model = LogisticRegression().fit(X, y == 1)
+score = model.predict_proba(test)[:, 1]
+print(precision_recall_curve(truth == 1, score))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>What happens when record two enters the queue?</p>
+<p>In the experiment, set “Queue length” to 4. Which value do you get for “Precision” (rounded)?</p>
+<p>You can review three reports and the hits are at positions 1, 3 and 6. What fraction of all hits do you find?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Read a precision–recall curve at the number of cases your team can review. The useful threshold depends on how many misses and false alarms you can afford.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Average precision</strong> — A sum of precision scores weighted by increases in recall.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/model_evaluation.html">scikit-learn.org · Precision–Recall Curves</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/bias-variance-article">Bias–Variance Tradeoff</a> · <a href="/topic/cross-validation-article">Cross-Validation</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

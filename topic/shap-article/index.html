@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>SHAP and Shapley Values — Pratyaksha</title>
+    <!--seo-head--><title>SHAP and Shapley Values — Pratyaksha</title>
     <meta name="description" content="How should two features share an interaction?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/shap-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="SHAP and Shapley Values — Pratyaksha" />
     <meta property="og:description" content="How should two features share an interaction?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/shap-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/shap-article","description":"How should two features share an interaction?","dateModified":"2026-12-21","headline":"SHAP and Shapley Values","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/shap.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"SHAP and Shapley Values","item":"https://www.pratyaksha.in/topic/shap-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,81 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>SHAP and Shapley Values</h1><p>How should two features share an interaction?</p><h2>Prerequisites</h2>
+<p><a href="/topic/feature-importance-article">Feature Importance in Trees</a></p>
+<h2>Evolution</h2>
+<h3>1953: Sharing a coalition’s value</h3>
+<p>Shapley assigned a player the average value they add across different orders of joining a coalition. The same idea can allocate credit among features.</p>
+<h3>2017: Additive feature attributions</h3>
+<p>SHAP connected several local explanation methods to a common additive framework. The baseline and the feature contributions reconstruct the explained output.</p>
+<p><a href="https://arxiv.org/abs/1705.07874">Scott Lundberg and Su-In Lee</a></p>
+<h2>Intuition</h2>
+<p>A flat has a balcony and a view. The combination commands an extra premium. If you add the balcony first it gets no credit for the combination. If you add it last it gets all the credit. Shapley values average over both stories.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How should two features share an interaction?</h3>
+<p>A baseline quote is 100. A balcony alone adds 20 and a view alone adds 40. Move the extra amount earned when both occur. Compare the two assigned contributions.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Allocate a premium of 20</h3>
+<p>The baseline is 100. Balcony alone gives 120. View alone gives 140. Together with the interaction they give 180. We need to allocate the increase of 80.</p>
+<p>Add the balcony before the view and its contribution is 20. Add it after the view and its contribution is 180−140 = 40. The mean is 30. The view gets (40+60)/2 = 50.</p>
+<p>The baseline plus both shares recovers 180. In a fitted model, the value of a partial feature set depends on how omitted features are filled or averaged. Changing the background population changes the question.</p>
+<p>The value v of a feature set is the prediction available with those features known. The empty set gives the baseline. The two differences isolate the contribution of feature A in each possible order.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ϕ</mi><mi>A</mi></msub><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">[</mo><mi>v</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>−</mo><mi>v</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∅</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">[</mo><mi>v</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>−</mo><mi>v</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">\phi_A=\tfrac12[v(A)-v(\varnothing)]+\tfrac12[v(A,B)-v(B)]</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>SHAP in practice</h3>
+<p>Choose a background population and output scale before comparing explanations. For larger feature sets, SHAP methods compute or approximate averages across coalitions.</p>
+<h3>Where it can go wrong</h3>
+<p>Different rules for treating absent features can assign different credit to correlated inputs. A contribution describes the chosen prediction game.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>interaction bonus</strong>. Each line prints the input, the measurements (Balcony, View) and the result (balcony attribution).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [20 + x / 2, 40 + x / 2]
+    result = bars[0]
+    return bars, result
+
+for x in [-20, -10, 0, 10, 20, 30, 40, 50]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The code enumerates all six feature orders for a three-feature game. The extra feature subtracts five independently. Check that adding it leaves the other two contributions unchanged for a fixed interaction bonus.</p>
+<pre><code class="language-python">from itertools import permutations
+from math import factorial
+def value(known):
+    a, b, c = [k in known for k in &quot;ABC&quot;]
+    return 100 + 20*a + 40*b + 12*a*b - 5*c
+credits = dict.fromkeys(&quot;ABC&quot;, 0.)
+for order in permutations(credits):
+    known = set()
+    for name in order:
+        before = value(known)
+        known.add(name)
+        credits[name] += (value(known) - before) / factorial(3)
+print(credits)
+print(value(set()) + sum(credits.values()), value(set(credits)))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Who gets a bonus of 30 in this symmetric interaction?</p>
+<p>In the experiment, set “Interaction bonus” to 20. Which value do you get for “Balcony attribution” (rounded)?</p>
+<p>A balcony contributes 20 when added first and 40 when added last. What is its Shapley value in this two-feature game?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>A Shapley value averages a feature’s marginal contribution over different orders of arrival. The contributions add up to the prediction minus its baseline.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Coalition</strong> — A subset of features whose information is available when evaluating the model.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://shap.readthedocs.io/en/latest/">shap.readthedocs.io · SHAP and Shapley Values</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/permutation-importance-article">Permutation Importance</a> · <a href="/topic/lime-article">LIME and Local Surrogate Models</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

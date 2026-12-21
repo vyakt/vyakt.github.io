@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Linear Regression: The Line That Started It All — Pratyaksha</title>
+    <!--seo-head--><title>Linear Regression: The Line That Started It All — Pratyaksha</title>
     <meta name="description" content="How much does one point change a fitted line? Move a point and inspect the errors." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/linear-regression-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Linear Regression: The Line That Started It All — Pratyaksha" />
     <meta property="og:description" content="How much does one point change a fitted line? Move a point and inspect the errors." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/linear-regression-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/linear-regression-article","description":"How much does one point change a fitted line? Move a point and inspect the errors.","dateModified":"2026-12-21","headline":"Linear Regression: The Line That Started It All","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/regression.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Linear Regression: The Line That Started It All","item":"https://www.pratyaksha.in/topic/linear-regression-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,311 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Linear Regression: The Line That Started It All</h1><p>How much does one point change a fitted line? Move a point and inspect the errors.</p><h2>Prerequisites</h2>
+<p><a href="/topic/vectors-matrices-article">Vectors and Matrices</a> · <a href="/topic/loss-functions-article">Loss Functions</a></p>
+<h2>Evolution</h2>
+<h3>1757: Least Absolute Errors</h3>
+<p>Astronomers and surveyors had a strange problem: <strong>more data made things worse</strong>. Two measurements fix a line exactly. Five measurements, each slightly off, contradict each other, and no line passes through them all.</p>
+<p>Roger Boscovich met this while working out the shape of the Earth from five surveyed arcs. His answer was to choose the line whose misses add up to zero and whose <strong>absolute</strong> misses have the smallest total. It was a sensible rule, but awkward to calculate.</p>
+<h3>1805: Least Squares</h3>
+<p>Adrien-Marie Legendre was fitting orbits to comets. In an appendix to his book he proposed a different rule: make the sum of the <em>squares</em> of the errors as small as possible.</p>
+<blockquote>
+<p>&quot;Of all the principles which can be proposed for that purpose, I think there is none more general, more exact, and more easy of application.&quot; (Legendre, 1805, translated by Ruger and Walker)</p>
+</blockquote>
+<p>The word that matters is <em>easy</em>. Squares turn the problem into a small set of linear equations that can be solved by hand. He gave it the name we still use, the <strong>method of least squares</strong>.</p>
+<p>The two rules behave very differently when a measurement goes wrong. Drag any point, or use the button:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Least squares was easier to compute, but Boscovich&#x27;s idea never died. It is still used when data contains wild mistakes. [sidenote: This chart uses the plain version of least absolute errors. Boscovich also required the misses to add up to zero.]</p>
+<h3>1809: The Link to Probability</h3>
+<p>Four years later, Carl Friedrich Gauss published the same method in his own book on orbits, with one provocative sentence:</p>
+<blockquote>
+<p>&quot;Our principle, which we have made use of since the year 1795, has lately been published by Legendre.&quot; (Gauss, 1809, translated by Davis)</p>
+</blockquote>
+<p>Legendre was not pleased, and the dispute over priority became one of the most famous in statistics.</p>
+<p>Historian Stephen Stigler concluded that Gauss probably did have the method first, but failed to communicate it to others. Legendre published first.</p>
+<p>Gauss added something important: a <em>reason</em>. If measurement errors follow the bell curve, then the least squares answer is also the most probable one. Mathematics shows why. In the 1820s he added a second argument that does not need the bell curve at all, now known as the <strong>Gauss–Markov theorem</strong>.</p>
+<h3>1886: Regression</h3>
+<p>So far nobody had said &quot;regression&quot;. That came from Francis Galton, who wanted to know how height passes from parents to children. First he grew seeds.</p>
+<p>Large seeds tended to produce offspring closer to the average size. Galton saw a similar pattern in the heights of parents and children.</p>
+<p>This is his own data: 928 adult children and the average height of their parents. Turn on the group averages first, then the two lines.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>If children simply matched their parents, the averages would follow the dashed line. Instead, they follow a flatter one. In Galton&#x27;s words, the child&#x27;s difference from the average is &quot;two-thirds&quot; of the parents&#x27; difference. He called this <strong>regression towards mediocrity</strong>. Today we say <em>regression to the mean</em>. [sidenote: Galton multiplied women&#x27;s heights by 1.08 to put everyone on one scale. The fitted slope in this table is 0.65, close to his two-thirds. He also founded eugenics, a discredited movement that did great harm.]</p>
+<p>Now press <strong>Predict the other way</strong>. Unusually tall children also had parents who were closer to average. Nothing is pulling families towards the middle. It happens whenever two things are related but not perfectly, which Galton&#x27;s own explanation, inheritance from distant ancestors, missed.</p>
+<h3>1897: Regression by Least Squares</h3>
+<p>Galton drew his lines largely by eye. Udny Yule connected them to Legendre&#x27;s method: fit the regression line by least squares, whatever shape the data has.</p>
+<p>The name of one idea stuck to the method of the other, which is why fitting a line is called &quot;regression&quot; today.</p>
+<h4>What Grew From It</h4>
+<table><thead><tr><th>Problem left over</th><th>What came next</th></tr></thead><tbody><tr><td>The answer is yes or no, not a number</td><td>Logistic regression, 1958</td></tr><tr><td>Overlapping features make weights unstable</td><td>Ridge regression, 1970</td></tr><tr><td>Too many features, most of them useless</td><td>Lasso, 1996</td></tr><tr><td>Too much data to solve in one go</td><td>Gradient descent</td></tr><tr><td>The world is not a straight line</td><td>Trees, kernels and neural networks</td></tr></tbody></table>
+<p>You can continue with <a href="/topic/logistic-regression-article">Logistic Regression</a> or <a href="/topic/gradient-descent-article">Gradient Descent</a>.</p>
+<h3>1958: Logistic Regression</h3>
+<p>For binary outcomes, logistic regression uses a linear score to model the log odds. The resulting probability stays between zero and one.</p>
+<h3>1970: Ridge Regression</h3>
+<p>Ridge regression adds a cost for large squared weights. This helps when two columns carry nearly the same information.</p>
+<h3>1996: Lasso</h3>
+<p>The lasso penalizes absolute weights. Some weights can reach zero, which removes their features from the prediction.</p>
+<h2>Intuition</h2>
+<h3>How Much Can One Student Change the Line?</h3>
+<p>These fictional students studied for different numbers of hours. The solid line minimizes the sum of squared vertical errors. Move a student and the line refits immediately.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p><strong>Try a comparison.</strong> Save the current line. Add a low mark near the middle of the class, then move that same mark to the far right. Which position changes the slope more? An unusual input can give a point considerable <strong>leverage</strong> over the fit.</p>
+<p>Now reverse the task. Keep the students fixed and move the line yourself.</p>
+<h3>Be the Algorithm</h3>
+<p>Eight students, the hours each one studied, and the marks they got. The numbers are made up for illustration. Drag the two ends of the line until it fits as well as you can.</p>
+<p>Each orange square is built on one <strong>miss</strong>, the vertical gap between a point and the line. Your goal is to make the total orange area as small as possible.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>That is all linear regression does. It finds the line with the smallest total squared miss, and for this kind of model it can jump straight to the answer.</p>
+<h3>The Model</h3>
+<p>With one feature, the prediction is a line with an <strong>intercept</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> and a <strong>slope</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>b</mi><mo>+</mo><mi>w</mi><mtext> </mtext><mi>x</mi></mrow><annotation encoding="application/x-tex">\hat{y} = b + w\,x</annotation></semantics></math></span>
+<p>The intercept is the prediction when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x = 0</annotation></semantics></math></span>. The slope is how much the prediction changes when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> grows by one. For the students, the best line is about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30.5</mn><mo>+</mo><mn>6.0</mn><mtext> </mtext><mi>x</mi></mrow><annotation encoding="application/x-tex">30.5 + 6.0\,x</annotation></semantics></math></span>: each extra hour goes with about 6 more marks.</p>
+<p>With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> features, each one gets its own weight:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>b</mi><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>w</mi><mi>d</mi></msub><msub><mi>x</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">\hat{y} = b + w_1 x_1 + w_2 x_2 + \dots + w_d x_d</annotation></semantics></math></span>
+<p>[sidenote: The word linear describes how the weights enter the equation. In <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">b+w_1x+w_2x^2</annotation></semantics></math></span>, each weight multiplies a known feature. The fitted curve is a parabola.]</p>
+<h3>Why Squares?</h3>
+<p>Squaring stops positive and negative misses from cancelling out. It also makes one miss of 10 cost as much as a hundred misses of 1, so the line works hard to avoid large mistakes. But so would other choices.</p>
+<p>See the 1805 entry on the timeline for Legendre’s argument for squaring the errors.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the graph</h3>
+<p>Take the points (1, 2), (2, 4), (3, 5), (4, 4) and (5, 5). Fix the intercept at 2.2. Start with a slope of 0.6.</p>
+<p>At the first point the line predicts 2.8. Its squared error is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>−</mo><mn>2.8</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>0.64</mn></mrow><annotation encoding="application/x-tex">(2-2.8)^2=0.64</annotation></semantics></math></span>. Add the other four errors to get 2.4. Try a steeper slope and watch the total.</p>
+<h3>The Problem</h3>
+<p>We have <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> examples with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> features each. Stack the features as rows of a matrix <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span>, and add a first column of ones so that the intercept becomes just another weight. With targets <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">y \in \mathbb{R}^m</annotation></semantics></math></span>, we want</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>w</mi></munder><mtext>  </mtext><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><mi mathvariant="normal">∥</mi><mi>X</mi><mi>w</mi><mo>−</mo><mi>y</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msup><mrow><mo fence="true">(</mo><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><mi>w</mi><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\min_{w}\; \mathcal{L}(w) = \frac{1}{m}\|Xw - y\|^2 = \frac{1}{m}\sum_{i=1}^{m}\left(x_i^T w - y_i\right)^2</annotation></semantics></math></span>
+<p>There are three ways to see the solution: as the bottom of a bowl, as a shadow, and as the most likely explanation. They all lead to the same formula.</p>
+<h3>View 1: The Bottom of a Bowl</h3>
+<p>Every choice of intercept and slope is one point on a map, and its height is the loss. Drag the dot on the left and watch the line on the right. Rings join lines that are equally good.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>At the bottom of the bowl, the slope of the loss is zero in every direction. Expand the square and take the gradient:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><mrow><mo fence="true">(</mo><msup><mi>w</mi><mi>T</mi></msup><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><mi>w</mi><mo>−</mo><mn>2</mn><mtext> </mtext><msup><mi>w</mi><mi>T</mi></msup><msup><mi>X</mi><mi>T</mi></msup><mi>y</mi><mo>+</mo><msup><mi>y</mi><mi>T</mi></msup><mi>y</mi><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathcal{L}(w) = \frac{1}{m}\left(w^TX^TXw - 2\,w^TX^Ty + y^Ty\right)</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>2</mn><mi>m</mi></mfrac><mrow><mo fence="true">(</mo><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><mi>w</mi><mo>−</mo><msup><mi>X</mi><mi>T</mi></msup><mi>y</mi><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\nabla\mathcal{L}(w) = \frac{2}{m}\left(X^TXw - X^Ty\right)</annotation></semantics></math></span>
+<p>Setting this to zero gives the <strong>normal equations</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext> </mtext><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><mtext> </mtext><mi>w</mi><mo>=</mo><msup><mi>X</mi><mi>T</mi></msup><mi>y</mi><mtext> </mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\,X^TX\,w = X^Ty\,}</annotation></semantics></math></span>
+<p>If the columns of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> are linearly independent, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi></mrow><annotation encoding="application/x-tex">X^TX</annotation></semantics></math></span> can be inverted and there is exactly one answer:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>w</mi><mo>^</mo></mover><mo>=</mo><mo stretchy="false">(</mo><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>X</mi><mi>T</mi></msup><mi>y</mi></mrow><annotation encoding="application/x-tex">\hat{w} = (X^TX)^{-1}X^Ty</annotation></semantics></math></span>
+<p>Is it really a minimum, and not a maximum or a saddle? The second derivative is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>2</mn><mi>m</mi></mfrac><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi></mrow><annotation encoding="application/x-tex">\frac{2}{m}X^TX</annotation></semantics></math></span>. For any direction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span>,</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>v</mi><mi>T</mi></msup><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><mtext> </mtext><mi>v</mi><mo>=</mo><mi mathvariant="normal">∥</mi><mi>X</mi><mi>v</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v^TX^TX\,v = \|Xv\|^2 \geq 0</annotation></semantics></math></span>
+<p>so the loss never curves downwards. The surface is a bowl, and any point where the gradient is zero is a global minimum.</p>
+<h3>The One-Feature Formula</h3>
+<p>With a single feature, the normal equations are two ordinary equations:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>b</mi><mo>−</mo><mi>w</mi><mtext> </mtext><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mspace width="2em"></mspace><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>x</mi><mi>i</mi></msub><mtext> </mtext><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>b</mi><mo>−</mo><mi>w</mi><mtext> </mtext><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_i (y_i - b - w\,x_i) = 0, \qquad \sum_i x_i\,(y_i - b - w\,x_i) = 0</annotation></semantics></math></span>
+<p>The first says the misses add up to zero. It gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo>−</mo><mi>w</mi><mtext> </mtext><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">b = \bar{y} - w\,\bar{x}</annotation></semantics></math></span>, so the best line always passes through the point of averages. Put that into the second and solve for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mi>r</mi><mtext> </mtext><mfrac><msub><mi>s</mi><mi>y</mi></msub><msub><mi>s</mi><mi>x</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">w = \frac{\sum_i (x_i - \bar{x})(y_i - \bar{y})}{\sum_i (x_i - \bar{x})^2} = r\,\frac{s_y}{s_x}</annotation></semantics></math></span>
+<p>Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> is the correlation, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">s_x</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">s_y</annotation></semantics></math></span> are the standard deviations. This explains Galton&#x27;s puzzle. Measure both heights in standard deviations and the slope is just <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>.</p>
+<p>Unless the correlation is perfect, its size is below 1, so every prediction is pulled towards the average.</p>
+<h3>View 2: A Shadow</h3>
+<p>Now treat all the targets as a single arrow <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>. The model can only produce predictions of the form <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">Xw</annotation></semantics></math></span>, which fill a flat surface: a line for one weight, a plane for two.</p>
+<p>The best prediction is the point on that surface closest to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>.</p>
+<p>Here are two examples and one weight, with no intercept, so it fits on a page. Change the weight until the miss is as short as possible:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The shortest miss meets the surface at a <strong>right angle</strong>. So the miss <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>X</mi><mover accent="true"><mi>w</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">y - X\hat{w}</annotation></semantics></math></span> is perpendicular to every column of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>X</mi><mi>T</mi></msup><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><mi>X</mi><mover accent="true"><mi>w</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">X^T(y - X\hat{w}) = 0</annotation></semantics></math></span>
+<p>Multiply it out and the normal equations appear again, with no calculus. The prediction is the shadow of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> on the surface, called its <strong>projection</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>X</mi><mover accent="true"><mi>w</mi><mo>^</mo></mover><mo>=</mo><munder><munder><mrow><mi>X</mi><mo stretchy="false">(</mo><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>X</mi><mi>T</mi></msup></mrow><mo stretchy="true">⏟</mo></munder><mi>P</mi></munder><mtext>  </mtext><mi>y</mi></mrow><annotation encoding="application/x-tex">\hat{y} = X\hat{w} = \underbrace{X(X^TX)^{-1}X^T}_{P}\;y</annotation></semantics></math></span>
+<p>The matrix <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span> satisfies <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>P</mi><mn>2</mn></msup><mo>=</mo><mi>P</mi></mrow><annotation encoding="application/x-tex">P^2 = P</annotation></semantics></math></span>: the shadow of a shadow is the same shadow.</p>
+<h3>View 3: The Most Likely Explanation</h3>
+<p>This was Gauss&#x27;s argument, in modern form. Suppose the truth is a line plus independent noise from a bell curve:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><mi>w</mi><mo>+</mo><msub><mi>ε</mi><mi>i</mi></msub><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>ε</mi><mi>i</mi></msub><mo>∼</mo><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y_i = x_i^T w + \varepsilon_i, \qquad \varepsilon_i \sim \mathcal{N}(0, \sigma^2)</annotation></semantics></math></span>
+<p>Then each point has a bell curve centered on the line. The orange bars show how likely each point is. Change the slope:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The likelihood of the whole dataset is the product of those bars:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo>∣</mo><mi>X</mi><mo separator="true">,</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow></msqrt></mfrac><mi>exp</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><mi>w</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(y \mid X, w) = \prod_{i=1}^m \frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{(y_i - x_i^Tw)^2}{2\sigma^2}\right)</annotation></semantics></math></span>
+<p>Take the logarithm, and the product becomes a sum:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>log</mi><mo>⁡</mo><mi>p</mi><mo stretchy="false">(</mo><mi>y</mi><mo>∣</mo><mi>X</mi><mo separator="true">,</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mi>m</mi><mn>2</mn></mfrac><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo>−</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><mi>w</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\log p(y \mid X, w) = -\frac{m}{2}\log(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^m (y_i - x_i^Tw)^2</annotation></semantics></math></span>
+<p>Only the last term depends on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>, and it has a minus sign. So making the data as likely as possible is exactly the same as making the squared misses as small as possible. [sidenote: Different noise gives a different loss. If the noise follows a Laplace distribution, which has heavier tails, the same argument leads to Boscovich&#x27;s absolute errors.]</p>
+<h3>How Much Can You Trust the Weights?</h3>
+<p>With new data, the weights would come out slightly different. Suppose <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>X</mi><mi>w</mi><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">y = Xw + \varepsilon</annotation></semantics></math></span>, where the noise has mean zero, the same variance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math></span> for every example, and no correlation between examples.</p>
+<p>Substitute into the formula:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>w</mi><mo>^</mo></mover><mo>=</mo><mo stretchy="false">(</mo><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>X</mi><mi>T</mi></msup><mo stretchy="false">(</mo><mi>X</mi><mi>w</mi><mo>+</mo><mi>ε</mi><mo stretchy="false">)</mo><mo>=</mo><mi>w</mi><mo>+</mo><mo stretchy="false">(</mo><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>X</mi><mi>T</mi></msup><mi>ε</mi></mrow><annotation encoding="application/x-tex">\hat{w} = (X^TX)^{-1}X^T(Xw + \varepsilon) = w + (X^TX)^{-1}X^T\varepsilon</annotation></semantics></math></span>
+<p>The noise averages to zero, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>w</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{w}</annotation></semantics></math></span> is right on average. Its spread is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">(</mo><mover accent="true"><mi>w</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mtext> </mtext><mo stretchy="false">(</mo><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\mathrm{Var}(\hat{w}) = \sigma^2\,(X^TX)^{-1}</annotation></semantics></math></span>
+<p>More data makes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi></mrow><annotation encoding="application/x-tex">X^TX</annotation></semantics></math></span> larger and the spread smaller. Features that nearly copy each other make <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi></mrow><annotation encoding="application/x-tex">X^TX</annotation></semantics></math></span> almost impossible to invert, and the spread explodes.</p>
+<h3>The Gauss–Markov Theorem</h3>
+<p>Could a cleverer formula do better? Take any other rule <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>w</mi><mo>~</mo></mover><mo>=</mo><mi>C</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\tilde{w} = Cy</annotation></semantics></math></span> that is linear in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> and right on average. Write it as the least squares rule plus a difference:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>C</mi><mo>=</mo><mo stretchy="false">(</mo><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>X</mi><mi>T</mi></msup><mo>+</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">C = (X^TX)^{-1}X^T + D</annotation></semantics></math></span>
+<p>Being right on average for every <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span> requires <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>X</mi><mo>=</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">CX = I</annotation></semantics></math></span>, which forces <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>X</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">DX = 0</annotation></semantics></math></span>. Then the cross terms vanish from the variance:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">(</mo><mover accent="true"><mi>w</mi><mo>~</mo></mover><mo stretchy="false">)</mo><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>C</mi><msup><mi>C</mi><mi>T</mi></msup><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">(</mo><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>D</mi><msup><mi>D</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">\mathrm{Var}(\tilde{w}) = \sigma^2 CC^T = \sigma^2(X^TX)^{-1} + \sigma^2 DD^T</annotation></semantics></math></span>
+<p>The extra part <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><msup><mi>D</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">DD^T</annotation></semantics></math></span> can only add variance. So among all linear, unbiased rules, least squares has the smallest spread, and no bell curve was needed. [sidenote: The loophole is the word &quot;unbiased&quot;. Ridge regression accepts a small bias in return for a much smaller spread, and often predicts better.]</p>
+<h3>Work it out by hand</h3>
+<p>Five points, solved completely by hand.</p>
+<p><strong>Data.</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>5</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><mn>4</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><mn>5</mn><mo separator="true">,</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 2),\ (2, 4),\ (3, 5),\ (4, 4),\ (5, 5)</annotation></semantics></math></span></p>
+<p><strong>Step 1: the averages.</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\bar{x} = 3</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\bar{y} = 4</annotation></semantics></math></span>.</p>
+<p><strong>Step 2: differences from the averages.</strong></p>
+<table><thead><tr><th>x</th><th>y</th><th>x − 3</th><th>y − 4</th><th>Product</th><th>(x − 3)²</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>−2</td><td>−2</td><td>4</td><td>4</td></tr><tr><td>2</td><td>4</td><td>−1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>3</td><td>5</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>4</td><td>4</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>5</td><td>5</td><td>2</td><td>1</td><td>2</td><td>4</td></tr><tr><td>Sum: 15</td><td>20</td><td>0</td><td>0</td><td>6</td><td>10</td></tr></tbody></table>
+<p><strong>Step 3: slope and intercept.</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mfrac><mn>6</mn><mn>10</mn></mfrac><mo>=</mo><mn>0.6</mn><mo separator="true">,</mo><mspace width="2em"></mspace><mi>b</mi><mo>=</mo><mn>4</mn><mo>−</mo><mn>0.6</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>2.2</mn></mrow><annotation encoding="application/x-tex">w = \frac{6}{10} = 0.6, \qquad b = 4 - 0.6 \times 3 = 2.2</annotation></semantics></math></span>
+<p>So the line is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>2.2</mn><mo>+</mo><mn>0.6</mn><mtext> </mtext><mi>x</mi></mrow><annotation encoding="application/x-tex">\hat{y} = 2.2 + 0.6\,x</annotation></semantics></math></span>.</p>
+<p><strong>Step 4: the same answer from the normal equations.</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>15</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>15</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>55</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><msup><mi>X</mi><mi>T</mi></msup><mi>y</mi><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>20</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>66</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">X^TX = \begin{bmatrix} 5 &amp; 15 \\ 15 &amp; 55 \end{bmatrix}, \qquad X^Ty = \begin{bmatrix} 20 \\ 66 \end{bmatrix}</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>b</mi></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>w</mi></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>50</mn></mfrac><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>55</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mn>15</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><mn>15</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>5</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>20</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>66</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>50</mn></mfrac><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>110</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>30</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow><mo>=</mo><mrow><mo fence="true">[</mo><mtable rowspacing="0.16em" columnalign="center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2.2</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0.6</mn></mstyle></mtd></mtr></mtable><mo fence="true">]</mo></mrow></mrow><annotation encoding="application/x-tex">\begin{bmatrix} b \\ w \end{bmatrix} = \frac{1}{50}\begin{bmatrix} 55 &amp; -15 \\ -15 &amp; 5 \end{bmatrix}\begin{bmatrix} 20 \\ 66 \end{bmatrix} = \frac{1}{50}\begin{bmatrix} 110 \\ 30 \end{bmatrix} = \begin{bmatrix} 2.2 \\ 0.6 \end{bmatrix}</annotation></semantics></math></span>
+<p><strong>Step 5: check the right angles.</strong> The misses are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.8</mn><mo separator="true">,</mo><mtext> </mtext><mn>0.6</mn><mo separator="true">,</mo><mtext> </mtext><mn>1.0</mn><mo separator="true">,</mo><mtext> </mtext><mo>−</mo><mn>0.6</mn><mo separator="true">,</mo><mtext> </mtext><mo>−</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">-0.8,\ 0.6,\ 1.0,\ -0.6,\ -0.2</annotation></semantics></math></span>. They add up to 0. Multiplied by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> first, they also add up to 0: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.8</mn><mo>+</mo><mn>1.2</mn><mo>+</mo><mn>3.0</mn><mo>−</mo><mn>2.4</mn><mo>−</mo><mn>1.0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-0.8 + 1.2 + 3.0 - 2.4 - 1.0 = 0</annotation></semantics></math></span>. Both conditions hold, so this is the best line.</p>
+<p><strong>Step 6: how good is it?</strong> The squared misses add up to 2.4. Always predicting the average would give 6. So</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mn>2.4</mn><mn>6</mn></mfrac><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">R^2 = 1 - \frac{2.4}{6} = 0.6</annotation></semantics></math></span>
+<p>These are the same five points used in Mathematics. Go back to the bowl and you will find its lowest point at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>2.2</mn></mrow><annotation encoding="application/x-tex">b = 2.2</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">w = 0.6</annotation></semantics></math></span>.</p>
+<h3>Where does the intercept put the line?</h3>
+<p>Three shops have input values 1, 2 and 3 and sales of 3, 5 and 10. The means are 2 and 6. Centering gives horizontal gaps of −1, 0 and 1 and vertical gaps of −3, −1 and 4.</p>
+<p>The cross products sum to 7 and the horizontal squares sum to 2. The slope is 3.5. A line through the means needs an intercept of 6 − 3.5 × 2 = −1.</p>
+<p>The fitted values are 2.5, 6 and 9.5. The residuals 0.5, −1 and 0.5 sum to zero. Their dot product with the inputs is also zero. Both checks follow from the two fitted coefficients.</p>
+<h2>In Practice</h2>
+<h3>Same Numbers, Different Stories</h3>
+<p>In 1973 Francis Anscombe built four small datasets. They share almost exactly the same slope, intercept and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2</annotation></semantics></math></span>. Look at each one before you trust a summary:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The right-hand plot is the habit to keep. <strong>Always plot the misses.</strong> If they show a pattern, the model has left something out.</p>
+<h3>Reading R²</h3>
+<p>How good is a fit? Compare its squared misses with those of a lazy model that always predicts the average:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">R^2 = 1 - \frac{\sum_i (y_i - \hat{y}_i)^2}{\sum_i (y_i - \bar{y})^2}</annotation></semantics></math></span>
+<p>On the data used for fitting, with an intercept, it runs from 0 (no better than the average) to 1 (perfect). It never goes down when you add a feature, even a useless one, so judge models on data they have not seen.</p>
+<p>There, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2</annotation></semantics></math></span> can even be negative.</p>
+<h3>What Can Go Wrong</h3>
+<table><thead><tr><th>Symptom</th><th>Likely cause</th><th>What to try</th></tr></thead><tbody><tr><td>Misses form a curve</td><td>The relationship is not straight</td><td>Add x², a log, or another model</td></tr><tr><td>Misses fan out</td><td>Noise grows with the prediction</td><td>Predict log y, or weight the examples</td></tr><tr><td>One point moves the whole line</td><td>An outlier far from the rest</td><td>Check the point, or use absolute errors</td></tr><tr><td>Weights are huge or have odd signs</td><td>Features nearly copy each other</td><td>Drop one, or use ridge</td></tr><tr><td>Good on old data, poor on new data</td><td>Too many features</td><td>Fewer features, ridge or lasso</td></tr></tbody></table>
+<h3>Two Traps</h3>
+<p><strong>A slope is not a cause.</strong> If students who study more also sleep better, the slope on hours mixes both effects. It tells you what to predict, not what would happen if you changed someone&#x27;s hours.</p>
+<p><strong>A line does not know where to stop.</strong> The line for the students predicts more than 100 marks for 12 hours. Outside the range of your data, you are trusting the shape of the model, not the evidence.</p>
+<h3>When to Use It</h3>
+<p>Start here whenever you predict a number. It is fast, every weight can be read, and it sets the score that fancier models must beat.</p>
+<h3>Check the range before interpreting zero</h3>
+<p>An intercept of −1 is a consequence of fitting a line across the observed range. No shop with zero input appears in these rows. A physical interpretation of that intercept needs evidence near zero.</p>
+<h2>Implementation</h2>
+<h3>From Scratch, Then With Libraries</h3>
+<p>Three routes to the worked example&#x27;s answer:</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.linear_model import LinearRegression
+
+x = np.array([1, 2, 3, 4, 5])
+y = np.array([2, 4, 5, 4, 5])
+
+# 1. Normal equations, with a column of ones for the intercept
+X = np.column_stack([np.ones(len(x)), x])
+w = np.linalg.solve(X.T @ X, X.T @ y)
+print(&quot;normal equations:&quot;, w.round(4))
+
+# 2. NumPy&#x27;s least squares solver, safer when features overlap
+w2 = np.linalg.lstsq(X, y, rcond=None)[0]
+print(&quot;lstsq:           &quot;, w2.round(4))
+
+# 3. scikit-learn adds the intercept itself
+model = LinearRegression().fit(x.reshape(-1, 1), y)
+print(&quot;scikit-learn:    &quot;, round(model.intercept_, 4), model.coef_.round(4))
+
+miss = y - X @ w
+print(&quot;X^T miss =&quot;, np.abs(X.T @ miss).round(10), &quot; (the right angle)&quot;)
+print(&quot;R^2 =&quot;, round(model.score(x.reshape(-1, 1), y), 4))
+</code></pre>
+<h3>Watching Weights Become Unstable</h3>
+<p>Here the true weights are 1 and 1. The second feature is a copy of the first plus a little noise, and we refit on 500 fresh datasets:</p>
+<pre><code class="language-python">import numpy as np
+
+rng = np.random.default_rng(0)
+
+def spread(copy_noise, runs=500, m=50):
+    weights = []
+    for _ in range(runs):
+        a = rng.normal(size=m)
+        b = a + copy_noise * rng.normal(size=m)
+        y = a + b + 0.5 * rng.normal(size=m)
+        X = np.column_stack([a, b])
+        weights.append(np.linalg.lstsq(X, y, rcond=None)[0])
+    weights = np.array(weights)
+    return weights.mean(axis=0), weights.std(axis=0), weights.sum(axis=1).std()
+
+for noise in [1.0, 0.1, 0.01]:
+    mean, sd, sd_sum = spread(noise)
+    print(f&quot;copy noise {noise:&lt;5} average {mean.round(2)}  spread {sd.round(2)}  spread of the sum {sd_sum:.2f}&quot;)
+</code></pre>
+<p>As the features become near copies, watch the sum of the weights. It hardly moves. Many pairs of weights give almost the same prediction.</p>
+<p>Ridge regression was invented for exactly this.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Why did least squares win over Boscovich&#x27;s least absolute errors in the 1800s?</p>
+<p>Very tall parents tend to have children closer to average height. What explains this?</p>
+<p>At the best fit, what is true of the misses?</p>
+<p>You add a feature of pure random numbers. What happens to R² on the training data?</p>
+<p>At x = 3, what does the line with slope 0.6 and intercept 2.2 predict?</p>
+</blockquote>
+<h2>Summary</h2>
+<p><strong>Core ideas:</strong></p>
+<ul>
+<li>Linear regression picks the weights with the smallest total squared miss</li>
+<li>The answer solves the normal equations <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><mtext> </mtext><mi>w</mi><mo>=</mo><msup><mi>X</mi><mi>T</mi></msup><mi>y</mi></mrow><annotation encoding="application/x-tex">X^TX\,w = X^Ty</annotation></semantics></math></span></li>
+<li>It is the bottom of a bowl, the shadow of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>, and the most likely line under bell-curve noise</li>
+<li>Among linear, unbiased rules it has the smallest spread</li>
+</ul>
+<p><strong>In practice:</strong></p>
+<ul>
+<li>Plot the misses before trusting any summary number</li>
+<li>Watch for outliers, near-copies of features, and predictions outside your data</li>
+<li>Use it as the baseline for every other model</li>
+</ul>
+<p><strong>Where to go next:</strong></p>
+<ul>
+<li><a href="/topic/gradient-descent-article">Gradient Descent</a>, for when there is too much data to solve directly</li>
+<li><a href="/topic/logistic-regression-article">Logistic Regression</a>, for yes-or-no answers</li>
+</ul>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Slope</strong>. The change in the fitted value per unit of input.</li>
+<li><strong>Intercept</strong>. The fitted value at zero input.</li>
+</ul>
+<h2>References</h2>
+<h3>The Originals</h3>
+<ul>
+<li>
+<p>Legendre, A.-M. (1805). <em>Sur la Méthode des moindres quarrés</em>, appendix to <em>Nouvelles méthodes pour la détermination des orbites des comètes</em>, 72-75. <a href="https://www.york.ac.uk/depts/maths/histstat/legendre2.pdf">English translation (PDF)</a>. <strong>Start here:</strong> four pages, and surprisingly readable.</p>
+</li>
+<li>
+<p>Gauss, C. F. (1809). <em>Theoria motus corporum coelestium</em>. <a href="https://archive.org/details/theoryofmotionof00gausuoft">English translation by C. H. Davis, 1857</a>. Article 186 has the sentence about 1795.</p>
+</li>
+<li>
+<p>Galton, F. (1886). <a href="https://galton.org/essays/1880-1889/galton-1886-jaigi-regression-stature.pdf">Regression Towards Mediocrity in Hereditary Stature (PDF)</a>. <em>Journal of the Anthropological Institute</em>, 15, 246-263. The source of the word and the data above.</p>
+</li>
+<li>
+<p>Yule, G. U. (1897). <a href="https://doi.org/10.2307/2979746">On the Theory of Correlation</a>. <em>Journal of the Royal Statistical Society</em>, 60(4), 812-854.</p>
+</li>
+</ul>
+<h3>What Came After</h3>
+<ul>
+<li>
+<p>Hoerl, A. E., &amp; Kennard, R. W. (1970). <a href="https://doi.org/10.1080/00401706.1970.10488634">Ridge Regression: Biased Estimation for Nonorthogonal Problems</a>. <em>Technometrics</em>, 12(1), 55-67.</p>
+</li>
+<li>
+<p>Anscombe, F. J. (1973). <a href="https://doi.org/10.1080/00031305.1973.10478966">Graphs in Statistical Analysis</a>. <em>The American Statistician</em>, 27(1), 17-21.</p>
+</li>
+<li>
+<p>Tibshirani, R. (1996). <a href="https://doi.org/10.1111/j.2517-6161.1996.tb02080.x">Regression Shrinkage and Selection via the Lasso</a>. <em>Journal of the Royal Statistical Society, Series B</em>, 58(1), 267-288.</p>
+</li>
+</ul>
+<h3>The History</h3>
+<ul>
+<li>
+<p>Stigler, S. M. (1981). <a href="https://doi.org/10.1214/aos/1176345451">Gauss and the Invention of Least Squares</a>. <em>The Annals of Statistics</em>, 9(3), 465-474.</p>
+</li>
+<li>
+<p>Boscovich&#x27;s method is described in the <a href="https://encyclopediaofmath.org/wiki/Boscovich,_Rogerius_Josephus">Encyclopedia of Mathematics</a>.</p>
+</li>
+<li>
+<p>Galton&#x27;s table comes from the <a href="https://vincentarelbundock.github.io/Rdatasets/doc/HistData/Galton.html">HistData collection</a>.</p>
+</li>
+</ul>
+<h2>Related Concepts</h2>
+<p><a href="/topic/gradient-descent-article">Gradient Descent</a> · <a href="/topic/regularization-article">Regularization</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

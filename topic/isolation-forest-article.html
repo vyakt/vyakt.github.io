@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Isolation Forest — Pratyaksha</title>
+    <!--seo-head--><title>Isolation Forest — Pratyaksha</title>
     <meta name="description" content="Which observations are easiest to separate?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/isolation-forest-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Isolation Forest — Pratyaksha" />
     <meta property="og:description" content="Which observations are easiest to separate?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/isolation-forest-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/isolation-forest-article","description":"Which observations are easiest to separate?","dateModified":"2026-12-21","headline":"Isolation Forest","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/isolation-forest.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Isolation Forest","item":"https://www.pratyaksha.in/topic/isolation-forest-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,75 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Isolation Forest</h1><p>Which observations are easiest to separate?</p><h2>Prerequisites</h2>
+<p><a href="/topic/random-forests-article">Random Forests</a></p>
+<h2>Evolution</h2>
+<h3>2000: Local outlier factors</h3>
+<p>LOF compared the local reachability density of each observation with that of its neighbors. A sparse region could have a different standard of normality from a dense one.</p>
+<h3>2008: Isolation Forest</h3>
+<p>Isolation Forest ranked observations by how quickly random partitions separated them. A short path provided evidence of unusual behavior.</p>
+<h2>Intuition</h2>
+<p>Picture five transactions of 10, 11, 12, 13 and 90 units. Pick a random threshold between the smallest and largest. Most choices leave the transaction of 90 all by itself. The forest uses the number of cuts it takes to do this.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Which observations are easiest to separate?</h3>
+<p>A forest repeatedly selects random features and random cuts. Change the mean number of cuts needed to isolate one row. Compare with a reference path length of six.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>From random cuts to a score</h3>
+<p>The interval between 13 and 90 occupies 77 of the 80 possible units. A uniform first cut isolates the largest transaction with probability 77/80. A middle transaction needs cuts on both sides.</p>
+<p>In several dimensions each node first picks a feature and then a cut. Follow each transaction to a terminal node. Average the resulting path lengths over trees, allowing for unfinished isolation in leaves with multiple observations.</p>
+<p>Divide by a reference path length for the subsample size. The example fixes that length at six. A path of six gives a score of 0.5. A path of three gives about 0.707. Shorter paths score higher.</p>
+<p>The length h counts the cuts a point experiences. The reference c depends on the subsample size n. Some libraries reverse the score direction so that a larger value indicates a more typical point.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>E</mi><mo stretchy="false">[</mo><mi>h</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mi mathvariant="normal">/</mi><mi>c</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">s(x,n)=2^{-E[h(x)]/c(n)}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Isolation Forest in practice</h3>
+<p>Rank the highest original scores and review representative examples.</p>
+<p>Set a threshold using your review capacity and known anomalies. Check the sign convention of your implementation.</p>
+<h3>Where it can go wrong</h3>
+<p>A rare but valid customer segment may be easy to isolate. Feature choice can matter more than adding trees.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>mean path length</strong>. Each line prints the input, the measurements (Observed path, Reference) and the result (anomaly score).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [x, 6]
+    result = 2 ** (-x / 6)
+    return bars, result
+
+for x in [1, 2, 3, 4, 5, 6, 8, 10, 12]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The code flags rows with −1. The library’s score_samples function uses the opposite direction from the positive anomaly score above. Sort the most negative library scores first and check where the inserted row lands.</p>
+<pre><code class="language-python">from sklearn.datasets import make_blobs
+X, labels = make_blobs(n_samples=90, centers=3, cluster_std=0.5, random_state=42)
+import numpy as np
+from sklearn import ensemble
+X = np.vstack([X, [30, 30]])
+model = ensemble.IsolationForest(random_state=42)
+flags = model.fit_predict(X)
+print(&quot;Flagged rows&quot;, np.where(flags == -1)[0])
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Which row scores higher in this formula?</p>
+<p>In the experiment, set “Mean path length” to 5. Which value do you get for “Anomaly score” (rounded)?</p>
+<p>Which point is most likely to be isolated by one uniform cut among 10, 11, 12, 13 and 90?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Random cuts tend to separate unusual points early. Isolation Forest averages path lengths across many trees before scoring a row.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Path length</strong> — The number of tree edges traversed before isolating an observation, with an adjustment for unresolved leaves.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/outlier_detection.html">scikit-learn.org · Isolation Forest</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/local-outlier-factor-article">Local Outlier Factor (LOF)</a> · <a href="/topic/one-class-svm-article">One-Class SVM</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Gradient Descent: Finding the Bottom by Feel — Pratyaksha</title>
+    <!--seo-head--><title>Gradient Descent: Finding the Bottom by Feel — Pratyaksha</title>
     <meta name="description" content="A step downhill can carry you past the bottom. Pick a starting point and see how far one step takes you." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/gradient-descent-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Gradient Descent: Finding the Bottom by Feel — Pratyaksha" />
     <meta property="og:description" content="A step downhill can carry you past the bottom. Pick a starting point and see how far one step takes you." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/gradient-descent-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/gradient-descent-article","description":"A step downhill can carry you past the bottom. Pick a starting point and see how far one step takes you.","dateModified":"2026-12-21","headline":"Gradient Descent: Finding the Bottom by Feel","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/descent.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Gradient Descent: Finding the Bottom by Feel","item":"https://www.pratyaksha.in/topic/gradient-descent-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,347 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Gradient Descent: Finding the Bottom by Feel</h1><p>A step downhill can carry you past the bottom. Pick a starting point and see how far one step takes you.</p><h2>Prerequisites</h2>
+<p><a href="/topic/derivatives-article">Derivatives</a> · <a href="/topic/loss-functions-article">Loss Functions</a></p>
+<h2>Evolution</h2>
+<h3>1847: The Gradient Method</h3>
+<p>Augustin-Louis Cauchy wanted to compute the orbit of a heavenly body. That meant solving several equations with six unknowns. The usual way was to eliminate one unknown after another until a single equation remained.</p>
+<p>He pointed out that this often cannot be done, and that when it can, the last equation is usually a monster.</p>
+<p>His alternative was short. Square each equation&#x27;s error and add them up, so that the total is zero exactly when every equation holds. Then start from a guess and move each unknown a little against its own slope.</p>
+<p>In Claude Lemaréchal&#x27;s account of the paper, Cauchy promises that</p>
+<blockquote>
+<p>&quot;smaller and smaller values of u will be found, which will converge to a minimal value of u.&quot;</p>
+</blockquote>
+<p>He did not prove it. Today we know the promise depends on the step size, which is the subject of Mathematics.</p>
+<h3>1951: Stochastic Approximation</h3>
+<p>Herbert Robbins and Sutton Monro asked a different question. You run an experiment whose results are noisy, and you want the setting that gives a chosen result on average.</p>
+<p>Must you repeat the experiment many times at each setting to average out the noise?</p>
+<p>No. Take one noisy result, adjust, and move on, with steps that shrink over time like <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math></span>. The noise cancels out along the way. Their paper is not about machine learning, but replace &quot;one noisy experiment&quot; with &quot;one random example&quot; and you have <strong>stochastic gradient descent</strong>.</p>
+<h3>1964: Momentum</h3>
+<h4>1964 and 1983: A Heavier Ball</h4>
+<p>Plain gradient descent has no memory. In a long, narrow valley it bounces from wall to wall and hardly moves along the floor. Boris Polyak&#x27;s fix was to let each step keep part of the previous one, like a heavy ball that builds up speed. Steps along the floor add up, and steps between the walls cancel. This is <strong>momentum</strong>, and you can try it in the In Practice tab.</p>
+<p>In 1983 Yurii Nesterov published a variant with a guarantee for every smooth convex problem. After <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> steps plain gradient descent is guaranteed to be within about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">1/T</annotation></semantics></math></span> of the best loss.</p>
+<p>His method gets within about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><msup><mi>T</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/T^2</annotation></semantics></math></span>.</p>
+<h3>1983: Accelerated Gradients</h3>
+<p>Nesterov’s accelerated method uses the gradient at a look-ahead position. The previous movement helps determine that position.</p>
+<h3>1986: Training Neural Networks</h3>
+<p>A neural network can have thousands of weights, and for a long time nobody had a widely known, practical way to train the hidden ones.</p>
+<p>David Rumelhart, Geoffrey Hinton and Ronald Williams showed what back-propagation could do: it computes the gradient for all the weights in one backward pass. What to do with the gradient?</p>
+<p>They used Cauchy&#x27;s rule and were frank about it. The method</p>
+<blockquote>
+<p>&quot;does not converge as rapidly as methods which make use of the second derivatives, but it is much simpler...&quot; (Rumelhart, Hinton and Williams, 1986)</p>
+</blockquote>
+<p>Then they added momentum.</p>
+<h3>2010: Large-Scale Learning</h3>
+<h4>2010 to 2014: Big Data</h4>
+<p>Why did the crude method win? In 2010 Léon Bottou argued that the limit had changed. Data had grown faster than computers, so learning was now limited by &quot;the computing time rather than the sample size&quot;.</p>
+<p>When you cannot even read all your data, a rough step from a few examples beats a perfect step that takes all day.</p>
+<p>In 2014 Diederik Kingma and Jimmy Ba introduced <strong>Adam</strong>, which combines momentum with a separate step size for each weight. It became a standard choice for training neural networks. [sidenote: A footnote in the paper says the order of the two authors was decided by a coin flip over a Google Hangout.]</p>
+<table><thead><tr><th>Problem left over</th><th>What came next</th></tr></thead><tbody><tr><td>Each step needs all the data</td><td>Stochastic steps, 1951</td></tr><tr><td>Slow in long, narrow valleys</td><td>Momentum, 1964</td></tr><tr><td>Where do a network&#x27;s gradients come from?</td><td>Back-propagation, 1986</td></tr><tr><td>One step size for very different weights</td><td>Adam, 2014</td></tr></tbody></table>
+<h3>2014: Adam</h3>
+<p>Adam keeps a running average of each gradient and its square. These estimates set a separate step size for each weight.</p>
+<h2>Intuition</h2>
+<h3>Find the Bottom in Two Dimensions</h3>
+<p>Each oval joins positions with the same loss. The target is the centre. Place a starting point, then take a step. The dashed segment previews the next update.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p><strong>Try to break it.</strong> Leave the steepness at 8 and momentum at zero. Set the learning rate to 0.25. The vertical coordinate flips sign on each step without shrinking. Now increase the rate to 0.26. Why does one coordinate get worse while the other still improves?</p>
+<p>The next experiment takes away one dimension so you can see exactly where the slope comes from.</p>
+<h3>Roll the Ball to the Bottom</h3>
+<p>Here are five points and a line through the origin. The line has a single weight, its slope <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>. The curve on the right shows the loss for every possible slope.</p>
+<p>Drag the ball to choose a start, pick a step size, and run it.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Try to find three things:</p>
+<ul>
+<li>A step size so small that 25 steps are not enough</li>
+<li>One that jumps past the bottom but still gets there</li>
+<li>The exact point where it stops working</li>
+</ul>
+<p>That last one is the interesting one. Somewhere between 0.56 and 0.57, slow settling turns into blowing up. Mathematics shows why the breaking point is exactly there.</p>
+<h3>The Update Rule</h3>
+<p>Every step you just took used the same formula:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>w</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>w</mi><mi>t</mi></msub><mo>−</mo><mi>η</mi><mtext> </mtext><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">w_{t+1} = w_t - \eta\,\nabla\mathcal{L}(w_t)</annotation></semantics></math></span>
+<p>The <strong>gradient</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi></mrow><annotation encoding="application/x-tex">\nabla\mathcal{L}</annotation></semantics></math></span> says which way is uphill and how steep it is, so we subtract it. The <strong>step size</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span>, also called the learning rate, says how far to go. [sidenote: Some texts write the learning rate as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span>, including our Logistic Regression article. Here it is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span>, because <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span> is already taken by the multipliers in Support Vector Machines.]</p>
+<h3>Where the Analogy Breaks</h3>
+<p>A walker in fog cannot leap across the valley and land higher on the other side. Gradient descent can, and you probably made it do so above.</p>
+<p>The slope tells us which way to move. How far can we trust it?</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the graph</h3>
+<p>Let the loss be <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">w^2</annotation></semantics></math></span>. At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">w=2</annotation></semantics></math></span> the loss is 4. Its slope is also 4.</p>
+<p>A learning rate of 0.25 moves the weight to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><mn>0.25</mn><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2-0.25(4)=1</annotation></semantics></math></span>. The new loss is 1. Double the rate and you reach zero in one step. Try doubling it again.</p>
+<h3>The Problem</h3>
+<p>We have <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> examples. Stack the inputs as rows of a matrix <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>m</mi><mo>×</mo><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">X \in \mathbb{R}^{m \times d}</annotation></semantics></math></span> and the targets in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">y \in \mathbb{R}^m</annotation></semantics></math></span>.</p>
+<p>Linear regression looks for the weights <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">w \in \mathbb{R}^d</annotation></semantics></math></span> that minimize the mean squared error:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>w</mi></munder><mtext>  </mtext><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><mi mathvariant="normal">∥</mi><mi>X</mi><mi>w</mi><mo>−</mo><mi>y</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msup><mrow><mo fence="true">(</mo><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><mi>w</mi><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\min_{w}\; \mathcal{L}(w) = \frac{1}{m}\|Xw - y\|^2 = \frac{1}{m}\sum_{i=1}^{m}\left(x_i^T w - y_i\right)^2</annotation></semantics></math></span>
+<h3>Why Step Against the Gradient?</h3>
+<p>Close to the current point, a smooth loss looks like a flat slope. After a small move <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span> it is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo>+</mo><mi>δ</mi><mo stretchy="false">)</mo><mo>≈</mo><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>+</mo><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><msup><mo stretchy="false">)</mo><mi>T</mi></msup><mi>δ</mi></mrow><annotation encoding="application/x-tex">\mathcal{L}(w + \delta) \approx \mathcal{L}(w) + \nabla \mathcal{L}(w)^T \delta</annotation></semantics></math></span>
+<p>Among all moves of the same small length <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>δ</mi><mi mathvariant="normal">∥</mi><mo>=</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">\|\delta\| = \varepsilon</annotation></semantics></math></span>, which one lowers the loss most? By the Cauchy–Schwarz inequality,</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∇</mi><msup><mi mathvariant="script">L</mi><mi>T</mi></msup><mi>δ</mi><mtext>  </mtext><mo>≥</mo><mtext>  </mtext><mo>−</mo><mi mathvariant="normal">∥</mi><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mi mathvariant="normal">∥</mi><mtext> </mtext><mi mathvariant="normal">∥</mi><mi>δ</mi><mi mathvariant="normal">∥</mi><mo>=</mo><mo>−</mo><mi>ε</mi><mtext> </mtext><mi mathvariant="normal">∥</mi><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\nabla \mathcal{L}^T \delta \;\geq\; -\|\nabla \mathcal{L}\|\,\|\delta\| = -\varepsilon\,\|\nabla \mathcal{L}\|</annotation></semantics></math></span>
+<p>Equality holds only when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi></mrow><annotation encoding="application/x-tex">\delta</annotation></semantics></math></span> points exactly opposite to the gradient. So the steepest way down is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>δ</mi><mo>∗</mo></msup><mo>=</mo><mo>−</mo><mi>ε</mi><mtext> </mtext><mfrac><mrow><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi></mrow><mrow><mi mathvariant="normal">∥</mi><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mi mathvariant="normal">∥</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\delta^* = -\varepsilon\,\frac{\nabla \mathcal{L}}{\|\nabla \mathcal{L}\|}</annotation></semantics></math></span>
+<p>That is the direction of the update rule. [sidenote: The rule does not fix the length of the step. It moves by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span> times the gradient, so steps shrink on their own as the slope flattens near the bottom.]</p>
+<h3>The Gradient of the Squared Error</h3>
+<p>Write the miss on example <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>=</mo><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><mi>w</mi><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">r_i = x_i^T w - y_i</annotation></semantics></math></span>. Since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∂</mi><msub><mi>r</mi><mi>i</mi></msub><mi mathvariant="normal">/</mi><mi mathvariant="normal">∂</mi><msub><mi>w</mi><mi>j</mi></msub><mo>=</mo><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\partial r_i / \partial w_j = x_{ij}</annotation></semantics></math></span>, the chain rule gives</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><mi mathvariant="script">L</mi></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mn>2</mn><mtext> </mtext><msub><mi>r</mi><mi>i</mi></msub><mtext> </mtext><mfrac><mrow><mi mathvariant="normal">∂</mi><msub><mi>r</mi><mi>i</mi></msub></mrow><mrow><mi mathvariant="normal">∂</mi><msub><mi>w</mi><mi>j</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mtext> </mtext><msub><mi>r</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\frac{\partial \mathcal{L}}{\partial w_j} = \frac{1}{m}\sum_{i=1}^m 2\,r_i\,\frac{\partial r_i}{\partial w_j} = \frac{2}{m}\sum_{i=1}^m x_{ij}\,r_i</annotation></semantics></math></span>
+<p>That sum is the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>-th entry of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi>T</mi></msup><mi>r</mi></mrow><annotation encoding="application/x-tex">X^T r</annotation></semantics></math></span>. Stacking all <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> entries:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>2</mn><mi>m</mi></mfrac><msup><mi>X</mi><mi>T</mi></msup><mo stretchy="false">(</mo><mi>X</mi><mi>w</mi><mo>−</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\nabla \mathcal{L}(w) = \frac{2}{m}X^T(Xw - y)</annotation></semantics></math></span>
+<h3>How Far Can You Step?</h3>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">w^*</annotation></semantics></math></span> be the best weights and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>t</mi></msub><mo>=</mo><msub><mi>w</mi><mi>t</mi></msub><mo>−</mo><msup><mi>w</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">e_t = w_t - w^*</annotation></semantics></math></span> the distance still to go. The curvature of the bowl is the <strong>Hessian</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo>=</mo><mfrac><mn>2</mn><mi>m</mi></mfrac><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi></mrow><annotation encoding="application/x-tex">H = \frac{2}{m}X^TX</annotation></semantics></math></span>
+<p>At the minimum the gradient is zero, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><msup><mi>w</mi><mo>∗</mo></msup><mo>=</mo><msup><mi>X</mi><mi>T</mi></msup><mi>y</mi></mrow><annotation encoding="application/x-tex">X^TXw^* = X^Ty</annotation></semantics></math></span>. Substitute this into the gradient:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>2</mn><mi>m</mi></mfrac><mrow><mo fence="true">(</mo><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><msub><mi>w</mi><mi>t</mi></msub><mo>−</mo><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><msup><mi>w</mi><mo>∗</mo></msup><mo fence="true">)</mo></mrow><mo>=</mo><mi>H</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo>−</mo><msup><mi>w</mi><mo>∗</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mi>H</mi><msub><mi>e</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">\nabla \mathcal{L}(w_t) = \frac{2}{m}\left(X^TXw_t - X^TXw^*\right) = H(w_t - w^*) = He_t</annotation></semantics></math></span>
+<p>Now subtract <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">w^*</annotation></semantics></math></span> from both sides of the update rule:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>e</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>e</mi><mi>t</mi></msub><mo>−</mo><mi>η</mi><mi>H</mi><msub><mi>e</mi><mi>t</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mi>I</mi><mo>−</mo><mi>η</mi><mi>H</mi><mo stretchy="false">)</mo><mtext> </mtext><msub><mi>e</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">e_{t+1} = e_t - \eta H e_t = (I - \eta H)\,e_t</annotation></semantics></math></span>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> is symmetric, so it has perpendicular eigenvectors <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">q_j</annotation></semantics></math></span> with eigenvalues <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_j</annotation></semantics></math></span>. Along each of those directions the error shrinks, or grows, on its own:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>q</mi><mi>j</mi><mi>T</mi></msubsup><msub><mi>e</mi><mi>t</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>η</mi><msub><mi>λ</mi><mi>j</mi></msub><msup><mo stretchy="false">)</mo><mi>t</mi></msup><mtext>  </mtext><msubsup><mi>q</mi><mi>j</mi><mi>T</mi></msubsup><msub><mi>e</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">q_j^T e_t = (1 - \eta\lambda_j)^t\; q_j^T e_0</annotation></semantics></math></span>
+<p>Assume every <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda_j &gt; 0</annotation></semantics></math></span>, so there is a single best answer. Every direction has to shrink, which means <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mn>1</mn><mo>−</mo><mi>η</mi><msub><mi>λ</mi><mi>j</mi></msub><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|1 - \eta\lambda_j| &lt; 1</annotation></semantics></math></span> for all <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>. The steepest direction, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>max</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">\lambda_{\max}</annotation></semantics></math></span>, is the strictest:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext> </mtext><mn>0</mn><mo>&lt;</mo><mi>η</mi><mo>&lt;</mo><mfrac><mn>2</mn><msub><mi>λ</mi><mi>max</mi><mo>⁡</mo></msub></mfrac><mtext> </mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\,0 &lt; \eta &lt; \frac{2}{\lambda_{\max}}\,}</annotation></semantics></math></span>
+<p>That is the breaking point you found by hand. Along a direction with curvature λ, there are five possible behaviors. The last column is for the five points in Intuition, where λ = 3.52:</p>
+<table><thead><tr><th>Step size</th><th>Multiplier 1 − ηλ</th><th>What you see</th><th>For the five points</th></tr></thead><tbody><tr><td>0 &lt; η &lt; 1/λ</td><td>0 to 1</td><td>Slides down one side</td><td>Below 0.284</td></tr><tr><td>η = 1/λ</td><td>0</td><td>Lands on the bottom in one step</td><td>0.284</td></tr><tr><td>1/λ &lt; η &lt; 2/λ</td><td>−1 to 0</td><td>Jumps across, but settles</td><td>0.284 to 0.568</td></tr><tr><td>η = 2/λ</td><td>−1</td><td>Bounces forever</td><td>0.568</td></tr><tr><td>η &gt; 2/λ</td><td>Below −1</td><td>Blows up</td><td>Above 0.568</td></tr></tbody></table>
+<h3>Why You Should Scale Your Features</h3>
+<p>With several weights, one step size has to suit every direction. The steep direction limits <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span>, and the shallow one then crawls. How bad it gets depends on the <strong>condition number</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi><mo>=</mo><msub><mi>λ</mi><mi>max</mi><mo>⁡</mo></msub><mi mathvariant="normal">/</mi><msub><mi>λ</mi><mi>min</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">\kappa = \lambda_{\max}/\lambda_{\min}</annotation></semantics></math></span>.</p>
+<p>What is the best fixed step size? The slowest direction sets the pace, so we minimize the worst multiplier:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>η</mi></munder><mtext>  </mtext><mi>max</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mi mathvariant="normal">∣</mi><mn>1</mn><mo>−</mo><mi>η</mi><msub><mi>λ</mi><mi>min</mi><mo>⁡</mo></msub><mi mathvariant="normal">∣</mi><mo separator="true">,</mo><mtext>  </mtext><mi mathvariant="normal">∣</mi><mn>1</mn><mo>−</mo><mi>η</mi><msub><mi>λ</mi><mi>max</mi><mo>⁡</mo></msub><mi mathvariant="normal">∣</mi><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\min_\eta\;\max\left(|1 - \eta\lambda_{\min}|,\; |1 - \eta\lambda_{\max}|\right)</annotation></semantics></math></span>
+<p>The first term falls as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span> grows, and the second eventually rises. The best point is where they meet, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>η</mi><msub><mi>λ</mi><mi>min</mi><mo>⁡</mo></msub><mo>=</mo><mi>η</mi><msub><mi>λ</mi><mi>max</mi><mo>⁡</mo></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1 - \eta\lambda_{\min} = \eta\lambda_{\max} - 1</annotation></semantics></math></span>, which gives</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>η</mi><mo>∗</mo></msup><mo>=</mo><mfrac><mn>2</mn><mrow><msub><mi>λ</mi><mi>min</mi><mo>⁡</mo></msub><mo>+</mo><msub><mi>λ</mi><mi>max</mi><mo>⁡</mo></msub></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><mi mathvariant="normal">∥</mi><msub><mi>e</mi><mi>t</mi></msub><mi mathvariant="normal">∥</mi><mo>≤</mo><msup><mrow><mo fence="true">(</mo><mfrac><mrow><mi>κ</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>κ</mi><mo>+</mo><mn>1</mn></mrow></mfrac><mo fence="true">)</mo></mrow><mi>t</mi></msup><mi mathvariant="normal">∥</mi><msub><mi>e</mi><mn>0</mn></msub><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\eta^* = \frac{2}{\lambda_{\min} + \lambda_{\max}}, \qquad \|e_t\| \leq \left(\frac{\kappa - 1}{\kappa + 1}\right)^{t}\|e_0\|</annotation></semantics></math></span>
+<p>Stretch the bowl and watch the path start to zigzag:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>If one column is in rupees and another in years, their variances can differ by many orders of magnitude, and so can the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\lambda_j</annotation></semantics></math></span>. Standardizing the columns usually brings <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math></span> down sharply.</p>
+<p>Strongly correlated columns can still leave it high.</p>
+<h3>When the Loss Is Not a Bowl</h3>
+<p>Most losses are not quadratic. Suppose only that the gradient cannot change too quickly: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mo>−</mo><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∥</mi><mo>≤</mo><mi>β</mi><mi mathvariant="normal">∥</mi><mi>u</mi><mo>−</mo><mi>v</mi><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|\nabla\mathcal{L}(u) - \nabla\mathcal{L}(v)\| \leq \beta\|u - v\|</annotation></semantics></math></span>.</p>
+<p>Such a function lies below a parabola that touches it at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">w_t</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo>+</mo><mi>δ</mi><mo stretchy="false">)</mo><mo>≤</mo><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><msup><mo stretchy="false">)</mo><mi>T</mi></msup><mi>δ</mi><mo>+</mo><mfrac><mi>β</mi><mn>2</mn></mfrac><mi mathvariant="normal">∥</mi><mi>δ</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathcal{L}(w_t + \delta) \leq \mathcal{L}(w_t) + \nabla\mathcal{L}(w_t)^T\delta + \frac{\beta}{2}\|\delta\|^2</annotation></semantics></math></span>
+<p>Put in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mo>−</mo><mi>η</mi><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\delta = -\eta\nabla\mathcal{L}(w_t)</annotation></semantics></math></span> and collect terms to get the <strong>descent lemma</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>≤</mo><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>−</mo><mi>η</mi><mrow><mo fence="true">(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>η</mi><mi>β</mi></mrow><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mi mathvariant="normal">∥</mi><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathcal{L}(w_{t+1}) \leq \mathcal{L}(w_t) - \eta\left(1 - \frac{\eta\beta}{2}\right)\|\nabla\mathcal{L}(w_t)\|^2</annotation></semantics></math></span>
+<p>So the loss falls at every step while <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>&lt;</mo><mn>2</mn><mi mathvariant="normal">/</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">\eta &lt; 2/\beta</annotation></semantics></math></span> and the gradient is not zero. It is the same limit as before, with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span> in the role of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mi>max</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">\lambda_{\max}</annotation></semantics></math></span>.</p>
+<p>What does that guarantee? Take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>≤</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>β</mi></mrow><annotation encoding="application/x-tex">\eta \leq 1/\beta</annotation></semantics></math></span>, so each step lowers the loss by at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>η</mi><mn>2</mn></mfrac><mi mathvariant="normal">∥</mi><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\frac{\eta}{2}\|\nabla\mathcal{L}(w_t)\|^2</annotation></semantics></math></span>. Adding up <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> steps:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>t</mi><mo>&lt;</mo><mi>T</mi></mrow></munder><mi mathvariant="normal">∥</mi><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>≤</mo><mfrac><mrow><mn>2</mn><mrow><mo fence="true">(</mo><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi mathvariant="script">L</mi><mi>min</mi><mo>⁡</mo></msub><mo fence="true">)</mo></mrow></mrow><mrow><mi>η</mi><mi>T</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\min_{t &lt; T}\|\nabla\mathcal{L}(w_t)\|^2 \leq \frac{2\left(\mathcal{L}(w_0) - \mathcal{L}_{\min}\right)}{\eta T}</annotation></semantics></math></span>
+<p>This needs no convexity, so it covers smooth neural network losses too. But it promises only a point where the gradient is small, which might be a saddle or a poor local minimum.</p>
+<p>If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">L</mi></mrow><annotation encoding="application/x-tex">\mathcal{L}</annotation></semantics></math></span> is also convex, the result is stronger:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>T</mi></msub><mo stretchy="false">)</mo><mo>−</mo><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msup><mi>w</mi><mo>∗</mo></msup><mo stretchy="false">)</mo><mo>≤</mo><mfrac><mrow><mi mathvariant="normal">∥</mi><msub><mi>w</mi><mn>0</mn></msub><mo>−</mo><msup><mi>w</mi><mo>∗</mo></msup><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>η</mi><mi>T</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathcal{L}(w_T) - \mathcal{L}(w^*) \leq \frac{\|w_0 - w^*\|^2}{2\eta T}</annotation></semantics></math></span>
+<h3>Work it out by hand</h3>
+<p>Let&#x27;s run gradient descent by hand on the five points from Intuition, with one weight and no intercept.</p>
+<p><strong>Data.</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.4</mn><mo separator="true">,</mo><mn>0.9</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.4, 0.9)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.8</mn><mo separator="true">,</mo><mn>1.0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.8, 1.0)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1.2</mn><mo separator="true">,</mo><mn>2.1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1.2, 2.1)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1.6</mn><mo separator="true">,</mo><mn>2.2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1.6, 2.2)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2.0</mn><mo separator="true">,</mo><mn>3.2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2.0, 3.2)</annotation></semantics></math></span></p>
+<p><strong>The gradient.</strong> Only two sums are needed:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∑</mo><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><mn>8.8</mn><mo separator="true">,</mo><mspace width="2em"></mspace><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mn>13.6</mn></mrow><annotation encoding="application/x-tex">\sum x_i^2 = 8.8, \qquad \sum x_i y_i = 13.6</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi mathvariant="script">L</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac><mrow><mo fence="true">(</mo><mn>8.8</mn><mtext> </mtext><mi>w</mi><mo>−</mo><mn>13.6</mn><mo fence="true">)</mo></mrow><mo>=</mo><mn>3.52</mn><mtext> </mtext><mi>w</mi><mo>−</mo><mn>5.44</mn></mrow><annotation encoding="application/x-tex">\mathcal{L}&#x27;(w) = \frac{2}{5}\left(8.8\,w - 13.6\right) = 3.52\,w - 5.44</annotation></semantics></math></span>
+<p><strong>The answer and the limit.</strong> Setting the gradient to zero gives the best slope, and the coefficient of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span> is the curvature:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>w</mi><mo>∗</mo></msup><mo>=</mo><mfrac><mn>13.6</mn><mn>8.8</mn></mfrac><mo>≈</mo><mn>1.545</mn><mo separator="true">,</mo><mspace width="2em"></mspace><mi>λ</mi><mo>=</mo><mn>3.52</mn><mo separator="true">,</mo><mspace width="2em"></mspace><mfrac><mn>2</mn><mi>λ</mi></mfrac><mo>≈</mo><mn>0.568</mn></mrow><annotation encoding="application/x-tex">w^* = \frac{13.6}{8.8} \approx 1.545, \qquad \lambda = 3.52, \qquad \frac{2}{\lambda} \approx 0.568</annotation></semantics></math></span>
+<p><strong>The steps.</strong> Start at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">w_0 = -0.2</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\eta = 0.5</annotation></semantics></math></span>, just inside the limit. The first step is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>=</mo><mo>−</mo><mn>0.2</mn><mo>−</mo><mn>0.5</mn><mo>×</mo><mo stretchy="false">(</mo><mo>−</mo><mn>6.144</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2.872</mn></mrow><annotation encoding="application/x-tex">w_1 = -0.2 - 0.5 \times (-6.144) = 2.872</annotation></semantics></math></span>
+<p>That jumps from one side of the bottom to the other. Carrying on:</p>
+<table><thead><tr><th>Step t</th><th>Weight</th><th>Loss</th><th>Gradient</th><th>Distance from the best</th></tr></thead><tbody><tr><td>0</td><td>−0.200</td><td>5.418</td><td>−6.144</td><td>−1.745</td></tr><tr><td>1</td><td>2.872</td><td>3.153</td><td>4.669</td><td>1.327</td></tr><tr><td>2</td><td>0.537</td><td>1.845</td><td>−3.549</td><td>−1.008</td></tr><tr><td>3</td><td>2.312</td><td>1.090</td><td>2.697</td><td>0.766</td></tr><tr><td>4</td><td>0.963</td><td>0.653</td><td>−2.050</td><td>−0.582</td></tr><tr><td>5</td><td>1.988</td><td>0.401</td><td>1.558</td><td>0.443</td></tr></tbody></table>
+<p><strong>Check it against the theory.</strong> Divide any distance by the one before it. Up to rounding, you always get the same number, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>η</mi><mi>λ</mi><mo>=</mo><mn>1</mn><mo>−</mo><mn>0.5</mn><mo>×</mo><mn>3.52</mn><mo>=</mo><mo>−</mo><mn>0.76</mn></mrow><annotation encoding="application/x-tex">1 - \eta\lambda = 1 - 0.5 \times 3.52 = -0.76</annotation></semantics></math></span>. The minus sign is the jump from side to side, and the 0.76 is the shrinking.</p>
+<h3>What happens to two very different slopes?</h3>
+<p>Try the loss x² + 25y² starting at (1,1). Its gradient is (2,50). A step of 0.03 sends the coordinates to (0.94,−0.5).</p>
+<p>The steep coordinate crosses zero, yet its magnitude falls by half. At a step of 0.05 it becomes −1.5. The next step takes it to 2.25 and the oscillation grows.</p>
+<p>The steep multiplier is 1−50η. Its magnitude must be below one for convergence from this starting point. That makes 0.04 the upper boundary even though the shallow coordinate would accept a much larger step.</p>
+<h2>In Practice</h2>
+<h3>How many examples per update?</h3>
+<h3>Read Everything, or Just Glance?</h3>
+<p><strong>Full-batch</strong> descent studies all 200 examples before it moves. The <strong>stochastic</strong> version looks at one and moves at once. Give both the same reading budget and compare. The data here is simulated.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>At first the quick glances win easily. Later, full batch catches up and sits still, while the stochastic version keeps jittering around the answer.</p>
+<h3>Why Glancing Works</h3>
+<p>The full loss is an average over examples, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><msub><mo>∑</mo><mi>i</mi></msub><msub><mi mathvariant="normal">ℓ</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{L}(w) = \frac{1}{m}\sum_i \ell_i(w)</annotation></semantics></math></span>. Pick one example <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> uniformly at random and use its gradient alone. On average it points the right way:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="double-struck">E</mi><mi>i</mi></msub><mrow><mo fence="true">[</mo><mi mathvariant="normal">∇</mi><msub><mi mathvariant="normal">ℓ</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mi mathvariant="normal">∇</mi><msub><mi mathvariant="normal">ℓ</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbb{E}_i\left[\nabla \ell_i(w)\right] = \frac{1}{m}\sum_{i=1}^m \nabla \ell_i(w) = \nabla \mathcal{L}(w)</annotation></semantics></math></span>
+<p>The price is noise. If one example has gradient variance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sigma^2(w)</annotation></semantics></math></span>, averaging a <strong>mini-batch</strong> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> independent draws divides it by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mrow><mo fence="true">[</mo><mfrac><mn>1</mn><mi>B</mi></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mtext>batch</mtext></mrow></munder><mi mathvariant="normal">∇</mi><msub><mi mathvariant="normal">ℓ</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow><mo>=</mo><mfrac><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><mi>B</mi></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{Var}\left[\frac{1}{B}\sum_{i \in \text{batch}} \nabla \ell_i(w)\right] = \frac{\sigma^2(w)}{B}</annotation></semantics></math></span>
+<table><thead><tr><th>Method</th><th>Examples per step</th><th>Gradient noise</th><th>With a small, fixed step size</th></tr></thead><tbody><tr><td>Full batch</td><td>m</td><td>None</td><td>Settles at the minimum</td></tr><tr><td>Mini-batch</td><td>B</td><td>σ²/B</td><td>Hovers close to it</td></tr><tr><td>Stochastic</td><td>1</td><td>σ²</td><td>Hovers further away</td></tr></tbody></table>
+<h3>Stopping the Jitter</h3>
+<p>To stop the hovering, shrink the step size over time. The classic Robbins–Monro conditions say how: the steps must be large enough in total to get there, and small enough for the noise to die out.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>t</mi></munder><msub><mi>η</mi><mi>t</mi></msub><mo>=</mo><mi mathvariant="normal">∞</mi><mo separator="true">,</mo><mspace width="2em"></mspace><munder><mo>∑</mo><mi>t</mi></munder><msubsup><mi>η</mi><mi>t</mi><mn>2</mn></msubsup><mo>&lt;</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">\sum_{t} \eta_t = \infty, \qquad \sum_{t} \eta_t^2 &lt; \infty</annotation></semantics></math></span>
+<p>For example, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>t</mi></msub><mo>=</mo><msub><mi>η</mi><mn>0</mn></msub><mi mathvariant="normal">/</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\eta_t = \eta_0/t</annotation></semantics></math></span> satisfies both.</p>
+<h3>Read the Loss Curve</h3>
+<p>Plot the loss while you train. Its shape tells you most of what you need to know. Here is mini-batch descent with 8 examples per step, on simulated data.</p>
+<p>Try a very small step and then a large one. Find a rate where the model keeps bouncing near the minimum. Now switch on a schedule.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<table><thead><tr><th>What you see</th><th>What it means</th><th>What to try</th></tr></thead><tbody><tr><td>Falls slowly and is still falling at the end</td><td>Step size too small</td><td>Multiply it by 3</td></tr><tr><td>Drops fast, then hovers above the best</td><td>Gradient noise</td><td>Shrink the step over time, or use larger batches</td></tr><tr><td>Climbs, or turns into NaN</td><td>Step size too large</td><td>Divide it by 3, or more</td></tr><tr><td>Flat from the very start</td><td>Often a bug, or features on wild scales</td><td>Check the gradient, then scale</td></tr><tr><td>Falls here, rises on new data</td><td>Overfitting</td><td>See the Overfitting lesson</td></tr></tbody></table>
+<p>A quick way to find a good step size is to try 0.001, 0.003, 0.01, 0.03 and so on. Keep the largest one that falls smoothly. The <a href="/topic/overfitting-article">Overfitting</a> lesson covers the last row.</p>
+<h3>Schedules: Start Fast, Finish Gently</h3>
+<p>Large steps cover distance, and small steps settle. A <strong>schedule</strong> gives you both. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\eta_0</annotation></semantics></math></span> be the starting step size and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> the number of steps:</p>
+<ul>
+<li><strong>Step drop:</strong> divide <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span> by 10 at a few fixed moments</li>
+<li><strong>Cosine:</strong> glide down smoothly, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>η</mi><mi>t</mi></msub><mo>=</mo><mfrac><msub><mi>η</mi><mn>0</mn></msub><mn>2</mn></mfrac><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mi>cos</mi><mo>⁡</mo><mfrac><mrow><mi>π</mi><mi>t</mi></mrow><mi>T</mi></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\eta_t = \frac{\eta_0}{2}\left(1 + \cos\frac{\pi t}{T}\right)</annotation></semantics></math></span></li>
+<li><strong>Warmup:</strong> begin with tiny steps for a short while, then raise them. Large networks often need this, because early gradients can be wild</li>
+</ul>
+<h3>Momentum: Give the Ball Some Weight</h3>
+<p>Keep a <strong>velocity</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span>, which remembers a fraction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span> of the last step:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>β</mi><mtext> </mtext><msub><mi>v</mi><mi>t</mi></msub><mo>−</mo><mi>η</mi><mtext> </mtext><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msub><mi>w</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>w</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>w</mi><mi>t</mi></msub><mo>+</mo><msub><mi>v</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">v_{t+1} = \beta\,v_t - \eta\,\nabla\mathcal{L}(w_t), \qquad w_{t+1} = w_t + v_{t+1}</annotation></semantics></math></span>
+<p>[sidenote: This is not the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span> from Mathematics, which measured how fast the gradient can change. Both names are standard.]</p>
+<p>With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\beta = 0</annotation></semantics></math></span> this is ordinary gradient descent. If the gradient keeps pointing the same way, the steps add up like a geometric series, and the speed grows by a factor of up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>β</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1/(1-\beta)</annotation></semantics></math></span>.</p>
+<p>With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">\beta = 0.9</annotation></semantics></math></span>, that is ten times.</p>
+<p>Raise β slowly and watch the zigzag turn into a glide. Then compare the two buttons:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>On a bowl with condition number <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math></span>, the best plain step shrinks the error by about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>κ</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi>κ</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\kappa-1}{\kappa+1}</annotation></semantics></math></span> each time. The best momentum setting replaces <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math></span> with its square root:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><msqrt><mi>κ</mi></msqrt><mo>−</mo><mn>1</mn></mrow><mrow><msqrt><mi>κ</mi></msqrt><mo>+</mo><mn>1</mn></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><mtext>using</mtext><mspace width="1em"></mspace><mi>β</mi><mo>=</mo><msup><mrow><mo fence="true">(</mo><mfrac><mrow><msqrt><mi>κ</mi></msqrt><mo>−</mo><mn>1</mn></mrow><mrow><msqrt><mi>κ</mi></msqrt><mo>+</mo><mn>1</mn></mrow></mfrac><mo fence="true">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\frac{\sqrt{\kappa}-1}{\sqrt{\kappa}+1}, \qquad \text{using} \quad \beta = \left(\frac{\sqrt{\kappa}-1}{\sqrt{\kappa}+1}\right)^2</annotation></semantics></math></span>
+<p>A valley that is 100 times steeper one way than the other then behaves almost as if it were only 10 times steeper. In real problems you do not know <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>κ</mi></mrow><annotation encoding="application/x-tex">\kappa</annotation></semantics></math></span>, so people start with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">\beta = 0.9</annotation></semantics></math></span> and adjust.</p>
+<h3>Adam: A Step Size for Every Weight</h3>
+<p>Some weights get large gradients all the time, and others get tiny ones. Adam keeps two running averages for each weight: of the gradient <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span>, and of its square.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>←</mo><msub><mi>β</mi><mn>1</mn></msub><mi>a</mi><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>β</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mtext> </mtext><mi>g</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi>s</mi><mo>←</mo><msub><mi>β</mi><mn>2</mn></msub><mi>s</mi><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>β</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mtext> </mtext><msup><mi>g</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">a \leftarrow \beta_1 a + (1-\beta_1)\,g, \qquad s \leftarrow \beta_2 s + (1-\beta_2)\,g^2</annotation></semantics></math></span>
+<p>Then it divides one by the square root of the other:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>←</mo><mi>w</mi><mo>−</mo><mi>η</mi><mtext> </mtext><mfrac><mover accent="true"><mi>a</mi><mo>^</mo></mover><mrow><msqrt><mover accent="true"><mi>s</mi><mo>^</mo></mover></msqrt><mo>+</mo><mi>ϵ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">w \leftarrow w - \eta\,\frac{\hat{a}}{\sqrt{\hat{s}} + \epsilon}</annotation></semantics></math></span>
+<p>The hats mean a small correction, because both averages start at zero. Multiply all the gradients by 100 and the step stays almost the same, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span> is roughly the size of each move.</p>
+<p>The paper suggests <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.001</mn></mrow><annotation encoding="application/x-tex">\eta = 0.001</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mn>0.9</mn></mrow><annotation encoding="application/x-tex">\beta_1 = 0.9</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>2</mn></msub><mo>=</mo><mn>0.999</mn></mrow><annotation encoding="application/x-tex">\beta_2 = 0.999</annotation></semantics></math></span>, and these are still common starting points.</p>
+<h3>A Short Checklist</h3>
+<ol>
+<li>Standardize the features. It costs one line and can save thousands of steps.</li>
+<li>Shuffle the data before each pass, so that a batch is a fair sample.</li>
+<li>Check a hand-written gradient against a numerical one, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo>−</mo><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo>−</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>h</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\mathcal{L}(w+h)-\mathcal{L}(w-h)}{2h}</annotation></semantics></math></span> for a tiny <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>.</li>
+<li>For plain linear regression with few features, skip all this and solve the <a href="/topic/linear-regression-article">normal equations</a>.</li>
+</ol>
+<h3>Inspect individual coordinates</h3>
+<p>If the loss zigzags, record the gradient norm and one short run at a smaller learning rate. Scale continuous features using only training data. Compare the same starting point before changing the optimizer.</p>
+<h2>Implementation</h2>
+<h3>Finding the Breaking Point</h3>
+<p>This computes the step limit from the Hessian, then tests it from both sides:</p>
+<pre><code class="language-python">import numpy as np
+
+X = np.array([[0.4], [0.8], [1.2], [1.6], [2.0]])
+y = np.array([0.9, 1.0, 2.1, 2.2, 3.2])
+m = len(y)
+
+loss = lambda w: np.mean((X @ w - y) ** 2)
+grad = lambda w: 2 / m * X.T @ (X @ w - y)
+
+H = 2 / m * X.T @ X                      # the Hessian
+limit = 2 / np.linalg.eigvalsh(H).max()  # largest stable step size
+
+def descend(eta, steps=25):
+    w = np.array([-0.2])
+    for _ in range(steps):
+        w = w - eta * grad(w)
+    return w
+
+exact = np.linalg.lstsq(X, y, rcond=None)[0]
+print(f&quot;closed form   w = {exact[0]:.4f}&quot;)
+print(f&quot;step limit  eta = {limit:.4f}&quot;)
+for eta in [0.05, 0.28, 0.56, 0.57]:
+    w = descend(eta)
+    print(f&quot;eta = {eta:.2f}   w = {w[0]:7.4f}   loss = {loss(w):.4f}&quot;)
+</code></pre>
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.56</mn></mrow><annotation encoding="application/x-tex">\eta=0.56</annotation></semantics></math></span> the weight is still bouncing after 25 steps. Each bounce gets smaller. At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.57</mn></mrow><annotation encoding="application/x-tex">\eta=0.57</annotation></semantics></math></span> the bounces grow. Set <code>steps</code> to 500 to see where the weights end up.</p>
+<h3>What Scaling and Momentum Are Worth</h3>
+<p>Two features on different scales, and three ways to reach the same answer:</p>
+<pre><code class="language-python">import numpy as np
+
+rng = np.random.default_rng(0)
+m = 200
+X = np.column_stack([rng.normal(0, 1, m), rng.normal(0, 10, m)])  # second feature: 10x larger
+y = X @ np.array([2.0, -0.3]) + 0.5 * rng.normal(size=m)
+
+def steps_needed(X, beta=None):
+    best = np.linalg.lstsq(X, y, rcond=None)[0]
+    h = np.linalg.eigvalsh(2 / m * X.T @ X)       # curvatures, smallest first
+    k = np.sqrt(h[-1] / h[0])
+    if beta is None:                              # plain descent, best fixed step
+        beta, eta = 0.0, 2 / (h[0] + h[-1])
+    else:                                         # momentum, best fixed settings
+        beta, eta = ((k - 1) / (k + 1)) ** 2, (2 / (np.sqrt(h[0]) + np.sqrt(h[-1]))) ** 2
+    w, v = np.zeros(2), np.zeros(2)
+    for t in range(1, 100000):
+        v = beta * v - eta * 2 / m * X.T @ (X @ w - y)
+        w = w + v
+        if np.linalg.norm(w - best) &lt; 1e-6 * np.linalg.norm(best):
+            return k ** 2, t
+
+scaled = X / X.std(axis=0)
+for name, data, beta in [(&quot;plain&quot;, X, None), (&quot;momentum&quot;, X, &quot;best&quot;), (&quot;scaled, plain&quot;, scaled, None)]:
+    kappa, t = steps_needed(data, beta)
+    print(f&quot;{name:&lt;14} condition number {kappa:7.1f}   steps {t}&quot;)
+</code></pre>
+<p>Scaling wins by a wide margin, because it fixes the shape of the bowl. Momentum helps when you cannot fix the shape.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>The weight jumps from one side of the minimum to the other, but each jump is smaller. What does this say about the step size η?</p>
+<p>A quadratic loss has curvatures 1 and 50. Which value must the step size stay below to converge?</p>
+<p>Why can stochastic gradient descent use a single random example per step?</p>
+<p>With a constant step size, the mini-batch loss drops quickly and then hovers a little above the best value. What is the best next move?</p>
+<p>At a learning rate of 1, where does the first step land from w = 2?</p>
+</blockquote>
+<h2>Summary</h2>
+<p><strong>Core ideas:</strong></p>
+<ul>
+<li>Step against the gradient, because that is the steepest way down</li>
+<li>On a quadratic bowl, the step size must stay below <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><msub><mi>λ</mi><mi>max</mi><mo>⁡</mo></msub></mrow><annotation encoding="application/x-tex">2/\lambda_{\max}</annotation></semantics></math></span></li>
+<li>Badly scaled features stretch the bowl and slow everything down</li>
+<li>One random example points the right way on average, at the price of noise</li>
+</ul>
+<p><strong>In practice:</strong></p>
+<ul>
+<li>If the loss blows up, reduce the step size first</li>
+<li>If it crawls, try a larger step size and check your feature scaling</li>
+<li>Use mini-batches, and shrink the step size towards the end</li>
+<li>Add momentum for narrow valleys, or use Adam when weights live on different scales</li>
+</ul>
+<p><strong>Where to go next:</strong></p>
+<ul>
+<li><a href="/topic/logistic-regression-article">Logistic Regression</a>, a classifier with no closed formula, fitted by gradient descent</li>
+<li><a href="/topic/regularization-article">Regularization</a>, where each step also shrinks the weights</li>
+</ul>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Learning rate</strong>. The factor that scales a gradient update.</li>
+<li><strong>Batch</strong>. The examples used to compute one update.</li>
+</ul>
+<h2>References</h2>
+<h3>The Originals</h3>
+<ul>
+<li>
+<p>Cauchy, A.-L. (1847). Méthode générale pour la résolution des systèmes d&#x27;équations simultanées. <em>Comptes Rendus</em>, 25, 536-538. Read it through Lemaréchal&#x27;s account, listed below.</p>
+</li>
+<li>
+<p>Robbins, H., &amp; Monro, S. (1951). <a href="https://doi.org/10.1214/aoms/1177729586">A Stochastic Approximation Method</a>. <em>The Annals of Mathematical Statistics</em>, 22(3), 400-407.</p>
+</li>
+<li>
+<p>Polyak, B. T. (1964). <a href="https://doi.org/10.1016/0041-5553%2864%2990137-5">Some Methods of Speeding Up the Convergence of Iteration Methods</a>. <em>USSR Computational Mathematics and Mathematical Physics</em>, 4(5), 1-17.</p>
+</li>
+<li>
+<p>Nesterov, Y. (1983). <a href="https://www.mathnet.ru/eng/dan46009">A Method of Solving a Convex Programming Problem with Convergence Rate O(1/k²)</a>. <em>Doklady Akademii Nauk SSSR</em>, 269(3), 543-547. In Russian.</p>
+</li>
+</ul>
+<h3>In Machine Learning</h3>
+<ul>
+<li>
+<p>Rumelhart, D. E., Hinton, G. E., &amp; Williams, R. J. (1986). <a href="https://doi.org/10.1038/323533a0">Learning Representations by Back-Propagating Errors</a>. <em>Nature</em>, 323, 533-536.</p>
+</li>
+<li>
+<p>Bottou, L. (2010). <a href="https://leon.bottou.org/publications/pdf/compstat-2010.pdf">Large-Scale Machine Learning with Stochastic Gradient Descent (PDF)</a>. <em>Proceedings of COMPSTAT</em>, 177-186.</p>
+</li>
+<li>
+<p>Kingma, D. P., &amp; Ba, J. (2014). <a href="https://arxiv.org/abs/1412.6980">Adam: A Method for Stochastic Optimization</a>. <em>arXiv:1412.6980</em>.</p>
+</li>
+</ul>
+<h3>Explanations and History</h3>
+<ul>
+<li>
+<p>Goh, G. (2017). <a href="https://distill.pub/2017/momentum/">Why Momentum Really Works</a>. <em>Distill</em>. <strong>Start here:</strong> it asks what happens if the ball has weight, with beautiful interactive figures.</p>
+</li>
+<li>
+<p>Ruder, S. (2016). <a href="https://arxiv.org/abs/1609.04747">An Overview of Gradient Descent Optimization Algorithms</a>. <em>arXiv:1609.04747</em>.</p>
+</li>
+<li>
+<p>Lemaréchal, C. (2012). <a href="https://doi.org/10.4171/DMS/6/27">Cauchy and the Gradient Method</a>. <em>Documenta Mathematica</em>, Extra Volume ISMP, 251-254. Four pages that walk through Cauchy&#x27;s note.</p>
+</li>
+</ul>
+<h2>Related Concepts</h2>
+<p><a href="/topic/linear-regression-article">Linear Regression</a> · <a href="/topic/overfitting-article">Overfitting</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

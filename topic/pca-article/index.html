@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Principal Component Analysis — Pratyaksha</title>
+    <!--seo-head--><title>Principal Component Analysis — Pratyaksha</title>
     <meta name="description" content="Can one number describe a row with two columns? Rotate a line and see how much of the original spread it keeps." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/pca-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Principal Component Analysis — Pratyaksha" />
     <meta property="og:description" content="Can one number describe a row with two columns? Rotate a line and see how much of the original spread it keeps." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/pca-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/pca-article","description":"Can one number describe a row with two columns? Rotate a line and see how much of the original spread it keeps.","dateModified":"2026-12-21","headline":"Principal Component Analysis","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/pca.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Principal Component Analysis","item":"https://www.pratyaksha.in/topic/pca-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,80 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Principal Component Analysis</h1><p>Can one number describe a row with two columns? Rotate a line and see how much of the original spread it keeps.</p><h2>Prerequisites</h2>
+<p><a href="/topic/vectors-matrices-article">Vectors Matrices</a></p>
+<h2>Evolution</h2>
+<h3>1901: Closest lines and planes</h3>
+<p>Pearson asked how to fit a line when the errors are measured perpendicular to the line. Project a cloud of points onto a line and add the squared distances they move.</p>
+<h3>1933: Principal components</h3>
+<p>Hotelling studied combinations of variables that keep as much variation as possible. The next direction must be perpendicular to the preceding ones.</p>
+<h2>Intuition</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Fold the plot onto one line</h3>
+<p>Each teal point is a row with two measurements. The orange marks show where those rows land on a line. The dashed segments show what you lose.</p>
+<p>Start at zero degrees. Only the horizontal coordinate survives. Rotate the line to 45°. The rows spread out along it. Try 135° and watch how many points land in the same place.</p>
+<p>The first principal component gives each row one number. Read that number for the first row as you rotate the line. Compare this with <a href="/topic/feature-selection-article">Feature Selection</a>, which uses the same rows.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Calculate a component</h3>
+<p>Subtract the column means. In our eight rows both means are zero. A unit vector <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span> gives a direction. Project a row <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> onto it to get the score <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msup><mi>x</mi><mi>T</mi></msup><mi>u</mi></mrow><annotation encoding="application/x-tex">z=x^Tu</annotation></semantics></math></span>.</p>
+<p>At 45°, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">u=(1,1)/\sqrt2</annotation></semantics></math></span>. The first row is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>3</mn><mo separator="true">,</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-3,-2)</annotation></semantics></math></span>. Its score is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>5</mn><mi mathvariant="normal">/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">-5/\sqrt2</annotation></semantics></math></span>, about −3.54. Multiply the score by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span> to reconstruct the point <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>2.5</mn><mo separator="true">,</mo><mo>−</mo><mn>2.5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-2.5,-2.5)</annotation></semantics></math></span>.</p>
+<h3>How much did we keep?</h3>
+<p>The two columns each have a sum of squares of 28. Their dot product is 24. The sum of squared scores at 45° is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>28</mn><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mn>24</mn><mo stretchy="false">)</mo><mo>+</mo><mn>28</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>52</mn></mrow><annotation encoding="application/x-tex">(28+2(24)+28)/2=52</annotation></semantics></math></span>. We kept <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>52</mn><mi mathvariant="normal">/</mi><mn>56</mn></mrow><annotation encoding="application/x-tex">52/56</annotation></semantics></math></span>, about 92.9% of the variation.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>retained fraction</mtext><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∥</mi><mi>X</mi><mi>u</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><mrow><mi mathvariant="normal">∥</mi><mi>X</mi><msubsup><mi mathvariant="normal">∥</mi><mi>F</mi><mn>2</mn></msubsup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{retained fraction}=\frac{\|Xu\|^2}{\|X\|_F^2}</annotation></semantics></math></span>
+<h3>Where SVD enters</h3>
+<p>A singular value decomposition writes the centered table as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mi>U</mi><mi mathvariant="normal">Σ</mi><msup><mi>V</mi><mi>T</mi></msup></mrow><annotation encoding="application/x-tex">X=U\Sigma V^T</annotation></semantics></math></span>. The first column of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span> gives the direction that maximizes the numerator. The squared singular values here are 52 and 4. Keeping the first column gives the best rank-one reconstruction in squared error.</p>
+<p>With more columns, sort by decreasing singular value. The fraction explained by the first <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> directions is the sum of their squared singular values divided by the sum over all directions.</p>
+<h3>Reconstruct a point after dropping a direction</h3>
+<p>Take a centered point (3,1) and a unit direction (1,1)/√2. The dot product is 4/√2. That one number is the coordinate you would send to a model using just this component.</p>
+<p>Multiply the coordinate by the unit direction to get (2,2). The missing displacement is (1,−1). Its squared length is 2. It points exactly along the perpendicular direction that we discarded.</p>
+<p>Add the training mean back to undo centering. On a whole dataset the sum of squared reconstruction errors equals the energy in the discarded singular directions.</p>
+<p>A small error does not guarantee that the discarded direction was irrelevant to a label.</p>
+<h2>In Practice</h2>
+<h3>Decide what to preserve</h3>
+<p>If one feature uses millimeters and another uses kilometers, compare the scales before fitting PCA. Standardizing gives each nonconstant column unit variance. Sometimes the original variation is meaningful. Decide which units suit the task.</p>
+<h3>Can a small component matter?</h3>
+<p>Imagine the target is the difference between the two columns. The second component carries exactly that difference. Dropping it preserves most of the overall variance and loses the target signal.</p>
+<p>Fit scaling and PCA inside each validation fold. Compare the downstream score with the full model. For a large sparse word-count matrix, consider TruncatedSVD. It works without centering, so its directions can differ from PCA.</p>
+<h3>Choose components inside the validation loop</h3>
+<p>Estimate the training mean, scales and directions afresh in each fold. Compare held-out task performance as well as retained variance. Fit a final projection only after choosing the number of components.</p>
+<h2>Implementation</h2>
+<h3>Reconstruct the eight points</h3>
+<pre><code class="language-python">import numpy as np
+X = np.array([[-3,-2],[-2,-3],[-1,0],[0,-1],[0,1],[1,0],[2,3],[3,2]], dtype=float)
+from sklearn.decomposition import PCA
+pca = PCA(n_components=1)
+z = pca.fit_transform(X)
+reconstructed = pca.inverse_transform(z)
+print(&quot;Direction&quot;, pca.components_)
+print(&quot;Fraction kept&quot;, pca.explained_variance_ratio_)
+print(&quot;First row&quot;, reconstructed[0])
+print(&quot;Squared error&quot;, np.sum((X-reconstructed)**2))
+print(&quot;Squared singular values&quot;, np.linalg.svd(X, compute_uv=False)**2)
+</code></pre>
+<p>If the fitted direction points the other way, the sign of every score flips. The reconstructed points stay in the same place.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>At 45 degrees, where does (−3, −2) project?</p>
+<p>What fraction does the first direction keep?</p>
+<p>What should you test before dropping the last component?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Center the rows. Find perpendicular directions that preserve the most variance. Keep enough directions for the task and check reconstruction or prediction error.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Loading</strong>. A feature’s coefficient in a component direction.</li>
+<li><strong>Score</strong>. A row’s coordinate along a component.</li>
+<li><strong>Reconstruction</strong>. Mapping retained scores back to the original features.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/decomposition.html">Scikit-learn guide to Principal Component Analysis</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/feature-selection-article">Feature Selection</a> · <a href="/topic/k-means-article">K Means</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

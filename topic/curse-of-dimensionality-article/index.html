@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>The Curse of Dimensionality — Pratyaksha</title>
+    <!--seo-head--><title>The Curse of Dimensionality — Pratyaksha</title>
     <meta name="description" content="How much of a room stays close to its center?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/curse-of-dimensionality-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="The Curse of Dimensionality — Pratyaksha" />
     <meta property="og:description" content="How much of a room stays close to its center?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/curse-of-dimensionality-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/curse-of-dimensionality-article","description":"How much of a room stays close to its center?","dateModified":"2026-12-21","headline":"The Curse of Dimensionality","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/curse-of-dimensionality.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"The Curse of Dimensionality","item":"https://www.pratyaksha.in/topic/curse-of-dimensionality-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,74 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>The Curse of Dimensionality</h1><p>How much of a room stays close to its center?</p><h2>Prerequisites</h2>
+<p><a href="/topic/distance-measures-article">Distance and Similarity Measures</a></p>
+<h2>Evolution</h2>
+<h3>1961: The cost of extra dimensions</h3>
+<p>Bellman described how a grid-based calculation grows with the number of state variables. Ten positions along each axis become a million locations with just six axes.</p>
+<h3>1999: When is nearest meaningful?</h3>
+<p>Beyer and colleagues studied conditions under which distances to nearby and distant points become similar. They showed why measuring the contrast between distances helps diagnose a neighbor search.</p>
+<h2>Intuition</h2>
+<p>You want comparable homes. First keep 80% of properties by floor area. Then apply similar filters for age, distance and cost. A generous filter on each column can leave very few neighbors.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How much of a room stays close to its center?</h3>
+<p>Keep the middle 80% of each independent uniform coordinate. A point must pass every coordinate check to stay inside the smaller cube.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Multiply the surviving fractions</h3>
+<p>With independent coordinates, each extra filter keeps 0.8 of the previous survivors. From 1,000 rows the expected count goes from 800 to 640 to 512.</p>
+<p>At ten filters about 107 remain. At thirty filters the expected count is about 1.24. An expectation near one leaves a real chance that you will find none.</p>
+<p>To keep half the rows in ten independent dimensions, each filter must retain about 0.5 raised to the power 1/10, or 93.3%. Wider neighborhoods can combine very different homes.</p>
+<p>The product has one factor per coordinate. If each coordinate keeps a different fraction, replace each 0.8 with the corresponding fraction. The multiplication still assumes independence.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>inside</mtext><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></munderover><mn>0.8</mn><mo>=</mo><msup><mn>0.8</mn><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">P(\text{inside})=\prod_{j=1}^d0.8=0.8^d</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>High dimensions in practice</h3>
+<p>Compare neighbor distances before and after removing irrelevant features. Validate the downstream model when changing the representation.</p>
+<h3>Where it can go wrong</h3>
+<p>Real features can be correlated or concentrated near a lower-dimensional surface. The uniform cube illustrates one mechanism and can exaggerate the effect on real data.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>dimensions</strong>. Each line prints the input, the measurements (Inside, Outside) and the result (fraction retained).</p>
+<pre><code class="language-python">def experiment(x):
+    p = 0.8 ** x
+    bars = [p, 1 - p]
+    result = p
+    return bars, result
+
+for x in [1, 2, 3, 4, 5, 8, 10, 15, 20, 30]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The simulation also compares the shortest distance with the longest. Watch the ratio rise with dimension. Then duplicate the first column many times. Correlated coordinates behave differently from independent ones.</p>
+<pre><code class="language-python">import numpy as np
+rng = np.random.default_rng(4)
+for d in [2, 10, 30, 100]:
+    rows = rng.random((2000, d))
+    dist = np.linalg.norm(rows - 0.5, axis=1)
+    print(d, &quot;Inside&quot;, np.mean((abs(rows-0.5) &lt;= 0.4).all(axis=1)))
+    print(&quot;Nearest / farthest&quot;, dist.min()/dist.max())
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>What happens to the fraction inside as dimensions increase?</p>
+<p>In the experiment, set “Dimensions” to 8. Which value do you get for “Fraction retained” (rounded)?</p>
+<p>What happens if thirty columns are identical copies?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>In ten dimensions a box spanning half the range on each axis holds about one point in a thousand under a uniform distribution. A neighborhood can become empty surprisingly quickly.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Intrinsic dimension</strong> — The number of independent directions needed to describe the structure in data.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/neighbors.html">scikit-learn.org · The Curse of Dimensionality</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/eda-article">Exploratory Data Analysis</a> · <a href="/topic/imputation-article">Missing Values and Imputation</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

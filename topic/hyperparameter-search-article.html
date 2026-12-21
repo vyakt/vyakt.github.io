@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Hyperparameter Tuning: Grid, Random and Bayesian Search — Pratyaksha</title>
+    <!--seo-head--><title>Hyperparameter Tuning: Grid, Random and Bayesian Search — Pratyaksha</title>
     <meta name="description" content="How likely is a search to try a useful setting?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/hyperparameter-search-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Hyperparameter Tuning: Grid, Random and Bayesian Search — Pratyaksha" />
     <meta property="og:description" content="How likely is a search to try a useful setting?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/hyperparameter-search-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/hyperparameter-search-article","description":"How likely is a search to try a useful setting?","dateModified":"2026-12-21","headline":"Hyperparameter Tuning: Grid, Random and Bayesian Search","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/hyperparameter-search.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Hyperparameter Tuning: Grid, Random and Bayesian Search","item":"https://www.pratyaksha.in/topic/hyperparameter-search-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,78 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Hyperparameter Tuning: Grid, Random and Bayesian Search</h1><p>How likely is a search to try a useful setting?</p><h2>Prerequisites</h2>
+<p><a href="/topic/cross-validation-article">Cross-Validation</a></p>
+<h2>Evolution</h2>
+<h3>1995: Resampling for model selection</h3>
+<p>Kohavi compared cross-validation and bootstrap estimates on classification problems. Fold construction and sample size affected the reliability of estimated accuracy.</p>
+<h3>2012: Random search</h3>
+<p>Bergstra and Bengio examined why random trials can use a small tuning budget well. A grid may spend most of its budget repeating the same few values of an important setting.</p>
+<p><a href="https://jmlr.csail.mit.edu/papers/volume13/bergstra12a/bergstra12a.pdf">James Bergstra and Yoshua Bengio</a></p>
+<h2>Intuition</h2>
+<p>You have time for twenty fits. A fine grid over one parameter may leave no budget to try another. Decide what one trial is likely to teach you before choosing where to spend it.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How likely is a search to try a useful setting?</h3>
+<p>Suppose 10% of a search space works well. Add independent random trials. Watch the chance that every trial misses fall.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How likely is a useful draw?</h3>
+<p>A single random draw misses the useful region with probability 0.9. If the next draw is independent, missing twice has probability 0.81. The complement is the chance of at least one hit.</p>
+<p>After ten draws the hit probability is about 65%. To reach 95%, solve 0.9 raised to n ≤ 0.05. Taking logs gives n ≥ log(0.05)/log(0.9). Round up to 29.</p>
+<p>A grid deliberately covers listed combinations. Bayesian search fits a model to past results and selects the next trial by weighing promise against uncertainty. Those dependent choices no longer follow the calculation above.</p>
+<p>The useful region has probability p under the chosen sampling rule. Trial count n enters as an exponent because each independent miss multiplies the remaining miss probability by the same factor.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>hit by </mtext><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">P(\text{hit by }n)=1-(1-p)^n</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Tuning in practice</h3>
+<p>Use a grid for a few meaningful combinations.</p>
+<p>Random search covers more distinct values along important dimensions. Bayesian search fits a surrogate to earlier trials and balances promising values against uncertain regions.</p>
+<h3>Where it can go wrong</h3>
+<p>The winning validation score benefits from repeated comparisons. Report performance on a separate test set or use nested cross-validation.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>trials</strong>. Each line prints the input, the measurements (All miss, At least one hit) and the result (chance of a hit).</p>
+<pre><code class="language-python">def experiment(x):
+    miss = 0.9 ** x
+    bars = [miss, 1 - miss]
+    result = bars[1]
+    return bars, result
+
+for x in [1, 2, 3, 5, 8, 10, 15, 20, 30, 50]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Four depths across four folds require sixteen fits plus the final refit. Compare the fold spread in search.cv_results_ before picking a deeper tree for a small improvement.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.model_selection import train_test_split
+X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
+from sklearn.tree import DecisionTreeClassifier
+tree = DecisionTreeClassifier(max_depth=3, random_state=42)
+from sklearn.model_selection import GridSearchCV
+search = GridSearchCV(tree, {&quot;max_depth&quot;: [1, 2, 3, 4]}, cv=4).fit(X, y)
+print(search.best_params_, search.score(test, truth))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Is success guaranteed after ten random trials here?</p>
+<p>In the experiment, set “Trials” to 10. Which value do you get for “Chance of a hit” (rounded)?</p>
+<p>A search compares four depths in four folds. How many fits are needed before the final refit?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Each search trial spends part of the validation budget. Freeze the final settings before using the held-out test set.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Hyperparameter</strong> — A setting selected outside the ordinary parameter fit.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/grid_search.html">scikit-learn.org · Hyperparameter Tuning: Grid, Random and Bayesian Search</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/bias-variance-article">Bias–Variance Tradeoff</a> · <a href="/topic/data-leakage-article">Data Leakage</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

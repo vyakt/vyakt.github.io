@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Extremely Randomized Trees (Extra Trees) — Pratyaksha</title>
+    <!--seo-head--><title>Extremely Randomized Trees (Extra Trees) — Pratyaksha</title>
     <meta name="description" content="What happens when a tree tries a random threshold?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/extra-trees-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Extremely Randomized Trees (Extra Trees) — Pratyaksha" />
     <meta property="og:description" content="What happens when a tree tries a random threshold?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/extra-trees-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/extra-trees-article","description":"What happens when a tree tries a random threshold?","dateModified":"2026-12-21","headline":"Extremely Randomized Trees (Extra Trees)","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/extra-trees.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Extremely Randomized Trees (Extra Trees)","item":"https://www.pratyaksha.in/topic/extra-trees-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,75 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Extremely Randomized Trees (Extra Trees)</h1><p>What happens when a tree tries a random threshold?</p><h2>Prerequisites</h2>
+<p><a href="/topic/random-forests-article">Random Forests</a></p>
+<h2>Evolution</h2>
+<h3>2001: Random forests</h3>
+<p>Randomly limiting the features available at a split helps trees make different errors. Breiman also examined how prediction quality changed when a variable was scrambled.</p>
+<h3>2006: Extremely randomized trees</h3>
+<p>The authors studied randomizing the thresholds themselves. A node scores proposed cuts, which can give trees different structures even when trained on the same rows.</p>
+<h2>Intuition</h2>
+<p>If two trees see the same dominant feature, both may split at the same place. Extra Trees gives each candidate feature a randomly chosen threshold at a node. The best of those candidates gets the split.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>What happens when a tree tries a random threshold?</h3>
+<p>Six sorted rows have labels 0, 0, 0, 1, 1, 1. Move a candidate split. The bars show each child’s share of the remaining impurity.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Score one random proposal</h3>
+<p>Cut after the second row. The left child contains only zeros. The right child has one zero and three ones. Its Gini impurity is 1 − (1/4)² − (3/4)² = 0.375.</p>
+<p>Four of six rows reach that child. It contributes 4/6 × 0.375 = 0.25 to the weighted cost. The left contributes zero. The decrease from the original 0.5 is 0.25.</p>
+<p>A cut after row three would remove all impurity. A random proposal can miss it. Repeating the process across many trees trades some individual accuracy for less agreement between their errors.</p>
+<p>G is Gini impurity. P denotes the parent, L and R its two children. Each child’s share of rows determines its weight. A large drop means the children mix fewer classes.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>G</mi><mo>=</mo><msub><mi>G</mi><mi>P</mi></msub><mo>−</mo><mfrac><msub><mi>n</mi><mi>L</mi></msub><mi>n</mi></mfrac><msub><mi>G</mi><mi>L</mi></msub><mo>−</mo><mfrac><msub><mi>n</mi><mi>R</mi></msub><mi>n</mi></mfrac><msub><mi>G</mi><mi>R</mi></msub></mrow><annotation encoding="application/x-tex">\Delta G=G_P-\frac{n_L}{n}G_L-\frac{n_R}{n}G_R</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Extra Trees in practice</h3>
+<p>Compare with a random forest using the same feature budget. Extra Trees often uses the full sample for each tree. Bootstrap sampling is optional.</p>
+<h3>Where it can go wrong</h3>
+<p>Extra randomness can reduce correlation but miss a narrow useful split. Check several seeds and minimum leaf sizes.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>rows on left</strong>. Each line prints the input, the measurements (Left cost, Right cost) and the result (gini decrease).</p>
+<pre><code class="language-python">def experiment(x):
+    labels = [0, 0, 0, 1, 1, 1]
+    cost = lambda r: len(r) / 6 * 2 * (sum(r) / len(r)) * (1 - sum(r) / len(r))
+    bars = [cost(labels[:x]), cost(labels[x:])]
+    result = 0.5 - sum(bars)
+    return bars, result
+
+for x in [1, 2, 3, 4, 5]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Repeat with a different seed. Compare a single tree and fifty trees on the same split. Then turn on bootstrap sampling to separate the effect of sampling rows from the effect of random thresholds.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.model_selection import train_test_split
+X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
+from sklearn.ensemble import ExtraTreesClassifier
+model = ExtraTreesClassifier(n_estimators=50, random_state=42).fit(X, y)
+print(&quot;Test accuracy&quot;, model.score(test, truth))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Which split separates the labels completely?</p>
+<p>In the experiment, set “Rows on left” to 3. Which value do you get for “Gini decrease” (rounded)?</p>
+<p>Why can a tree miss a perfect split even if the feature was considered?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Extra Trees samples candidate thresholds and scores the resulting splits. Random thresholds give different trees a chance to find different partitions of the same data.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Impurity decrease</strong> — The parent impurity minus the weighted child impurities.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/ensemble.html">scikit-learn.org · Extremely Randomized Trees (Extra Trees)</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/bagging-article">Bagging and Bootstrap Sampling</a> · <a href="/topic/xgboost-article">XGBoost</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

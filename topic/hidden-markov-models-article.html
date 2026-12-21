@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Hidden Markov Models — Pratyaksha</title>
+    <!--seo-head--><title>Hidden Markov Models — Pratyaksha</title>
     <meta name="description" content="Can an umbrella tell you whether it rained?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/hidden-markov-models-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Hidden Markov Models — Pratyaksha" />
     <meta property="og:description" content="Can an umbrella tell you whether it rained?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/hidden-markov-models-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/hidden-markov-models-article","description":"Can an umbrella tell you whether it rained?","dateModified":"2026-12-21","headline":"Hidden Markov Models","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/hidden-markov-models.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Hidden Markov Models","item":"https://www.pratyaksha.in/topic/hidden-markov-models-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,75 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Hidden Markov Models</h1><p>Can an umbrella tell you whether it rained?</p><h2>Prerequisites</h2>
+<p><a href="/topic/probability-article">Probability: Putting Numbers on What You Don&#x27;t Know</a></p>
+<h2>Evolution</h2>
+<h3>1966: Probabilistic functions of chains</h3>
+<p>Baum and Petrie studied inference for observations generated from a hidden finite-state Markov chain. Observing a signal gives indirect information about the state.</p>
+<h3>1989: A tutorial for speech recognition</h3>
+<p>Rabiner showed how to score observation sequences, infer hidden paths and estimate model parameters. Speech recognition provided concrete examples of all three problems.</p>
+<h2>Intuition</h2>
+<p>You work in a room without windows. Umbrellas arriving at the door are evidence about the weather. Yesterday’s weather is useful, too. A hidden Markov model combines both sources while keeping the weather state unobserved.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Can an umbrella tell you whether it rained?</h3>
+<p>Yesterday’s hidden state was wet with probability 0.6.</p>
+<p>Wet persists with probability 0.8 and dry turns wet with probability 0.3. Change how often people carry umbrellas on wet days.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Update a belief after one umbrella</h3>
+<p>Wet weather persists with probability 0.8. Dry weather turns wet with probability 0.3. Starting with a 0.6 chance of wet weather yesterday gives 0.6 × 0.8 + 0.4 × 0.3 = 0.6 today.</p>
+<p>Suppose an umbrella appears on 90% of wet days and 20% of dry days. The two routes to seeing one carry probabilities 0.54 and 0.08. Their sum is the total probability of the observation.</p>
+<p>Of all days with umbrellas, the wet fraction is 0.54/0.62, about 0.871. Carry this updated probability into the next transition. Filtering repeats this calculation as observations arrive.</p>
+<p>The previous belief α and transition probabilities A supply a prediction for each state j. Multiply by the likelihood of the new observation o, then divide by the sum across states.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>α</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>j</mi><mo stretchy="false">)</mo><mo>∝</mo><mi>P</mi><mo stretchy="false">(</mo><msub><mi>o</mi><mi>t</mi></msub><mo>∣</mo><mi>j</mi><mo stretchy="false">)</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\alpha_t(j)\propto P(o_t\mid j)\sum_i\alpha_{t-1}(i)A_{ij}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Hidden Markov in practice</h3>
+<p>Repeat the forward step over the sequence. Use Viterbi decoding for a single most probable state path. Use forward-backward smoothing when later evidence is available.</p>
+<h3>Where it can go wrong</h3>
+<p>The basic model assumes observations depend only on the current state. Persistent personal umbrella habits can violate that assumption.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>umbrella given wet</strong>. Each line prints the input, the measurements (Wet joint, Dry joint) and the result (wet probability after umbrella).</p>
+<pre><code class="language-python">def experiment(x):
+    wet = 0.6 * 0.8 + 0.4 * 0.3
+    bars = [wet * x, (1 - wet) * 0.2]
+    result = bars[0] / sum(bars)
+    return bars, result
+
+for x in [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The loop processes two umbrella days followed by two days without one. Compare each prior with the updated probability. Inferring a complete most likely sequence is a separate task handled by the Viterbi algorithm.</p>
+<pre><code class="language-python">wet = 0.6
+for umbrella in [True, True, False, False]:
+    prior = 0.8*wet + 0.3*(1-wet)
+    a = prior*(0.9 if umbrella else 0.1)
+    b = (1-prior)*(0.2 if umbrella else 0.8)
+    wet = a/(a+b)
+    print(umbrella, &quot;Predicted&quot;, prior, &quot;Updated&quot;, wet)
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>What if both states emit umbrellas with probability 0.2?</p>
+<p>In the experiment, set “Umbrella given wet” to 0.6. Which value do you get for “Wet probability after umbrella” (rounded)?</p>
+<p>Which probability enters tomorrow’s transition after today’s observation?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>A hidden Markov filter alternates two steps. First predict the next state from the previous one. Then update its probability using the new observation.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Emission probability</strong> — The probability of an observation given a hidden state.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://hmmlearn.readthedocs.io/en/stable/tutorial.html">hmmlearn.readthedocs.io · Hidden Markov Models</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/bayesian-networks-article">Bayesian Networks</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Bagging and Bootstrap Sampling — Pratyaksha</title>
+    <!--seo-head--><title>Bagging and Bootstrap Sampling — Pratyaksha</title>
     <meta name="description" content="Why does averaging more trees eventually stop helping?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/bagging-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Bagging and Bootstrap Sampling — Pratyaksha" />
     <meta property="og:description" content="Why does averaging more trees eventually stop helping?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/bagging-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/bagging-article","description":"Why does averaging more trees eventually stop helping?","dateModified":"2026-12-21","headline":"Bagging and Bootstrap Sampling","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/bagging.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Bagging and Bootstrap Sampling","item":"https://www.pratyaksha.in/topic/bagging-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,73 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Bagging and Bootstrap Sampling</h1><p>Why does averaging more trees eventually stop helping?</p><h2>Prerequisites</h2>
+<p><a href="/topic/tree-based-methods-article">Decision Trees</a></p>
+<h2>Evolution</h2>
+<h3>1979: Resampling with replacement</h3>
+<p>The bootstrap estimates sampling variability by repeatedly drawing new samples from observed rows. Some observations appear several times and others disappear from a draw.</p>
+<h3>1996: Bagging predictors</h3>
+<p>Breiman trained predictors on bootstrap samples and combined their outputs. The procedure helped most when small changes in training rows led to different predictions.</p>
+<h2>Intuition</h2>
+<p>Change a few training rows and a decision tree may choose a completely different first split. Bagging turns that instability into a source of variety. Fit lots of versions and let their predictions share the decision.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Why does averaging more trees eventually stop helping?</h3>
+<p>Each tree has prediction variance one. Their errors have pairwise correlation 0.2. Compare the shared part of the variance with the part that averaging can remove.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>What survives averaging?</h3>
+<p>Draw n times with replacement from n training rows. A particular row has chance (1−1/n) raised to n of being missed entirely. For large n that is about 37%. Those omissions make the trees differ.</p>
+<p>For two trees, the variance of their sum is 1 + 1 + twice the covariance of 0.2. Dividing by four gives an average with variance 0.6.</p>
+<p>For B trees the sum contains B variance terms and B(B−1) ordered covariance terms. Divide by B². At ten trees the variance is 0.28. Even an enormous forest keeps the shared 0.2.</p>
+<p>Here σ² is the common prediction variance, ρ is the common correlation and B is the number of models. The equal-correlation assumption makes this a useful benchmark for a real ensemble.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo><mo stretchy="false">(</mo><mover accent="true"><mi>f</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mrow><mo fence="true">(</mo><mi>ρ</mi><mo>+</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow><mi>B</mi></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{Var}(\bar f)=\sigma^2\left(\rho+\frac{1-\rho}{B}\right)</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Bagging in practice</h3>
+<p>Use omitted rows to estimate out-of-bag error. For classification, average probabilities or vote. Compare against one unpruned tree.</p>
+<h3>Where it can go wrong</h3>
+<p>Identical errors survive averaging. Highly correlated trees leave a large floor even when you train hundreds.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>trees</strong>. Each line prints the input, the measurements (Shared, Reducible) and the result (variance of average).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [0.2, 0.8 / x]
+    result = sum(bars)
+    return bars, result
+
+for x in [1, 2, 3, 4, 5, 8, 10, 20, 50, 100]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Enable oob_score=True on the bagging classifier. Compare its out-of-bag estimate with test accuracy. Each training row gets an out-of-bag prediction only from models whose bootstrap samples omitted it.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.model_selection import train_test_split
+X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
+from sklearn.ensemble import BaggingClassifier
+model = BaggingClassifier(n_estimators=30, random_state=42).fit(X, y)
+print(&quot;Test accuracy&quot;, model.score(test, truth))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>What variance remains as the number of trees grows here?</p>
+<p>In the experiment, set “Trees” to 8. Which value do you get for “Variance of average” (rounded)?</p>
+<p>A thousand trees all make the same systematic error. What does averaging do to that error?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Averaging reduces the errors that vary across trees. If every tree makes the same error, adding more trees leaves it in place.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Bootstrap sample</strong> — A sample drawn with replacement from observed rows.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/ensemble.html">scikit-learn.org · Bagging and Bootstrap Sampling</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/extra-trees-article">Extremely Randomized Trees (Extra Trees)</a> · <a href="/topic/xgboost-article">XGBoost</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

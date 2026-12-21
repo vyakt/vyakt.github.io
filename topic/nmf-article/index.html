@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Non-negative Matrix Factorization (NMF) — Pratyaksha</title>
+    <!--seo-head--><title>Non-negative Matrix Factorization (NMF) — Pratyaksha</title>
     <meta name="description" content="Can a document be a mixture of two word lists?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/nmf-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Non-negative Matrix Factorization (NMF) — Pratyaksha" />
     <meta property="og:description" content="Can a document be a mixture of two word lists?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/nmf-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/nmf-article","description":"Can a document be a mixture of two word lists?","dateModified":"2026-12-21","headline":"Non-negative Matrix Factorization (NMF)","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/nmf.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Non-negative Matrix Factorization (NMF)","item":"https://www.pratyaksha.in/topic/nmf-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,73 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Non-negative Matrix Factorization (NMF)</h1><p>Can a document be a mixture of two word lists?</p><h2>Prerequisites</h2>
+<p><a href="/topic/eigenvectors-svd-article">Eigenvalues, Eigenvectors and SVD</a></p>
+<h2>Evolution</h2>
+<h3>1936: A best low-rank approximation</h3>
+<p>Eckart and Young described the closest lower-rank matrix under squared error. Keeping the largest singular values gives a precise meaning to retaining the most information under that criterion.</p>
+<h3>1999: Learning parts by addition</h3>
+<p>The authors demonstrated how nonnegative factors could describe images and text as additive combinations of reusable components. The constraints change which decompositions are possible.</p>
+<h2>Intuition</h2>
+<p>A document can mention a team and an oven. Represent its word counts as a combination of reusable topics. A nonnegative weight tells you how much of a topic to add to the reconstruction.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Can a document be a mixture of two word lists?</h3>
+<p>One topic contributes [3, 1, 0] counts for goal, team and oven. Another contributes [0, 1, 4]. Keep one unit of the first topic and vary the second to reconstruct [3, 3, 8].</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Rebuild one document</h3>
+<p>Start with the counts (3,1,0) and add x copies of (0,1,4). The target is (3,3,8). The first word already matches. The other two gaps are x−2 and 4x−8.</p>
+<p>Square both gaps and add them. The loss simplifies to 17(x−2)². At weight 1 it is 17. At weight 2 the reconstruction is exact.</p>
+<p>For a whole collection, hold the topic descriptions fixed and estimate nonnegative document weights. Then hold the weights fixed and refine the topics. Repeated updates can finish at different local solutions.</p>
+<p>Rows of H describe parts. A row of W contains the amounts used by one observation. Squaring the Frobenius norm adds the squared reconstruction errors of every entry in X.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>W</mi><mo separator="true">,</mo><mi>H</mi><mo>≥</mo><mn>0</mn></mrow></munder><mi mathvariant="normal">∥</mi><mi>X</mi><mo>−</mo><mi>W</mi><mi>H</mi><msubsup><mi mathvariant="normal">∥</mi><mi>F</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\min_{W,H\ge0}\|X-WH\|_F^2</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>NMF in practice</h3>
+<p>Choose a small rank, fit several starts and inspect the largest terms of each topic. Compare reconstruction error and topic stability.</p>
+<h3>Where it can go wrong</h3>
+<p>Negative input values violate the standard model. Scaling a topic up while scaling its weights down leaves the product unchanged.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>second topic weight</strong>. Each line prints the input, the measurements (Goal, Team, Oven) and the result (squared reconstruction error).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [3, 1 + x, 4 * x]
+    result = sum(((a - t) ** 2 for a, t in zip(bars, [3, 3, 8])))
+    return bars, result
+
+for x in [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The returned coordinates are W. Multiply them by model.components_ to reconstruct the flower measurements. Inspect the largest residuals. More parts can reduce the error while making the components harder to name.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.decomposition import NMF
+model = NMF(n_components=2, init=&quot;nndsvda&quot;, max_iter=2000, random_state=42)
+Z = model.fit_transform(X)
+print(X.shape, Z.shape)
+print(Z[:4].round(3))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Can one topic subtract a word contributed by another?</p>
+<p>In the experiment, set “Second topic weight” to 2. Which value do you get for “Squared reconstruction error” (rounded)?</p>
+<p>Can two positive components cancel a word count by using a negative document weight?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>NMF reconstructs each row by adding scaled components. Nonnegative weights make it possible to read the reconstruction as a mixture of parts.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Rank parameter</strong> — The number of components used in the factorization.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/decomposition.html">scikit-learn.org · Non-negative Matrix Factorization (NMF)</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/tsne-article">t-SNE</a> · <a href="/topic/umap-article">UMAP</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

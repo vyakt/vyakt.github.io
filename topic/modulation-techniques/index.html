@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Modulation Techniques — Pratyaksha</title>
+    <!--seo-head--><title>Modulation Techniques — Pratyaksha</title>
     <meta name="description" content="How does a radio carry sound on a wave? Compare changes in amplitude, frequency and phase." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/modulation-techniques" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Modulation Techniques — Pratyaksha" />
     <meta property="og:description" content="How does a radio carry sound on a wave? Compare changes in amplitude, frequency and phase." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/modulation-techniques" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/modulation-techniques","description":"How does a radio carry sound on a wave? Compare changes in amplitude, frequency and phase.","dateModified":"2026-12-21","headline":"Modulation Techniques","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/bandwidth.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Modulation Techniques","item":"https://www.pratyaksha.in/topic/modulation-techniques"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,207 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Modulation Techniques</h1><p>How does a radio carry sound on a wave? Compare changes in amplitude, frequency and phase.</p><h2>Prerequisites</h2>
+<p>You’ll use sine waves, frequency and phase.</p>
+<h2>Intuition</h2>
+<h3>What changes in the wave?</h3>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Start with AM. Move the modulation index and watch the height of the peaks. Switch to FM and watch the spacing. In PM the message changes the phase.</p>
+<p>A carrier lets us place a message in a chosen frequency band. Two stations can share the air by using separate bands. The carrier frequency also affects the antenna size.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the graph</h3>
+<p>Take an FM signal with a peak deviation of 75 kHz. The highest frequency in the message is 15 kHz.</p>
+<p>Carson’s rule estimates the bandwidth as twice the sum of these two frequencies. That gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>75</mn><mo>+</mo><mn>15</mn><mo stretchy="false">)</mo><mo>=</mo><mn>180</mn></mrow><annotation encoding="application/x-tex">2(75+15)=180</annotation></semantics></math></span> kHz. Lower the deviation to 25 kHz and compare.</p>
+<h3>Amplitude Modulation (AM)</h3>
+<p>Amplitude Modulation is the simplest and oldest modulation technique, where the amplitude of the carrier signal is varied in proportion to the message signal. The modulated signal is expressed as:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mrow><mi>A</mi><mi>M</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">[</mo><msub><mi>A</mi><mi>c</mi></msub><mo>+</mo><mi>m</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s_{AM}(t) = [A_c + m(t)] \cos(2\pi f_c t)</annotation></semantics></math></span>
+<p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">m(t)</annotation></semantics></math></span> is the message signal and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">A_c</annotation></semantics></math></span> is the carrier amplitude. For effective modulation, we require <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>m</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><msub><mi>A</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">|m(t)| \leq A_c</annotation></semantics></math></span> to ensure the envelope follows the message signal.</p>
+<p>The modulation index (or depth) is defined as:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>μ</mi><mo>=</mo><mfrac><msub><mi>A</mi><mi>m</mi></msub><msub><mi>A</mi><mi>c</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\mu = \frac{A_m}{A_c}</annotation></semantics></math></span>
+<p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">A_m</annotation></semantics></math></span> is the maximum amplitude of the message signal. For proper AM, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mu \leq 1</annotation></semantics></math></span> to avoid over-modulation.</p>
+<p><strong>Advantages of AM:</strong></p>
+<ul>
+<li>Simple implementation with minimal hardware</li>
+<li>Easy demodulation using envelope detection</li>
+<li>Two sidebands occupy twice the highest message frequency</li>
+<li>Well-established technology with mature infrastructure</li>
+</ul>
+<p><strong>Disadvantages of AM:</strong></p>
+<ul>
+<li>Susceptible to amplitude noise and interference</li>
+<li>At full sinusoidal modulation, one third of the transmitted power is in the sidebands</li>
+<li>Requires linear amplifiers to prevent distortion</li>
+<li>Poor performance in fading channels</li>
+</ul>
+<h3>Frequency Modulation (FM)</h3>
+<p>Frequency Modulation encodes the message signal by varying the frequency of the carrier. The instantaneous frequency of the FM signal is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>f</mi><mi>c</mi></msub><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>f</mi><mo>⋅</mo><mi>m</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f_i(t) = f_c + \Delta f \cdot m(t)</annotation></semantics></math></span>
+<p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">\Delta f</annotation></semantics></math></span> is the frequency deviation. The modulated signal is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mrow><mi>F</mi><mi>M</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>A</mi><mi>c</mi></msub><mi>cos</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo>+</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">Δ</mi><mi>f</mi><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>m</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mi>d</mi><mi>τ</mi><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">s_{FM}(t) = A_c \cos\left(2\pi f_c t + 2\pi \Delta f \int_0^t m(\tau) d\tau\right)</annotation></semantics></math></span>
+<p>The modulation index for FM is defined as:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>β</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi></mrow><msub><mi>f</mi><mi>m</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\beta = \frac{\Delta f}{f_m}</annotation></semantics></math></span>
+<p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">f_m</annotation></semantics></math></span> is the maximum frequency component of the message signal. Carson&#x27;s rule provides an approximation for the bandwidth required:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>B</mi><mi>w</mi></msub><mo>≈</mo><mn>2</mn><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mi>f</mi><mo>+</mo><msub><mi>f</mi><mi>m</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><msub><mi>f</mi><mi>m</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>β</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">B_w \approx 2(\Delta f + f_m) = 2f_m(1 + \beta)</annotation></semantics></math></span>
+<p><strong>Advantages of FM:</strong></p>
+<ul>
+<li>Excellent noise immunity and robustness to amplitude variations</li>
+<li>Constant envelope signal allows use of nonlinear amplifiers</li>
+<li>Better audio quality in broadcasting applications</li>
+</ul>
+<p><strong>Disadvantages of FM:</strong></p>
+<ul>
+<li>Requires wider bandwidth than AM (Carson&#x27;s rule)</li>
+<li>More complex modulation and demodulation circuitry</li>
+<li>Threshold effect: performance degrades rapidly below a certain SNR</li>
+<li>Higher power consumption than AM</li>
+</ul>
+<h3>Phase Modulation (PM)</h3>
+<p>Phase Modulation varies the phase of the carrier signal in proportion to the message signal:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mrow><mi>P</mi><mi>M</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>A</mi><mi>c</mi></msub><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo>+</mo><msub><mi>k</mi><mi>p</mi></msub><mi>m</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s_{PM}(t) = A_c \cos(2\pi f_c t + k_p m(t))</annotation></semantics></math></span>
+<p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">k_p</annotation></semantics></math></span> is the phase sensitivity. Phase modulation is closely related to frequency modulation—in fact, FM can be viewed as the derivative of PM. The relationship between PM and FM is:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>f</mi><mo>=</mo><mfrac><msub><mi>k</mi><mi>p</mi></msub><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mfrac><mrow><mi>d</mi><mi>m</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta f = \frac{k_p}{2\pi} \frac{dm(t)}{dt}</annotation></semantics></math></span>
+<p>PM has similar characteristics to FM but is less commonly used in analog systems due to the derivative operation required.</p>
+<h3>Digital Modulation Techniques</h3>
+<p>Digital modulation techniques encode binary or multi-bit information onto a carrier signal. The most common digital modulation schemes are:</p>
+<h4>Amplitude Shift Keying (ASK)</h4>
+<p>ASK represents binary digits by switching the carrier amplitude between two levels:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mrow><mi>A</mi><mi>S</mi><mi>K</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mi>A</mi><mi>c</mi></msub><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>for bit </mtext><mn>1</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>for bit </mtext><mn>0</mn></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">s_{ASK}(t) = \begin{cases}
+A_c \cos(2\pi f_c t) &amp; \text{for bit } 1 \\
+0 &amp; \text{for bit } 0
+\end{cases}</annotation></semantics></math></span>
+<p>ASK is simple but highly susceptible to amplitude noise and fading.</p>
+<h4>Frequency Shift Keying (FSK)</h4>
+<p>FSK encodes binary information by switching between two carrier frequencies:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mrow><mi>F</mi><mi>S</mi><mi>K</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mi>A</mi><mi>c</mi></msub><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>1</mn></msub><mi>t</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>for bit </mtext><mn>1</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mi>A</mi><mi>c</mi></msub><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>2</mn></msub><mi>t</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>for bit </mtext><mn>0</mn></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">s_{FSK}(t) = \begin{cases}
+A_c \cos(2\pi f_1 t) &amp; \text{for bit } 1 \\
+A_c \cos(2\pi f_2 t) &amp; \text{for bit } 0
+\end{cases}</annotation></semantics></math></span>
+<p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">f_1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">f_2</annotation></semantics></math></span> are the two carrier frequencies. FSK is more robust than ASK and is used in applications like modems and wireless systems.</p>
+<h4>Phase Shift Keying (PSK)</h4>
+<p>PSK encodes information by varying the phase of the carrier:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mrow><mi>P</mi><mi>S</mi><mi>K</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>A</mi><mi>c</mi></msub><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo>+</mo><msub><mi>ϕ</mi><mi>k</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s_{PSK}(t) = A_c \cos(2\pi f_c t + \phi_k)</annotation></semantics></math></span>
+<p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\phi_k</annotation></semantics></math></span> is one of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span> possible phase values. For Binary PSK (BPSK), there are two phases: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\phi_0 = 0</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>1</mn></msub><mo>=</mo><mi>π</mi></mrow><annotation encoding="application/x-tex">\phi_1 = \pi</annotation></semantics></math></span>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mrow><mi>B</mi><mi>P</mi><mi>S</mi><mi>K</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><msub><mi>A</mi><mi>c</mi></msub><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>for bit </mtext><mn>1</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mo>−</mo><msub><mi>A</mi><mi>c</mi></msub><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="false">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>for bit </mtext><mn>0</mn></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">s_{BPSK}(t) = \begin{cases}
+A_c \cos(2\pi f_c t) &amp; \text{for bit } 1 \\
+-A_c \cos(2\pi f_c t) &amp; \text{for bit } 0
+\end{cases}</annotation></semantics></math></span>
+<p>BPSK offers excellent noise immunity and is widely used in satellite communications, GPS, and digital television.</p>
+<h4>Quadrature Amplitude Modulation (QAM)</h4>
+<p>QAM combines amplitude and phase modulation to encode multiple bits per symbol. The signal is expressed as:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mrow><mi>Q</mi><mi>A</mi><mi>M</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>A</mi><mi>I</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>A</mi><mi>Q</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s_{QAM}(t) = A_I(t) \cos(2\pi f_c t) - A_Q(t) \sin(2\pi f_c t)</annotation></semantics></math></span>
+<p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>I</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A_I(t)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>Q</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">A_Q(t)</annotation></semantics></math></span> are the in-phase and quadrature amplitude components. QAM can represent <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span> symbols with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mo stretchy="false">(</mo><mi>M</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\log_2(M)</annotation></semantics></math></span> bits per symbol.</p>
+<p>For example, 16-QAM uses 16 constellation points to transmit 4 bits per symbol.</p>
+<p>QAM is the modulation scheme used in modern wireless systems (4G/5G), digital television, and high-speed data communications due to its excellent spectral efficiency.</p>
+<h2>In Practice</h2>
+<h3>Choosing a modulation scheme</h3>
+<p>For a fixed symbol rate, 16-QAM carries four bits per symbol. QPSK carries two. More points in the same area leave less room for noise. Compare error rates at the same energy per bit.</p>
+<p>With AM, raise the index past one in Intuition. A simple envelope detector will distort the recovered message.</p>
+<h3>Modulation Comparison</h3>
+<table><thead><tr><th>Method</th><th>What changes?</th><th>What limits it?</th></tr></thead><tbody><tr><td>AM</td><td>Carrier amplitude</td><td>Amplitude noise changes the envelope.</td></tr><tr><td>FM</td><td>Instantaneous frequency</td><td>Larger deviation takes more bandwidth.</td></tr><tr><td>PM</td><td>Phase</td><td>A fast message can cause large frequency swings.</td></tr><tr><td>ASK</td><td>Amplitude levels</td><td>Fading can make the levels hard to distinguish.</td></tr><tr><td>FSK</td><td>Tone frequency</td><td>The receiver needs to distinguish the tones.</td></tr><tr><td>BPSK</td><td>Two phases</td><td>Each symbol carries one bit.</td></tr><tr><td>QAM</td><td>Two carrier components</td><td>Closely spaced symbols are easier to confuse.</td></tr></tbody></table>
+<h3>Reading a constellation</h3>
+<p>The horizontal coordinate measures the in-phase component. The vertical coordinate measures the quadrature component. Distance from the origin gives the amplitude. The angle gives the phase.</p>
+<p>BPSK has two opposite points. QPSK spaces four points 90° apart. A 16-QAM constellation has a grid of four rows and four columns.</p>
+<h3>Where the symbols sit</h3>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h2>Implementation</h2>
+<h3>Python Implementation of Modulation Techniques</h3>
+<p>The following Python examples demonstrate how to generate and visualize different modulation techniques:</p>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from scipy import signal
+
+# Parameters
+fs = 1000  # Sampling frequency (Hz)
+t = np.linspace(0, 1, fs, endpoint=False)  # Time vector
+fc = 100   # Carrier frequency (Hz)
+fm = 10    # Message frequency (Hz)
+
+# Message signal (sinusoid)
+m_t = np.sin(2 * np.pi * fm * t)
+
+# Carrier signal
+carrier = np.cos(2 * np.pi * fc * t)
+
+# Amplitude Modulation
+mu = 0.8  # Modulation index
+s_am = (1 + mu * m_t) * carrier
+
+# Frequency Modulation
+delta_f = 50  # Frequency deviation (Hz)
+phase_deviation = 2 * np.pi * delta_f * np.cumsum(m_t) / fs
+s_fm = np.cos(2 * np.pi * fc * t + phase_deviation)
+
+# Phase Modulation
+kp = np.pi  # Phase sensitivity
+s_pm = np.cos(2 * np.pi * fc * t + kp * m_t)
+
+# Binary Phase Shift Keying (BPSK)
+bit_sequence = np.array([1, 0, 1, 1, 0, 0, 1, 0])
+bit_duration = len(t) // len(bit_sequence)
+bits_repeated = np.repeat(bit_sequence, bit_duration)
+s_bpsk = (2 * bits_repeated - 1) * carrier
+
+print(&quot;Modulation Signals Generated&quot;)
+print(f&quot;AM Signal - Max: {np.max(s_am):.3f}, Min: {np.min(s_am):.3f}&quot;)
+print(f&quot;FM Signal - Max: {np.max(s_fm):.3f}, Min: {np.min(s_fm):.3f}&quot;)
+print(f&quot;PM Signal - Max: {np.max(s_pm):.3f}, Min: {np.min(s_pm):.3f}&quot;)
+print(f&quot;BPSK Signal - Max: {np.max(s_bpsk):.3f}, Min: {np.min(s_bpsk):.3f}&quot;)
+</code></pre>
+<h3>Count the bits that arrive wrong</h3>
+<p>Send 200,000 symbols through a simulated channel with Gaussian noise. The receiver rounds each noisy coordinate to the nearest allowed level. Neighboring levels differ by one bit under Gray coding.</p>
+<p>Compare the <strong>bit error rate</strong> at the same energy per bit relative to the noise density. Divide each error count by the number of transmitted bits. QPSK carries twice as many bits per symbol as BPSK.</p>
+<pre><code class="language-python">import numpy as np
+
+# One real axis for BPSK. QPSK and 16-QAM use two independent axes.
+rng = np.random.default_rng(17)
+n = 200_000
+for name, levels, axes in [(&quot;BPSK&quot;, 2, 1), (&quot;QPSK&quot;, 2, 2), (&quot;16-QAM&quot;, 4, 2)]:
+    bits = int(np.log2(levels))
+    index = rng.integers(0, levels, size=(n, axes))
+    symbols = 2 * index - (levels - 1)
+    energy_per_bit = (levels**2 - 1) / (3 * bits)
+    gray = index ^ (index &gt;&gt; 1)
+    noise = rng.normal(size=index.shape)
+    for db in [0, 2, 4, 6, 8]:
+        sigma = np.sqrt(energy_per_bit / (2 * 10**(db / 10)))
+        received = symbols + sigma * noise
+        guess = np.rint((received + levels - 1) / 2)
+        guess = np.clip(guess, 0, levels - 1).astype(int)
+        diff = gray ^ (guess ^ (guess &gt;&gt; 1))
+        errors = sum(np.count_nonzero(diff &amp; (1 &lt;&lt; j)) for j in range(bits))
+        print(name, db, &quot;dB&quot;, errors, &quot;errors in&quot;, n * axes * bits, &quot;bits&quot;)
+</code></pre>
+<p>At 4 dB, compare the fractions for BPSK and QPSK. They should be close. Each axis of QPSK makes the same binary decision as BPSK here. In 16-QAM each axis has four levels. Noise can push more symbols across a decision boundary.</p>
+<p>This experiment assumes perfect timing and a known carrier phase. Try a new random seed to see how much the counts vary.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>What bandwidth does Carson’s rule estimate with 25 kHz deviation and 15 kHz message bandwidth?</p>
+<p>What is the primary purpose of modulation in communication systems?</p>
+<p>Which analog method varies the instantaneous frequency?</p>
+<p>What does Carson&#x27;s Rule describe?</p>
+<p>How many bits per symbol can 16-QAM transmit?</p>
+<p>At 100 symbols per second, what raw bit rate does QPSK support?</p>
+<p>What is the modulation index for AM?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Take an FM signal with a peak deviation of 75 kHz. The highest frequency in the message is 15 kHz.</p>
+<p>Carson’s rule estimates the bandwidth as twice the sum of these two frequencies. That gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>75</mn><mo>+</mo><mn>15</mn><mo stretchy="false">)</mo><mo>=</mo><mn>180</mn></mrow><annotation encoding="application/x-tex">2(75+15)=180</annotation></semantics></math></span> kHz. Lower the deviation to 25 kHz and compare.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Carrier</strong>. The wave whose properties change with the message.</li>
+<li><strong>Deviation</strong>. The maximum frequency shift from the carrier in this example.</li>
+</ul>
+<h2>References</h2>
+<p>John G. Proakis and Masoud Salehi, <em>Digital Communications</em>. See the chapters on digital modulation and signal detection.</p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/probability-article">Probability</a> · <a href="/topic/vectors-matrices-article">Vectors and Matrices</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Regularization: The Price of a Complicated Answer — Pratyaksha</title>
+    <!--seo-head--><title>Regularization: The Price of a Complicated Answer — Pratyaksha</title>
     <meta name="description" content="How much should we let a curve bend to fit one observation? Adjust the penalty and watch the weights." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/regularization-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Regularization: The Price of a Complicated Answer — Pratyaksha" />
     <meta property="og:description" content="How much should we let a curve bend to fit one observation? Adjust the penalty and watch the weights." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/regularization-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/regularization-article","description":"How much should we let a curve bend to fit one observation? Adjust the penalty and watch the weights.","dateModified":"2026-12-21","headline":"Regularization: The Price of a Complicated Answer","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/ridge.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Regularization: The Price of a Complicated Answer","item":"https://www.pratyaksha.in/topic/regularization-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,349 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Regularization: The Price of a Complicated Answer</h1><p>How much should we let a curve bend to fit one observation? Adjust the penalty and watch the weights.</p><h2>Prerequisites</h2>
+<p><a href="/topic/linear-regression-article">Linear Regression</a> · <a href="/topic/overfitting-article">Overfitting</a></p>
+<h2>Evolution</h2>
+<h3>1943: Stability of Inverse Problems</h3>
+<p>How can we tell what lies underground from measurements of gravity and electric current at the surface? In 1943 Andrey Tikhonov studied how sensitive the answer was to small measurement errors.</p>
+<p>For the answer to mean anything, a slight change in the measurements must not lead to a completely different picture of what lies below. He studied when that stability can be guaranteed.</p>
+<p>Often it cannot. Many different undergrounds explain nearly the same measurements, and noise decides between them.</p>
+<p>In 1962 David Phillips published a numerical technique for one family of such problems, and in 1963 Tikhonov published a general method under the name that stuck: <strong>regularization</strong>. In that field, the ridge penalty is still called Tikhonov regularization.</p>
+<h3>1963: The Method of Regularization</h3>
+<p>Tikhonov added a penalty to stabilize solutions that changed sharply under small measurement errors.</p>
+<h3>1970: Ridge Regression</h3>
+<p>Arthur Hoerl and Robert Kennard met the same trouble through their work at the chemical company DuPont.</p>
+<p>When measurements move together, they wrote, least squares weights often make no sense to a chemist or an engineer. Their fix was to estimate with</p>
+<blockquote>
+<p>&quot;adding small positive quantities to the diagonal of X&#x27;X.&quot; (Hoerl and Kennard, 1970)</p>
+</blockquote>
+<p>Those few words are the whole of ridge regression, as Mathematics shows. The name comes from <em>ridge analysis</em>, a method Hoerl had used earlier to draw the shape of curved surfaces, because the mathematics looks alike.</p>
+<p>The idea was uncomfortable. The <a href="/topic/linear-regression-article">Gauss–Markov theorem</a> says least squares is the best unbiased rule, and here were two researchers recommending a <em>biased</em> one on purpose. Their colleague Donald Marquardt later recalled that unbiasedness had become &quot;enshrined&quot;, and that Kennard&#x27;s memo with nearly all the results was already going around DuPont in 1963. He says he pushed them to publish. [sidenote: Hoerl and Kennard also proved that for any least squares problem of this kind, some positive amount of ridge has a lower average squared error in the weights. The catch is that the best amount depends on the true weights, which you do not know.]</p>
+<h3>1991: Weight Decay Explained</h3>
+<h4>1986 to 1991: Weight Decay</h4>
+<p>Neural network researchers found the same trick by another road. In the famous 1986 paper on back-propagation, Rumelhart, Hinton and Williams shrank every weight by 0.2% after each update.</p>
+<p>They did it to make the network easier to interpret: a weight that stayed large had to be earning its place.</p>
+<p>In 1991 Anders Krogh and John Hertz explained why this also improves predictions. Weight decay removes the parts of the weights that the data says nothing about, and dampens the effect of noise.</p>
+<p>For plain gradient descent, weight decay and the ridge penalty are the same thing.</p>
+<h3>1996: Lasso</h3>
+<p>Ridge usually leaves a small weight on every feature. Reading a model with 500 weights takes some work.</p>
+<p>We could choose a smaller set of features. A slight change in the training data can change which ones we pick.</p>
+<p>Leo Breiman had proposed a method that did some of both. Inspired by it, Robert Tibshirani changed one symbol in the ridge penalty, from squares to absolute values. Of the result, the <strong>lasso</strong>, he wrote:</p>
+<blockquote>
+<p>&quot;It produces interpretable models like subset selection and exhibits the stability of ridge regression.&quot; (Tibshirani, 1996)</p>
+</blockquote>
+<h3>2005: Elastic Net</h3>
+<h4>2005 and 2014</h4>
+<p>When several features carry the same information, the lasso tends to keep one and drop the others, almost at random. Hui Zou and Trevor Hastie mixed the two penalties so that related features stay or go together. They described their <strong>elastic net</strong> as &quot;a stretchable fishing net that retains &#x27;all the big fish&#x27;&quot;.</p>
+<p><strong>Dropout</strong>, described in full by Nitish Srivastava and colleagues in 2014, has no penalty term at all. During training it switches off random units of a neural network, so no unit can rely on one particular partner.</p>
+<table><thead><tr><th>Problem left over</th><th>What came next</th></tr></thead><tbody><tr><td>Noise decides between many possible answers</td><td>Tikhonov&#x27;s regularization, 1963</td></tr><tr><td>Overlapping features make weights unstable</td><td>Ridge, 1970</td></tr><tr><td>Ridge keeps every feature</td><td>Lasso, 1996</td></tr><tr><td>Lasso picks one of a group and drops the rest</td><td>Elastic net, 2005</td></tr><tr><td>Large neural networks memorize</td><td>Weight decay and dropout</td></tr></tbody></table>
+<h3>2014: Dropout</h3>
+<p>Dropout randomly switches off units during training. Different groups of units learn to make useful predictions.</p>
+<h2>Intuition</h2>
+<h3>Turn Down the Wiggle</h3>
+<p>These 11 points come from a smooth curve (dashed) plus some noise. The model is a polynomial with nine weights, which is far more freedom than it needs. The bars on the right show its weights.</p>
+<p>Slide the penalty up slowly and watch three things: the curve, the bars, and the two errors.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>With no penalty the curve passes almost through every point, and large weights of opposite sign fight each other to make that happen. A small penalty ends the fight.</p>
+<p>The fit to the old points gets slightly worse, and predictions for fresh points get clearly better. Too much penalty flattens everything.</p>
+<p>[sidenote: The weights are drawn on a stretched scale, so a bar that looks twice as tall may be ten times larger.]</p>
+<h3>The Idea in One Line</h3>
+<p>Ordinary training asks only how badly the model misses. Regularization adds a second term:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>cost</mtext><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><munder><munder><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mo stretchy="true">⏟</mo></munder><mtext>how badly it misses</mtext></munder><mo>+</mo><mi>λ</mi><munder><munder><mrow><mtext> </mtext><mi>R</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mtext> </mtext></mrow><mo stretchy="true">⏟</mo></munder><mtext>how complicated it is</mtext></munder></mrow><annotation encoding="application/x-tex">\text{cost}(w) = \underbrace{\sum_{i=1}^m (y_i - \hat{y}_i)^2}_{\text{how badly it misses}} + \lambda \underbrace{\,R(w)\,}_{\text{how complicated it is}}</annotation></semantics></math></span>
+<p>The number <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda \geq 0</annotation></semantics></math></span> is the <strong>penalty strength</strong>. At zero, you are back to ordinary least squares. As it grows, the weights are pulled harder towards zero.</p>
+<p>Two choices of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> cover most of what you will meet:</p>
+<table><thead><tr><th>Name</th><th>Penalty</th><th>What it does</th></tr></thead><tbody><tr><td>Ridge, or L2</td><td>Sum of the squared weights</td><td>Shrinks every weight, removes none</td></tr><tr><td>Lasso, or L1</td><td>Sum of the absolute weights</td><td>Shrinks, and sets some weights to exactly zero</td></tr></tbody></table>
+<p>[sidenote: Here we add the squared errors. The linear regression lesson averages them. Divide the penalty by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> as well if you switch from the sum to the mean.]</p>
+<h3>Why Would Small Weights Be Simpler?</h3>
+<p>A weight says how strongly the prediction reacts when a feature changes. Small weights mean a calm model: nudge the input and the output moves a little. Large weights mean that a tiny change in the input, or in the training data, can swing the answer. The <a href="/topic/overfitting-article">Overfitting</a> lesson looks at the disease. This one is about the most common treatment.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the graph</h3>
+<p>The five points in Linear Regression have mean input 3 and mean output 4. Subtract these means. The centered inputs have a sum of squares of 10.</p>
+<p>The sum of the centered input and output products is 6. Least squares gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi mathvariant="normal">/</mi><mn>10</mn><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">6/10=0.6</annotation></semantics></math></span>. Ridge adds a penalty to the denominator. At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\lambda=10</annotation></semantics></math></span>, the slope becomes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi mathvariant="normal">/</mi><mn>20</mn><mo>=</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">6/20=0.3</annotation></semantics></math></span>.</p>
+<p>Throughout this tab, subtract the average from every feature and from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> first. Then the intercept drops out, and we need only the weights. The In Practice tab explains why that matters.</p>
+<h3>Ridge: One Small Change to a Formula</h3>
+<p>Ridge regression minimizes</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">∥</mi><mi>y</mi><mo>−</mo><mi>X</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>+</mo><mi>λ</mi><mi mathvariant="normal">∥</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">J(w) = \|y - Xw\|^2 + \lambda\|w\|^2</annotation></semantics></math></span>
+<p>Take the gradient of each part. The first is familiar from <a href="/topic/linear-regression-article">Linear Regression</a>, and the second is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>λ</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">2\lambda w</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∇</mi><mi>J</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>2</mn><msup><mi>X</mi><mi>T</mi></msup><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><mi>X</mi><mi>w</mi><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mi>λ</mi><mi>w</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\nabla J(w) = -2X^T(y - Xw) + 2\lambda w = 0</annotation></semantics></math></span>
+<p>Collect the terms that contain <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext> </mtext><mo stretchy="false">(</mo><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><mo>+</mo><mi>λ</mi><mi>I</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>w</mi><mo>=</mo><msup><mi>X</mi><mi>T</mi></msup><mi>y</mi><mtext> </mtext></mrow></mstyle></mstyle></mstyle></menclose><mspace width="2em"></mspace><msub><mover accent="true"><mi>w</mi><mo>^</mo></mover><mtext>ridge</mtext></msub><mo>=</mo><mo stretchy="false">(</mo><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><mo>+</mo><mi>λ</mi><mi>I</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>X</mi><mi>T</mi></msup><mi>y</mi></mrow><annotation encoding="application/x-tex">\boxed{\,(X^TX + \lambda I)\,w = X^Ty\,} \qquad \hat{w}_{\text{ridge}} = (X^TX + \lambda I)^{-1}X^Ty</annotation></semantics></math></span>
+<p>These are the normal equations with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> added along the diagonal, exactly as Hoerl and Kennard said.</p>
+<p>That small change has a large effect. For any direction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v \neq 0</annotation></semantics></math></span> and any <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda &gt; 0</annotation></semantics></math></span>,</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>v</mi><mi>T</mi></msup><mo stretchy="false">(</mo><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi><mo>+</mo><mi>λ</mi><mi>I</mi><mo stretchy="false">)</mo><mi>v</mi><mo>=</mo><mi mathvariant="normal">∥</mi><mi>X</mi><mi>v</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>+</mo><mi>λ</mi><mi mathvariant="normal">∥</mi><mi>v</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v^T(X^TX + \lambda I)v = \|Xv\|^2 + \lambda\|v\|^2 &gt; 0</annotation></semantics></math></span>
+<p>So the matrix can <strong>always</strong> be inverted, even when features are exact copies of each other, or when there are more features than examples. Least squares breaks down in both cases.</p>
+<h3>What Ridge Shrinks, and What It Leaves Alone</h3>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi></mrow><annotation encoding="application/x-tex">X^TX</annotation></semantics></math></span> is symmetric, so it has perpendicular eigenvectors <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>q</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">q_j</annotation></semantics></math></span> with eigenvalues <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>j</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_j \geq 0</annotation></semantics></math></span>. A large <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">h_j</annotation></semantics></math></span> means the data varies a lot in that direction, so the data has plenty to say about it. Along each direction, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>j</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h_j &gt; 0</annotation></semantics></math></span>, ridge multiplies the least squares answer by a simple factor:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>q</mi><mi>j</mi><mi>T</mi></msubsup><msub><mover accent="true"><mi>w</mi><mo>^</mo></mover><mtext>ridge</mtext></msub><mo>=</mo><mfrac><msub><mi>h</mi><mi>j</mi></msub><mrow><msub><mi>h</mi><mi>j</mi></msub><mo>+</mo><mi>λ</mi></mrow></mfrac><mtext>  </mtext><msubsup><mi>q</mi><mi>j</mi><mi>T</mi></msubsup><msub><mover accent="true"><mi>w</mi><mo>^</mo></mover><mtext>ls</mtext></msub></mrow><annotation encoding="application/x-tex">q_j^T\hat{w}_{\text{ridge}} = \frac{h_j}{h_j + \lambda}\; q_j^T\hat{w}_{\text{ls}}</annotation></semantics></math></span>
+<p>Take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda = 1</annotation></semantics></math></span>. A direction with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">h = 10</annotation></semantics></math></span> keeps 91% of its size, and one with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">h = 0.1</annotation></semantics></math></span> keeps only 9%. Ridge trusts the directions where the data is strong, and mutes those where it is mostly guessing.</p>
+<h3>Lasso: Why It Reaches Zero</h3>
+<p>Now use absolute values:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">∥</mi><mi>y</mi><mo>−</mo><mi>X</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>+</mo><mi>λ</mi><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>d</mi></munderover><mi mathvariant="normal">∣</mi><msub><mi>w</mi><mi>j</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">J(w) = \|y - Xw\|^2 + \lambda\sum_{j=1}^d |w_j|</annotation></semantics></math></span>
+<p>Look at one weight on its own. Suppose that without a penalty it would be <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>, and scale things so that the loss is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>w</mi><mo>−</mo><mi>a</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(w - a)^2</annotation></semantics></math></span>. Compare the two penalties:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>For <strong>ridge</strong>, the cost is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>w</mi><mo>−</mo><mi>a</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mi>λ</mi><msup><mi>w</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(w-a)^2 + \lambda w^2</annotation></semantics></math></span>. Its slope is zero at</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mfrac><mi>a</mi><mrow><mn>1</mn><mo>+</mo><mi>λ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">w = \frac{a}{1 + \lambda}</annotation></semantics></math></span>
+<p>This is a fraction of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>. However large <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> gets, the fraction never becomes zero.</p>
+<p>For the <strong>lasso</strong>, the cost is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>w</mi><mo>−</mo><mi>a</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mi>λ</mi><mi mathvariant="normal">∣</mi><mi>w</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">(w-a)^2 + \lambda|w|</annotation></semantics></math></span>. The absolute value has a corner at zero, so take the cases one at a time.</p>
+<ul>
+<li>If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w &gt; 0</annotation></semantics></math></span>, the slope is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>w</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">2(w - a) + \lambda</annotation></semantics></math></span>. It is zero at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>a</mi><mo>−</mo><mi>λ</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">w = a - \lambda/2</annotation></semantics></math></span>, which is really positive only if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mi>λ</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a &gt; \lambda/2</annotation></semantics></math></span>.</li>
+<li>If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w &lt; 0</annotation></semantics></math></span>, the slope is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>w</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo>−</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">2(w - a) - \lambda</annotation></semantics></math></span>. It is zero at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>λ</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">w = a + \lambda/2</annotation></semantics></math></span>, which is really negative only if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mo>−</mo><mi>λ</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a &lt; -\lambda/2</annotation></semantics></math></span>.</li>
+<li>If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> lies between <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>λ</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-\lambda/2</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda/2</annotation></semantics></math></span>, neither side has a flat spot. The cost rises in both directions from zero, so the best weight is exactly <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span>.</li>
+</ul>
+<p>Put together, this rule is called <strong>soft-thresholding</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mi mathvariant="normal">sign</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>max</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mi mathvariant="normal">∣</mi><mi>a</mi><mi mathvariant="normal">∣</mi><mo>−</mo><mfrac><mi>λ</mi><mn>2</mn></mfrac><mo separator="true">,</mo><mtext>  </mtext><mn>0</mn><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">w = \operatorname{sign}(a)\,\max\left(|a| - \frac{\lambda}{2},\; 0\right)</annotation></semantics></math></span>
+<p>Ridge takes a percentage. The lasso takes a fixed fee, and a weight that cannot pay the fee is gone.</p>
+<p>[sidenote: The reason is the slope of the penalty near zero. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">w^2</annotation></semantics></math></span> the slope fades to nothing as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span> approaches zero, so there is no push left to finish the job. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>w</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|w|</annotation></semantics></math></span> the push stays the same all the way.]</p>
+<h3>Solving the Lasso</h3>
+<p>With many overlapping features there is no closed formula. But if all weights except one are held still, the problem is the one we just solved. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">r_j</annotation></semantics></math></span> be the misses when feature <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> is left out of the model. Then</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>w</mi><mi>j</mi></msub><mo>←</mo><mfrac><mrow><mi mathvariant="normal">sign</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>c</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mtext> </mtext><mi>max</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mi mathvariant="normal">∣</mi><msub><mi>c</mi><mi>j</mi></msub><mi mathvariant="normal">∣</mi><mo>−</mo><mi>λ</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo separator="true">,</mo><mtext>  </mtext><mn>0</mn><mo fence="true">)</mo></mrow></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msubsup><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>c</mi><mi>j</mi></msub><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mtext> </mtext><msub><mi>r</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">w_j \leftarrow \frac{\operatorname{sign}(c_j)\,\max\left(|c_j| - \lambda/2,\; 0\right)}{\sum_i x_{ij}^2}, \qquad c_j = \sum_i x_{ij}\,r_{ij}</annotation></semantics></math></span>
+<p>Update each weight in turn and repeat until nothing moves. This is <strong>coordinate descent</strong>, and the cost is convex, so it ends at the best answer. Setting every weight to zero is best as soon as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≥</mo><mn>2</mn><msub><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>j</mi></msub><mi mathvariant="normal">∣</mi><msubsup><mi>x</mi><mi>j</mi><mi>T</mi></msubsup><mi>y</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">\lambda \geq 2\max_j|x_j^Ty|</annotation></semantics></math></span>.</p>
+<h3>The Circle and the Diamond</h3>
+<p>There is another way to see it. Instead of charging for size, set a <strong>budget</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span> and find the best weights within it:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mi>w</mi></munder><mi mathvariant="normal">∥</mi><mi>y</mi><mo>−</mo><mi>X</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mspace width="1em"></mspace><mtext>subject to</mtext><mspace width="1em"></mspace><munder><mo>∑</mo><mi>j</mi></munder><msubsup><mi>w</mi><mi>j</mi><mn>2</mn></msubsup><mo>≤</mo><msup><mi>t</mi><mn>2</mn></msup><mspace width="1em"></mspace><mtext>or</mtext><mspace width="1em"></mspace><munder><mo>∑</mo><mi>j</mi></munder><mi mathvariant="normal">∣</mi><msub><mi>w</mi><mi>j</mi></msub><mi mathvariant="normal">∣</mi><mo>≤</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">\min_w \|y - Xw\|^2 \quad \text{subject to} \quad \sum_j w_j^2 \leq t^2 \quad \text{or} \quad \sum_j |w_j| \leq t</annotation></semantics></math></span>
+<p>Every <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> matches some budget, so the two versions give the same family of answers. With two weights the ridge budget is a circle and the lasso budget is a diamond.</p>
+<p>The rings join weights that miss by equal amounts. The answer is where the smallest ring touches the shape.</p>
+<p>Tighten the budget. Then drag the black dot around and compare the two shapes:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>A diamond has corners, and the corners sit on the axes, where one weight is zero. With many features the shape has far more corners and edges, so landing on one is common.</p>
+<p>A circle has no special points, so hitting an axis exactly would be a coincidence.</p>
+<h3>Why a Biased Answer Can Be Better</h3>
+<p>Suppose <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>X</mi><mi>w</mi><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">y = Xw + \varepsilon</annotation></semantics></math></span>, where the noise has variance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math></span>. Least squares is right on average. Ridge is not: it is pulled towards zero.</p>
+<p>But judge an estimate by its average squared distance from the truth, and the error splits in two:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="double-struck">E</mi><mtext> </mtext><mi mathvariant="normal">∥</mi><mover accent="true"><mi>w</mi><mo>^</mo></mover><mo>−</mo><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>=</mo><munder><munder><mrow><mi mathvariant="double-struck">E</mi><mtext> </mtext><mi mathvariant="normal">∥</mi><mover accent="true"><mi>w</mi><mo>^</mo></mover><mo>−</mo><mi mathvariant="double-struck">E</mi><mover accent="true"><mi>w</mi><mo>^</mo></mover><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><mo stretchy="true">⏟</mo></munder><mtext>spread</mtext></munder><mo>+</mo><munder><munder><mrow><mi mathvariant="normal">∥</mi><mi mathvariant="double-struck">E</mi><mover accent="true"><mi>w</mi><mo>^</mo></mover><mo>−</mo><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><mo stretchy="true">⏟</mo></munder><msup><mtext>bias</mtext><mn>2</mn></msup></munder></mrow><annotation encoding="application/x-tex">\mathbb{E}\,\|\hat{w} - w\|^2 = \underbrace{\mathbb{E}\,\|\hat{w} - \mathbb{E}\hat{w}\|^2}_{\text{spread}} + \underbrace{\|\mathbb{E}\hat{w} - w\|^2}_{\text{bias}^2}</annotation></semantics></math></span>
+<p>Here are 300 simulated datasets with two features that nearly copy each other. Each dot is the pair of weights fitted to one dataset:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>With no penalty the dots form a long streak. Many pairs of weights have nearly the same sum. Raise the ridge penalty a little and watch the streak shorten.</p>
+<p>You give up some accuracy on average and gain far more in steadiness: the total error falls from 1.52 to 0.22 at the best setting.</p>
+<h3>A Penalty Is a Belief</h3>
+<p>The Linear Regression lesson showed that least squares finds the most likely weights when the noise follows a bell curve.</p>
+<p>Now add what you believed before seeing any data: that each weight is probably not far from zero, with its own bell curve of variance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>τ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\tau^2</annotation></semantics></math></span>. By Bayes&#x27; rule, the probability of the weights after seeing the data is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>w</mi><mo>∣</mo><mi>X</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>∝</mo><mtext>  </mtext><mi>exp</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><mrow><mi mathvariant="normal">∥</mi><mi>y</mi><mo>−</mo><mi>X</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mo fence="true">)</mo></mrow><mi>exp</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><mrow><mi mathvariant="normal">∥</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>τ</mi><mn>2</mn></msup></mrow></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(w \mid X, y) \;\propto\; \exp\left(-\frac{\|y - Xw\|^2}{2\sigma^2}\right)\exp\left(-\frac{\|w\|^2}{2\tau^2}\right)</annotation></semantics></math></span>
+<p>Take the negative logarithm and multiply by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2\sigma^2</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>y</mi><mo>−</mo><mi>X</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>+</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><msup><mi>τ</mi><mn>2</mn></msup></mfrac><mi mathvariant="normal">∥</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>+</mo><mtext>constant</mtext></mrow><annotation encoding="application/x-tex">\|y - Xw\|^2 + \frac{\sigma^2}{\tau^2}\|w\|^2 + \text{constant}</annotation></semantics></math></span>
+<p>That is ridge regression, with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><msup><mi>τ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lambda = \sigma^2/\tau^2</annotation></semantics></math></span>. Noisy data or a firm belief in small weights both call for a larger penalty. If the belief has the shape of a <strong>Laplace</strong> distribution instead, with its sharp peak at zero, the same steps give the lasso. The <a href="/topic/probability-article">Probability</a> lesson covers Bayes&#x27; rule itself.</p>
+<h3>Work it out by hand</h3>
+<p>The same five points as in the Linear Regression lesson, so you can compare.</p>
+<p><strong>Data.</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>5</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><mn>4</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><mn>5</mn><mo separator="true">,</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 2),\ (2, 4),\ (3, 5),\ (4, 4),\ (5, 5)</annotation></semantics></math></span></p>
+<p><strong>Step 1: center the data.</strong> The averages are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\bar{x} = 3</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\bar{y} = 4</annotation></semantics></math></span>. After subtracting them, two sums are all we need:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∑</mo><msubsup><mi>x</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\sum x_i^2 = 4 + 1 + 0 + 1 + 4 = 10</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>∑</mo><msub><mi>x</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mn>4</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\sum x_i y_i = 4 + 0 + 0 + 0 + 2 = 6</annotation></semantics></math></span>
+<p><strong>Step 2: no penalty.</strong> The slope is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi mathvariant="normal">/</mi><mn>10</mn><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">6/10 = 0.6</annotation></semantics></math></span>, and the intercept is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mn>0.6</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>2.2</mn></mrow><annotation encoding="application/x-tex">4 - 0.6 \times 3 = 2.2</annotation></semantics></math></span>.</p>
+<p><strong>Step 3: ridge with λ = 5.</strong> Add the penalty to the bottom of the fraction:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mfrac><mn>6</mn><mrow><mn>10</mn><mo>+</mo><mn>5</mn></mrow></mfrac><mo>=</mo><mn>0.4</mn><mo separator="true">,</mo><mspace width="2em"></mspace><mi>b</mi><mo>=</mo><mn>4</mn><mo>−</mo><mn>0.4</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>2.8</mn></mrow><annotation encoding="application/x-tex">w = \frac{6}{10 + 5} = 0.4, \qquad b = 4 - 0.4 \times 3 = 2.8</annotation></semantics></math></span>
+<p><strong>Step 4: lasso with λ = 4.</strong> Take half the penalty off the top:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mfrac><mrow><mn>6</mn><mo>−</mo><mn>2</mn></mrow><mn>10</mn></mfrac><mo>=</mo><mn>0.4</mn><mo separator="true">,</mo><mspace width="2em"></mspace><mi>b</mi><mo>=</mo><mn>2.8</mn></mrow><annotation encoding="application/x-tex">w = \frac{6 - 2}{10} = 0.4, \qquad b = 2.8</annotation></semantics></math></span>
+<p>Both penalties happen to give the same line. They part ways when the penalty grows:</p>
+<table><thead><tr><th>Penalty λ</th><th>Ridge slope</th><th>Lasso slope</th><th>Squared misses, ridge</th><th>Squared misses, lasso</th></tr></thead><tbody><tr><td>0</td><td>0.600</td><td>0.600</td><td>2.40</td><td>2.40</td></tr><tr><td>2</td><td>0.500</td><td>0.500</td><td>2.50</td><td>2.50</td></tr><tr><td>5</td><td>0.400</td><td>0.350</td><td>2.80</td><td>3.03</td></tr><tr><td>8</td><td>0.333</td><td>0.200</td><td>3.11</td><td>4.00</td></tr><tr><td>12</td><td>0.273</td><td>0.000</td><td>3.47</td><td>6.00</td></tr><tr><td>20</td><td>0.200</td><td>0.000</td><td>4.00</td><td>6.00</td></tr></tbody></table>
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">\lambda = 12</annotation></semantics></math></span> the lasso fee is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">12/2 = 6</annotation></semantics></math></span>, exactly the size of the sum on top, so the slope becomes 0 and the model predicts the average. Ridge is still holding on at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">\lambda = 20</annotation></semantics></math></span>, and would be at 2,000.</p>
+<p><strong>Step 5: was the penalty worth it?</strong> The squared misses on these points only go up, as they must. To judge fairly, leave out one point, fit on the other four, predict the missing one, and average the squared misses over all five turns. For ridge:</p>
+<table><thead><tr><th>Penalty λ</th><th>0</th><th>1</th><th>2</th><th>5</th><th>12</th></tr></thead><tbody><tr><td>Average squared miss on the left-out point</td><td>1.456</td><td>1.426</td><td>1.426</td><td>1.472</td><td>1.580</td></tr></tbody></table>
+<p>The lowest error here occurs at a small positive penalty. With five points that estimate is uncertain. Try changing a reading before choosing a penalty.</p>
+<h3>Two identical columns competing for credit</h3>
+<p>Suppose two identical inputs must contribute a total weight of 2. Assigning (2,0) or (1,1) leaves every prediction unchanged.</p>
+<p>The squared penalties are 4 and 2. Ridge prefers the even split. The absolute penalties both equal 2, so Lasso can have many equally good solutions along that segment.</p>
+<p>Even a small squared term breaks this tie in favor of sharing. This helps explain why Elastic Net can retain a group of closely related features together.</p>
+<h2>In Practice</h2>
+<h3>Real Weights on a Leash</h3>
+<p>This dataset has ten measurements from 442 diabetes patients, and the goal is to predict how far the disease has progressed a year later.</p>
+<p>Total cholesterol and LDL, one kind of cholesterol, are almost the same measurement here: their correlation is 0.90.</p>
+<p>Start at the left, with almost no penalty, then move right:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>On the left, cholesterol has a weight of −36 and LDL has +21. Taken literally, one protects you and the other harms you, though they rise and fall together. Two large weights are cancelling each other.</p>
+<p>A modest penalty ends that, and the story changes completely. Near <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>5,000</mn></mrow><annotation encoding="application/x-tex">\lambda = 5{,}000</annotation></semantics></math></span> the lasso keeps five measurements: body mass, triglycerides, blood pressure, HDL and sex.</p>
+<h3>Choosing λ</h3>
+<p>The training data cannot choose <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span>, because it always prefers zero. Use <strong>cross-validation</strong>: hide a tenth of the data, fit on the rest, measure the error on the hidden part, and repeat until every part has been hidden once. The <a href="/topic/training-test-data-article">Training and Test Data</a> lesson explains it in detail. This is the result for the lasso on the same patients:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>This is an honest picture of a common case. With 442 patients and only ten features, the penalty hardly improves the predictions. What it buys is simplicity. The <strong>one-standard-error rule</strong> says: take the simplest model whose error is within one standard error of the best. Here that cuts ten measurements to five for almost no loss.</p>
+<p>With few examples and many features, the gain in accuracy can be large. The second program in Implementation shows such a case.</p>
+<h3>Scale First, and Spare the Intercept</h3>
+<p><strong>Put the features on the same scale.</strong> The penalty sees only the size of a weight, and that depends on units. Measure a distance in kilometers instead of meters and its weight must become 1,000 times larger to say the same thing, so it pays a far higher price. Standardize each feature to mean 0 and standard deviation 1. Learn those two numbers from the training part only.</p>
+<p><strong>Do not penalize the intercept.</strong> It only sets the overall level. If you predict house prices and penalize the intercept, you are claiming that a typical house probably costs nothing. Libraries handle this for you, and centering the data does the same job by hand.</p>
+<h3>Which One Should You Use?</h3>
+<table><thead><tr><th>Situation</th><th>Try</th><th>Why</th></tr></thead><tbody><tr><td>Most features matter a little</td><td>Ridge</td><td>Keeps them all and shares the credit</td></tr><tr><td>You expect only a few to matter</td><td>Lasso</td><td>Drops the rest</td></tr><tr><td>Groups of related features</td><td>Elastic net</td><td>Related features stay or go together</td></tr><tr><td>More features than examples</td><td>Any of the three</td><td>Plain least squares has no single answer</td></tr></tbody></table>
+<p>The <strong>elastic net</strong> simply charges for both, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><msub><mo>∑</mo><mi>j</mi></msub><mi mathvariant="normal">∣</mi><msub><mi>w</mi><mi>j</mi></msub><mi mathvariant="normal">∣</mi><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><msub><mo>∑</mo><mi>j</mi></msub><msubsup><mi>w</mi><mi>j</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\lambda_1\sum_j|w_j| + \lambda_2\sum_j w_j^2</annotation></semantics></math></span>. To see the difference, we fitted two features that were nearly identical, where the true total effect was 2. Ridge gave 1.00 and 0.99. The lasso gave 1.93 and 0. The elastic net gave 0.97 and 0.96.</p>
+<p>Be careful when you read a lasso result. &quot;Dropped&quot; does not mean &quot;unimportant&quot;. It may only mean that a similar feature got there first.</p>
+<h3>Regularization Without a Penalty</h3>
+<p><strong>Weight decay.</strong> Run <a href="/topic/gradient-descent-article">gradient descent</a> on a loss with the penalty <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi mathvariant="normal">∥</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lambda\|w\|^2</annotation></semantics></math></span> added, and each step becomes</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>←</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>η</mi><mi>λ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>w</mi><mo>−</mo><mi>η</mi><mtext> </mtext><mi mathvariant="normal">∇</mi><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">w \leftarrow (1 - 2\eta\lambda)\,w - \eta\,\nabla\mathcal{L}(w)</annotation></semantics></math></span>
+<p>Every step first shrinks the weights by a fixed percentage. With optimizers such as Adam, which rescale each step, adding a penalty and shrinking directly are no longer the same.</p>
+<p>The variant called AdamW does the shrinking directly.</p>
+<p><strong>Early stopping.</strong> Start at zero and stop training before it finishes. Along a direction with curvature <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span>, gradient descent has covered a fraction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>η</mi><mi>h</mi><msup><mo stretchy="false">)</mo><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">1 - (1 - \eta h)^t</annotation></semantics></math></span> of the distance after <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span> steps. Strong directions arrive early and weak ones late, so stopping early mutes the weak ones, much like ridge.</p>
+<p><strong>Dropout.</strong> Switch off a random part of a neural network at each training step, then use the whole network to predict. It works like averaging many smaller networks.</p>
+<p><strong>More data.</strong> The best regularizer of all, when you can get it. The squared misses grow with every example and the penalty does not, so a fixed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> matters less and less.</p>
+<p><a href="/topic/svm-article">Support Vector Machines</a> have a penalty built in too: a wide margin is the same thing as small weights.</p>
+<h3>Test the stability of a selected name</h3>
+<p>Refit on several bootstrap samples. Count how often each related column receives a nonzero coefficient. Stable predictions can coexist with large changes in which individual name a sparse model selects.</p>
+<h2>Implementation</h2>
+<h3>Ridge and Lasso From Scratch</h3>
+<p>This reproduces the worked example, then checks it against scikit-learn:</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.linear_model import Ridge, Lasso
+
+x = np.array([1, 2, 3, 4, 5], dtype=float)
+y = np.array([2, 4, 5, 4, 5], dtype=float)
+X = x.reshape(-1, 1)
+m = len(y)
+
+def ridge(X, y, lam):
+    # Centering first keeps the intercept out of the penalty
+    Xc, yc = X - X.mean(axis=0), y - y.mean()
+    w = np.linalg.solve(Xc.T @ Xc + lam * np.eye(X.shape[1]), Xc.T @ yc)
+    return w, y.mean() - X.mean(axis=0) @ w
+
+def lasso(X, y, lam, sweeps=500):
+    # Coordinate descent: soft-threshold one weight at a time
+    Xc, yc = X - X.mean(axis=0), y - y.mean()
+    w = np.zeros(X.shape[1])
+    for _ in range(sweeps):
+        for j in range(len(w)):
+            miss = yc - Xc @ w + Xc[:, j] * w[j]   # miss without feature j
+            c = Xc[:, j] @ miss
+            w[j] = np.sign(c) * max(abs(c) - lam / 2, 0) / (Xc[:, j] @ Xc[:, j])
+    return w, y.mean() - X.mean(axis=0) @ w
+
+for name, fit, lam in [(&quot;ridge&quot;, ridge, 0), (&quot;ridge&quot;, ridge, 5),
+                       (&quot;lasso&quot;, lasso, 4), (&quot;lasso&quot;, lasso, 12)]:
+    w, b = fit(X, y, lam)
+    print(f&quot;{name}  lambda = {lam:&lt;3} w = {w[0]:.3f}  b = {b:.3f}&quot;)
+
+# scikit-learn scales the penalties differently: see the note below
+print(&quot;sklearn ridge:&quot;, Ridge(alpha=5).fit(X, y).coef_.round(3))
+print(&quot;sklearn lasso:&quot;, Lasso(alpha=4 / (2 * m)).fit(X, y).coef_.round(3))
+</code></pre>
+<p><strong>Watch the units of the penalty.</strong> In scikit-learn, <code>Ridge</code> uses the sum of squared misses, so <code>alpha</code> is our <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span>. <code>Lasso</code> divides the squared misses by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">2m</annotation></semantics></math></span>, so its <code>alpha</code> is our <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>m</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\lambda/(2m)</annotation></semantics></math></span>. The same number means different things in the two classes.</p>
+<h3>When Regularization Pays Off</h3>
+<p>Sixty examples, forty features, and only five of them matter. Each model picks its own penalty by cross-validation, and is then tested on 5,000 fresh examples:</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.linear_model import LinearRegression, RidgeCV, LassoCV, ElasticNetCV
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+rng = np.random.default_rng(0)
+d = 40
+true_w = np.zeros(d)
+true_w[:5] = [3, -2, 2, 1.5, -1]          # the other 35 features do nothing
+
+def make(m):
+    X = rng.normal(size=(m, d))
+    return X, X @ true_w + 2 * rng.normal(size=m)
+
+X, y = make(60)
+X_new, y_new = make(5000)                 # data the models have never seen
+
+models = {
+    &quot;least squares&quot;: LinearRegression(),
+    &quot;ridge&quot;: RidgeCV(alphas=np.logspace(-2, 3, 50)),
+    &quot;lasso&quot;: LassoCV(cv=10),
+    &quot;elastic net&quot;: ElasticNetCV(l1_ratio=0.5, cv=10),
+}
+print(&quot;model           old data   new data   weights kept&quot;)
+for name, model in models.items():
+    pipe = make_pipeline(StandardScaler(), model).fit(X, y)
+    old = np.mean((pipe.predict(X) - y) ** 2)
+    new = np.mean((pipe.predict(X_new) - y_new) ** 2)
+    print(f&quot;{name:&lt;14} {old:9.2f}  {new:9.2f}   {np.sum(model.coef_ != 0):6d} of {d}&quot;)
+</code></pre>
+<p>The noise alone contributes an error of 4, so nothing can do better than that. Least squares looks the best on the old data and is by far the worst on the new.</p>
+<p>The lasso wins, because its belief that most features are useless happens to be true here. It also keeps some of the useless ones: a nonzero weight is not proof that a feature matters.</p>
+<p>Now give every feature a small real effect: replace the <code>true_w[:5]</code> line with <code>true_w[:] = rng.normal(size=d) * 0.7</code>, and run it again. Now ridge comes out ahead, because its belief fits the facts better.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Why can the lasso set a weight to exactly zero, while ridge cannot?</p>
+<p>You raise λ from zero to a small value. What happens to the error on the training data?</p>
+<p>A feature measured in meters is converted to kilometers, and the model is ridge regression without standardizing. What happens?</p>
+<p>The lasso drops LDL but keeps total cholesterol. What can you conclude?</p>
+<p>What slope do you get with a penalty of 20?</p>
+</blockquote>
+<h2>Summary</h2>
+<p><strong>Core ideas:</strong></p>
+<ul>
+<li>Regularization adds a price for large weights to the loss</li>
+<li>Ridge adds <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> to the diagonal of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mi>T</mi></msup><mi>X</mi></mrow><annotation encoding="application/x-tex">X^TX</annotation></semantics></math></span>, so there is always exactly one answer</li>
+<li>Lasso subtracts a fixed amount, so small weights become exactly zero</li>
+<li>Both accept a little bias in return for much less spread</li>
+<li>A penalty is the same as a prior belief that weights are small</li>
+</ul>
+<p><strong>In practice:</strong></p>
+<ul>
+<li>Standardize the features, and leave the intercept out of the penalty</li>
+<li>Choose <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> by cross-validation, never on the training error</li>
+<li>Use ridge to share credit, lasso to select, elastic net for related groups</li>
+<li>Do not read a dropped feature as an unimportant one</li>
+</ul>
+<p><strong>Where to go next:</strong></p>
+<ul>
+<li><a href="/topic/svm-article">Support Vector Machines</a>, where the penalty becomes a margin</li>
+<li><a href="/topic/logistic-regression-article">Logistic Regression</a>, which needs a penalty when the classes separate perfectly</li>
+</ul>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Ridge</strong>. A penalty on the sum of squared weights.</li>
+<li><strong>Lasso</strong>. A penalty on the sum of absolute weights.</li>
+</ul>
+<h2>References</h2>
+<h3>The Originals</h3>
+<ul>
+<li>
+<p>Hoerl, A. E., &amp; Kennard, R. W. (1970). <a href="https://doi.org/10.1080/00401706.1970.10488634">Ridge Regression: Biased Estimation for Nonorthogonal Problems</a>. <em>Technometrics</em>, 12(1), 55-67. The companion paper on applications follows it in the same issue.</p>
+</li>
+<li>
+<p>Tibshirani, R. (1996). <a href="https://doi.org/10.1111/j.2517-6161.1996.tb02080.x">Regression Shrinkage and Selection via the Lasso</a>. <em>Journal of the Royal Statistical Society, Series B</em>, 58(1), 267-288. <strong>Start here:</strong> the first pages are clear, and Figure 2 is the diamond and the circle.</p>
+</li>
+<li>
+<p>Zou, H., &amp; Hastie, T. (2005). <a href="https://doi.org/10.1111/j.1467-9868.2005.00503.x">Regularization and Variable Selection via the Elastic Net</a>. <em>Journal of the Royal Statistical Society, Series B</em>, 67(2), 301-320.</p>
+</li>
+</ul>
+<h3>Before Statistics Noticed</h3>
+<ul>
+<li>
+<p>Tikhonov, A. N. (1943). <a href="https://cs.uwaterloo.ca/~y328yu/classics/Tikhonov43.pdf">On the Stability of Inverse Problems (PDF)</a>. <em>Doklady</em>, 39(5). The first page explains the problem in plain words.</p>
+</li>
+<li>
+<p>Phillips, D. L. (1962). <a href="https://doi.org/10.1145/321105.321114">A Technique for the Numerical Solution of Certain Integral Equations of the First Kind</a>. <em>Journal of the ACM</em>, 9(1), 84-97.</p>
+</li>
+<li>
+<p>Tikhonov, A. N. (1963). <a href="https://www.mathnet.ru/eng/dan28329">On the Solution of Ill-Posed Problems and the Method of Regularization</a>. <em>Doklady Akademii Nauk SSSR</em>, 151(3), 501-504. In Russian.</p>
+</li>
+</ul>
+<h3>Neural Networks</h3>
+<ul>
+<li>
+<p>Krogh, A., &amp; Hertz, J. A. (1991). <a href="https://papers.nips.cc/paper/1991/hash/8eefcfdf5990e441f0fb6f3fad709e21-Abstract.html">A Simple Weight Decay Can Improve Generalization</a>. <em>Advances in Neural Information Processing Systems</em>, 4.</p>
+</li>
+<li>
+<p>Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I., &amp; Salakhutdinov, R. (2014). <a href="https://jmlr.org/papers/v15/srivastava14a.html">Dropout: A Simple Way to Prevent Neural Networks from Overfitting</a>. <em>Journal of Machine Learning Research</em>, 15, 1929-1958.</p>
+</li>
+<li>
+<p>Loshchilov, I., &amp; Hutter, F. (2017). <a href="https://arxiv.org/abs/1711.05101">Decoupled Weight Decay Regularization</a>. <em>arXiv:1711.05101</em>. The paper behind AdamW.</p>
+</li>
+</ul>
+<h3>The History and the Data</h3>
+<ul>
+<li>
+<p>Marquardt, D. W. (1982). <a href="https://garfield.library.upenn.edu/classics1983/A1983QE68900001.pdf">This Week&#x27;s Citation Classic (PDF)</a>. One page on how ridge regression spread through DuPont.</p>
+</li>
+<li>
+<p>The diabetes data comes from Efron, B., Hastie, T., Johnstone, I., &amp; Tibshirani, R. (2004). <a href="https://doi.org/10.1214/009053604000000067">Least Angle Regression</a>. <em>The Annals of Statistics</em>, 32(2), 407-499.</p>
+</li>
+</ul>
+<h2>Related Concepts</h2>
+<p><a href="/topic/overfitting-article">Overfitting</a> · <a href="/topic/logistic-regression-article">Logistic Regression</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

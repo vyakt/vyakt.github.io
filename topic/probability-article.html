@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Probability: Putting Numbers on What You Don't Know — Pratyaksha</title>
+    <!--seo-head--><title>Probability: Putting Numbers on What You Don't Know — Pratyaksha</title>
     <meta name="description" content="A screening test comes back positive. How often is a positive result a false alarm? Start by counting people." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/probability-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Probability: Putting Numbers on What You Don't Know — Pratyaksha" />
     <meta property="og:description" content="A screening test comes back positive. How often is a positive result a false alarm? Start by counting people." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/probability-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/probability-article","description":"A screening test comes back positive. How often is a positive result a false alarm? Start by counting people.","dateModified":"2026-12-21","headline":"Probability: Putting Numbers on What You Don't Know","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/bayes.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Probability: Putting Numbers on What You Don't Know","item":"https://www.pratyaksha.in/topic/probability-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,310 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Probability: Putting Numbers on What You Don&#x27;t Know</h1><p>A screening test comes back positive. How often is a positive result a false alarm? Start by counting people.</p><h2>Prerequisites</h2>
+<p><a href="/topic/learning-from-examples-article">Learning from Examples</a></p>
+<h2>Evolution</h2>
+<h3>1654: The Interrupted Game</h3>
+<p>Two players each put 32 pistoles (gold coins) on a game. The first to win three rounds takes all 64. They have to stop early, with one player ahead by 2 to 1. How should they split the money?</p>
+<p>The question reached Blaise Pascal through a gambler, the Chevalier de Méré. Pascal and Pierre de Fermat solved it in a series of letters, in two different ways. The trick they share is to ignore the past and look at <strong>every way the game could still end</strong>.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>This is Fermat&#x27;s way: list all the endings, including rounds that would no longer matter, and count. [sidenote: Playing on after someone has already won looks odd, but it makes every listed ending equally likely. Without it you would be counting endings of different probability as if they were the same.]</p>
+<p>Pascal worked backwards instead. At 2 to 1, the leader reasons like this:</p>
+<blockquote>
+<p>&quot;I am sure of 32 pistoles, for even a loss gives them to me. As for the 32 others, perhaps I will have them and perhaps you will have them, the risk is equal.&quot; (Pascal to Fermat, 29 July 1654)</p>
+</blockquote>
+<p>So the leader takes 32 plus half of the rest: 48. Today we call this number an <strong>expected value</strong>.</p>
+<h3>1713: The Law of Large Numbers</h3>
+<p>With dice you can count the cases. With diseases or the weather you cannot, so you have to estimate from observations.</p>
+<p>Jacob Bernoulli noted that &quot;even the most stupid person&quot; feels that more observations bring you closer to the truth.</p>
+<p>His question was whether this could be <em>proved</em>, or whether certainty gets stuck at some level that no amount of data can pass.</p>
+<p>His example was an urn with 3,000 white and 2,000 black pebbles. You draw one, note the color, put it back, and repeat. Does the share of white settle near 60%?</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>He proved that it does, and that you can be as sure as you like if you draw enough. He had known the solution for twenty years before writing it up, and the book, <em>Ars Conjectandi</em>, appeared eight years after his death. This is the <strong>law of large numbers</strong>.</p>
+<p>His proof was very cautious. To be 1,000 times more likely inside the limits of 58% and 62% than outside, he asked for 25,550 draws. An exact calculation, easy for a computer, shows that about 6,500 are enough.</p>
+<h3>1733: The Bell Curve</h3>
+<p>Abraham de Moivre wanted to know <em>how far</em> from the expected share you typically land. Adding up the exact chances for thousands of coin flips was hopeless by hand, so he looked for a shortcut and found a smooth curve: the bell curve, or <strong>normal distribution</strong>.</p>
+<p>For 3,600 flips, he gave odds of better than 2 to 1 that heads comes up between 1,770 and 1,830 times. Double that range, he wrote, and the odds are 21 to 1. Triple it, and they are 369 to 1.</p>
+<p>Modern software gives the same numbers for a normal curve.</p>
+<p>He also saw that the typical error grows with the <strong>square root</strong> of the number of flips. To halve the error in a share, you need four times the data.</p>
+<h3>1763: Reasoning Backwards</h3>
+<p>De Moivre went from a known coin to its likely results. Thomas Bayes asked the opposite: you have seen the results, so what can you say about the coin? He died in 1761 without publishing the answer.</p>
+<p>His friend Richard Price found the essay among his papers and sent it to the Royal Society.</p>
+<p>Pierre-Simon Laplace turned the idea into a general tool for reasoning from effects to causes, and put it at the center of his <em>Théorie analytique des probabilités</em> in 1812.</p>
+<p>He summed up the subject in a line that is still quoted:</p>
+<blockquote>
+<p>&quot;... the theory of probabilities is at bottom only common sense reduced to calculus.&quot; (Laplace, <em>A Philosophical Essay on Probabilities</em>, translated by Truscott and Emory)</p>
+</blockquote>
+<h3>1812: Analytic Theory of Probability</h3>
+<p>Laplace brought several ideas about probability into a single mathematical treatment. One recurring question was how to infer an unknown chance from observed counts.</p>
+<h3>1922: Maximum Likelihood</h3>
+<h4>1922 and 1933: Modern Foundations</h4>
+<p>To reason backwards, Bayes needed a starting belief about the coin. R. A. Fisher wanted to avoid that. He separated two ideas that had shared one name: the <em>probability</em> of data given an explanation, and the <em>likelihood</em> of an explanation given data. His method of <strong>maximum likelihood</strong> picks the explanation with the highest likelihood. Most models are still trained this way.</p>
+<p>Then in 1933 Andrey Kolmogorov showed that the whole subject can be built from a few short axioms, the way Euclid built geometry. They open the next tab.</p>
+<h3>1933: The Axioms</h3>
+<p>Kolmogorov described probability using axioms. Among them is the rule for adding probabilities of mutually exclusive outcomes.</p>
+<h3>1948: Entropy</h3>
+<p>Shannon used probabilities to measure the average information in a message. A rare symbol carries more information than a common one.</p>
+<h2>Intuition</h2>
+<h3>A Positive Test</h3>
+<p>A disease affects 1 person in 100. A test catches 90% of the people who have it. It also gives a false alarm for 9% of the people who don&#x27;t. Your test is positive. How worried should you be?</p>
+<p>Most people answer &quot;about 90%&quot;. Here are 1,000 people, so you can count instead:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Only about 9 in every 100 people with a positive test are sick. The test is not broken. There are just so many healthy people that even a small share of them outnumbers all the sick ones.</p>
+<p>Make the disease more common and watch the answer change, with the very same test.</p>
+<p>The mistake is to mix up two different questions:</p>
+<ul>
+<li>Of the people who are sick, how many test positive? <strong>90%</strong></li>
+<li>Of the people who test positive, how many are sick? <strong>About 9%</strong></li>
+</ul>
+<p>Learning to keep these two apart, and to turn one into the other, is the most useful thing probability can teach you.</p>
+<h3>What a Probability Is</h3>
+<p>A probability is a number between 0 (impossible) and 1 (certain). People read it in two ways:</p>
+<ul>
+<li><strong>As a frequency.</strong> Flip a fair coin many times and about half the flips are heads. The probability is the long-run share.</li>
+<li><strong>As a degree of belief.</strong> &quot;There is a 70% chance it rains tomorrow.&quot; Tomorrow happens only once, so this number describes how sure we are, given what we know.</li>
+</ul>
+<p>Both readings obey the same rules. Machine learning uses them side by side: a classifier that says &quot;94% spam&quot; states a belief, and we check it by counting how often such emails really are spam.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the graph</h3>
+<p>Imagine 10,000 people. In this example 100 have the condition. The test picks up 90 of them.</p>
+<p>Of the other 9,900 people, 9% get a false alarm. That adds 891 positives. Among all 981 positives, 90 have the condition. The fraction is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>90</mn><mi mathvariant="normal">/</mi><mn>981</mn></mrow><annotation encoding="application/x-tex">90/981</annotation></semantics></math></span>, about 9.2%.</p>
+<h3>The Rules</h3>
+<p>Take all the outcomes that could happen. An <strong>event</strong> is any set of them, such as &quot;the die shows an even number&quot;. Kolmogorov&#x27;s rules are:</p>
+<ol>
+<li>A probability is never negative: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P(A) \geq 0</annotation></semantics></math></span>.</li>
+<li>Something must happen: the probability of all outcomes together is 1.</li>
+<li>If two events cannot both happen, their probabilities add: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mtext> or </mtext><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A \text{ or } B) = P(A) + P(B)</annotation></semantics></math></span>. [sidenote: The full version of the third rule covers an endless list of events, not just two.]</li>
+</ol>
+<p>Everything else is a consequence. For example, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> and &quot;not <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>&quot; cover everything without overlap, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>not </mtext><mi>A</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\text{not } A) = 1 - P(A)</annotation></semantics></math></span>.</p>
+<h3>Conditional Probability</h3>
+<p>New information removes some outcomes. If you learn that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> happened, only the outcomes inside <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> are left, and you ask what share of them also belong to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mtext> and </mtext><mi>B</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(A \mid B) = \frac{P(A \text{ and } B)}{P(B)}</annotation></semantics></math></span>
+<p>Read the bar as &quot;given&quot;. Multiply both sides by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(B)</annotation></semantics></math></span> and you get the <strong>product rule</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mtext> and </mtext><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A \text{ and } B) = P(A \mid B)\,P(B)</annotation></semantics></math></span>
+<p>If learning <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> changes nothing, so that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A \mid B) = P(A)</annotation></semantics></math></span>, the two events are <strong>independent</strong>, and the rule becomes simple multiplication.</p>
+<h3>Bayes&#x27; Rule</h3>
+<p>&quot;A and B&quot; is the same event as &quot;B and A&quot;, so the product rule can be written in two ways:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A \mid B)\,P(B) = P(B \mid A)\,P(A)</annotation></semantics></math></span>
+<p>Divide by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(B)</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mrow></mfrac><mtext> </mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\,P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}\,}</annotation></semantics></math></span>
+<p>That is the whole proof. The formula swaps the two sides of the bar. With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> for a hypothesis and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span> for the data:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><munder><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>H</mi><mo>∣</mo><mi>D</mi><mo stretchy="false">)</mo></mrow><mo stretchy="true">⏟</mo></munder><mtext>belief after</mtext></munder><mo>=</mo><mfrac><mrow><mover><mover><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>D</mi><mo>∣</mo><mi>H</mi><mo stretchy="false">)</mo></mrow><mo stretchy="true">⏞</mo></mover><mtext>fit to the data</mtext></mover><mtext>  </mtext><mover><mover><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>H</mi><mo stretchy="false">)</mo></mrow><mo stretchy="true">⏞</mo></mover><mtext>belief before</mtext></mover></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>D</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\underbrace{P(H \mid D)}_{\text{belief after}} = \frac{\overbrace{P(D \mid H)}^{\text{fit to the data}}\;\overbrace{P(H)}^{\text{belief before}}}{P(D)}</annotation></semantics></math></span>
+<p>The belief before is called the <strong>prior</strong> and the belief after is the <strong>posterior</strong>. The bottom part adds up every way the data could have come about:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>D</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>D</mi><mo>∣</mo><mi>H</mi><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><mi>H</mi><mo stretchy="false">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mi>D</mi><mo>∣</mo><mtext>not </mtext><mi>H</mi><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><mtext>not </mtext><mi>H</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(D) = P(D \mid H)P(H) + P(D \mid \text{not } H)P(\text{not } H)</annotation></semantics></math></span>
+<p>In the icon picture, the top is the number of teal squares. The bottom is teal plus orange.</p>
+<h3>Random Variables</h3>
+<p>A <strong>random variable</strong> is a number that depends on chance, such as tomorrow&#x27;s temperature. Two summaries matter most. The <strong>expected value</strong> is the average, weighted by probability:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">]</mo><mo>=</mo><munder><mo>∑</mo><mi>x</mi></munder><mi>x</mi><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">E[X] = \sum_x x\,P(X = x)</annotation></semantics></math></span>
+<p>The <strong>variance</strong> is the average squared distance from that mean, and its square root is the <strong>standard deviation</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mi>E</mi><mrow><mo fence="true">[</mo><mo stretchy="false">(</mo><mi>X</mi><mo>−</mo><mi>E</mi><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">]</mo><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo fence="true">]</mo></mrow><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{Var}(X) = E\left[(X - E[X])^2\right] = \sigma^2</annotation></semantics></math></span>
+<p>For values that can be anything in a range, sums become integrals and probabilities become areas under a <strong>density</strong>. A density can be larger than 1. An area cannot.</p>
+<p>Two facts do a lot of work. Expected values always add, whether or not the variables are related:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>X</mi><mo>+</mo><mi>Y</mi><mo stretchy="false">]</mo><mo>=</mo><mi>E</mi><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">]</mo><mo>+</mo><mi>E</mi><mo stretchy="false">[</mo><mi>Y</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">E[X + Y] = E[X] + E[Y]</annotation></semantics></math></span>
+<p>Variances add when the variables are independent. So the average <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>X</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">\bar{X}</annotation></semantics></math></span> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> independent copies of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> has</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mover accent="true"><mi>X</mi><mo>ˉ</mo></mover><mo stretchy="false">]</mo><mo>=</mo><mi>μ</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">(</mo><mover accent="true"><mi>X</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mtext> </mtext><msup><mi>σ</mi><mn>2</mn></msup></mrow><msup><mi>n</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">E[\bar{X}] = \mu, \qquad \mathrm{Var}(\bar{X}) = \frac{n\,\sigma^2}{n^2} = \frac{\sigma^2}{n}</annotation></semantics></math></span>
+<p>The spread of an average is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi mathvariant="normal">/</mi><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">\sigma/\sqrt{n}</annotation></semantics></math></span>. That is de Moivre&#x27;s square root.</p>
+<h3>The Distributions You Will Meet</h3>
+<p>A few shapes turn up again and again, because a few situations turn up again and again:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Why Averages Settle Down</h3>
+<p>We can now prove Bernoulli&#x27;s law in a few lines, using an idea from Pafnuty Chebyshev. Take any random variable <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> with mean <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span> and variance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math></span>.</p>
+<p>Count only the values that are at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span> away from the mean. Each of them contributes at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>ε</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\varepsilon^2</annotation></semantics></math></span> to the variance, so</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mi>E</mi><mrow><mo fence="true">[</mo><mo stretchy="false">(</mo><mi>X</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo fence="true">]</mo></mrow><mtext>  </mtext><mo>≥</mo><mtext>  </mtext><msup><mi>ε</mi><mn>2</mn></msup><mtext> </mtext><mi>P</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>X</mi><mo>−</mo><mi>μ</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mi>ε</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sigma^2 = E\left[(X-\mu)^2\right] \;\geq\; \varepsilon^2\,P(|X - \mu| \geq \varepsilon)</annotation></semantics></math></span>
+<p>Rearrange and you have <strong>Chebyshev&#x27;s inequality</strong>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>X</mi><mo>−</mo><mi>μ</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mi>ε</mi><mo stretchy="false">)</mo><mo>≤</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><msup><mi>ε</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">P(|X - \mu| \geq \varepsilon) \leq \frac{\sigma^2}{\varepsilon^2}</annotation></semantics></math></span>
+<p>Now apply it to an average of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> independent draws, whose variance is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\sigma^2/n</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mover accent="true"><mi>X</mi><mo>ˉ</mo></mover><mo>−</mo><mi>μ</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mi>ε</mi><mo stretchy="false">)</mo><mo>≤</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mi>n</mi><mtext> </mtext><msup><mi>ε</mi><mn>2</mn></msup></mrow></mfrac><mo>⟶</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P(|\bar{X} - \mu| \geq \varepsilon) \leq \frac{\sigma^2}{n\,\varepsilon^2} \longrightarrow 0</annotation></semantics></math></span>
+<p>However small you make <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span>, the chance of missing by that much goes to zero as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> grows. The argument never asks what the distribution looks like, only that its variance is finite. [sidenote: The price of such a general bound is that it is loose. For Bernoulli&#x27;s urn and his 1,000 to 1 odds, Chebyshev would ask for about 600,000 draws.]</p>
+<h3>The Central Limit Theorem</h3>
+<p>The law of large numbers says <em>where</em> averages go. The central limit theorem says <em>what shape</em> the leftover error has. Start from any of these distributions and add up more and more independent copies:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The original shape is forgotten. If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>X</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">X_1, \dots, X_n</annotation></semantics></math></span> are independent copies with mean <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span> and finite variance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math></span>, then</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>X</mi><mi>n</mi></msub><mo>−</mo><mi>n</mi><mi>μ</mi></mrow><mrow><mi>σ</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mtext>  </mtext><mo>⟶</mo><mtext>  </mtext><mi mathvariant="script">N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{X_1 + \dots + X_n - n\mu}{\sigma\sqrt{n}} \;\longrightarrow\; \mathcal{N}(0, 1)</annotation></semantics></math></span>
+<p>Why does the detail vanish? Here is the outline. Standardize each copy, and describe it by the function <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>E</mi><mo stretchy="false">[</mo><msup><mi>e</mi><mrow><mi>t</mi><mi>X</mi></mrow></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">M(t) = E[e^{tX}]</annotation></semantics></math></span>, which turns sums into products. [sidenote: This outline assumes that M(t) exists near zero. The full proof uses a close relative, the characteristic function, which always exists.] Near zero,</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><msup><mi>t</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>+</mo><mo stretchy="false">(</mo><mtext>terms in </mtext><msup><mi>t</mi><mn>3</mn></msup><mtext> and higher</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">M(t) = 1 + \frac{t^2}{2} + (\text{terms in } t^3 \text{ and higher})</annotation></semantics></math></span>
+<p>For the scaled sum we need <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo stretchy="false">(</mo><mi>t</mi><mi mathvariant="normal">/</mi><msqrt><mi>n</mi></msqrt><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">M(t/\sqrt{n})^n</annotation></semantics></math></span>. The higher terms shrink faster than <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math></span> and disappear, leaving</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><msup><mi>t</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>n</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mi>n</mi></msup><mo>⟶</mo><msup><mi>e</mi><mrow><msup><mi>t</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\left(1 + \frac{t^2}{2n}\right)^n \longrightarrow e^{t^2/2}</annotation></semantics></math></span>
+<p>which is exactly the function that belongs to the standard normal. Only the mean and the variance survive. This is why measurement errors, built from many small causes, so often look like a bell curve.</p>
+<h3>Likelihood</h3>
+<p>So far the coin was known and the results were uncertain. In machine learning it is the other way round: the data is in front of you and the model is unknown. The same formula can be read in both directions.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> heads in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> flips, the formula is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>n</mi><mi>k</mi></mfrac><mo fence="true">)</mo></mrow><mtext> </mtext><msup><mi>p</mi><mi>k</mi></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">L(p) = \binom{n}{k}\,p^k(1-p)^{n-k}</annotation></semantics></math></span>
+<p>As a function of the result <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>, it is a probability, and it adds up to 1. As a function of the unknown <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>, it is a <strong>likelihood</strong>, and it does not. A likelihood is not the probability that the coin has that value of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>. To get that, you would need a prior and Bayes&#x27; rule.</p>
+<p><strong>Maximum likelihood</strong> picks the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> at the peak. The logarithm has its peak in the same place and is easier to work with:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>log</mi><mo>⁡</mo><mi>L</mi><mo stretchy="false">(</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mtext>constant</mtext><mo>+</mo><mi>k</mi><mi>log</mi><mo>⁡</mo><mi>p</mi><mo>+</mo><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\log L(p) = \text{constant} + k\log p + (n-k)\log(1-p)</annotation></semantics></math></span>
+<p>Set the derivative to zero:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mi>k</mi><mi>p</mi></mfrac><mo>−</mo><mfrac><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac><mo>=</mo><mn>0</mn><mspace width="1em"></mspace><mo>⟹</mo><mspace width="1em"></mspace><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mfrac><mi>k</mi><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{k}{p} - \frac{n-k}{1-p} = 0 \quad\Longrightarrow\quad \hat{p} = \frac{k}{n}</annotation></semantics></math></span>
+<p>The best guess is the share you saw, which is what common sense says. The value of the method is that it still works when common sense has nothing to offer. Assume bell-curve noise around a line and it gives <a href="/topic/linear-regression-article">least squares</a>. Assume a yes-or-no answer and it gives the loss used by <a href="/topic/logistic-regression-article">logistic regression</a>.</p>
+<h3>Work it out by hand</h3>
+<p>The medical test again, by hand. Then a second test.</p>
+<p><strong>What we know.</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>sick</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">P(\text{sick}) = 0.01</annotation></semantics></math></span>. The test is positive for 90% of sick people and for 9% of healthy people.</p>
+<p><strong>Step 1: the two ways to get a positive test.</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>positive and sick</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.90</mn><mo>×</mo><mn>0.01</mn><mo>=</mo><mn>0.0090</mn></mrow><annotation encoding="application/x-tex">P(\text{positive and sick}) = 0.90 \times 0.01 = 0.0090</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>positive and healthy</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.09</mn><mo>×</mo><mn>0.99</mn><mo>=</mo><mn>0.0891</mn></mrow><annotation encoding="application/x-tex">P(\text{positive and healthy}) = 0.09 \times 0.99 = 0.0891</annotation></semantics></math></span>
+<p><strong>Step 2: add them.</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>positive</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>0.0090</mn><mo>+</mo><mn>0.0891</mn><mo>=</mo><mn>0.0981</mn></mrow><annotation encoding="application/x-tex">P(\text{positive}) = 0.0090 + 0.0891 = 0.0981</annotation></semantics></math></span>
+<p><strong>Step 3: Bayes&#x27; rule.</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mtext>sick</mtext><mo>∣</mo><mtext>positive</mtext><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>0.0090</mn><mn>0.0981</mn></mfrac><mo>=</mo><mn>0.092</mn></mrow><annotation encoding="application/x-tex">P(\text{sick} \mid \text{positive}) = \frac{0.0090}{0.0981} = 0.092</annotation></semantics></math></span>
+<p>So about 9%.</p>
+<p><strong>Step 4: test again.</strong> Suppose a second test, with independent errors, is also positive. The belief after the first test is the belief before the second. It is easiest in <strong>odds</strong>, sick to healthy. Before any test they are 1 to 99. A positive result is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.90</mn><mi mathvariant="normal">/</mi><mn>0.09</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">0.90 / 0.09 = 10</annotation></semantics></math></span> times more common among the sick, so each positive test multiplies the odds by 10:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>1</mn><mn>99</mn></mfrac><mtext>  </mtext><mo>→</mo><mtext>  </mtext><mfrac><mn>10</mn><mn>99</mn></mfrac><mtext>  </mtext><mo>→</mo><mtext>  </mtext><mfrac><mn>100</mn><mn>99</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{99} \;\to\; \frac{10}{99} \;\to\; \frac{100}{99}</annotation></semantics></math></span>
+<p><strong>Step 5: back to a probability.</strong></p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>100</mn><mrow><mn>100</mn><mo>+</mo><mn>99</mn></mrow></mfrac><mo>=</mo><mn>0.503</mn></mrow><annotation encoding="application/x-tex">\frac{100}{100 + 99} = 0.503</annotation></semantics></math></span>
+<p>Two positive tests bring you to about 50%. A third would bring you to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1000</mn><mi mathvariant="normal">/</mi><mn>1099</mn><mo>=</mo><mn>0.91</mn></mrow><annotation encoding="application/x-tex">1000/1099 = 0.91</annotation></semantics></math></span>.</p>
+<p><strong>Step 6: check the assumption.</strong> If the same harmless condition causes the false alarm every time, the second test adds almost nothing. Independence was doing all the work here.</p>
+<h3>Reverse a conditional with a counting table</h3>
+<p>A sorter sees 1,000 parcels. Twenty have damaged packaging. A scanner flags eighteen damaged parcels and forty intact parcels. The scanner catches 18/20 of the damaged group.</p>
+<p>A worker opening a flagged parcel faces a different denominator. There are 58 flags. The chance of damage given a flag is 18/58, about 31%.</p>
+<p>Keep the same detection and false-alarm rates and double the prevalence of damaged packaging. A larger fraction of the alerts will now be genuine. The sensor itself has not changed.</p>
+<h2>In Practice</h2>
+<h3>Where You Will Meet It</h3>
+<table><thead><tr><th>Idea</th><th>Where it appears in machine learning</th></tr></thead><tbody><tr><td>Conditional probability</td><td>Every classifier estimates the chance of a class, given the input</td></tr><tr><td>Bayes&#x27; rule</td><td>Spam filters, diagnosis, correcting for rare classes</td></tr><tr><td>Expected value</td><td>The average loss we want to make small</td></tr><tr><td>Law of large numbers</td><td>Why a score on a large test set can be trusted</td></tr><tr><td>Central limit theorem</td><td>Error bars on accuracy and on A/B tests</td></tr><tr><td>Maximum likelihood</td><td>How most models are trained</td></tr></tbody></table>
+<h3>Use Logarithms</h3>
+<p>A likelihood for a whole dataset multiplies one probability per example. Multiply 2,000 coin flips of 0.5 and a computer returns exactly 0, because the true number is too small to store. Adding logarithms has no such problem. That is why software reports the <strong>log-likelihood</strong>, and why training usually minimizes its negative. The second program in Implementation shows this failure.</p>
+<h3>Common Mistakes</h3>
+<table><thead><tr><th>Mistake</th><th>Example</th><th>What to do</th></tr></thead><tbody><tr><td>Swapping the two sides of the bar</td><td>90% of sick people test positive, so a positive test means 90% sick</td><td>Write down which question you are answering</td></tr><tr><td>Forgetting the base rate</td><td>Ignoring that the disease is rare</td><td>Count 1,000 imaginary people</td></tr><tr><td>Expecting luck to balance out</td><td>Five heads in a row, so tails is due</td><td>The coin has no memory. Old results are diluted, not cancelled</td></tr><tr><td>Multiplying as if independent</td><td>Two tests that fail for the same reason</td><td>Ask whether one result tells you about the other</td></tr><tr><td>Trusting averages of wild data</td><td>A few values far larger than all the rest</td><td>Check that the spread is stable, or use the median</td></tr></tbody></table>
+<h3>When the Law Fails</h3>
+<p>Averages settle down only if the tails are tame. For some distributions, such as the <strong>Cauchy</strong>, the mean does not even exist. An average of a million draws is then no steadier than a single draw. Real data such as insurance claims or city sizes can lean in that direction, so look at the largest values before you trust a mean.</p>
+<h3>Check which population supplied the baseline</h3>
+<p>If a test dataset contains equal numbers of damaged and intact parcels, its alert precision may be far higher than a worker sees on the sorting line. Estimate the base rate on the traffic where predictions will be used.</p>
+<h2>Implementation</h2>
+<h3>Checking the Rules by Simulation</h3>
+<p>Simulate a million patients and count, then watch averages settle:</p>
+<pre><code class="language-python">import numpy as np
+
+rng = np.random.default_rng(0)
+
+# 1. Bayes&#x27; rule by counting
+N = 1_000_000
+sick = rng.random(N) &lt; 0.01
+positive = np.where(sick, rng.random(N) &lt; 0.90, rng.random(N) &lt; 0.09)
+print(&quot;simulated P(sick | positive):&quot;, round(sick[positive].mean(), 4))
+print(&quot;Bayes&#x27; rule:                 &quot;, round(0.009 / 0.0981, 4))
+
+# 2. The spread of an average falls like 1 / sqrt(n)
+print(&quot;\n   n   spread of the average   sigma / sqrt(n)   within 1.96 spreads&quot;)
+sigma = np.sqrt(35 / 12)              # standard deviation of one die
+for n in [1, 4, 16, 64, 256]:
+    averages = rng.integers(1, 7, size=(20_000, n)).mean(axis=1)
+    inside = np.mean(np.abs(averages - 3.5) &lt; 1.96 * sigma / np.sqrt(n))
+    print(f&quot;{n:4d}   {averages.std():.4f}                  {sigma / np.sqrt(n):.4f}            {inside:.3f}&quot;)
+</code></pre>
+<p>Each time <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> grows four times, the spread halves. The last column settles near 0.95, the value for a normal curve.</p>
+<h3>Maximum Likelihood, and Why Logs Matter</h3>
+<p>A coin with an unknown chance of heads, flipped 2,000 times:</p>
+<pre><code class="language-python">import numpy as np
+
+rng = np.random.default_rng(1)
+flips = rng.random(2000) &lt; 0.7        # the true chance is 0.7
+k, n = flips.sum(), len(flips)
+
+# Multiplying 2,000 probabilities underflows to zero
+def likelihood(p):
+    return np.prod(np.where(flips, p, 1 - p))
+
+def log_likelihood(p):
+    return k * np.log(p) + (n - k) * np.log(1 - p)
+
+for p in [0.5, 0.6, 0.7, 0.8]:
+    print(f&quot;p = {p}:  product = {likelihood(p)}   log-likelihood = {log_likelihood(p):.1f}&quot;)
+
+grid = np.linspace(0.001, 0.999, 999)
+best = grid[np.argmax(log_likelihood(grid))]
+print(&quot;\nbest p on the grid:&quot;, round(best, 3))
+print(&quot;share of heads k/n:&quot;, k / n)
+
+# How sure are we? Use the central limit theorem
+se = np.sqrt(best * (1 - best) / n)
+print(f&quot;95% interval: {best - 1.96 * se:.3f} to {best + 1.96 * se:.3f}&quot;)
+</code></pre>
+<p>The plain product cannot tell the four coins apart, because it is zero for all of them. The log-likelihood can, and its peak matches the formula <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">k/n</annotation></semantics></math></span>.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>A test catches 90% of sick people and gives false alarms for 9% of healthy people. One person in 100 is sick. Why does a positive test mean only about a 9% chance of being sick?</p>
+<p>You want to halve the typical error of an average. How much more data do you need?</p>
+<p>A coin shows 7 heads in 10 flips, so its likelihood peaks at p = 0.7. What does that mean?</p>
+<p>A fair coin has just landed heads five times in a row. According to the law of large numbers, what happens next?</p>
+<p>Keep the same test. If 10 in 100 have the condition, what fraction of positives are true positives?</p>
+</blockquote>
+<h2>Summary</h2>
+<p><strong>Core ideas:</strong></p>
+<ul>
+<li>A probability measures a long-run share or a degree of belief, under the same rules</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∣</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A \mid B)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(B \mid A)</annotation></semantics></math></span> are different questions, and Bayes&#x27; rule converts one into the other</li>
+<li>Averages of independent draws settle down, with a spread of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mi mathvariant="normal">/</mi><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">\sigma/\sqrt{n}</annotation></semantics></math></span></li>
+<li>Sums of many independent parts look like a bell curve, whatever the parts look like</li>
+<li>Likelihood reads the formula backwards, from data to explanation, and its peak is the most likely explanation</li>
+</ul>
+<p><strong>In practice:</strong></p>
+<ul>
+<li>Start with the base rate</li>
+<li>Work with logarithms</li>
+<li>Question every &quot;independent&quot; and look at the tails</li>
+</ul>
+<p><strong>Where to go next:</strong></p>
+<ul>
+<li><a href="/topic/entropy-article">Entropy</a>, for measuring how uncertain a distribution is</li>
+<li><a href="/topic/loss-functions-article">Loss Functions</a>, many of which are likelihoods in disguise</li>
+<li><a href="/topic/linear-regression-article">Linear Regression</a>, for maximum likelihood at work</li>
+</ul>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Prior</strong>. The probability before seeing the new evidence.</li>
+<li><strong>Posterior</strong>. The probability after accounting for that evidence.</li>
+</ul>
+<h2>References</h2>
+<h3>The Originals</h3>
+<ul>
+<li>
+<p>Pascal, B., &amp; Fermat, P. (1654). <a href="https://www.york.ac.uk/depts/maths/histstat/pascal.pdf">Fermat and Pascal on Probability (PDF)</a>, English translation of their letters. <strong>Start here:</strong> two people working out a new subject in plain language.</p>
+</li>
+<li>
+<p>Bernoulli, J. (1713). <em>Ars Conjectandi</em>, Part 4. <a href="https://gtfp.cs.rhul.ac.uk/sheynin/008_bernoulli.pdf">English translation by Oscar Sheynin (PDF)</a>. Chapter 4 has the urn, and Chapter 5 the 25,550 experiments.</p>
+</li>
+<li>
+<p>de Moivre, A. (1733). <a href="https://www.york.ac.uk/depts/maths/histstat/demoivre.pdf">On the Law of Normal Probability (PDF)</a>, in his own English translation of 1738.</p>
+</li>
+<li>
+<p>Bayes, T. (1763). <a href="https://doi.org/10.1098/rstl.1763.0053">An Essay towards Solving a Problem in the Doctrine of Chances</a>. <em>Philosophical Transactions of the Royal Society</em>, 53, 370-418. There is also a <a href="https://bayes.wustl.edu/Manual/an.essay.pdf">reset copy (PDF)</a>.</p>
+</li>
+<li>
+<p>Laplace, P.-S. (1902). <a href="https://www.gutenberg.org/ebooks/58881">A Philosophical Essay on Probabilities</a>, translated by F. W. Truscott and F. L. Emory. Written for general readers, with almost no formulas.</p>
+</li>
+<li>
+<p>Fisher, R. A. (1922). <a href="https://doi.org/10.1098/rsta.1922.0009">On the Mathematical Foundations of Theoretical Statistics</a>. <em>Philosophical Transactions of the Royal Society A</em>, 222, 309-368.</p>
+</li>
+<li>
+<p>Kolmogorov, A. N. (1933). <a href="https://doi.org/10.1007/978-3-642-49888-6">Grundbegriffe der Wahrscheinlichkeitsrechnung</a>. Springer. <a href="https://archive.org/details/foundationsofthe00kolm">English translation</a>.</p>
+</li>
+</ul>
+<h3>The History</h3>
+<ul>
+<li>
+<p>Aldrich, J. (1997). <a href="https://doi.org/10.1214/ss/1030037906">R. A. Fisher and the Making of Maximum Likelihood 1912-1922</a>. <em>Statistical Science</em>, 12(3), 162-176.</p>
+</li>
+<li>
+<p>Seneta, E. (2013). <a href="https://doi.org/10.3150/12-BEJSP12">A Tricentenary History of the Law of Large Numbers</a>. <em>Bernoulli</em>, 19(4), 1088-1121.</p>
+</li>
+</ul>
+<h2>Related Concepts</h2>
+<p><a href="/topic/entropy-article">Entropy</a> · <a href="/topic/logistic-regression-article">Logistic Regression</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

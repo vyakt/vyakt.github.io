@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Feature Importance in Trees — Pratyaksha</title>
+    <!--seo-head--><title>Feature Importance in Trees — Pratyaksha</title>
     <meta name="description" content="How much credit should a split get?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/feature-importance-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Feature Importance in Trees — Pratyaksha" />
     <meta property="og:description" content="How much credit should a split get?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/feature-importance-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/feature-importance-article","description":"How much credit should a split get?","dateModified":"2026-12-21","headline":"Feature Importance in Trees","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/feature-importance.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Feature Importance in Trees","item":"https://www.pratyaksha.in/topic/feature-importance-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,77 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Feature Importance in Trees</h1><p>How much credit should a split get?</p><h2>Prerequisites</h2>
+<p><a href="/topic/tree-based-methods-article">Decision Trees</a></p>
+<h2>Evolution</h2>
+<h3>1984: Classification and regression trees</h3>
+<p>CART systematized recursive binary splits for labels and numerical targets. Each split sends rows into smaller regions where a simple prediction may work better.</p>
+<h3>2001: Random forests</h3>
+<p>Randomly limiting the features available at a split helps trees make different errors. Breiman also examined how prediction quality changed when a variable was scrambled.</p>
+<h3>2008: Conditional variable importance</h3>
+<p>The authors studied permutation importance when predictors are correlated. Permuting within suitable groups changes which information the shuffle removes.</p>
+<p><a href="https://link.springer.com/article/10.1186/1471-2105-9-307">Carolin Strobl and colleagues</a></p>
+<h2>Intuition</h2>
+<p>A fruit grader asks about size at the root and checks color only on the smallest fruit. The color question makes a very pure group. Which question contributed more across the whole batch?</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How much credit should a split get?</h3>
+<p>A split near the root lowers impurity by 0.12 across 100 rows. Another feature lowers it by 0.30 in a branch you can resize. Compare their weighted contributions.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Put both reductions on the same scale</h3>
+<p>The root reduces impurity by 0.12 for each of 100 rows. Its total credit is 12. A branch reducing impurity by 0.30 on 20 rows earns 6.</p>
+<p>If those are the only two credited features, the branch gets 6/(12+6) = 1/3. Solve 0.30n = 12 to see when they tie. The branch needs 40 rows.</p>
+<p>In a fitted tree, add credit over all nodes that use the same feature. Dividing by total credit turns the result into a share. The share describes how this particular tree split its training rows.</p>
+<p>The sum includes nodes t that split on column j. Each term multiplies the row count n by the impurity decrease ΔG. With sample weights, use the total weight reaching the node.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>j</mi></msub><mo>∝</mo><munder><mo>∑</mo><mrow><mi>t</mi><mo>:</mo><mtext> </mtext><msub><mi>f</mi><mi>t</mi></msub><mo>=</mo><mi>j</mi></mrow></munder><msub><mi>n</mi><mi>t</mi></msub><mi mathvariant="normal">Δ</mi><msub><mi>G</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">I_j\propto\sum_{t:\,f_t=j}n_t\Delta G_t</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Tree importance in practice</h3>
+<p>Inspect the distribution of importance across trees. Compare the ranking with performance drops after permuting each column on held-out data.</p>
+<h3>Where it can go wrong</h3>
+<p>A feature with many possible cut points has more chances to win a split by accident. A high score does not establish a causal effect.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>branch rows</strong>. Each line prints the input, the measurements (Root credit, Branch credit) and the result (branch share of credit).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [100 * 0.12, x * 0.3]
+    result = bars[1] / sum(bars)
+    return bars, result
+
+for x in [5, 10, 20, 30, 40, 50, 60, 80, 100]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Pair the importance array with the flower column names. Fit with only one level and inspect which shares fall to zero. A column the tree never chose can still be useful to another model.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.model_selection import train_test_split
+X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
+from sklearn.tree import DecisionTreeClassifier
+tree = DecisionTreeClassifier(max_depth=3, random_state=42)
+tree.fit(X, y)
+print(tree.feature_importances_)
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Can a smaller local reduction earn more total credit?</p>
+<p>In the experiment, set “Branch rows” to 40. Which value do you get for “Branch share of credit” (rounded)?</p>
+<p>What branch size gives a reduction of 0.30 the same credit as 0.12 over 100 rows?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>A split near the root can matter to many more predictions than an equally pure split deep in the tree. Weight impurity reductions by the share of rows reaching the node.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Mean decrease in impurity</strong> — A tree-based importance measure aggregating weighted impurity reductions.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/ensemble.html">scikit-learn.org · Feature Importance in Trees</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/permutation-importance-article">Permutation Importance</a> · <a href="/topic/shap-article">SHAP and Shapley Values</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

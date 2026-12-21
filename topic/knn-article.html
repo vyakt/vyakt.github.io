@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>K-Nearest Neighbors — Pratyaksha</title>
+    <!--seo-head--><title>K-Nearest Neighbors — Pratyaksha</title>
     <meta name="description" content="Classify a new point by asking the closest examples. Use those same neighbors to predict a number." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/knn-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="K-Nearest Neighbors — Pratyaksha" />
     <meta property="og:description" content="Classify a new point by asking the closest examples. Use those same neighbors to predict a number." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/knn-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/knn-article","description":"Classify a new point by asking the closest examples. Use those same neighbors to predict a number.","dateModified":"2026-12-21","headline":"K-Nearest Neighbors","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/knn.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"K-Nearest Neighbors","item":"https://www.pratyaksha.in/topic/knn-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,75 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>K-Nearest Neighbors</h1><p>Classify a new point by asking the closest examples. Use those same neighbors to predict a number.</p><h2>Prerequisites</h2>
+<p><a href="/topic/vectors-matrices-article">Vectors Matrices</a> · <a href="/topic/learning-from-examples-article">Learning From Examples</a></p>
+<h2>Evolution</h2>
+<h3>1951: Local classification</h3>
+<p>A local rule can classify an observation from nearby labeled examples without fitting a distribution to each class.</p>
+<h3>1967: Nearest neighbor error</h3>
+<p>Cover and Hart studied the limiting error of one-nearest-neighbor classification as the sample grows. Nearby examples can still disagree when the classes overlap.</p>
+<h2>Intuition</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>A new point at 4.5</h3>
+<p>The closest observation is the orange point at 4. Set Neighbors to 1. The model chooses B.</p>
+<p>Now use three neighbors. The other two votes come from 6 and 2. Both belong to A. At 4.5, the points at 2 and 7 tie for third place. The chart chooses the smaller coordinate. The majority changes.</p>
+<p>For regression each location has a recorded value <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2x+1</annotation></semantics></math></span>. At 4, 6 and 2 those values are 9, 13 and 5. The prediction is their average, 9. Change the query slowly and watch for jumps.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Find the nearest points</h3>
+<p>Between 4 and 6 the closest point changes at 5. At the midpoint there’s a tie. This chart takes the smaller coordinate first. Library results can depend on row order in a tie.</p>
+<p>For several features we can measure Euclidean distance.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mrow><munder><mo>∑</mo><mi>j</mi></munder><mo stretchy="false">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><msub><mi>z</mi><mi>j</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">d(x,z)=\sqrt{\sum_j(x_j-z_j)^2}</annotation></semantics></math></span>
+<p>Sort the distances and take the first <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> observations. For a class, count how many labels match. For a number, use the mean.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></munder><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\hat y=\frac1k\sum_{i\in N_k(x)} y_i</annotation></semantics></math></span>
+<p>Distance weighting gives closer observations more say. If a distance is zero, use the exact matches directly to avoid division by zero.</p>
+<h3>One slight movement changes the third voter</h3>
+<p>At 4.49 the three nearest inputs are 4, 6 and 2. Their labels are B, A and A. At 4.51 the third voter becomes 7, which carries label B. The majority changes.</p>
+<p>The regression prediction also moves. Using the target rule 2x + 1, the first neighborhood averages 9, 13 and 5 to get 9. The second averages 9, 13 and 15 to get 12⅓.</p>
+<p>Distance weighting can soften the effect of a distant third voter. With inverse distances, an exact match needs a separate rule to avoid division by zero. Check whether duplicate rows disagree before trusting an exact match.</p>
+<h2>In Practice</h2>
+<h3>What counts as close?</h3>
+<p>Change kilometers to meters in one column. That column can now dominate the entire distance. Fit a scaler using training rows alone.</p>
+<h3>How many neighbors?</h3>
+<p>Small k follows isolated labels. Large k can erase a small group. Choose k by cross-validation. On imbalanced data, check each class separately.</p>
+<p>The model stores the examples. Measure prediction time at the expected data volume. With many unrelated columns, distances can become similar. Try feature selection.</p>
+<h3>Estimate the cost at prediction time</h3>
+<p>A direct search compares every query with every stored row. Time a batch of realistic queries as well as measuring accuracy. A useful index depends on the metric and how many dimensions the data actually occupy.</p>
+<h2>Implementation</h2>
+<h3>Check the voters</h3>
+<pre><code class="language-python">import numpy as np
+from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
+X = np.array([1, 2, 4, 6, 7, 9, 10])[:, None]
+y = [&quot;A&quot;,&quot;A&quot;,&quot;B&quot;,&quot;A&quot;,&quot;B&quot;,&quot;B&quot;,&quot;B&quot;]
+for k in (1, 3, 5):
+    clf = KNeighborsClassifier(k).fit(X, y)
+    reg = KNeighborsRegressor(k).fit(X, 2*X.ravel()+1)
+    print(k, clf.predict([[4.5]]), reg.predict([[4.5]]))
+    print(&quot;Nearest inputs&quot;, X[clf.kneighbors([[4.5]], return_distance=False)[0]].ravel())
+</code></pre>
+<p>At 4.5 the points at 2 and 7 tie for third place. Set the query to 4.49 to break the tie in favor of 2. Check whether the predicted class changes.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>At 4.5, which observation is closest?</p>
+<p>What regression value do 5, 9 and 13 give with equal weights?</p>
+<p>When should you fit a scaler?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Choose a distance, find the closest observations and combine their labels or values. Check the effect of k, units and ties.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Neighborhood</strong>. The examples chosen for a query.</li>
+<li><strong>Distance weighting</strong>. Giving closer examples larger contributions.</li>
+<li><strong>Lazy learning</strong>. Delaying much of the computation until prediction time.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/neighbors.html">Scikit-learn guide to K-Nearest Neighbors</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/naive-bayes-article">Naive Bayes</a> · <a href="/topic/k-means-article">K Means</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

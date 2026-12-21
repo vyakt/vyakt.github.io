@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Support Vector Machines: A Visual Journey — Pratyaksha</title>
+    <!--seo-head--><title>Support Vector Machines: A Visual Journey — Pratyaksha</title>
     <meta name="description" content="Where would you draw a line between two groups of points? Try moving the line to see how an SVM chooses its position." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/svm-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Support Vector Machines: A Visual Journey — Pratyaksha" />
     <meta property="og:description" content="Where would you draw a line between two groups of points? Try moving the line to see how an SVM chooses its position." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/svm-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/svm-article","description":"Where would you draw a line between two groups of points? Try moving the line to see how an SVM chooses its position.","dateModified":"2026-12-21","headline":"Support Vector Machines: A Visual Journey","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/margin.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Support Vector Machines: A Visual Journey","item":"https://www.pratyaksha.in/topic/svm-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,549 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Support Vector Machines: A Visual Journey</h1><p>Where would you draw a line between two groups of points? Try moving the line to see how an SVM chooses its position.</p><p>You can draw several lines that separate the circles from the squares below. Which one would you choose?</p>
+<p>Look at the space on either side of the line. A <strong>support vector machine</strong> (SVM) tries to leave as much room as possible between the two groups. We call that space the <strong>margin</strong>.</p>
+<h2>Prerequisites</h2>
+<p><a href="/topic/vectors-matrices-article">Vectors and matrices</a> · <a href="/topic/loss-functions-article">Loss functions</a> · <a href="/topic/training-test-data-article">Training and test data</a></p>
+<h2>Evolution</h2>
+<h3>1958: Any Line Will Do</h3>
+<p>Frank Rosenblatt’s <strong>perceptron</strong> moves the line each time it gets a point wrong. If a straight line can separate the two groups, the perceptron will eventually find one.</p>
+<p>The order of the points affects where the line ends up. Train the perceptron a few times and compare the lines.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Every orange line gets every training point right. See how close some of the lines come to a point? A small change in that reading could flip the prediction.</p>
+<h3>1963: Choose the Widest Road</h3>
+<p>Vladimir Vapnik and his colleagues asked how much room they could leave on either side of the line. They found a unique widest gap for separable data. The order of the points no longer mattered.</p>
+<p>Vapnik called the points that set the edges “extreme vectors” in his 1979 book. Today we call them <strong>support vectors</strong>.</p>
+<p>This method needed a straight line that separated every training point. What could you do with a group of points surrounded by another group?</p>
+<h3>1992: Bending the Line</h3>
+<p>Bernhard Boser, Isabelle Guyon and Vapnik replaced the dot products in the training equations with a <strong>kernel</strong>. This let them work with many more features. Mark Aizerman, Emmanuel Braverman and Lev Rozonoer had used the same idea in 1964.</p>
+<p>A straight cut through the new features can trace a curve in the original plot. The team tested the method on character recognition. You can try it on the rings in Intuition.</p>
+<h3>1995: Room for Mistakes</h3>
+<p>Corinna Cortes and Vapnik allowed points to cross the edge of the margin. Each point pays a penalty based on how far it crosses. The parameter <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span> sets the price per unit.</p>
+<p>Their paper called this approach <em>support-vector networks</em>. The <strong>soft margin</strong> is what you’ll use in the Python examples.</p>
+<h3>1998: Fast Enough to Use</h3>
+<p>The training problem has one unknown per example in its dual form. Storing every pairwise comparison takes four times as much memory each time you double the number of examples.</p>
+<p>John Platt found a way to update two unknowns at a time. Each update has a short formula. He called the method <strong>sequential minimal optimization</strong> (SMO).</p>
+<p>That same year, Thorsten Joachims showed how well SVMs could classify text with thousands of features.</p>
+<h3>2001: From Solver to Library</h3>
+<p>Chih-Chung Chang and Chih-Jen Lin released LIBSVM as a reusable library. When you call scikit-learn’s <code>SVC</code> in the Python examples, LIBSVM does the training.</p>
+<h3>What Grew From It</h3>
+<table><thead><tr><th>Problem left over</th><th>What came next</th></tr></thead><tbody><tr><td>Scores are not probabilities</td><td>Logistic regression, or Platt scaling on top</td></tr><tr><td>Slow with hundreds of thousands of examples</td><td>Linear SVMs and approximate kernels</td></tr><tr><td>The kernel must be chosen by hand</td><td>Neural networks, which learn their own features</td></tr></tbody></table>
+<p>SVMs remain a strong choice for small and medium datasets with clear boundaries. Compare them with <a href="/topic/logistic-regression-article">Logistic Regression</a>, or see how the margin acts as <a href="/topic/regularization-article">Regularization</a>.</p>
+<h2>Intuition</h2>
+<h3>Try two different cuts</h3>
+<p>The circles belong to A. The squares belong to B. Drag the line across the plot. The shaded strip grows until it touches the nearest point on either side. A ring marks each point it touches.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Keep the tilt at zero. Set the cut to <strong>1.3</strong> and reveal the new points. Two circles land on the wrong side. Move the cut to <strong>2</strong>. Where do those circles land now?</p>
+<p>Both cuts got all eight training points right. These four points illustrate when a wider gap helps. On a real dataset you’d check this with examples you held back from training.</p>
+<p>At 2, the strip touches the circle at (1, 0) and the squares at (3, 1) and (3, −1). These are the <strong>support vectors</strong>. We’ll use the same eight points in the derivation and the Python code.</p>
+<h3>Build Your Own Classifier</h3>
+<p>Select <strong>Move</strong> and click a point. A dashed ring shows your selection. Solid rings mark the support vectors.</p>
+<p>Drag a point near the corner of the plot. Now drag a support vector. Which move changes the line? The model trains again after each edit.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p><strong>Remove a point.</strong> Choose Linear and erase a point without a solid ring. Undo the edit and erase a support vector. If the line stays put, check whether another point took its place.</p>
+<p><strong>Try the rings.</strong> Can a straight line separate the two rings? Switch from Linear to Quadratic. Then try RBF and increase gamma. Use Predict to check what happens between the points.</p>
+<p><strong>Try an outlier.</strong> Choose One outlier. How far does the line move when you raise C? A higher C makes it more expensive to leave a point inside the margin.</p>
+<h3>Where would you put the threshold?</h3>
+<p>Suppose a sensor reads 17, 18 and 20 for class A. For class B it reads 25, 27 and 29. Where would you put the threshold?</p>
+<p>Any threshold between 20 and 25 gets all six readings right. Suppose you put it at 20.1. The next A reading comes in at 20.2. You’d call it B.</p>
+<p>[sidenote: A threshold chosen to fit a handful of readings may do poorly on new ones. You can check this by setting aside some readings before you train.]</p>
+<p>The midpoint is <strong>22.5</strong>. It leaves 2.5 units on each side. Picture a road running from 20 to 25 with the threshold down the middle. Choosing the widest such road gives you the <strong>maximum-margin classifier</strong>.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>From a Threshold to a Hyperplane</h3>
+<p>With two features you draw a line. With three you slice the space with a plane. The general name for this flat boundary is a <strong>hyperplane</strong>. We measure the shortest distance to it, straight across the road.</p>
+<p>In the eight-point example, the line at 2 leaves one unit on each side. Tilt it slightly. Which square gets closer?</p>
+<h3>Which Points Matter?</h3>
+<p>The model assigns each training point a number called a <strong>multiplier</strong>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_i</annotation></semantics></math></span>. A positive multiplier means the point contributes to the prediction. The playground puts a solid ring around each of these points.</p>
+<p>A point can sit right on the edge and still have a multiplier of zero. Click it to check. On noisy data, even points on the wrong side of the line can become support vectors.</p>
+<h3>What If the Classes Overlap?</h3>
+<p>Imagine one mislabeled point deep inside the other group. How far would you move the line for that one point?</p>
+<p>A <strong>hard margin</strong> requires an empty road. A <strong>soft margin</strong> allows points inside the road at a cost. You can change that cost with <strong>C</strong> in Mathematics.</p>
+<h3>When Lines Aren&#x27;t Enough</h3>
+<p>One group sits in the middle of a ring. No straight line separates the two groups. What if we lift the points near the center?</p>
+<p>Give each point a height of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">z=e^{-(x^2+y^2)}</annotation></semantics></math></span>. The closer it is to the center, the higher it goes.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Drag the plot to look at it from the side. Turn the lift all the way up and show the plane. You can now slide a flat plane between the two groups.</p>
+<p>Project the boundary onto the floor. See the circle? That’s the boundary you would need to draw on the original plot.</p>
+<p>[sidenote: This lift uses one Gaussian bump centred at the origin. An SVM with the RBF kernel adds up Gaussian bumps centred on its support vectors.]</p>
+<p>Try the same idea on <strong>XOR</strong>. Here the two points in each class sit at opposite corners.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Give each point the height <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">z=x_1x_2</annotation></semantics></math></span>. The blue points have a positive product. The red points have a negative one. A plane at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z=0</annotation></semantics></math></span> now separates them.</p>
+<h3>Three Classes, Three Decisions</h3>
+<p>Suppose a document can be about sport, finance or science. How can a classifier trained to answer a yes-or-no question pick one of three topics?</p>
+<p><strong>One vs one</strong> gives each pair of classes a vote. <strong>One vs rest</strong> gives each class a score against all the others.</p>
+<p>Tap the map to move the cross. Select a pair to see its dividing line. Switch strategies to see how the prediction changes.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Both methods train three models here. With ten classes, one vs one needs 45 models and one vs rest needs 10. To turn scores into probabilities, see the section on calibration in In Practice.</p>
+<h3>What Else Can a Margin Do?</h3>
+<p><strong>Support vector regression (SVR)</strong> predicts a number such as travel time. Suppose you allow five minutes of error. A three-minute delay costs nothing. An eight-minute delay contributes three minutes of <strong>ε-insensitive loss</strong>.</p>
+<p>A <strong>one-class SVM</strong> can learn the usual range of readings from a machine running normally. A reading outside that range is worth investigating.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Find the width from the two edges</h3>
+<p>Look at 20 and 25. Move the slider left and both points end up inside the road. Reset the slider and the edges touch those two points again. These are our <strong>support vectors</strong>.</p>
+<p>How would we find those edges if we had a thousand readings?</p>
+<p>Start with the largest reading in A and the smallest reading in B. If there’s a gap between them, those two readings give us the edges of the widest road.</p>
+<p>For each reading <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>, we calculate a score <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">z=wx+b</annotation></semantics></math></span>. The weight <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span> tells us how much the score changes when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> goes up by one. The bias <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> shifts every score by the same amount.</p>
+<p>Let’s give the center a score of zero. We’ll use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span> for the left edge and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></span> for the right.</p>
+<table><thead><tr><th>Edge</th><th>Position</th><th>Score</th></tr></thead><tbody><tr><td>Left</td><td>xₗ</td><td>zₗ = wxₗ + b = −1</td></tr><tr><td>Right</td><td>xᵣ</td><td>zᵣ = wxᵣ + b = +1</td></tr></tbody></table>
+<p>We know the score at each edge. We need its position on the number line. Solve <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">z=wx+b</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mi>l</mi></msub><mo>=</mo><mfrac><mrow><mo>−</mo><mn>1</mn><mo>−</mo><mi>b</mi></mrow><mi>w</mi></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>x</mi><mi>r</mi></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>b</mi></mrow><mi>w</mi></mfrac></mrow><annotation encoding="application/x-tex">x_l=\frac{-1-b}{w},\qquad x_r=\frac{1-b}{w}</annotation></semantics></math></span>
+<p>The width is the distance between those two positions. When we subtract, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> drops out.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>width</mtext><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mi>x</mi><mi>r</mi></msub><mo>−</mo><msub><mi>x</mi><mi>l</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">\text{width}=|x_r-x_l|</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>=</mo><mrow><mo fence="true">∣</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>b</mi></mrow><mi>w</mi></mfrac><mo>−</mo><mfrac><mrow><mo>−</mo><mn>1</mn><mo>−</mo><mi>b</mi></mrow><mi>w</mi></mfrac><mo fence="true">∣</mo></mrow><mo>=</mo><mfrac><mn>2</mn><mrow><mi mathvariant="normal">∣</mi><mi>w</mi><mi mathvariant="normal">∣</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">=\left|\frac{1-b}{w}-\frac{-1-b}{w}\right|=\frac{2}{|w|}</annotation></semantics></math></span>
+<p>Our road runs from 20 to 25. Its width is 5. That gives us <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>w</mi><mi mathvariant="normal">∣</mi><mo>=</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">|w|=2/5=0.4</annotation></semantics></math></span>. We take the positive value because the scores increase to the right.</p>
+<p>The center is at 22.5. Its score is zero, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo>−</mo><mn>0.4</mn><mo>×</mo><mn>22.5</mn><mo>=</mo><mo>−</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">b=-0.4\times22.5=-9</annotation></semantics></math></span>. Try doubling <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span> to 0.8 in the diagram. What happens to the width?</p>
+<p>[sidenote: Why use −1 and +1? Doubling every score leaves the predicted classes unchanged. We fix the edge scores so we can compare widths on the same scale.]</p>
+<h3>Turn two class rules into one</h3>
+<p>Could we keep making <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span> smaller? Set it to 0.2. The road is now ten units wide. Four readings are inside it.</p>
+<p>Here’s how we keep each class on its own side.</p>
+<ul>
+<li>Class A must have <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi><mo>≤</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">wx_i+b\le -1</annotation></semantics></math></span>.</li>
+<li>Class B must have <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi><mo>≥</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">wx_i+b\ge +1</annotation></semantics></math></span>.</li>
+</ul>
+<p>Label each A with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y_i=-1</annotation></semantics></math></span> and each B with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y_i=+1</annotation></semantics></math></span>. Click <strong>Multiply each bar by its label</strong>. Watch what happens to 20 and 25.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>At 20 we get <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(-1)(-1)=1</annotation></semantics></math></span>. At 25 we get <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(+1)(+1)=1</annotation></semantics></math></span>. All the other bars reach higher than 1. One rule now covers both classes.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>w</mi><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y_i(wx_i+b)\ge 1</annotation></semantics></math></span>
+<p>We want the smallest <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>w</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|w|</annotation></semantics></math></span> that satisfies this rule. We can minimize <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">w^2</annotation></semantics></math></span> instead because squaring preserves the order of nonnegative numbers. The factor of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span> makes the derivative come out to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>.</p>
+<p>Here’s the full <strong>hard-margin SVM</strong> for one feature.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>w</mi><mo separator="true">,</mo><mi>b</mi></mrow></munder><mfrac><msup><mi>w</mi><mn>2</mn></msup><mn>2</mn></mfrac><mspace width="2em"></mspace><mtext>subject to </mtext><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>w</mi><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>1</mn><mspace width="1em"></mspace><mtext>for every </mtext><mi>i</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\min_{w,b}\frac{w^2}{2}\qquad\text{subject to }y_i(wx_i+b)\ge1\quad\text{for every }i.</annotation></semantics></math></span>
+<h3>What changes in two dimensions?</h3>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Start at zero degrees with the offset at 2. The left edge touches the circle at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math></span>. The right edge touches the squares at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(3,1)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(3,-1)</annotation></semantics></math></span>. Tilt the line a few degrees. Which square gets closer?</p>
+<p>Could a tilted line give us more room? Imagine joining the two squares with a straight line. Its midpoint is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(3,0)</annotation></semantics></math></span>. Any straight boundary that keeps both squares on the right also keeps their midpoint there.</p>
+<p>The midpoint is two units from the circle at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math></span>. That’s the most room we can have. The vertical road already uses all of it.</p>
+<p>Each coordinate now gets its own weight. The score is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi>b</mi><mo>=</mo><msup><mi>w</mi><mi>T</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">f(x)=w_1x_1+w_2x_2+b=w^T x+b.</annotation></semantics></math></span>
+<p>The vector <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>w</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>w</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">w=(w_1,w_2)</annotation></semantics></math></span> points straight across the road. Move one unit in that direction and the score rises by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>w</mi><mi mathvariant="normal">∥</mi><mo>=</mo><msqrt><mrow><msubsup><mi>w</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>w</mi><mn>2</mn><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">\|w\|=\sqrt{w_1^2+w_2^2}</annotation></semantics></math></span>.</p>
+<p>The score goes from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></span> across the road. Its width is therefore <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mi mathvariant="normal">∥</mi><mi>w</mi><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">2/\|w\|</annotation></semantics></math></span>. A point with score <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math></span> lies <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">∥</mi><mi>w</mi><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">|f(x)|/\|w\|</annotation></semantics></math></span> units from the center line.</p>
+<p>With more features we add one weight per feature. The same rule works in any number of dimensions. We call this the <strong>primal problem</strong>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>w</mi><mo separator="true">,</mo><mi>b</mi></mrow></munder><mfrac><mrow><mi mathvariant="normal">∥</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mspace width="2em"></mspace><mtext>subject to </mtext><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msup><mi>w</mi><mi>T</mi></msup><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>1.</mn></mrow><annotation encoding="application/x-tex">\min_{w,b}\frac{\|w\|^2}{2}\qquad\text{subject to }y_i(w^T x_i+b)\ge1.</annotation></semantics></math></span>
+<p>Let’s check the vertical line in the plot. Moving up or down leaves the score unchanged, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w_2=0</annotation></semantics></math></span>. At the two edges we have <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><mi>b</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w_1+b=-1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3w_1+b=1</annotation></semantics></math></span>.</p>
+<p>Subtract the first equation from the second. That gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>w</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2w_1=2</annotation></semantics></math></span>. We get <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">w=(1,0)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">b=-2</annotation></semantics></math></span>. We’ll check the score <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">f(x)=x_1-2</annotation></semantics></math></span> in Python.</p>
+<h3>How does the solver find the support vectors?</h3>
+<p>In the plot we could pick out the three support vectors by eye. How can we find them from the equations?</p>
+<p>Write each constraint as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>−</mo><mn>1</mn><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y_i f(x_i)-1\ge0</annotation></semantics></math></span>. At the edge, the left side is zero. Farther out, it’s positive.</p>
+<p>Give each point a nonnegative <strong>Lagrange multiplier</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_i</annotation></semantics></math></span>. Multiply each constraint by its multiplier and subtract the sum from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\|w\|^2/2</annotation></semantics></math></span>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi mathvariant="normal">∥</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msup><mi>w</mi><mi>T</mi></msup><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mo>−</mo><mn>1</mn><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow><annotation encoding="application/x-tex">\mathcal L=\frac12\|w\|^2-\sum_i\alpha_i\big(y_i(w^Tx_i+b)-1\big)</annotation></semantics></math></span>
+<p>Why the minus sign? Suppose a point falls inside the road. Its constraint is negative. Subtracting that term increases <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">L</mi></mrow><annotation encoding="application/x-tex">\mathcal L</annotation></semantics></math></span>. We can make the penalty as large as we like by increasing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_i</annotation></semantics></math></span>.</p>
+<p>For a point beyond the edge, increasing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_i</annotation></semantics></math></span> lowers <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">L</mi></mrow><annotation encoding="application/x-tex">\mathcal L</annotation></semantics></math></span>. To maximize <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">L</mi></mrow><annotation encoding="application/x-tex">\mathcal L</annotation></semantics></math></span> for a feasible road, we set that point’s multiplier to zero. This is why the points far from the road drop out of the solution.</p>
+<p>For fixed multipliers, differentiate with respect to the weights and bias. Set each derivative to zero.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><mi mathvariant="script">L</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>w</mi></mrow></mfrac><mo>=</mo><mi>w</mi><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{\partial\mathcal L}{\partial w}=w-\sum_i\alpha_i y_i x_i=0</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><mi mathvariant="script">L</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{\partial\mathcal L}{\partial b}=-\sum_i\alpha_i y_i=0</annotation></semantics></math></span>
+<p>The first equation tells us how to calculate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span> from the training points. The second tells us that the multipliers on each side add up to the same amount.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">,</mo><mspace width="2em"></mspace><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w=\sum_i\alpha_i y_i x_i,\qquad \sum_i\alpha_i y_i=0</annotation></semantics></math></span>
+<p>Look again at the two squares and the circle. The squares are mirror images, so give each a multiplier <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>. The circle needs a multiplier of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">2a</annotation></semantics></math></span> to balance them.</p>
+<p>The vertical contributions cancel. Horizontally we get <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>a</mi><mo>+</mo><mn>3</mn><mi>a</mi><mo>−</mo><mn>2</mn><mi>a</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3a+3a-2a=1</annotation></semantics></math></span>. That gives <strong>0.25</strong> for each square and <strong>0.5</strong> for the circle. The other five multipliers are zero.</p>
+<h3>Why dot products appear</h3>
+<p>Put these results back into <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">L</mi></mrow><annotation encoding="application/x-tex">\mathcal L</annotation></semantics></math></span>. The terms containing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> cancel. The two terms involving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span> add up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi mathvariant="normal">∥</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">-\tfrac12\|w\|^2</annotation></semantics></math></span>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="script">L</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>w</mi><mi>T</mi></msup><mi>w</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\mathcal L=\sum_i\alpha_i-\frac12 w^Tw.</annotation></semantics></math></span>
+<p>Replace each <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span> in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mi>T</mi></msup><mi>w</mi></mrow><annotation encoding="application/x-tex">w^Tw</annotation></semantics></math></span> with the sum we found above. We now have a problem in the multipliers alone. This is the <strong>dual problem</strong>. We want to maximize</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></munder><msub><mi>α</mi><mi>i</mi></msub><msub><mi>α</mi><mi>j</mi></msub><msub><mi>y</mi><mi>i</mi></msub><msub><mi>y</mi><mi>j</mi></msub><mo stretchy="false">(</mo><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sum_i\alpha_i-\frac12\sum_{i,j}\alpha_i\alpha_j y_i y_j(x_i^Tx_j)</annotation></semantics></math></span>
+<p>subject to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha_i\ge0</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>α</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_i\alpha_i y_i=0</annotation></semantics></math></span>.</p>
+<p>Pick any hard-margin support vector <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">x_k</annotation></semantics></math></span> to find the bias <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><msub><mi>y</mi><mi>k</mi></msub><mo>−</mo><msup><mi>w</mi><mi>T</mi></msup><msub><mi>x</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">b=y_k-w^T x_k</annotation></semantics></math></span>. We can now write the score for a new point <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>α</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>b</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">f(x)=\sum_i\alpha_i y_i(x_i^Tx)+b.</annotation></semantics></math></span>
+<p>During training we take the dot product of two training points, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><msub><mi>x</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">x_i^Tx_j</annotation></semantics></math></span>. For a prediction we take the dot product of a support vector and the new point, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><mi>x</mi></mrow><annotation encoding="application/x-tex">x_i^Tx</annotation></semantics></math></span>. We’ll use both of these when we get to kernels.</p>
+<h3>What if no road fits?</h3>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Look at the new square at 21. To classify it as B, the threshold needs to fall to its left. The circle at 23 needs the threshold to fall to its right. No single threshold can do both.</p>
+<p>We can allow each point to fall short of its required score. We call this shortfall <strong>slack</strong> and write it as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ξ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\xi_i</annotation></semantics></math></span>. Each unit of slack costs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>w</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>ξ</mi></mrow></munder><mfrac><mn>1</mn><mn>2</mn></mfrac><mi mathvariant="normal">∥</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>ξ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\min_{w,b,\xi}\frac12\|w\|^2+C\sum_i\xi_i</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>≥</mo><mn>1</mn><mo>−</mo><msub><mi>ξ</mi><mi>i</mi></msub><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>ξ</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y_i f(x_i)\ge1-\xi_i,\qquad \xi_i\ge0</annotation></semantics></math></span>
+<p>Take the square at 21. Its score is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.4</mn><mo stretchy="false">(</mo><mn>21</mn><mo stretchy="false">)</mo><mo>−</mo><mn>9</mn><mo>=</mo><mo>−</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">0.4(21)-9=-0.6</annotation></semantics></math></span>. It needs to reach <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></span>. The gap is <strong>1.6</strong>. Set the slider below to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">-0.6</annotation></semantics></math></span> to check.</p>
+<h3>How much hinge loss does a point have?</h3>
+<p>Multiply the score <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>w</mi><mi>T</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">f(x)=w^Tx+b</annotation></semantics></math></span> by the true label <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>. The result is the signed score <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>y</mi><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">m=yf(x)</annotation></semantics></math></span>. How far is it below 1? For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C&gt;0</annotation></semantics></math></span>, that shortfall gives the smallest slack the point needs.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ξ</mi><mi>i</mi></msub><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\xi_i=\max(0,1-y_i f(x_i))</annotation></semantics></math></span>
+<p>This shortfall is the <strong>hinge loss</strong>. Move the square from right to left. The dot on the graph tracks the loss as you move.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Stop at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">m=0.6</annotation></semantics></math></span>. The model gets the class right. The point still needs another 0.4 to reach the edge.</p>
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mo>−</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">m=-0.5</annotation></semantics></math></span> the model gets the class wrong. The loss is 1.5. If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">C=2</annotation></semantics></math></span>, the two points together cost <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>0.4</mn><mo>+</mo><mn>1.5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3.8</mn></mrow><annotation encoding="application/x-tex">2(0.4+1.5)=3.8</annotation></semantics></math></span>.</p>
+<p>Replace each slack term with its hinge loss. Divide the whole objective by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">Cn</annotation></semantics></math></span> to get the average loss across <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> examples. Dividing by a positive constant leaves the best choice of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> unchanged.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mi>λ</mi><mn>2</mn></mfrac><mi mathvariant="normal">∥</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>+</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"></mspace><mi>λ</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>C</mi><mi>n</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\lambda}{2}\|w\|^2+\frac{1}{n}\sum_i\max(0,1-y_i f(x_i)),\qquad \lambda=\frac{1}{Cn}</annotation></semantics></math></span>
+<p>This is the average-loss convention used by the first Python example. Holding the sample size fixed, increasing C weakens regularization.</p>
+<h3>What does C control?</h3>
+<p>What happens if we double <strong>C</strong>? The same amount of slack now costs twice as much. The model may narrow the road to bring a few points closer to their own side.</p>
+<p>Watch the blue point at (6.2, 5.4) and the red point at (3.9, 5.3). Move the slider to train the SVM again. You can also click the plot to add a point of your own.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Compare <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">C=0.01</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">C=10</annotation></semantics></math></span>. How much did the width change? How many points changed sides?</p>
+<p>C sets the price of the total shortfall. Two fits can make the same number of mistakes at different costs. If two identical points have opposite labels, every value of C will leave at least one mistake.</p>
+<p>Use validation scores to choose C.</p>
+<h3>What changes in the dual?</h3>
+<p>Slack puts an upper limit on each multiplier. The dual objective stays the same. Its bounds are now <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msub><mi>α</mi><mi>i</mi></msub><mo>≤</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">0\le\alpha_i\le C</annotation></semantics></math></span>.</p>
+<p>Points inside the margin can now be support vectors. To calculate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> from a single point, choose one with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>α</mi><mi>i</mi></msub><mo>&lt;</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">0&lt;\alpha_i&lt;C</annotation></semantics></math></span>.</p>
+<h3>Why update two multipliers at a time?</h3>
+<p>The dual requires <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>α</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum_i\alpha_i y_i=0</annotation></semantics></math></span>. Changing a single multiplier would generally violate that equality. <strong>Sequential minimal optimization (SMO)</strong> updates a pair at a time.</p>
+<p>Start with two points from opposite classes. Set both multipliers to zero. Increase each by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span>. Their signed contributions still cancel.</p>
+<p>For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-1,0)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math></span> with a linear kernel, the dual becomes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>t</mi><mo>−</mo><mn>2</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2t-2t^2</annotation></semantics></math></span>. The maximum occurs at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">t=0.5</annotation></semantics></math></span>. Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">C=0.1</annotation></semantics></math></span> and the largest step you can take is 0.1.</p>
+<p>The playground picks a pair, finds the best step it can take and updates the scores. It stops when the remaining error is within tolerance. You’ll see a warning if it reaches the iteration limit first.</p>
+<h3>Reading the KKT Conditions</h3>
+<p>You can check a fitted model one point at a time. The <strong>complementary slackness</strong> conditions link the signed score <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>=</mo><msub><mi>y</mi><mi>i</mi></msub><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">m_i=y_i f(x_i)</annotation></semantics></math></span> to the multiplier.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>α</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>m</mi><mi>i</mi></msub><mo>−</mo><mn>1</mn><mo>+</mo><msub><mi>ξ</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mspace width="2em"></mspace><mo stretchy="false">(</mo><mi>C</mi><mo>−</mo><msub><mi>α</mi><mi>i</mi></msub><mo stretchy="false">)</mo><msub><mi>ξ</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha_i(m_i-1+\xi_i)=0,\qquad(C-\alpha_i)\xi_i=0</annotation></semantics></math></span>
+<ul>
+<li>If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m_i&gt;1</annotation></semantics></math></span>, the example is outside the margin and its multiplier is zero.</li>
+<li>If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>α</mi><mi>i</mi></msub><mo>&lt;</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">0&lt;\alpha_i&lt;C</annotation></semantics></math></span>, the example sits on the margin. Use it to recover the bias.</li>
+<li>If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m_i&lt;1</annotation></semantics></math></span>, the example uses slack and its multiplier reaches <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span>. A score between zero and one still gives the right class.</li>
+</ul>
+<p>At the exact margin the multiplier can also be at a bound. Check the multiplier before using a point to solve for the bias.</p>
+<h3>Kernels as Inner Products</h3>
+<p>The dual gave us a way to change the shape of the boundary. Map each input to features <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\phi(x)</annotation></semantics></math></span> and take the dot product there. A <strong>kernel</strong> computes this similarity directly.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>K</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mi>ϕ</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mi>T</mi></msup><mi>ϕ</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">K(x_i,x_j)=\phi(x_i)^T\phi(x_j)</annotation></semantics></math></span>
+<p>Replace the dot product in both training and prediction with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span>. A straight boundary in the new features can look curved in the original coordinates.</p>
+<h3>Calculate a Kernel by Hand</h3>
+<p>Take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u=(1,2)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v=(2,1)</annotation></semantics></math></span>. Their dot product is 4. The homogeneous quadratic kernel gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mn>4</mn><mn>2</mn></msup><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">K(u,v)=4^2=16</annotation></semantics></math></span>.</p>
+<p>Try the same calculation with three features.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><msubsup><mi>x</mi><mn>1</mn><mn>2</mn></msubsup><mo separator="true">,</mo><msqrt><mn>2</mn></msqrt><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><msubsup><mi>x</mi><mn>2</mn><mn>2</mn></msubsup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\phi(x)=(x_1^2,\sqrt{2}x_1x_2,x_2^2)</annotation></semantics></math></span>
+<p>The dot product is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>⋅</mo><mn>4</mn><mo>+</mo><mo stretchy="false">(</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mn>4</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">1\cdot4+(2\sqrt{2})^2+4\cdot1=16</annotation></semantics></math></span>. We got the same answer by squaring 4.</p>
+<p>The playground uses a slightly different quadratic kernel. It adds one before squaring. For this pair you’ll see <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>4</mn><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">(4+1)^2=25</annotation></semantics></math></span>.</p>
+<h3>Can Any Similarity Be a Kernel?</h3>
+<p>A real inner-product kernel must be symmetric. For any set of points, form the matrix <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mi>K</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G_{ij}=K(x_i,x_j)</annotation></semantics></math></span>. It must be positive semidefinite.</p>
+<p>That means <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mi>T</mi></msup><mi>G</mi><mi>a</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a^TGa\ge0</annotation></semantics></math></span> for every vector <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>. In feature space this quantity is a squared length.</p>
+<p>For a counterexample, try a two-point matrix with ones on its diagonal and twos elsewhere. With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">a=(1,-1)</annotation></semantics></math></span> the result is −2. That similarity cannot represent ordinary inner products.</p>
+<h3>Three common kernels</h3>
+<p><strong>Linear Kernel</strong>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><msub><mi>x</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">K(x_i, x_j) = x_i^T x_j</annotation></semantics></math></span></p>
+<p>The linear kernel takes the dot product of the original features. It’s a good place to start.</p>
+<p><strong>Polynomial Kernel</strong>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><msubsup><mi>x</mi><mi>i</mi><mi>T</mi></msubsup><msub><mi>x</mi><mi>j</mi></msub><mo>+</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mi>d</mi></msup></mrow><annotation encoding="application/x-tex">K(x_i, x_j) = (x_i^T x_j + c)^d</annotation></semantics></math></span></p>
+<p>Creates polynomial decision boundaries. The degree <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> controls complexity.</p>
+<p>[sidenote: A degree-2 kernel can learn a circle or an ellipse. If you try a higher degree, check for overfitting on the validation set.]</p>
+<p><strong>RBF (Gaussian) Kernel</strong>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>−</mo><mi>γ</mi><mi mathvariant="normal">∥</mi><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">K(x_i, x_j) = \exp(-\gamma \|x_i - x_j\|^2)</annotation></semantics></math></span></p>
+<p>Gamma controls how far each point’s influence reaches. A large <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi></mrow><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></span> keeps that influence close to the point.</p>
+<p>The model below trains on 60 points from two half-moons. We set aside another 400 for testing. Raise γ and watch the line curl around individual points. The lower chart shows how the scores change across the range of γ.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the score in units of distance</h3>
+<p>Take the separating line 3x + 4y − 10 = 0. At (2,2) the score is 4. The normal vector has length 5, so the perpendicular distance is 4/5 of one coordinate unit.</p>
+<p>Double every coefficient, including the intercept. The score doubles to 8 and the normal length doubles to 10. The line and the physical distance stay the same.</p>
+<p>The usual support-vector convention fixes the scale by placing the two reference planes at scores −1 and +1. Only after fixing that scale can we read the distance between them as twice the reciprocal normal length.</p>
+<h2>In Practice</h2>
+<h3>Which model should I try first?</h3>
+<p>For text classification, start with a linear model on word counts. For sensor readings, compare it with an RBF model on scaled features. If you’ll use the model on new devices, keep whole devices aside for testing.</p>
+<h3>Compare Kernels on the Same Data</h3>
+<p>Each model sees the same training points and the same validation set. The quadratic kernel can use squared coordinates to separate the rings. How close does it get?</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Change the training size from 20 to 80. How many support vectors does each model use? Class overlap can increase that count even when the model predicts well on new data.</p>
+<h3>Tune C and Gamma Together</h3>
+<p>Follow a row to see what gamma does. Follow a column to see what C does. Which boundary would you pick from the shape alone? Check its validation score.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Select a plot to edit the model. The grid keeps the original scores so you can compare your changes with the starting point. These scores come from one synthetic dataset. Save a separate test set for your final evaluation.</p>
+<h3>What happens when C gets large?</h3>
+<p>Increase <strong>C</strong> on the moons below. Watch the boundary near isolated points. How much does the test score change?</p>
+<p>Here we use the test scores to illustrate the effect. When you tune your own model, use a validation set for these comparisons.</p>
+<h3>The Bias-Variance Trade-off in SVMs</h3>
+<p>The table shows common patterns. Feature scale and the other settings can change what you see.</p>
+<table><thead><tr><th>Parameter</th><th>Low Value</th><th>High Value</th></tr></thead><tbody><tr><td>C</td><td>High bias (underfitting)</td><td>High variance (overfitting)</td></tr><tr><td>γ (RBF)</td><td>High bias</td><td>High variance</td></tr><tr><td>d (Polynomial)</td><td>Simple boundaries</td><td>Complex boundaries</td></tr></tbody></table>
+<p>The chart holds γ fixed and retrains the model at each value of C. Look for a range where training accuracy improves while held-out accuracy levels off or falls.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Why feature scale matters</h3>
+<p>Suppose two readings differ by 100 on one feature and by 1 on another. The RBF kernel squares each difference. The first feature contributes 10,000 to the squared distance. The second contributes 1.</p>
+<p>[sidenote: Fit the scaler on the training fold. Use those same settings on the validation fold. A <code>Pipeline</code> takes care of this during cross-validation.]</p>
+<p>In the plot, feature 1 carries the signal. Feature 2 is random noise. Change the units of feature 2 from meters to millimeters. Watch how much that noise now affects the boundary. Then turn on standardization.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Getting Probabilities: Platt Scaling</h3>
+<p>A binary SVM gives you a score <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math></span>. For a linear model, divide by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>w</mi><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|w\|</annotation></semantics></math></span> to get the signed distance. A score of 3 with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>w</mi><mi mathvariant="normal">∥</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\|w\|=2</annotation></semantics></math></span> puts the point 1.5 units from the boundary. How likely is it to belong to class B?</p>
+<p><strong>Platt scaling</strong> estimates that probability by fitting a sigmoid to scores from held-out examples.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>y</mi><mo>=</mo><mn>1</mn><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>−</mo><mo stretchy="false">(</mo><mi>A</mi><mtext> </mtext><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>B</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(y=1 \mid x) = \frac{1}{1 + \exp(-(A\,f(x) + B))}</annotation></semantics></math></span>
+<p>We trained the linear SVM below on 120 points. The plot shows its scores on 400 other points. Adjust <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> by hand. Then compare your curve with the maximum likelihood fit.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>For ranking, use <code>decision_function</code>. For probabilities, use <code>CalibratedClassifierCV(SVC(), ensemble=False)</code>. It fits the calibration curve using cross-validation. Check the probabilities on a separate test set.</p>
+<p>The <a href="https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html">SVC API</a> covers the deprecation of the older probability option.</p>
+<h3>Scaling to Large Data</h3>
+<p>A full kernel matrix has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n^2</annotation></semantics></math></span> entries. For 50,000 examples at eight bytes per entry, that’s about 20 GB. A solver can save memory by caching a few rows at a time. Training time can still grow quadratically or faster.</p>
+<table><thead><tr><th>Approach</th><th>What to measure</th><th>Good first use</th></tr></thead><tbody><tr><td>Kernel SVC</td><td>Fit time and number of support vectors</td><td>Small nonlinear problems</td></tr><tr><td>LinearSVC</td><td>Fit time and validation score</td><td>Large sparse text matrices</td></tr><tr><td>RBFSampler or Nystroem with a linear model</td><td>Accuracy versus number of components</td><td>When exact kernel training is too slow</td></tr></tbody></table>
+<p>A kernel prediction needs one similarity calculation per support vector. A linear model can collapse those contributions into one weight vector. Time both approaches on realistic batches before choosing.</p>
+<h3>SVM vs Other Classifiers</h3>
+<table><thead><tr><th>Property</th><th>SVM (RBF)</th><th>Logistic Regression</th><th>Random Forest</th><th>Small Neural Net</th></tr></thead><tbody><tr><td>Decision boundary</td><td>smooth, non-linear</td><td>linear</td><td>axis-aligned, piecewise</td><td>flexible non-linear</td></tr><tr><td>Native probabilities</td><td>no (calibrate scores)</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td>Scales to large n</td><td>poorly</td><td>well</td><td>well</td><td>well</td></tr><tr><td>Interpretability</td><td>low</td><td>high</td><td>medium</td><td>low</td></tr><tr><td>Needs feature scaling</td><td>yes</td><td>yes (for regularization)</td><td>no</td><td>yes</td></tr><tr><td>Reach for it when</td><td>small/medium, high-dim, clear margin</td><td>want probabilities + a baseline</td><td>tabular, mixed features</td><td>lots of data</td></tr></tbody></table>
+<p>A linear SVM often works well for text. Try <a href="/topic/logistic-regression-article">Logistic Regression</a> if you need class probabilities. For mixed data types, compare <a href="/topic/tree-based-methods-article">Tree-Based Methods</a>.</p>
+<h3>Limitations and Remedies</h3>
+<ul>
+<li><strong>Conflicting labels.</strong> A hard margin can become impossible. Inspect duplicates and use a soft margin.</li>
+<li><strong>Imbalanced classes.</strong> High accuracy may hide missed positives. Compare recall and precision under several class weights.</li>
+<li><strong>Slow prediction.</strong> A kernel model may need nearly all examples as support vectors. Benchmark a linear model on the same split.</li>
+</ul>
+<h3>When Accuracy Hides the Failure</h3>
+<p>Suppose 20 of 1,000 support tickets are urgent. A model that marks every ticket as routine gets 98% accuracy. It misses all 20 urgent tickets.</p>
+<p>Check precision and recall for urgent tickets. Try <code>class_weight=&quot;balanced&quot;</code> to give the rarer class more weight. How many urgent cases do you catch? How many false alarms do you add?</p>
+<p>To predict next month’s tickets, train on earlier months. To predict tickets from new customers, keep each customer in a single fold.</p>
+<h3>Audit a case near the boundary</h3>
+<p>Take two held-out rows with small signed scores on opposite sides. Inspect their original features and labels. For a linear model, translate the score into distance using the fitted weight norm in the same feature space.</p>
+<p>A raw score is not a probability.</p>
+<h2>Implementation</h2>
+<h3>A Linear Classifier From Scratch</h3>
+<p>Start with zero weights. At each step, shrink the weights a little. Points that fall short of the margin also contribute a correction. This is a <strong>subgradient method</strong> for regularized hinge loss.</p>
+<p>We leave the bias out of the penalty. With eight examples and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">\lambda=0.01</annotation></semantics></math></span>, the equivalent value of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>8</mn><mo>×</mo><mn>0.01</mn><mo stretchy="false">)</mo><mo>=</mo><mn>12.5</mn></mrow><annotation encoding="application/x-tex">1/(8\times0.01)=12.5</annotation></semantics></math></span>.</p>
+<pre><code class="language-python">import numpy as np
+
+X = np.array([[3,1],[3,-1],[6,1],[6,-1],[1,0],[0,1],[0,-1],[-1,0]])
+y = np.array([1,1,1,1,-1,-1,-1,-1])
+w, b = np.zeros(2), 0.0
+for step in range(1, 2001):
+    eta = 0.5 / np.sqrt(step)
+    inside = y * (X @ w + b) &lt; 1
+    w -= eta * (0.01 * w - X[inside].T @ y[inside] / len(y))
+    b += eta * y[inside].sum() / len(y)
+print(&quot;Scores:&quot;, np.round(X @ w + b, 2))
+print(&quot;Threshold at x2 = 0:&quot;, -b / w[0])
+</code></pre>
+<h3>Check the Hand Calculation</h3>
+<p>The loop puts the threshold near 2. Change the starting step size from 0.5 to 0.1 and run it again. After 2,000 steps the threshold is near 1.76.</p>
+<p>All eight predictions are still correct. Which class has less room now?</p>
+<p>Try a large <code>C</code> in scikit-learn. You should get the same line we found by hand, up to the solver’s tolerance.</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.svm import SVC
+
+X = np.array([[3,1],[3,-1],[6,1],[6,-1],[1,0],[0,1],[0,-1],[-1,0]])
+y = np.array([1,1,1,1,-1,-1,-1,-1])
+
+clf = SVC(kernel=&quot;linear&quot;, C=1e6)
+clf.fit(X, y)
+
+print(&quot;w =&quot;, clf.coef_[0])          # ~ [1, 0]
+print(&quot;b =&quot;, clf.intercept_[0])     # ~ -2
+print(&quot;support vectors:\n&quot;, clf.support_vectors_)  # (1,0), (3,1), (3,-1)
+print(&quot;Absolute multipliers:&quot;, np.abs(clf.dual_coef_[0]))
+print(&quot;decision at SVs:&quot;, clf.decision_function([[1,0],[3,1],[3,-1]]))  # ~ [-1, 1, 1]
+</code></pre>
+<h3>Basic SVM Classification</h3>
+<pre><code class="language-python">import numpy as np
+from sklearn.svm import SVC
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, classification_report
+
+# Generate sample data (two moons)
+from sklearn.datasets import make_moons
+X, y = make_moons(n_samples=200, noise=0.2, random_state=42)
+
+# Split and scale
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+# Train SVM with RBF kernel
+svm = SVC(kernel=&#x27;rbf&#x27;, C=1.0, gamma=&#x27;scale&#x27;, random_state=42)
+svm.fit(X_train_scaled, y_train)
+
+# Evaluate
+y_pred = svm.predict(X_test_scaled)
+print(f&quot;Accuracy: {accuracy_score(y_test, y_pred):.3f}&quot;)
+print(f&quot;\nNumber of support vectors: {sum(svm.n_support_)}&quot;)
+print(f&quot;Support vectors per class: {svm.n_support_}&quot;)
+print(f&quot;\nClassification Report:&quot;)
+print(classification_report(y_test, y_pred))
+</code></pre>
+<h3>Hyperparameter Tuning</h3>
+<p>Fit the scaler inside each training fold. A scaler fitted on the entire dataset would use information from the validation rows. The grid below tries several gamma values for RBF. The linear kernel ignores gamma.</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.svm import SVC
+from sklearn.model_selection import GridSearchCV
+from sklearn.pipeline import make_pipeline
+from sklearn.datasets import make_classification
+from sklearn.preprocessing import StandardScaler
+
+# Generate data
+X, y = make_classification(n_samples=500, n_features=20,
+                           n_informative=10, n_redundant=5,
+                           random_state=42)
+
+
+# Gamma only matters for the RBF candidates
+param_grid = [
+    {&quot;svc__kernel&quot;: [&quot;linear&quot;], &quot;svc__C&quot;: [0.1, 1, 10, 100]},
+    {&quot;svc__kernel&quot;: [&quot;rbf&quot;], &quot;svc__C&quot;: [0.1, 1, 10, 100],
+     &quot;svc__gamma&quot;: [&quot;scale&quot;, 0.01, 0.1, 1]}
+]
+
+# Grid search with 5-fold CV
+svm = make_pipeline(StandardScaler(), SVC(random_state=42))
+grid_search = GridSearchCV(svm, param_grid, cv=5, scoring=&#x27;accuracy&#x27;,
+                          return_train_score=True, n_jobs=1)
+grid_search.fit(X, y)
+
+# Results
+print(f&quot;Best parameters: {grid_search.best_params_}&quot;)
+print(f&quot;Best CV score: {grid_search.best_score_:.3f}&quot;)
+
+# Show top 5 configurations
+import pandas as pd
+results = pd.DataFrame(grid_search.cv_results_)
+top5 = results.nsmallest(5, &#x27;rank_test_score&#x27;)[[&#x27;params&#x27;, &#x27;mean_test_score&#x27;, &#x27;std_test_score&#x27;]]
+print(f&quot;\nTop 5 configurations:&quot;)
+print(top5.to_string())
+</code></pre>
+<h3>Case Study · Recognizing Handwritten Digits</h3>
+<p>Can the classifier distinguish a 3 from an 8? Each input is an 8 by 8 grid of pixel intensities. Inspect the off-diagonal counts to see which direction of error is more frequent.</p>
+<pre><code class="language-python">from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import confusion_matrix
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+
+X, y = load_digits(return_X_y=True)
+keep = (y == 3) | (y == 8)
+train, test, labels, truth = train_test_split(
+    X[keep], y[keep], stratify=y[keep], random_state=42)
+model = make_pipeline(StandardScaler(), SVC(kernel=&quot;rbf&quot;))
+model.fit(train, labels)
+print(confusion_matrix(truth, model.predict(test), labels=[3, 8]))
+</code></pre>
+<h3>From Two Digits to Ten</h3>
+<p>Scikit-learn’s <code>SVC</code> trains one classifier for each pair of digits. By default it combines their results into one score per digit. Compare that with training ten separate one-vs-rest classifiers.</p>
+<pre><code class="language-python">from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split
+from sklearn.multiclass import OneVsRestClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score, f1_score
+
+X, y = load_digits(return_X_y=True)
+train, test, labels, truth = train_test_split(X, y, stratify=y, random_state=42)
+for name, classifier in [
+    (&quot;Pairwise&quot;, SVC(kernel=&quot;linear&quot;)),
+    (&quot;One vs rest&quot;, OneVsRestClassifier(SVC(kernel=&quot;linear&quot;)))
+]:
+    model = make_pipeline(StandardScaler(), classifier)
+    model.fit(train, labels)
+    pred = model.predict(test)
+    print(name, &quot;accuracy&quot;, round(accuracy_score(truth, pred), 3),
+          &quot;macro F1&quot;, round(f1_score(truth, pred, average=&quot;macro&quot;), 3))
+</code></pre>
+<p>Macro F1 gives each digit equal weight. Inspect a confusion matrix to find out which pairs account for most errors. See <a href="https://scikit-learn.org/stable/modules/svm.html#multi-class-classification">scikit-learn’s multiclass SVM guide</a>.</p>
+<h2>Test Yourself</h2>
+<h3>Try Before You Run</h3>
+<ul>
+<li><strong>Visual challenge.</strong> In Mathematics, rotate the eight-point separator. Keep the offset at 2. Which positive example loses clearance first as you increase the angle? Verify with the three original support vectors.</li>
+<li><strong>Coding challenge.</strong> Change the digits pipeline to a linear kernel. Keep the split fixed and compare the off-diagonal counts.</li>
+<li><strong>Interview question.</strong> Why can a correct prediction still incur hinge loss? Give a signed score between zero and one and calculate the shortfall.</li>
+</ul>
+<blockquote>
+<p>Why is maximizing the margin important?</p>
+</blockquote>
+<blockquote>
+<p>What does a high gamma value in the RBF kernel cause?</p>
+<p>Why is the kernel trick computationally efficient?</p>
+</blockquote>
+<blockquote>
+<p>For w = (3, 4), how wide is the full margin in canonical scaling?</p>
+<p>A positive example has score 0.6. What is its hinge loss?</p>
+<p>Your code fits StandardScaler on the entire dataset before cross-validation. What should change?</p>
+<p>A point has a signed score of 0.6. What happens during a hinge-loss update?</p>
+<p>At C = 1, two RBF fits score 83.1% on the same validation set. One has 27 support vectors and the other has 38. Which conclusion is justified?</p>
+<p>A linear SVM has a decision score of −6 and a weight vector of length 3. What is the signed distance to the boundary?</p>
+</blockquote>
+<h3>Check Your Reasoning</h3>
+<ul>
+<li><strong>Geometry.</strong> At a small positive angle, the unit normal tilts upward. The score at (3, −1) falls faster than the score at (3, 1), so the lower square loses clearance first.</li>
+<li><strong>Digits.</strong> Rows of the confusion matrix are true labels. The first off-diagonal cell counts threes predicted as eights. Compare that cell and its opposite after changing kernels.</li>
+<li><strong>Training.</strong> At a signed score of 0.6 the model gets the class right. The point falls 0.4 short of the edge, so it still contributes to the update.</li>
+</ul>
+<h2>Summary</h2>
+<p><strong>Formula sheet</strong></p>
+<ul>
+<li>Decision score <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>α</mi><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mi>K</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">f(x)=\sum_i\alpha_i y_i K(x_i,x)+b</annotation></semantics></math></span>. Predict by its sign.</li>
+<li>Full margin width <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mi mathvariant="normal">∥</mi><mi>w</mi><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">2/\|w\|</annotation></semantics></math></span> in feature space. For a linear boundary the signed distance is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi mathvariant="normal">∥</mi><mi>w</mi><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">f(x)/\|w\|</annotation></semantics></math></span>.</li>
+<li>Hinge loss <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo>−</mo><mi>y</mi><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\max(0,1-yf(x))</annotation></semantics></math></span>. The soft-margin objective adds C times total hinge loss to half the squared weight norm.</li>
+</ul>
+<h3>Choosing a model</h3>
+<p>For sparse text data, try a linear SVM first. For a curved boundary on a small or medium dataset, compare polynomial and RBF kernels.</p>
+<ul>
+<li><strong>C</strong> sets the penalty per unit of slack.</li>
+<li><strong>Gamma</strong> controls how far each point influences an RBF prediction.</li>
+<li><strong>Kernel choice</strong> determines which features the model can use to separate the classes.</li>
+</ul>
+<p>Compare validation scores and prediction times. For a kernel model, check how many support vectors each prediction needs.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Hyperplane</strong> — a flat decision boundary in feature space.</li>
+<li><strong>Support vector</strong> — an example with a nonzero multiplier in the fitted dual solution.</li>
+<li><strong>Slack</strong> — the shortfall from the required signed score.</li>
+<li><strong>Kernel</strong> — a function that computes an inner product in a feature space.</li>
+<li><strong>Gamma</strong> — controls how quickly RBF similarity fades with distance.</li>
+</ul>
+<h2>References</h2>
+<h3>The Originals</h3>
+<ul>
+<li>
+<p>Cortes, C., &amp; Vapnik, V. (1995). <a href="https://doi.org/10.1007/BF00994018">Support-Vector Networks</a>. <em>Machine Learning</em>, 20(3), 273-297. The soft margin, and the form used today.</p>
+</li>
+<li>
+<p>Boser, B. E., Guyon, I. M., &amp; Vapnik, V. N. (1992). <a href="https://doi.org/10.1145/130385.130401">A Training Algorithm for Optimal Margin Classifiers</a>. <em>Proceedings of the Fifth Annual Workshop on Computational Learning Theory</em>, 144-152. Margins meet kernels.</p>
+</li>
+<li>
+<p>Aizerman, M. A., Braverman, E. M., &amp; Rozonoer, L. I. (1964). Theoretical Foundations of the Potential Function Method in Pattern Recognition Learning. <em>Automation and Remote Control</em>, 25, 821-837.</p>
+</li>
+<li>
+<p>Rosenblatt, F. (1958). <a href="https://doi.org/10.1037/h0042519">The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</a>. <em>Psychological Review</em>, 65(6), 386-408.</p>
+</li>
+</ul>
+<h3>What Came After</h3>
+<ul>
+<li>
+<p>Platt, J. (1998). <a href="https://doi.org/10.7551/mitpress/1130.003.0016">Fast Training of Support Vector Machines Using Sequential Minimal Optimization</a>. In <em>Advances in Kernel Methods</em>. MIT Press.</p>
+</li>
+<li>
+<p>Joachims, T. (1998). <a href="https://www.cs.cornell.edu/people/tj/publications/joachims_98a.pdf">Text Categorization with Support Vector Machines (PDF)</a>. <em>European Conference on Machine Learning</em>.</p>
+</li>
+<li>
+<p>Chang, C.-C., &amp; Lin, C.-J. (2011). <a href="https://doi.org/10.1145/1961189.1961199">LIBSVM: A Library for Support Vector Machines</a>. <em>ACM Transactions on Intelligent Systems and Technology</em>, 2(3), 1-27.</p>
+</li>
+</ul>
+<h3>To Learn More</h3>
+<ul>
+<li>
+<p><a href="https://scikit-learn.org/stable/modules/svm.html">Scikit-learn · SVM mathematics, kernels and practical guidance</a></p>
+</li>
+<li>
+<p>Burges, C. J. C. (1998). <a href="https://doi.org/10.1023/A:1009715923555">A Tutorial on Support Vector Machines for Pattern Recognition</a>. <em>Data Mining and Knowledge Discovery</em>, 2, 121-167. <strong>Start here:</strong> it works through everything in the Theory tab, with proofs.</p>
+</li>
+<li>
+<p>Vapnik, V. N. (1995). <em>The Nature of Statistical Learning Theory</em>. Springer.</p>
+</li>
+<li>
+<p>Schölkopf, B., &amp; Smola, A. J. (2002). <em>Learning with Kernels</em>. MIT Press.</p>
+</li>
+</ul>
+<h2>Related Concepts</h2>
+<p>Compare the scores with <a href="/topic/logistic-regression-article">logistic regression</a>, then explore <a href="/topic/regularization-article">regularization</a> and <a href="/topic/tree-based-methods-article">tree-based methods</a>.</p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

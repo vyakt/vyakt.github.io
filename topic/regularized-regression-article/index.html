@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Ridge, Lasso and Elastic Net — Pratyaksha</title>
+    <!--seo-head--><title>Ridge, Lasso and Elastic Net — Pratyaksha</title>
     <meta name="description" content="Fit the same line three ways. Which penalty can remove a feature completely?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/regularized-regression-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Ridge, Lasso and Elastic Net — Pratyaksha" />
     <meta property="og:description" content="Fit the same line three ways. Which penalty can remove a feature completely?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/regularized-regression-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/regularized-regression-article","description":"Fit the same line three ways. Which penalty can remove a feature completely?","dateModified":"2026-12-21","headline":"Ridge, Lasso and Elastic Net","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/regularized-regression.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Ridge, Lasso and Elastic Net","item":"https://www.pratyaksha.in/topic/regularized-regression-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,72 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Ridge, Lasso and Elastic Net</h1><p>Fit the same line three ways. Which penalty can remove a feature completely?</p><h2>Prerequisites</h2>
+<p><a href="/topic/linear-regression-article">Linear Regression</a> · <a href="/topic/regularization-article">Regularization</a></p>
+<h2>Evolution</h2>
+<h3>1970: Ridge regression</h3>
+<p>A squared penalty stabilized least squares when predictors carried similar information.</p>
+<h3>1996: Lasso</h3>
+<p>An absolute-value penalty allowed fitted coefficients to reach zero.</p>
+<h3>2005: Elastic net</h3>
+<p>A combination of the two penalties encouraged correlated variables to contribute together while still permitting selection.</p>
+<h2>Intuition</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Look for a zero weight</h3>
+<p>The five observations in Linear Regression give an unpenalized slope of 0.6. Move the lasso penalty from 0 to 6. At 6 the slope reaches zero. Increasing the penalty keeps it there.</p>
+<p>For ridge, the slope on these rows is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>10</mn><mo>+</mo><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">6/(10+\lambda)</annotation></semantics></math></span>. At 6 it is still 0.375. If the cost of collecting a feature matters, a zero coefficient can be useful.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Mix the penalties</h3>
+<p>Center the data. The sum of input squares is 10 and the sum of input-output products is 6. Write the objective with half the <strong>sum</strong> of squared errors.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mi>w</mi><msub><mi>x</mi><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mi>λ</mi><mi>r</mi><mi mathvariant="normal">∣</mi><mi>w</mi><mi mathvariant="normal">∣</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mi>λ</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></mstyle><msup><mi>w</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">J=\tfrac12\sum_i(y_i-wx_i)^2+\lambda r|w|+\tfrac{\lambda(1-r)}2w^2</annotation></semantics></math></span>
+<p>For a positive weight the derivative is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi>w</mi><mo>−</mo><mn>6</mn><mo>+</mo><mi>λ</mi><mi>r</mi><mo>+</mo><mi>λ</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false">)</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">10w-6+\lambda r+\lambda(1-r)w</annotation></semantics></math></span>. Set it to zero. Here the correlation is positive, so the solution stops at zero.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mfrac><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>6</mn><mo>−</mo><mi>λ</mi><mi>r</mi><mo stretchy="false">)</mo></mrow><mrow><mn>10</mn><mo>+</mo><mi>λ</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">w=\frac{\max(0,6-\lambda r)}{10+\lambda(1-r)}</annotation></semantics></math></span>
+<p>Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">\lambda=8</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">r=0.5</annotation></semantics></math></span>. The slope is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>14</mn></mrow><annotation encoding="application/x-tex">2/14</annotation></semantics></math></span>. At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">r=0.75</annotation></semantics></math></span> the numerator reaches zero. With a negative input-output product the same threshold acts on its magnitude and we restore the sign.</p>
+<h3>When does a coefficient become exactly zero?</h3>
+<p>Use the centered example with a cross product of 6. With a pure absolute penalty, a tiny move to the right of zero has slope −6 + λ. A move evaluated just to the left has slope −6 − λ.</p>
+<p>At λ = 6 the right slope reaches zero while the left slope remains negative. The corner at zero is now a minimum. Larger penalties hold the coefficient there.</p>
+<p>For a half-and-half mixture the absolute term contributes only half of λ. The threshold moves to 12. The squared term shrinks nonzero weights but its slope at zero is zero.</p>
+<h2>In Practice</h2>
+<h3>Choose a penalty</h3>
+<p>Ridge is useful when many inputs contribute a little. Lasso can remove columns. Elastic net helps when groups of predictors are strongly related.</p>
+<p>Standardize the features inside each training fold before comparing penalties. Tune both the overall strength and the L1 share. Compare with an unpenalized model. Check which columns remain when the split changes.</p>
+<h3>Read the path across penalties</h3>
+<p>Fit a sequence of penalties on the same folds. Track validation error and the number of nonzero weights together. When several settings perform similarly, test whether the smaller model keeps selecting the same columns on resampled rows.</p>
+<h2>Implementation</h2>
+<h3>Match the normalization</h3>
+<p>Scikit-learn’s Lasso and ElasticNet divide the squared-error term by the sample size. For our five rows, use alpha equal to λ divided by five. Ridge uses a sum.</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.linear_model import Ridge, Lasso, ElasticNet
+X = np.arange(1, 6)[:, None]
+y = [2, 4, 5, 4, 5]
+for model in [Ridge(alpha=8), Lasso(alpha=8/5),
+              ElasticNet(alpha=8/5, l1_ratio=0.5)]:
+    print(model, model.fit(X, y).coef_[0])
+</code></pre>
+<p>The examples use the original feature units so you can check the slope by hand.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>At penalty 8 and L1 share 0.5, what is the slope?</p>
+<p>Which endpoint is ridge?</p>
+<p>Why scale before comparing coefficients?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Ridge shrinks weights through a squared penalty. Lasso can remove features. Elastic net interpolates between the two.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>L1 penalty</strong>. A cost proportional to absolute weight.</li>
+<li><strong>L2 penalty</strong>. A cost proportional to squared weight.</li>
+<li><strong>L1 share</strong>. The fraction of the combined penalty assigned to the absolute term.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/linear_model.html">Scikit-learn guide to Ridge, Lasso and Elastic Net</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/feature-selection-article">Feature Selection</a> · <a href="/topic/polynomial-regression-article">Polynomial Regression</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

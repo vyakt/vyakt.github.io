@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Overfitting: Learning the Noise by Heart — Pratyaksha</title>
+    <!--seo-head--><title>Overfitting: Learning the Noise by Heart — Pratyaksha</title>
     <meta name="description" content="Fit a model twice on two samples. How much do its predictions change at the same input?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/overfitting-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Overfitting: Learning the Noise by Heart — Pratyaksha" />
     <meta property="og:description" content="Fit a model twice on two samples. How much do its predictions change at the same input?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/overfitting-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/overfitting-article","description":"Fit a model twice on two samples. How much do its predictions change at the same input?","dateModified":"2026-12-21","headline":"Overfitting: Learning the Noise by Heart","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/variance.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Overfitting: Learning the Noise by Heart","item":"https://www.pratyaksha.in/topic/overfitting-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,323 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Overfitting: Learning the Noise by Heart</h1><p>Fit a model twice on two samples. How much do its predictions change at the same input?</p><h2>Prerequisites</h2>
+<p><a href="/topic/training-test-data-article">Training and Test Data</a></p>
+<h2>Evolution</h2>
+<h3>1953: The Elephant</h3>
+<p>People have distrusted complicated explanations for centuries.</p>
+<p>The best-known rule, Occam&#x27;s razor, carries the name of the 14th-century philosopher William of Ockham, although its modern versions have little to do with what he wrote.</p>
+<p>Physicists have a sharper version. In the spring of 1953 Freeman Dyson showed Enrico Fermi some calculations that matched Fermi&#x27;s measurements well. Fermi asked how many free parameters had gone into them.</p>
+<p>Four, said Dyson. Fermi replied:</p>
+<blockquote>
+<p>&quot;I remember my friend Johnny von Neumann used to say, with four parameters I can fit an elephant, and with five I can make him wiggle his trunk.&quot; (recalled by Dyson, 2004)</p>
+</blockquote>
+<p>Dyson took the next bus home to tell his students the bad news. A good fit proves little if the model could have fitted anything.</p>
+<h3>1971: Counting What a Model Can Do</h3>
+<p>Vladimir Vapnik and Alexey Chervonenkis turned &quot;could have fitted anything&quot; into mathematics. Take a family of yes-or-no models and a set of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> points. In how many different ways can the family label them?</p>
+<p>There are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">2^r</annotation></semantics></math></span> possible labelings.</p>
+<p>They proved that only two things can happen. Either the family can produce <em>all</em> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">2^r</annotation></semantics></math></span> labelings for every <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>, or from some point on, the number grows only like a power of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>.</p>
+<p>In the second case the training error closes in on the true error for every model in the family at once. In the first case you have no such promise.</p>
+<p>A straight line in the plane is of the second kind. It can separate three points in every possible way, but never four. That count of three is now called the <strong>VC dimension</strong>, after the authors.</p>
+<h3>1974: AIC</h3>
+<p>Hirotugu Akaike proposed something a working scientist could use. For each candidate model, compute</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>AIC</mtext><mo>=</mo><mo>−</mo><mn>2</mn><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mtext>maximum likelihood</mtext><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mo>×</mo><mo stretchy="false">(</mo><mtext>number of parameters</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{AIC} = -2\log(\text{maximum likelihood}) + 2 \times (\text{number of parameters})</annotation></semantics></math></span>
+<p>and keep the model with the smallest value. The first term rewards fit. The second charges a fixed price for each parameter.</p>
+<p>No test set is needed, though the price is only right for large samples and reasonable models. Mathematics shows where the 2 comes from.</p>
+<h3>1989: An Odd Second Descent</h3>
+<p>A model can start improving again after it has enough parameters to fit the training data exactly. Look for a second drop in the test error curve.</p>
+<h3>1992: The Bias/Variance Dilemma</h3>
+<p>When neural networks became popular in the 1980s, Stuart Geman, Elie Bienenstock and René Doursat asked what statistics had to say about them. Their answer was a trade-off between two kinds of error. In their words:</p>
+<blockquote>
+<p>&quot;incorrect models lead to high bias, truly model-free inference suffers from high variance.&quot; (Geman, Bienenstock and Doursat, 1992)</p>
+</blockquote>
+<p>Mathematics shows how these sources of error add up. The authors also questioned whether neural networks could handle difficult tasks with the small datasets available at the time.</p>
+<h3>2016: Networks Memorize Random Labels</h3>
+<h4>2016 and 2019: The Rules Bend</h4>
+<p>Modern networks have far more weights than training examples. By the classic picture they should fail.</p>
+<p>In 2016 Chiyuan Zhang and colleagues gave the training images <em>random</em> labels, and the networks learned them anyway.</p>
+<p>They clearly had room to memorize everything, yet with real labels the same networks did well on new images.</p>
+<p>In 2019 Mikhail Belkin and colleagues offered a single picture covering both worlds. As a model grows, the error on new data falls, rises to a peak, and then <strong>falls again</strong>. They called it <strong>double descent</strong>. [sidenote: They were not the first to see it. Marco Loog and colleagues traced the shape back to a 1989 paper by Vallet and others, on a much simpler kind of model.]</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Here the model is a sum of waves, from slow to fast, fitted to 20 points. With 20 waves there is exactly one way to hit every point, however ugly, and the error peaks.</p>
+<p>With 1,000 waves there are endlessly many ways to hit every point, and training picks the one with the smallest weights, which tends to be smooth.</p>
+<p>Notice two things before celebrating. In this example the small model with 4 to 6 waves is still the best. And the escape depends on <em>which</em> perfect fit is chosen, not on size alone.</p>
+<h3>2019: Double Descent</h3>
+<p>The term double descent describes the second drop in test error that can occur as a model grows beyond the point of interpolation.</p>
+<h2>Intuition</h2>
+<h3>Can Your Model Survive a New Sample?</h3>
+<p>Predict a value by averaging the <strong>k nearest training points</strong> along the horizontal axis. The orange line shows the predictions. Click anywhere on the plot to see which observations vote there.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p><strong>Try to fool yourself.</strong> Set k to 1. Training error drops to zero because each observation is its own nearest neighbour. Save that fit, draw a new sample and compare the two lines. The underlying wave stayed the same. How much did the predictions change?</p>
+<p>Raise k to average away some noise. If you use every point, every prediction becomes the same mean. Look for the middle ground using the fixed validation sample.</p>
+<p>The next experiment changes flexibility with polynomial degree instead.</p>
+<h3>Fit the Curve Yourself</h3>
+<p>The 12 points come from a smooth curve plus some random noise. You choose how bendy the model may be: a polynomial of degree 1 is a line, degree 2 a parabola, and so on.</p>
+<p>Raise the degree slowly and watch both error curves on the right.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>There are three stages:</p>
+<ul>
+<li><strong>Too simple.</strong> A straight line misses the shape of the data. Both errors are high. This is <strong>underfitting</strong>.</li>
+<li><strong>About right.</strong> At degree 3 or 4 the curve follows the pattern and ignores the noise. The error on new data is 0.12.</li>
+<li><strong>Too flexible.</strong> At degree 11 the curve passes through every point. The training error is zero, and the error on new data is above 1,000.</li>
+</ul>
+<p>Tick the box to see the true curve. At degree 11 the model agrees with it almost nowhere, except near the points it was shown.</p>
+<h3>What to Look For</h3>
+<p>The training error never goes up as the model becomes more flexible. A degree 5 curve can always copy a degree 4 curve by setting one weight to zero, so it can only do as well or better. That makes the training error useless for choosing. The sign of overfitting is a <strong>gap</strong>:</p>
+<table><thead><tr><th>Training error</th><th>Error on new data</th><th>Diagnosis</th></tr></thead><tbody><tr><td>High</td><td>High</td><td>Underfitting</td></tr><tr><td>Low</td><td>Low</td><td>Good fit</td></tr><tr><td>Low</td><td>High</td><td>Overfitting</td></tr></tbody></table>
+<p>To see the gap you need data that the model never trained on. How to hold it back properly is the subject of <a href="/topic/training-test-data-article">Training and Test Data</a>.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the graph</h3>
+<p>Imagine training many models and asking each for a prediction at the same point. Their average misses the true mean by one unit.</p>
+<p>The squared bias contributes 1 to expected squared error. The noise contributes 0.25. With a prediction standard deviation of 1, the variance adds another 1. The total is 2.25.</p>
+<h3>The Setup</h3>
+<p>Suppose the data follows a true function plus noise:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>+</mo><mi>ε</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>ε</mi><mo stretchy="false">]</mo><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mspace width="2em"></mspace><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">(</mo><mi>ε</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y = f(x) + \varepsilon, \qquad \mathbb{E}[\varepsilon] = 0, \qquad \mathrm{Var}(\varepsilon) = \sigma^2</annotation></semantics></math></span>
+<p>You draw a training set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span> and fit a model, which gives predictions <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>D</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{y}_D(x)</annotation></semantics></math></span>. A different training set would have given different predictions.</p>
+<p>So <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>D</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{y}_D(x)</annotation></semantics></math></span> is itself random, and it has an average over all the training sets you might have drawn:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi mathvariant="double-struck">E</mi><mi>D</mi></msub><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>D</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo></mrow><annotation encoding="application/x-tex">\bar{y}(x) = \mathbb{E}_D\big[\hat{y}_D(x)\big]</annotation></semantics></math></span>
+<h3>Two Ways to Be Wrong</h3>
+<p>Each thin curve below is the same kind of model fitted to a different set of 12 points. Change the degree:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>At degree 1, the lines cluster far from the true curve. Their average misses the target. That gap is <strong>bias</strong>.</p>
+<p>At degree 6, the average follows the true curve closely. Look at the spread between individual curves. That spread reflects <strong>variance</strong>.</p>
+<h3>The Decomposition</h3>
+<p>For squared error the two add up exactly. At any input <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>, for a new example <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext>  </mtext><mi mathvariant="double-struck">E</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>D</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo><mo>=</mo><munder><munder><msup><mi>σ</mi><mn>2</mn></msup><mo stretchy="true">⏟</mo></munder><mtext>noise</mtext></munder><mo>+</mo><munder><munder><mrow><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>f</mi><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mn>2</mn></msup></mrow><mo stretchy="true">⏟</mo></munder><msup><mtext>bias</mtext><mn>2</mn></msup></munder><mo>+</mo><munder><munder><mrow><msub><mi mathvariant="double-struck">E</mi><mi>D</mi></msub><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><mo stretchy="false">(</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>D</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo></mrow><mo stretchy="true">⏟</mo></munder><mtext>variance</mtext></munder><mtext>  </mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\;\mathbb{E}\big[(y - \hat{y}_D)^2\big] = \underbrace{\sigma^2}_{\text{noise}} + \underbrace{\big(f - \bar{y}\big)^2}_{\text{bias}^2} + \underbrace{\mathbb{E}_D\big[(\hat{y}_D - \bar{y})^2\big]}_{\text{variance}}\;}</annotation></semantics></math></span>
+<p><strong>Proof.</strong> Start from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>f</mi><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">y = f + \varepsilon</annotation></semantics></math></span>, then add and subtract <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">\bar{y}</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>D</mi></msub><mo>=</mo><mi>ε</mi><mo>+</mo><mo stretchy="false">(</mo><mi>f</mi><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>D</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y - \hat{y}_D = \varepsilon + (f - \bar{y}) + (\bar{y} - \hat{y}_D)</annotation></semantics></math></span>
+<p>Square it. There are three squares and three cross terms:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>D</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><msup><mi>ε</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>f</mi><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>D</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>ε</mi><mo stretchy="false">(</mo><mi>f</mi><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mi>ε</mi><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>D</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mi>f</mi><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>D</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(y - \hat{y}_D)^2 = \varepsilon^2 + (f - \bar{y})^2 + (\bar{y} - \hat{y}_D)^2 + 2\varepsilon(f - \bar{y}) + 2\varepsilon(\bar{y} - \hat{y}_D) + 2(f - \bar{y})(\bar{y} - \hat{y}_D)</annotation></semantics></math></span>
+<p>Take the average of each cross term.</p>
+<ul>
+<li><strong>First:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">f - \bar{y}</annotation></semantics></math></span> is a fixed number and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>ε</mi><mo stretchy="false">]</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbb{E}[\varepsilon] = 0</annotation></semantics></math></span>, so it vanishes.</li>
+<li><strong>Second:</strong> the noise in a <em>new</em> example is independent of the training set. The average of the product is the product of the averages, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mi>ε</mi><mo stretchy="false">]</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbb{E}[\varepsilon] = 0</annotation></semantics></math></span> again.</li>
+<li><strong>Third:</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">f - \bar{y}</annotation></semantics></math></span> is fixed, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">E</mi><mi>D</mi></msub><mo stretchy="false">[</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>D</mi></msub><mo stretchy="false">]</mo><mo>=</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathbb{E}_D[\bar{y} - \hat{y}_D] = \bar{y} - \bar{y} = 0</annotation></semantics></math></span>.</li>
+</ul>
+<p>Only the squares survive, and their averages are the three terms in the box. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">■</mi></mrow><annotation encoding="application/x-tex">\blacksquare</annotation></semantics></math></span></p>
+<p>Even a perfect estimate of the true mean leaves some noise in each observation. This sets a lower bound on the expected squared error. Other losses may need a different decomposition.</p>
+<h3>How Variance Grows With Weights</h3>
+<p>For least squares with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> weights, the variance can be computed exactly. From <a href="/topic/linear-regression-article">linear regression</a>, the predictions at the training inputs are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>P</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\hat{y} = Py</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span> is a projection. With independent noise,</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">(</mo><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>P</mi><msup><mi>P</mi><mi>T</mi></msup><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>P</mi></mrow><annotation encoding="application/x-tex">\mathrm{Var}(\hat{y}) = \sigma^2 P P^T = \sigma^2 P</annotation></semantics></math></span>
+<p>The variance of prediction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> is the diagonal entry <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><msub><mi>P</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sigma^2 P_{ii}</annotation></semantics></math></span>. The diagonal of a projection onto <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> dimensions adds up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>, so the average over the training inputs is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>1</mn><mi>m</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></munderover><msup><mi>σ</mi><mn>2</mn></msup><msub><mi>P</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mrow><msup><mi>σ</mi><mn>2</mn></msup><mtext> </mtext><mi>p</mi></mrow><mi>m</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{m}\sum_{i=1}^m \sigma^2 P_{ii} = \frac{\sigma^2\,p}{m}</annotation></semantics></math></span>
+<p>Each weight adds the same amount of variance, whether or not it helps. Twice the weights need twice the data.</p>
+<h3>How Much the Training Error Lies</h3>
+<p>Now compare two errors at the same input: one on the training target <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i</annotation></semantics></math></span>, and one on a fresh target <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>y</mi><mi>i</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup></mrow><annotation encoding="application/x-tex">y_i&#x27;</annotation></semantics></math></span> with new noise. Both targets have the same average and the same spread.</p>
+<p>The only difference is that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\hat{y}_i</annotation></semantics></math></span> was fitted to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i</annotation></semantics></math></span>, so the two move together. Expanding the squares leaves</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="double-struck">E</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><mo stretchy="false">(</mo><msubsup><mi>y</mi><mi>i</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo><mo>−</mo><mi mathvariant="double-struck">E</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo><mo>=</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi></mrow><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbb{E}\big[(y_i&#x27; - \hat{y}_i)^2\big] - \mathbb{E}\big[(y_i - \hat{y}_i)^2\big] = 2\,\mathrm{Cov}(y_i, \hat{y}_i)</annotation></semantics></math></span>
+<p>This says something useful in words: <strong>the training error flatters you by exactly as much as your predictions chase their own targets</strong>. For least squares the covariance is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><msub><mi>P</mi><mrow><mi>i</mi><mi>i</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sigma^2 P_{ii}</annotation></semantics></math></span>, so on average</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>new error</mtext><mo>=</mo><mtext>training error</mtext><mo>+</mo><mfrac><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup><mi>p</mi></mrow><mi>m</mi></mfrac></mrow><annotation encoding="application/x-tex">\text{new error} = \text{training error} + \frac{2\sigma^2 p}{m}</annotation></semantics></math></span>
+<p>That is Akaike&#x27;s idea in its simplest form: a penalty of 2 for each parameter, in units of the noise. [sidenote: This compares fresh targets at the same inputs. At new inputs the gap is usually somewhat larger, especially near the edges of the data.]</p>
+<h3>What More Data Does</h3>
+<p>A <strong>learning curve</strong> shows both errors as the training set grows. Start with degree 1, then try 3 and 9:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Two shapes, two lessons:</p>
+<ul>
+<li><strong>Degree 1:</strong> the curves meet quickly, near 0.28, far above the noise. This model has a bias problem, and more data will not fix it.</li>
+<li><strong>Degree 9:</strong> the gap is huge at 12 examples and almost gone at 200, where both curves sit on the noise floor. This model had a variance problem, and more data fixed it.</li>
+</ul>
+<p>Notice that the training error goes <em>up</em> with more data. Twelve points are easy to memorize. Two hundred are not.</p>
+<h3>Why Very Large Models Can Escape</h3>
+<p>With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">p &gt; m</annotation></semantics></math></span> weights there are many exact fits, and least squares alone cannot choose. Most solvers return the one with the smallest <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∥</mi><mi>w</mi><mi mathvariant="normal">∥</mi></mrow><annotation encoding="application/x-tex">\|w\|</annotation></semantics></math></span>. <a href="/topic/gradient-descent-article">Gradient descent</a> started from zero finds the same one, because every step it takes is a combination of the training examples.</p>
+<p>Adding more features then gives the solver <em>more choice</em>. The smallest solution with 1,000 features can never be larger than the smallest with 100, since it could always leave the extra 900 at zero.</p>
+<p>When small weights mean smooth curves, as in the wave model above, extra size makes the perfect fit calmer.</p>
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">p = m</annotation></semantics></math></span> there is no choice at all. The single exact fit has to bend however the noise demands, and the weights are at their largest. That is the peak. So counting parameters was never quite the right measure. What matters is which of the possible fits your training method prefers, and choosing that preference on purpose is the subject of <a href="/topic/regularization-article">regularization</a>.</p>
+<h3>Work it out by hand</h3>
+<p>Four points, two models, all by hand.</p>
+<p><strong>The truth.</strong> Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x) = x</annotation></semantics></math></span>. At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x = 0, 1, 2, 3</annotation></semantics></math></span> the noise happens to be <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>0.5</mn><mo separator="true">,</mo><mo>−</mo><mn>0.5</mn><mo separator="true">,</mo><mo>+</mo><mn>0.5</mn><mo separator="true">,</mo><mo>−</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">+0.5, -0.5, +0.5, -0.5</annotation></semantics></math></span>.</p>
+<p><strong>Data.</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>2.5</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>2.5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0, 0.5),\ (1, 0.5),\ (2, 2.5),\ (3, 2.5)</annotation></semantics></math></span></p>
+<p><strong>Step 1: fit a line.</strong> The averages are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">\bar{x} = 1.5</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">\bar{y} = 1.5</annotation></semantics></math></span>. The slope is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>1.5</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1.5</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mrow><msup><mn>1.5</mn><mn>2</mn></msup><mo>+</mo><msup><mn>0.5</mn><mn>2</mn></msup><mo>+</mo><msup><mn>0.5</mn><mn>2</mn></msup><mo>+</mo><msup><mn>1.5</mn><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mn>4</mn><mn>5</mn></mfrac><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">w = \frac{(-1.5)(-1) + (-0.5)(-1) + (0.5)(1) + (1.5)(1)}{1.5^2 + 0.5^2 + 0.5^2 + 1.5^2} = \frac{4}{5} = 0.8</annotation></semantics></math></span>
+<p>and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1.5</mn><mo>−</mo><mn>0.8</mn><mo>×</mo><mn>1.5</mn><mo>=</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">b = 1.5 - 0.8 \times 1.5 = 0.3</annotation></semantics></math></span>. So <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>0.3</mn><mo>+</mo><mn>0.8</mn><mtext> </mtext><mi>x</mi></mrow><annotation encoding="application/x-tex">\hat{y} = 0.3 + 0.8\,x</annotation></semantics></math></span>. The misses are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.2</mn><mo separator="true">,</mo><mo>−</mo><mn>0.6</mn><mo separator="true">,</mo><mn>0.6</mn><mo separator="true">,</mo><mo>−</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">0.2, -0.6, 0.6, -0.2</annotation></semantics></math></span>, with a mean square of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">0.8/4 = 0.2</annotation></semantics></math></span>.</p>
+<p><strong>Step 2: fit a cubic.</strong> A cubic has four weights, so it can pass through all four points:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>0.5</mn><mo>−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>7</mn><mn>3</mn></mfrac></mstyle><mi>x</mi><mo>+</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>2</mn><mn>3</mn></mfrac></mstyle><msup><mi>x</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\hat{y} = 0.5 - \tfrac{7}{3}x + 3x^2 - \tfrac{2}{3}x^3</annotation></semantics></math></span>
+<p>Check it at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x = 2</annotation></semantics></math></span>: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>−</mo><mn>4.67</mn><mo>+</mo><mn>12</mn><mo>−</mo><mn>5.33</mn><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">0.5 - 4.67 + 12 - 5.33 = 2.5</annotation></semantics></math></span>. Every miss is zero, so the training error is <strong>0</strong>. On training error alone, the cubic wins easily.</p>
+<p><strong>Step 3: grade both on new inputs.</strong> For simplicity, compare with the true values <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x) = x</annotation></semantics></math></span>.</p>
+<table><thead><tr><th>x</th><th>Truth</th><th>Line</th><th>Cubic</th></tr></thead><tbody><tr><td>0.5</td><td>0.5</td><td>0.7</td><td>0.0</td></tr><tr><td>1.5</td><td>1.5</td><td>1.5</td><td>1.5</td></tr><tr><td>2.5</td><td>2.5</td><td>2.3</td><td>3.0</td></tr><tr><td>4</td><td>4</td><td>3.5</td><td>−3.5</td></tr></tbody></table>
+<p>The line&#x27;s squared misses are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.04</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>0.04</mn><mo separator="true">,</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">0.04, 0, 0.04, 0.25</annotation></semantics></math></span>, with a mean of <strong>0.08</strong>. The cubic&#x27;s are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>0.25</mn><mo separator="true">,</mo><mn>56.25</mn></mrow><annotation encoding="application/x-tex">0.25, 0, 0.25, 56.25</annotation></semantics></math></span>, with a mean of <strong>14.19</strong>. One step outside the data, the cubic predicts <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>3.5</mn></mrow><annotation encoding="application/x-tex">-3.5</annotation></semantics></math></span> where the truth is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn></mrow><annotation encoding="application/x-tex">4</annotation></semantics></math></span>.</p>
+<p><strong>Step 4: was that bad luck?</strong> No. A prediction from least squares is a weighted sum of the targets. At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">x = 4</annotation></semantics></math></span> the weights work out to</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>line: </mtext><mo>−</mo><mn>0.5</mn><mtext> </mtext><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><mn>0</mn><mtext> </mtext><msub><mi>y</mi><mn>2</mn></msub><mo>+</mo><mn>0.5</mn><mtext> </mtext><msub><mi>y</mi><mn>3</mn></msub><mo>+</mo><mn>1</mn><mtext> </mtext><msub><mi>y</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">\text{line: } -0.5\,y_1 + 0\,y_2 + 0.5\,y_3 + 1\,y_4</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>cubic: </mtext><mo>−</mo><mn>1</mn><mtext> </mtext><msub><mi>y</mi><mn>1</mn></msub><mo>+</mo><mn>4</mn><mtext> </mtext><msub><mi>y</mi><mn>2</mn></msub><mo>−</mo><mn>6</mn><mtext> </mtext><msub><mi>y</mi><mn>3</mn></msub><mo>+</mo><mn>4</mn><mtext> </mtext><msub><mi>y</mi><mn>4</mn></msub></mrow><annotation encoding="application/x-tex">\text{cubic: } -1\,y_1 + 4\,y_2 - 6\,y_3 + 4\,y_4</annotation></semantics></math></span>
+<p>If each target has noise with variance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math></span>, the variance of the prediction is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math></span> times the sum of the squared weights:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>line: </mtext><mn>0.25</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>0.25</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>1.5</mn><mo separator="true">,</mo><mspace width="2em"></mspace><mtext>cubic: </mtext><mn>1</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>36</mn><mo>+</mo><mn>16</mn><mo>=</mo><mn>69</mn></mrow><annotation encoding="application/x-tex">\text{line: } 0.25 + 0 + 0.25 + 1 = 1.5, \qquad \text{cubic: } 1 + 16 + 36 + 16 = 69</annotation></semantics></math></span>
+<p><strong>Step 5: bias and variance.</strong> The truth is a line, and both models can represent a line, so neither has any bias. The whole difference is variance: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mtext> </mtext><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1.5\,\sigma^2</annotation></semantics></math></span> against <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>69</mn><mtext> </mtext><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">69\,\sigma^2</annotation></semantics></math></span>. The cubic takes a small error in one target and multiplies it by up to 6.</p>
+<h3>Why the best validation run can look too good</h3>
+<p>Suppose each candidate has an independent one-in-ten chance of looking unusually good on a small validation set. With one candidate the risk is 10%.</p>
+<p>Try twenty candidates. The chance that none gets lucky is 0.9 raised to 20, about 12%. So there is about an 88% chance that at least one result is unusually flattering.</p>
+<p>Real candidates share data and often make similar mistakes. Their errors are correlated, so the exact percentage changes. The winner still benefits from being selected on the same evidence you report.</p>
+<h2>In Practice</h2>
+<h3>Diagnose First</h3>
+<p>The cure for one problem makes the other one worse, so find out which you have.</p>
+<table><thead><tr><th>What you see</th><th>Problem</th><th>What helps</th></tr></thead><tbody><tr><td>Both errors high and close together</td><td>Bias</td><td>More features, a more flexible model, longer training</td></tr><tr><td>Low training error, much higher validation error</td><td>Variance</td><td>More data, a simpler model, a penalty, early stopping</td></tr><tr><td>Both errors low, but failure in real use</td><td>The data changed, or a leak</td><td>Check how the data was split and collected</td></tr><tr><td>Both errors near the noise level</td><td>Nothing</td><td>Stop</td></tr></tbody></table>
+<p>If you do not know the noise level, ask how well a careful person does, or how often two people agree.</p>
+<h3>Cure 1: More Data</h3>
+<p>It is the only cure with no side effects, because it cuts variance without adding bias. If collecting more is too expensive, you can sometimes make more: flip, crop or shift an image and its label stays the same.</p>
+<h3>Cure 2: A Simpler Model</h3>
+<p>Use fewer features, a lower degree, or a shallower <a href="/topic/tree-based-methods-article">tree</a>. Choose the size with validation data, not by taste.</p>
+<h3>Cure 3: Keep the Model, Charge for Complexity</h3>
+<p>Add a penalty on the weights to the loss, so the model bends only when the data pays for it. This often works better than removing features, and it has <a href="/topic/regularization-article">its own lesson</a>.</p>
+<h3>Cure 4: Stop Early</h3>
+<p>Gradient descent learns the broad shape first and the fussy details later. If you stop in between, you keep the first and skip the second. This curve has 15 weights and 16 points:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>After 79 steps the error on new data is at its lowest, 0.15. After 100,000 steps the training error is smaller still, and the error on new data is about nine times higher. In real use you cannot see the true error, so you watch a validation set and keep the weights from its best moment. [sidenote: Validation curves are bumpy. It is common to wait for several checks without improvement before stopping. Lutz Prechelt compared such rules in 1998.]</p>
+<h3>Cure 5: Average Many Models</h3>
+<p>Variance is disagreement between models trained on different data. Averaging many of them cancels much of it. <a href="/topic/tree-based-methods-article">Random forests</a> are built on this.</p>
+<h3>Two Cautions</h3>
+<p><strong>You can overfit without fitting.</strong> Try enough ideas on the same validation set and you will find one that suits its accidents. Nothing in the code looks wrong.</p>
+<p><strong>Do not count on double descent.</strong> It shows that huge models <em>can</em> work, not that they will. It depends on the data, the noise and the training method, and in the middle of the curve, making the model a little larger makes it worse.</p>
+<h3>Treat repeated checking as part of fitting</h3>
+<p>Write down the candidate set and selection rule. Use an outer validation loop to assess that whole procedure when data is scarce. Reserve the final test score for a single decision about the selected model.</p>
+<h2>Implementation</h2>
+<h3>Measuring Bias and Variance</h3>
+<p>In real life you have one dataset. In a simulation you can have 500, so both terms can be measured directly:</p>
+<pre><code class="language-python">import numpy as np
+from numpy.polynomial import Polynomial
+
+rng = np.random.default_rng(0)
+truth = lambda x: np.sin(np.pi * x)
+noise, m = 0.3, 12
+grid = np.linspace(-1, 1, 200)
+
+def sample():
+    x = -1 + 2 * (np.arange(m) + rng.uniform(size=m)) / m    # one point in each of m slots
+    return x, truth(x) + noise * rng.normal(size=m)
+
+datasets = [sample() for _ in range(500)]
+
+print(&quot;degree  training   bias^2  variance  new data&quot;)
+for degree in range(9):
+    fits, train = [], []
+    for x, y in datasets:
+        p = Polynomial.fit(x, y, degree)
+        fits.append(p(grid))
+        train.append(np.mean((y - p(x)) ** 2))
+    fits = np.array(fits)
+    bias2 = np.mean((fits.mean(axis=0) - truth(grid)) ** 2)
+    variance = np.mean(fits.var(axis=0))
+    print(f&quot;{degree:&gt;4}    {np.mean(train):7.3f}  {bias2:7.3f}  {variance:8.3f}  {noise**2 + bias2 + variance:8.3f}&quot;)
+</code></pre>
+<p>Read the columns from top to bottom. The training error only falls. The bias falls until the model can represent the true curve. The variance only rises, slowly at first and then very fast.</p>
+<p>Their sum, plus the noise, is lowest at degree 3.</p>
+<h3>Double Descent in 25 Lines</h3>
+<p>The wave model from the timeline. Waves come in with smaller and smaller height, so a small weight vector means a smooth curve:</p>
+<pre><code class="language-python">import numpy as np
+
+rng = np.random.default_rng(0)
+truth = lambda x: np.sin(np.pi * x)
+noise, m = 0.3, 20
+grid = np.linspace(-1, 1, 200)
+
+def waves(x, N):
+    j = np.arange(N)                       # wave number: 0 is flat, higher is faster
+    return np.cos(np.pi * np.outer((x + 1) / 2, j)) / (1 + j)
+
+data = []
+for _ in range(200):
+    x = -1 + 2 * (np.arange(m) + rng.uniform(size=m)) / m
+    data.append((x, truth(x) + noise * rng.normal(size=m)))
+
+print(&quot;waves  training  new data   size of the weights&quot;)
+for N in [1, 3, 6, 10, 16, 20, 24, 40, 100, 1000]:
+    train, new, size = [], [], []
+    for x, y in data:
+        # With more weights than points, lstsq returns the smallest exact solution
+        w = np.linalg.lstsq(waves(x, N), y, rcond=1e-13)[0]
+        train.append(np.mean((waves(x, N) @ w - y) ** 2))
+        new.append(np.mean((waves(grid, N) @ w - truth(grid)) ** 2) + noise**2)
+        size.append(np.linalg.norm(w))
+    print(f&quot;{N:&gt;5}  {np.median(train):8.3f}  {np.median(new):8.3f}   {np.median(size):8.1f}&quot;)
+</code></pre>
+<p>The training error reaches zero at 20 waves, where the error on new data peaks at 0.29. Look at the last column: the weights are largest at that same point, and shrink again as more waves give the solver more choice.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>A model has 2% error on training data and 25% on validation data. Which step is most likely to help?</p>
+<p>Your training and validation errors are both high, and nearly equal. You double the data. What do you expect?</p>
+<p>Why does the cross term between the noise and the model&#x27;s deviation vanish in the proof?</p>
+<p>In double descent, why is the error worst when the number of weights equals the number of examples?</p>
+<p>What error remains if every fitted model makes the same prediction here?</p>
+</blockquote>
+<h2>Summary</h2>
+<p><strong>Core ideas:</strong></p>
+<ul>
+<li>A flexible model learns the noise along with the pattern, and the training error cannot show it</li>
+<li>Expected squared error is noise plus bias squared plus variance</li>
+<li>For least squares the variance is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mi>p</mi><mi mathvariant="normal">/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\sigma^2 p/m</annotation></semantics></math></span>, and the training error is too low by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup><mi>p</mi><mi mathvariant="normal">/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">2\sigma^2 p/m</annotation></semantics></math></span></li>
+<li>The error can fall a second time in very large models, if training prefers a calm fit among the many perfect ones</li>
+</ul>
+<p><strong>In practice:</strong></p>
+<ul>
+<li>Compare training and validation error before choosing a cure</li>
+<li>High bias needs a better model, high variance needs more data or less freedom</li>
+<li>Stop training when the validation error stops improving</li>
+</ul>
+<p><strong>Where to go next:</strong></p>
+<ul>
+<li><a href="/topic/training-test-data-article">Training and Test Data</a>, for measuring the gap honestly</li>
+<li><a href="/topic/regularization-article">Regularization</a>, for controlling variance without giving up flexibility</li>
+</ul>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Bias</strong>. The gap between the average prediction and the true mean.</li>
+<li><strong>Variance</strong>. How much predictions vary across training samples.</li>
+</ul>
+<h2>References</h2>
+<h3>The Originals</h3>
+<ul>
+<li>
+<p>Geman, S., Bienenstock, E., &amp; Doursat, R. (1992). <a href="https://doi.org/10.1162/neco.1992.4.1.1">Neural Networks and the Bias/Variance Dilemma</a>. <em>Neural Computation</em>, 4(1), 1-58. <a href="https://www.dam.brown.edu/people/documents/bias-variance.pdf">Free PDF</a>. <strong>Start here:</strong> the first few pages explain the idea in plain words.</p>
+</li>
+<li>
+<p>Vapnik, V. N., &amp; Chervonenkis, A. Ya. (1971). <a href="https://doi.org/10.1137/1116025">On the Uniform Convergence of Relative Frequencies of Events to Their Probabilities</a>. <em>Theory of Probability and Its Applications</em>, 16(2), 264-280.</p>
+</li>
+<li>
+<p>Akaike, H. (1974). <a href="https://doi.org/10.1109/TAC.1974.1100705">A New Look at the Statistical Model Identification</a>. <em>IEEE Transactions on Automatic Control</em>, 19(6), 716-723.</p>
+</li>
+</ul>
+<h3>The Modern Twist</h3>
+<ul>
+<li>
+<p>Zhang, C., Bengio, S., Hardt, M., Recht, B., &amp; Vinyals, O. (2016). <a href="https://arxiv.org/abs/1611.03530">Understanding Deep Learning Requires Rethinking Generalization</a>. <em>ICLR 2017</em>.</p>
+</li>
+<li>
+<p>Belkin, M., Hsu, D., Ma, S., &amp; Mandal, S. (2019). <a href="https://doi.org/10.1073/pnas.1903070116">Reconciling Modern Machine-Learning Practice and the Classical Bias-Variance Trade-Off</a>. <em>PNAS</em>, 116(32), 15849-15854. Also <a href="https://arxiv.org/abs/1812.11118">on arXiv</a>.</p>
+</li>
+<li>
+<p>Nakkiran, P., et al. (2019). <a href="https://arxiv.org/abs/1912.02292">Deep Double Descent: Where Bigger Models and More Data Hurt</a>. Shows the same shape in modern networks, and also over training time.</p>
+</li>
+</ul>
+<h3>The History</h3>
+<ul>
+<li>
+<p>Dyson, F. (2004). <a href="https://doi.org/10.1038/427297a">A Meeting with Enrico Fermi</a>. <em>Nature</em>, 427, 297. One page, and worth every minute.</p>
+</li>
+<li>
+<p>Loog, M., Viering, T., Mey, A., Krijthe, J. H., &amp; Tax, D. M. J. (2020). <a href="https://arxiv.org/abs/2004.04328">A Brief Prehistory of Double Descent</a>. <em>PNAS</em>, 117(20), 10625-10626.</p>
+</li>
+<li>
+<p>Prechelt, L. (1998). <a href="https://doi.org/10.1007/3-540-49430-8_3">Early Stopping, But When?</a> In <em>Neural Networks: Tricks of the Trade</em>, 55-69.</p>
+</li>
+<li>
+<p>Baker, A. <a href="https://plato.stanford.edu/entries/simplicity/">Simplicity</a>. <em>Stanford Encyclopedia of Philosophy</em>. On Occam&#x27;s razor and what it can and cannot justify.</p>
+</li>
+</ul>
+<h2>Related Concepts</h2>
+<p><a href="/topic/regularization-article">Regularization</a> · <a href="/topic/tree-based-methods-article">Tree-Based Methods</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

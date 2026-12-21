@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>XGBoost — Pratyaksha</title>
+    <!--seo-head--><title>XGBoost — Pratyaksha</title>
     <meta name="description" content="Six shops share one sales forecast. Which shops need a correction, and how large should it be?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/xgboost-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="XGBoost — Pratyaksha" />
     <meta property="og:description" content="Six shops share one sales forecast. Which shops need a correction, and how large should it be?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/xgboost-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/xgboost-article","description":"Six shops share one sales forecast. Which shops need a correction, and how large should it be?","dateModified":"2026-12-21","headline":"XGBoost","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/xgboost.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"XGBoost","item":"https://www.pratyaksha.in/topic/xgboost-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,129 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>XGBoost</h1><p>Six shops share one sales forecast. Which shops need a correction, and how large should it be?</p><h2>Prerequisites</h2>
+<p><a href="/topic/tree-based-methods-article">Decision Trees</a> · <a href="/topic/gradient-boosting-article">Gradient Boosting</a> · <a href="/topic/derivatives-article">Derivatives</a></p>
+<h2>Evolution</h2>
+<h3>2001: Gradient boosting</h3>
+<p>Friedman showed how to build an additive model by following the downhill direction of a loss function. For squared error that direction is the familiar residual.</p>
+<h3>2016: XGBoost</h3>
+<p>Chen and Guestrin described a system that could learn from sparse data and search for splits efficiently. The paper also laid out how penalties on leaf scores and tree size enter the split calculation.</p>
+<h2>Intuition</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Why are all six forecasts wrong?</h3>
+<p>Six shops sold 2, 3, 4, 6, 7 and 8 units yesterday. We sorted them by foot traffic. If you had to give every shop the same forecast, the average of 5 would minimize squared error.</p>
+<p>Look at the orange dots. The three quieter shops all sold fewer than five units. The other three sold more. A single question about foot traffic could improve all six forecasts.</p>
+<p>Choose <strong>3</strong> under the chart. The first group averaged 3 units. The second averaged 7. Starting from 5, the corrections are −2 and +2. Each terminal box in the tree is a <em>leaf</em> that stores one correction.</p>
+<h3>How much of that correction should we use?</h3>
+<p>At a learning rate of 0.5 we take half the correction. The new forecasts are 4 and 6. Move <strong>Round</strong> to 2. The grey marks now sit exactly where the teal marks ended up in round 1.</p>
+<p>Each new tree sees the errors left by the whole ensemble. At prediction time we start at 5, follow the new shop through each tree and add up its scaled corrections.</p>
+<h3>When is a split too expensive?</h3>
+<p>Reset. Inspect cuts 1 and 3. A leaf containing one shop can explain that shop perfectly. Would you trust its correction for every new shop that lands there?</p>
+<p>Raise <strong>Leaf penalty</strong> to 3. The winning weights shrink to −1 and +1. Raise <strong>Split cost</strong> to 6. The improvement just covers the cost. Our example keeps a single leaf when the net gain is zero.</p>
+<p>Ordinary gradient boosting already corrects errors in stages. XGBoost puts a price on large corrections and extra leaves while it searches for a split. It also uses the curvature of the loss to size the update.</p>
+<h3>Inspect the busy leaf</h3>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Each busy shop contributes one unit of curvature. Keep that total fixed at three and increase the penalty. The correction shrinks as you move right.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Start with the busy shops</h3>
+<p>The three shops on the right sold 6, 7 and 8. We forecast 5 for each. Give all three the same correction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>. The chart shows which correction gives the smallest penalized loss.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mi>w</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>w</mi><mo>−</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>w</mi><mo>−</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mi>λ</mi><mn>2</mn></mfrac></mstyle><msup><mi>w</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L(w)=\tfrac12[(w-1)^2+(w-2)^2+(w-3)^2]+\tfrac{\lambda}{2}w^2</annotation></semantics></math></span>
+<p>Expand the squares. Their constant terms add to 14. The linear terms add to −12w. Multiplying by one half gives the expression below.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mn>7</mn><mo>−</mo><mn>6</mn><mi>w</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>3</mn><mo>+</mo><mi>λ</mi><mo stretchy="false">)</mo><msup><mi>w</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">L(w)=7-6w+\tfrac12(3+\lambda)w^2</annotation></semantics></math></span>
+<p>The slope is zero at the minimum. Setting λ to 3 doubles the coefficient in the denominator, so the best correction falls from 2 to 1.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo>−</mo><mn>6</mn><mo>+</mo><mo stretchy="false">(</mo><mn>3</mn><mo>+</mo><mi>λ</mi><mo stretchy="false">)</mo><mi>w</mi><mo>=</mo><mn>0</mn><mspace width="1em"></mspace><mo>⇒</mo><mspace width="1em"></mspace><mi>w</mi><mo>=</mo><mfrac><mn>6</mn><mrow><mn>3</mn><mo>+</mo><mi>λ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">-6+(3+\lambda)w=0 \quad\Rightarrow\quad w=\frac{6}{3+\lambda}</annotation></semantics></math></span>
+<h3>Where do the gradient and Hessian come from?</h3>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">p_i</annotation></semantics></math></span> be the current prediction. For a single shop the half squared error is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="normal">ℓ</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\ell_i=(p_i-y_i)^2/2</annotation></semantics></math></span>. Differentiate twice with respect to the prediction.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo>=</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>h</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g_i=p_i-y_i,\qquad h_i=1</annotation></semantics></math></span>
+<p>The gradient tells us which direction raises the loss. The second derivative measures how quickly that slope changes. Add these quantities over one leaf to get G and H. The busy shops give G = −1 − 2 − 3 = −6 and H = 3.</p>
+<p>For other smooth losses we approximate each loss near the current prediction by a quadratic. Dropping terms that stay fixed as we change w leaves the following objective for each leaf.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mi>G</mi><mi>w</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><mi>H</mi><mo>+</mo><mi>λ</mi><mo stretchy="false">)</mo><msup><mi>w</mi><mn>2</mn></msup><mo separator="true">,</mo><mspace width="2em"></mspace><msup><mi>w</mi><mo>∗</mo></msup><mo>=</mo><mo>−</mo><mfrac><mi>G</mi><mrow><mi>H</mi><mo>+</mo><mi>λ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">Q(w)=Gw+\tfrac12(H+\lambda)w^2,\qquad w^*=-\frac{G}{H+\lambda}</annotation></semantics></math></span>
+<p>For squared loss the quadratic is exact. For binary logistic loss the tree updates a log-odds score. With probability p the derivatives with respect to that score are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">p-y</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p(1-p)</annotation></semantics></math></span>.</p>
+<h3>Compare two cuts</h3>
+<p>Substitute the best weight back into Q. The minimum is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msup><mi>G</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mo stretchy="false">[</mo><mn>2</mn><mo stretchy="false">(</mo><mi>H</mi><mo>+</mo><mi>λ</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">-G^2/[2(H+\lambda)]</annotation></semantics></math></span>. Splitting replaces one leaf with two. Subtract their minimized losses from the parent&#x27;s and charge γ for one extra leaf.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>gain</mtext><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo fence="true">[</mo><mfrac><msubsup><mi>G</mi><mi>L</mi><mn>2</mn></msubsup><mrow><msub><mi>H</mi><mi>L</mi></msub><mo>+</mo><mi>λ</mi></mrow></mfrac><mo>+</mo><mfrac><msubsup><mi>G</mi><mi>R</mi><mn>2</mn></msubsup><mrow><msub><mi>H</mi><mi>R</mi></msub><mo>+</mo><mi>λ</mi></mrow></mfrac><mo>−</mo><mfrac><msup><mi>G</mi><mn>2</mn></msup><mrow><mi>H</mi><mo>+</mo><mi>λ</mi></mrow></mfrac><mo fence="true">]</mo></mrow><mo>−</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\text{gain}=\frac12\left[\frac{G_L^2}{H_L+\lambda}+\frac{G_R^2}{H_R+\lambda}-\frac{G^2}{H+\lambda}\right]-\gamma</annotation></semantics></math></span>
+<p>Start with both penalties at zero. The parent gradient sums to zero. Cutting after shop 3 gives half of (36/3 + 36/3), or 12. Cutting after shop 1 gives half of (9/1 + 9/5), or 5.4.</p>
+<p>The comparison uses full weights. The learning rate scales them after the tree is chosen. With a half step the original half squared error falls from 14 to 5. The realized drop is 9.</p>
+<h2>In Practice</h2>
+<h3>Forecast next week&#x27;s sales</h3>
+<p>Build one row per shop per day. Include weekday, planned promotions and sales from seven days ago. Yesterday&#x27;s final foot traffic would leak information if you used it to predict yesterday&#x27;s sales before opening.</p>
+<p>Train on earlier weeks. Use the next few weeks to pick the number of rounds. Keep the latest weeks untouched for one final comparison against a simple forecast that repeats last week&#x27;s sales.</p>
+<h3>Decide what to tune</h3>
+<p>If training error keeps falling while validation error rises, stop at the best validation round. Try shallower trees or increase the minimum child weight. That setting limits the Hessian sum required in a child.</p>
+<p>If both errors stay high, check that the features describe the demand you care about. A smaller learning rate usually needs more trees. Compare configurations with similar opportunities to train.</p>
+<h3>Where it can go wrong</h3>
+<p>A tree gives the same answer to every value beyond its last threshold on a feature, with other features held fixed. If sales keep trending upward, compare against a trend model and inspect errors on the newest shops.</p>
+<h2>Implementation</h2>
+<h3>Recreate the first three rounds</h3>
+<p>This small trainer considers all five cuts. Change the three settings to match the playground.</p>
+<pre><code class="language-python">y = [2, 3, 4, 6, 7, 8]
+p = [5.0] * len(y)
+penalty, cost, rate = 0, 0, 0.5
+
+def leaf(g):
+    weight = -sum(g) / (len(g) + penalty)
+    return weight, -sum(g) * weight / 2
+
+for step in range(3):
+    g = [a - b for a, b in zip(p, y)]
+    base, parent = leaf(g)
+    choices = []
+    for k in range(1, len(y)):
+        left, a = leaf(g[:k])
+        right, b = leaf(g[k:])
+        choices.append((a + b - parent - cost, k, left, right))
+    gain, cut, left, right = max(choices, key=lambda row: row[0])
+    if gain &lt;= 0:
+        left = right = base
+    p = [v + rate * (left if i &lt; cut else right) for i, v in enumerate(p)]
+    print(step + 1, p)
+</code></pre>
+<h3>Train XGBoost on held-out weeks</h3>
+<p>Run this second example locally with xgboost 3 and NumPy installed. The browser runner supports the pure Python trainer above. We simulate 20 weeks of demand and reserve the last two weeks for testing.</p>
+<pre><code class="language-python:static">import numpy as np
+from xgboost import XGBRegressor
+
+rng = np.random.default_rng(7)
+day = np.arange(140)
+promo = rng.integers(0, 2, len(day))
+X = np.column_stack([day % 7, promo])
+y = 20 + 8 * (day % 7 &gt;= 5) + 4 * promo + rng.normal(size=140)
+model = XGBRegressor(n_estimators=300, max_depth=2, learning_rate=0.1,
+                     early_stopping_rounds=15, n_jobs=1, random_state=7)
+model.fit(X[:98], y[:98], eval_set=[(X[98:126], y[98:126])], verbose=False)
+pred = model.predict(X[126:])
+print(&quot;Rounds&quot;, model.best_iteration + 1)
+print(&quot;Model MAE&quot;, np.mean(abs(pred - y[126:])))
+print(&quot;Last week MAE&quot;, np.mean(abs(y[119:133] - y[126:])))
+</code></pre>
+<p>On this sample the selected model uses 135 rounds and misses by about 1.12 units on average. Repeating last week’s sales misses by about 2.57 units. The selected round can vary between library versions.</p>
+<p>This benchmark uses a rolling forecast. Each test day can use the observation from seven days earlier. Try dropping the promotion column and compare the errors again.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>If the gradient sum is zero and the denominator is positive, what is the weight?</p>
+<p>In the experiment, set “L2 penalty” to 5. Which value do you get for “Optimal leaf weight” (rounded)?</p>
+<p>The best gain before the split cost is 6. The cost is 7. What happens?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>A larger penalty shrinks the score a leaf contributes. The next tree sees the errors that remain after the current update.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Gain</strong> — Estimated reduction in the penalized objective after replacing one leaf with two.</li>
+<li><strong>Shrinkage</strong> — Scaling a new tree’s contribution by the learning rate.</li>
+<li><strong>Hessian sum</strong> — The sum of second derivatives of the loss in a leaf.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://arxiv.org/abs/1603.02754">Chen and Guestrin, XGBoost</a> · <a href="https://xgboost.readthedocs.io/en/stable/python/sklearn_estimator.html">Using the estimator</a></p>
+<p><a href="https://xgboost.readthedocs.io/en/stable/tutorials/model.html">xgboost.readthedocs.io · XGBoost</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/lightgbm-article">LightGBM</a> · <a href="/topic/catboost-article">CatBoost</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

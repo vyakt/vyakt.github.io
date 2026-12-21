@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Gaussian Processes — Pratyaksha</title>
+    <!--seo-head--><title>Gaussian Processes — Pratyaksha</title>
     <meta name="description" content="How far does a single observation reach?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/gaussian-processes-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Gaussian Processes — Pratyaksha" />
     <meta property="og:description" content="How far does a single observation reach?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/gaussian-processes-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/gaussian-processes-article","description":"How far does a single observation reach?","dateModified":"2026-12-21","headline":"Gaussian Processes","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/gaussian-processes.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Gaussian Processes","item":"https://www.pratyaksha.in/topic/gaussian-processes-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,77 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Gaussian Processes</h1><p>How far does a single observation reach?</p><h2>Prerequisites</h2>
+<p><a href="/topic/probability-article">Probability: Putting Numbers on What You Don&#x27;t Know</a></p>
+<h2>Evolution</h2>
+<h3>1763: Reasoning back from observations</h3>
+<p>The published essay considered how observing repeated outcomes changes a distribution over an unknown probability. The same update principle applies to uncertain model parameters.</p>
+<h3>2006: Gaussian processes for prediction</h3>
+<p>Gaussian Processes for Machine Learning connected covariance functions, posterior predictions and model selection. A kernel specifies which inputs are expected to vary together.</p>
+<p><a href="https://gaussianprocess.org/gpml/chapters/">Carl Rasmussen and Christopher Williams</a></p>
+<h2>Intuition</h2>
+<p>You have a single temperature sensor in a greenhouse. A reading should tell you quite a lot about the next pot. How much should it tell you about the far wall?</p>
+<p>A Gaussian process gives a prediction and a measure of uncertainty at each location.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How far does a single observation reach?</h3>
+<p>A sensor at position zero reads 2. Move away from it. The predicted mean falls toward the prior mean of zero while the uncertainty rises.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Use the sensor to predict a second value</h3>
+<p>A Gaussian process assigns a joint normal distribution to the unknown values at any chosen locations. Start with two locations, the sensor and the pot. Give both mean zero and variance one.</p>
+<p>Use a noiseless sensor and a Gaussian kernel with length scale one. At distance x the covariance k is exp(−x²/2). Close pots share much of the same variation.</p>
+<p>Write the second value as k times the first plus an independent remainder. The shared part has variance k². To keep the total variance at one the remainder needs variance 1−k².</p>
+<p>After observing 2 at the sensor the shared part is known. At distance 1, k is about 0.607. The prediction is 1.213 and the remaining standard deviation is √(1−0.607²), about 0.795.</p>
+<p>For several sensors, K contains their pairwise covariances. The vector k at the query connects them to the new pot. Add the noise variance on the diagonal and solve the resulting linear system for the weights on readings y.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>μ</mi><mo>∗</mo></msub><mo>=</mo><msubsup><mi>k</mi><mo>∗</mo><mi mathvariant="normal">⊤</mi></msubsup><mo stretchy="false">(</mo><mi>K</mi><mo>+</mo><msubsup><mi>σ</mi><mi>n</mi><mn>2</mn></msubsup><mi>I</mi><msup><mo stretchy="false">)</mo><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>y</mi></mrow><annotation encoding="application/x-tex">\mu_*=k_*^\top(K+\sigma_n^2I)^{-1}y</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Gaussian processes in practice</h3>
+<p>Use a kernel that reflects how the quantity changes. Fit a noise term for noisy readings. Inspect uncertainty bands on held-out locations.</p>
+<h3>Where it can go wrong</h3>
+<p>Exact fitting usually needs cubic time in the number of observations. A poorly chosen length scale can give confident estimates between unrelated points.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>distance from sensor</strong>. Each line prints the input, the measurements (Mean, Posterior SD) and the result (posterior mean).</p>
+<pre><code class="language-python">from math import exp, sqrt
+
+def experiment(x):
+    k = exp(-x * x / 2)
+    bars = [2 * k, sqrt(1 - k * k)]
+    result = bars[0]
+    return bars, result
+
+for x in [0, 0.25, 0.5, 0.75, 1, 1.5, 2, 2.5, 3]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The fitted example uses noisy readings. Compare the standard deviations at 3.5 and 8. Try changing the kernel length scale. A longer scale lets observations influence more distant predictions.</p>
+<pre><code class="language-python">from sklearn.gaussian_process import GaussianProcessRegressor
+X = [[1], [2], [3], [4], [5], [6]]
+y = [1, 3, 2, 4, 7, 9]
+model = GaussianProcessRegressor(alpha=0.1).fit(X, y)
+print(model.predict([[3.5], [8]], return_std=True))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>What happens at the noiseless observation?</p>
+<p>In the experiment, set “Distance from sensor” to 1. Which value do you get for “Posterior mean” (rounded)?</p>
+<p>What does the estimated mean approach far from the sensor in the displayed model?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>A prediction near an observation inherits more of its value when their covariance is high. Far away, the prediction approaches the prior and the uncertainty grows.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Kernel</strong> — A function giving the covariance between two function values.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/gaussian_process.html">scikit-learn.org · Gaussian Processes</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/bayesian-regression-article">Bayesian Linear Regression</a> · <a href="/topic/poisson-regression-article">Poisson Regression</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

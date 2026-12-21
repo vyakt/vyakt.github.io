@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Label Propagation — Pratyaksha</title>
+    <!--seo-head--><title>Label Propagation — Pratyaksha</title>
     <meta name="description" content="Can one unlabeled point inherit a label from nearby examples?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/label-propagation-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Label Propagation — Pratyaksha" />
     <meta property="og:description" content="Can one unlabeled point inherit a label from nearby examples?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/label-propagation-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/label-propagation-article","description":"Can one unlabeled point inherit a label from nearby examples?","dateModified":"2026-12-21","headline":"Label Propagation","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/label-propagation.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Label Propagation","item":"https://www.pratyaksha.in/topic/label-propagation-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,75 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Label Propagation</h1><p>Can one unlabeled point inherit a label from nearby examples?</p><h2>Prerequisites</h2>
+<p><a href="/topic/knn-article">K-Nearest Neighbors</a></p>
+<h2>Evolution</h2>
+<h3>2002: Learning with label propagation</h3>
+<p>Their report described passing labels through a similarity graph. Labeled examples act as fixed sources of information for their unlabeled neighbors.</p>
+<h3>2004: Local and global consistency</h3>
+<p>The authors balanced fidelity to the initial labels against smoothness across a normalized graph. Labels could be revised as neighborhood information propagated.</p>
+<h2>Intuition</h2>
+<p>Two labelled examples surround a new point. One looks red and the other looks blue. Similarity determines how much each one should influence the new label. A whole network of unknown points can pass this information onward.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Can one unlabeled point inherit a label from nearby examples?</h3>
+<p>One unlabeled node connects to a red seed and a blue seed. The red edge has weight two. Increase the blue weight and follow the normalized blue score.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Normalize a node’s incoming votes</h3>
+<p>Give red weight 2 and blue weight 6. The total is 8. Blue receives 6/8 = 0.75 and red receives 2/8 = 0.25. At weight two the scores tie.</p>
+<p>An unknown neighbor can pass a mixture of votes. Suppose the weight-six neighbor is only 80% blue. It now contributes 4.8 units of blue evidence. The updated score becomes 4.8/8 = 0.6.</p>
+<p>Repeat the weighted averages for the unknown nodes and restore the known labels after every step. At equilibrium each unlabeled node agrees with its neighbors’ weighted average. An isolated component needs a source of label information.</p>
+<p>The vector F contains class scores. Each edge weight w scales a neighbor’s contribution. Dividing by the total edge weight keeps the result on the same scale. The update applies only to unlabelled points.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>F</mi><mi>i</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msubsup><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msubsup><mi>F</mi><mi>j</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow></msubsup></mrow><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>w</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">F_i^{(t+1)}=\frac{\sum_j w_{ij}F_j^{(t)}}{\sum_jw_{ij}}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Propagation in practice</h3>
+<p>Build a similarity graph on labeled and unlabeled examples. Check connected components for seeds before iterating. Inspect ambiguous scores instead of silently breaking ties.</p>
+<h3>Where it can go wrong</h3>
+<p>Edges across a true class boundary transport the wrong labels. An isolated component without labels has no class evidence.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>blue edge weight</strong>. Each line prints the input, the measurements (Red vote, Blue vote) and the result (blue score).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [2, x]
+    result = x / sum(bars)
+    return bars, result
+
+for x in [0, 0.5, 1, 1.5, 2, 3, 4, 6, 8]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Compare model.transduction_ with the hidden training labels. Then evaluate separate test rows. These checks answer different questions because the hidden training rows were already vertices in the graph.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.model_selection import train_test_split
+X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
+from sklearn.semi_supervised import LabelPropagation
+partial = y.copy()
+partial[15:] = -1  # keep only 15 training labels
+model = LabelPropagation(kernel=&quot;knn&quot;, n_neighbors=7).fit(X, partial)
+print(&quot;Test accuracy&quot;, model.score(test, truth))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>At equal edge weights what is the blue score?</p>
+<p>In the experiment, set “Blue edge weight” to 2. Which value do you get for “Blue score” (rounded)?</p>
+<p>A connected component has no seed labels. What can you infer from propagation alone?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Label propagation passes class information through weighted edges while keeping known labels fixed. Components without a labelled example need special attention.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Hard clamping</strong> — Resetting every known node to its supplied label after each update.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/semi_supervised.html">scikit-learn.org · Label Propagation</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/label-spreading-article">Label Spreading</a> · <a href="/topic/self-training-article">Self-Training and Pseudo-Labels</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

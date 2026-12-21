@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Partial Dependence and ICE Plots — Pratyaksha</title>
+    <!--seo-head--><title>Partial Dependence and ICE Plots — Pratyaksha</title>
     <meta name="description" content="How can an average effect hide two opposite responses?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/partial-dependence-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Partial Dependence and ICE Plots — Pratyaksha" />
     <meta property="og:description" content="How can an average effect hide two opposite responses?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/partial-dependence-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/partial-dependence-article","description":"How can an average effect hide two opposite responses?","dateModified":"2026-12-21","headline":"Partial Dependence and ICE Plots","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/partial-dependence.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Partial Dependence and ICE Plots","item":"https://www.pratyaksha.in/topic/partial-dependence-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,76 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Partial Dependence and ICE Plots</h1><p>How can an average effect hide two opposite responses?</p><h2>Prerequisites</h2>
+<p><a href="/topic/feature-importance-article">Feature Importance in Trees</a></p>
+<h2>Evolution</h2>
+<h3>2001: Boosting as optimization</h3>
+<p>Gradient boosting fits successive corrections using the derivative of a loss. The same procedure can address different tasks by changing the loss and the resulting training targets.</p>
+<h3>2015: Individual conditional expectation</h3>
+<p>ICE plots displayed a separate response curve for each observation. Seeing individual curves exposed effects that cancelled in the average.</p>
+<h2>Intuition</h2>
+<p>Two stores run the same discount. Bargain shoppers buy more. Customers who usually buy premium goods buy less. The average number of orders stays constant. What would a single summary curve tell the manager?</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How can an average effect hide two opposite responses?</h3>
+<p>Two customer groups respond differently to a discount. One group buys more as it grows. The other buys less. Trace their predicted orders before averaging.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Average the curves point by point</h3>
+<p>At zero discount the two predictions are 10 and 20. At a discount of five they are 15 and 15. At ten they are 20 and 10. All three averages equal 15.</p>
+<p>Give the first group three quarters of the population instead. The new average is 0.75(10+x) + 0.25(20−x) = 12.5 + 0.5x. Changing the population changes the apparent effect.</p>
+<p>Subtract each row’s prediction at zero from its whole curve. The resulting changes are +x and −x. Centering makes the opposing slopes easy to see even when the groups have different baselines.</p>
+<p>Set column j to z in each row. Keep the remaining measurements of row i fixed, predict with f, then average over all n rows. Repeating for several z values draws the curve.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><msub><mi>D</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo separator="true">,</mo><msub><mi>x</mi><mrow><mi>i</mi><mo separator="true">,</mo><mo>−</mo><mi>j</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">PD_j(z)=\frac1n\sum_i f(z,x_{i,-j})</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Partial dependence in practice</h3>
+<p>Plot individual conditional expectation (ICE) curves alongside the average. Separate groups when the individual curves move in opposite directions.</p>
+<h3>Where it can go wrong</h3>
+<p>Replacing a feature independently can create unlikely combinations. Inspect the observed feature ranges before interpreting a curve.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>discount points</strong>. Each line prints the input, the measurements (Group A, Group B) and the result (mean predicted orders).</p>
+<pre><code class="language-python">def experiment(x):
+    bars = [10 + x, 20 - x]
+    result = sum(bars) / 2
+    return bars, result
+
+for x in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>The example averages the predicted probability of the first class as petal length varies. Inspect a few individual flowers as well. Look for combinations of petal length and width that scarcely occur in the training rows.</p>
+<pre><code class="language-python">from sklearn.datasets import load_iris
+X, y = load_iris(return_X_y=True)
+from sklearn.model_selection import train_test_split
+X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
+from sklearn.tree import DecisionTreeClassifier
+tree = DecisionTreeClassifier(max_depth=3, random_state=42)
+from sklearn.inspection import partial_dependence
+tree.fit(X, y)
+r = partial_dependence(tree, X, features=[2])
+print(r[&quot;average&quot;][0])  # average probability for class 0
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Does a flat average imply every prediction stays fixed?</p>
+<p>In the experiment, set “Discount points” to 5. Which value do you get for “Mean predicted orders” (rounded)?</p>
+<p>The first group now accounts for 75% of customers. What happens to the average as the discount grows?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Each ICE curve follows one row as a feature changes. Averaging the curves gives partial dependence and can hide opposite responses in different groups.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>ICE curve</strong> — Predictions for one observation as a single input varies.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://scikit-learn.org/stable/modules/partial_dependence.html">scikit-learn.org · Partial Dependence and ICE Plots</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/permutation-importance-article">Permutation Importance</a> · <a href="/topic/shap-article">SHAP and Shapley Values</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Training and Test Data: The Exam You Never Show the Student — Pratyaksha</title>
+    <!--seo-head--><title>Training and Test Data: The Exam You Never Show the Student — Pratyaksha</title>
     <meta name="description" content="A model gets every training example right. How well will it do on the next batch?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/training-test-data-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Training and Test Data: The Exam You Never Show the Student — Pratyaksha" />
     <meta property="og:description" content="A model gets every training example right. How well will it do on the next batch?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/training-test-data-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/training-test-data-article","description":"A model gets every training example right. How well will it do on the next batch?","dateModified":"2026-12-21","headline":"Training and Test Data: The Exam You Never Show the Student","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/uncertainty.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Training and Test Data: The Exam You Never Show the Student","item":"https://www.pratyaksha.in/topic/training-test-data-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,327 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Training and Test Data: The Exam You Never Show the Student</h1><p>A model gets every training example right. How well will it do on the next batch?</p><h2>Prerequisites</h2>
+<p><a href="/topic/learning-from-examples-article">Learning from Examples</a> · <a href="/topic/loss-functions-article">Loss Functions</a></p>
+<h2>Evolution</h2>
+<h3>1931: Splitting the Sample</h3>
+<p>S. C. Larson studied how well several school measurements together could predict another one. He split his sample at random, built the prediction formula on one part and tried it out on the other. The correlation was lower the second time. He called this <strong>shrinkage</strong>, and the title of his paper names it.</p>
+<p>Statisticians at first looked for a formula that would correct the score. The &quot;adjusted <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2</annotation></semantics></math></span>&quot; you still see in software came out of that effort, the same year.</p>
+<p>Splitting the data was the simpler answer, and it works for any model.</p>
+<h3>1961: Train and Test</h3>
+<p>At Bell Labs, Bill Highleyman and Louis Kamentsky had scanned 1,800 handwritten letters and digits from 50 people. They shared the data on punch cards, and it became one of the first machine learning benchmarks.</p>
+<p>Woody Bledsoe trained his recognizer on 40 of the writers and tested it on the other 10, in what may be the first train-test split in pattern recognition. Chao Kong Chow used the same split in 1962, and his result shows why it matters. On the training writers, his system made <strong>2.1%</strong> errors. On the 10 new writers it made <strong>41.7%</strong>.</p>
+<p>That same year Highleyman published a formal study of how to divide a sample between design and testing.</p>
+<h3>1968: Leave One Out</h3>
+<h4>1968 to 1975: Every Example Gets a Turn</h4>
+<p>Holding data back is expensive when you have little of it. Frederick Mosteller and John Tukey described a way round it:</p>
+<blockquote>
+<p>&quot;Suppose that we set aside one individual case, optimize for what is left, then test on the set-aside case. Repeating this for every case squeezes the data almost dry.&quot; (Mosteller and Tukey, 1968, as quoted by Stone)</p>
+</blockquote>
+<p>In 1974 Mervyn Stone took the next step. If this procedure can grade a model, it can also <em>choose</em> one. His paper, with <strong>cross-validatory</strong> in the title, opens with a neat portrait of the simple split: the cautious statistician</p>
+<blockquote>
+<p>&quot;who sets aside a randomly selected part of his sample without looking at it and then plays without inhibition on what is left.&quot; (Stone, 1974)</p>
+</blockquote>
+<p>Seymour Geisser had reached similar ideas independently. In 1975 he proposed leaving out groups instead of single cases, which needs far fewer fits. That version is what we now call <strong>k-fold cross-validation</strong>. Try it:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Look at the single rounds with five folds: they run from 0.78 to 4.10. Any one split could have told you almost anything. The average is far steadier.</p>
+<h3>1974: Cross-Validation</h3>
+<p>Cross-validation lets us compare prediction rules on examples held outside each training fold.</p>
+<h3>1975: Leaving Out Groups</h3>
+<p>Leave one example out, fit the rule and predict the missing answer. Averaging over all examples gives a score for the rule.</p>
+<h3>1995: Ten Folds</h3>
+<p>Ron Kohavi tackled a practical question by brute force, with more than half a million training runs. For choosing between models on datasets like his, he recommended <strong>ten folds</strong>, stratified so that each fold has the same mix of classes, &quot;even if computation power allows using more folds&quot;. Ten is still the usual answer, along with five.</p>
+<h3>2015: The Reusable Holdout</h3>
+<h4>2015 and 2019: The Test Set Wears Out</h4>
+<p>Popular test sets are used for years by thousands of people. In 2015 Cynthia Dwork and colleagues showed how to reuse one safely: an algorithm stands guard over it, answers with deliberately added noise, and reveals little when the training and held-out scores already agree.</p>
+<p>How bad had the damage been? In 2019 a team led by Benjamin Recht rebuilt two famous image benchmarks from scratch and tested existing models on them.</p>
+<p>Accuracy fell by 3 to 15 points on CIFAR-10 and 11 to 14 points on ImageNet. The surprise was the reason. The ranking of the models hardly changed, so years of reuse was not the main cause.</p>
+<p>The new images were slightly harder, and the models could not cope with that small change.</p>
+<h3>2019: New Tests for Old Models</h3>
+<p>Collecting fresh test examples helps reveal how well a published benchmark score carries over to new data.</p>
+<h2>Intuition</h2>
+<h3>A Perfect Score That Means Nothing</h3>
+<p>The model below predicts a color by asking the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> closest training examples to vote. The two groups overlap, so nobody can get every point right. Start with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k = 1</annotation></semantics></math></span> and read both scores, then raise <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k = 1</annotation></semantics></math></span>, each training example&#x27;s closest neighbor is itself. The score on the training data is 100%, whatever the data looks like. On 1,000 new examples it is 78%.</p>
+<p>With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">k = 25</annotation></semantics></math></span> the training score drops to 83%, and the score on new examples <em>rises</em> to 83%. If you had trusted the training score, you would have picked the worse model.</p>
+<h3>Three Piles</h3>
+<p>The usual recipe is to shuffle the data and split it into three piles, each with one job:</p>
+<table><thead><tr><th>Pile</th><th>Job</th><th>How often you may look</th></tr></thead><tbody><tr><td>Training</td><td>The model learns from it</td><td>As often as you like</td></tr><tr><td>Validation</td><td>You compare models and settings on it</td><td>Many times, with care</td></tr><tr><td>Test</td><td>It estimates how the final model will do</td><td>Once, at the end</td></tr></tbody></table>
+<p>A common starting point is 60% / 20% / 20%. With millions of examples, 1% can be plenty for a test set. Mathematics shows how to work out what you need.</p>
+<p>[sidenote: The names are not used consistently. Some books and papers call the second pile the &quot;test set&quot; and the third the &quot;holdout&quot;. Check what was actually done, not what it was called.]</p>
+<h3>Why Two Held-Out Piles?</h3>
+<p>Suppose you try 50 models and keep the one with the best validation score. Some of them were lucky on that particular pile, and you have just selected for luck.</p>
+<p>The winner&#x27;s validation score is therefore slightly too good, so you need one more pile that had no part in the choice.</p>
+<p>What a training score hides, the gap between memorizing and learning, has its own lesson: <a href="/topic/overfitting-article">Overfitting</a>. This one is about measuring that gap without fooling yourself.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Read the graph</h3>
+<p>Suppose a fixed model gets 80% of its predictions right in the population. Different test samples give different scores.</p>
+<p>For 100 independent examples, the standard error is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>0.8</mn><mo stretchy="false">(</mo><mn>0.2</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>100</mn></mrow></msqrt><mo>=</mo><mn>0.04</mn></mrow><annotation encoding="application/x-tex">\sqrt{0.8(0.2)/100}=0.04</annotation></semantics></math></span>. Quadruple the sample size and it falls to 0.02. A larger sample makes the estimate more precise.</p>
+<h3>Why the Training Score Flatters</h3>
+<p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathcal{L}(w)</annotation></semantics></math></span> for the true average loss of a model on new data, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi mathvariant="script">L</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{\mathcal{L}}(w)</annotation></semantics></math></span> for its average loss on the training set.</p>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">w^*</annotation></semantics></math></span> be the best possible weights, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>w</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{w}</annotation></semantics></math></span> the weights that training picks by minimizing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi mathvariant="script">L</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{\mathcal{L}}</annotation></semantics></math></span>.</p>
+<p>Training picked <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>w</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{w}</annotation></semantics></math></span> because it scores best <em>on this data</em>, so it beats <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">w^*</annotation></semantics></math></span> there:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi mathvariant="script">L</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mover accent="true"><mi>w</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo>≤</mo><mover accent="true"><mi mathvariant="script">L</mi><mo>^</mo></mover><mo stretchy="false">(</mo><msup><mi>w</mi><mo>∗</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{\mathcal{L}}(\hat{w}) \leq \hat{\mathcal{L}}(w^*)</annotation></semantics></math></span>
+<p>Now average over all the training sets you might have drawn. The weights <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">w^*</annotation></semantics></math></span> do not depend on the data, so their training loss is right on average: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mover accent="true"><mi mathvariant="script">L</mi><mo>^</mo></mover><mo stretchy="false">(</mo><msup><mi>w</mi><mo>∗</mo></msup><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>=</mo><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msup><mi>w</mi><mo>∗</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbb{E}[\hat{\mathcal{L}}(w^*)] = \mathcal{L}(w^*)</annotation></semantics></math></span>. And no weights beat <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mo>∗</mo></msup></mrow><annotation encoding="application/x-tex">w^*</annotation></semantics></math></span> on new data. Put these together:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="double-struck">E</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><mover accent="true"><mi mathvariant="script">L</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mover accent="true"><mi>w</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo><mtext>  </mtext><mo>≤</mo><mtext>  </mtext><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><msup><mi>w</mi><mo>∗</mo></msup><mo stretchy="false">)</mo><mtext>  </mtext><mo>≤</mo><mtext>  </mtext><mi mathvariant="double-struck">E</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mover accent="true"><mi>w</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo></mrow><annotation encoding="application/x-tex">\mathbb{E}\big[\hat{\mathcal{L}}(\hat{w})\big] \;\leq\; \mathcal{L}(w^*) \;\leq\; \mathbb{E}\big[\mathcal{L}(\hat{w})\big]</annotation></semantics></math></span>
+<p>The training loss is too low on average, and the real loss is too high. Nothing was assumed about the model, so this holds for anything trained by minimizing a loss.</p>
+<p>For <a href="/topic/linear-regression-article">linear regression</a> the size of the gap is known exactly. Suppose the linear model is correct, there are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> weights including the intercept, and the noise has variance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math></span>. Then the expected squared miss is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><munder><mrow><msup><mi>σ</mi><mn>2</mn></msup><mrow><mo fence="true">(</mo><mn>1</mn><mo>−</mo><mfrac><mi>p</mi><mi>m</mi></mfrac><mo fence="true">)</mo></mrow></mrow><mo stretchy="true">⏟</mo></munder><mtext>on the training targets</mtext></munder><mspace width="2em"></mspace><munder><munder><mrow><msup><mi>σ</mi><mn>2</mn></msup><mrow><mo fence="true">(</mo><mn>1</mn><mo>+</mo><mfrac><mi>p</mi><mi>m</mi></mfrac><mo fence="true">)</mo></mrow></mrow><mo stretchy="true">⏟</mo></munder><mtext>on fresh targets at the same inputs</mtext></munder></mrow><annotation encoding="application/x-tex">\underbrace{\sigma^2\left(1 - \frac{p}{m}\right)}_{\text{on the training targets}} \qquad \underbrace{\sigma^2\left(1 + \frac{p}{m}\right)}_{\text{on fresh targets at the same inputs}}</annotation></semantics></math></span>
+<p>With 20 examples and 5 weights, the training loss is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.75</mn><mtext> </mtext><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">0.75\,\sigma^2</annotation></semantics></math></span> and the honest one is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.25</mn><mtext> </mtext><msup><mi>σ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1.25\,\sigma^2</annotation></semantics></math></span>. The gap is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup><mi>p</mi><mi mathvariant="normal">/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">2\sigma^2 p/m</annotation></semantics></math></span>: it grows with the number of weights and shrinks with the data.</p>
+<h3>Why the Test Score Does Not</h3>
+<p>Take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> test examples that played no part in training. Once training is over, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>w</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{w}</annotation></semantics></math></span> is fixed, and each test example is simply a fresh draw. The average of fresh draws is right on average:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="double-struck">E</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><msub><mover accent="true"><mi mathvariant="script">L</mi><mo>^</mo></mover><mtext>test</mtext></msub><mo stretchy="false">(</mo><mover accent="true"><mi>w</mi><mo>^</mo></mover><mo stretchy="false">)</mo><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo><mo>=</mo><mi mathvariant="script">L</mi><mo stretchy="false">(</mo><mover accent="true"><mi>w</mi><mo>^</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbb{E}\big[\hat{\mathcal{L}}_{\text{test}}(\hat{w})\big] = \mathcal{L}(\hat{w})</annotation></semantics></math></span>
+<p>Everything rests on the words <em>played no part</em>. The moment the test set influences a choice, the model is no longer fixed in advance and the argument collapses.</p>
+<h3>How Big Should the Test Set Be?</h3>
+<p>Right on average is not the same as right this time. Here is one model whose true accuracy is 80%, graded on 60 different test sets. Change how many examples each one has:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Each test example is either right or wrong, like a biased coin. If the true accuracy is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>, the score on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> examples has standard deviation</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>SE</mtext><mo>=</mo><msqrt><mfrac><mrow><mi>a</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><mi>n</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\text{SE} = \sqrt{\frac{a(1-a)}{n}}</annotation></semantics></math></span>
+<p>About 95% of scores land within <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.96</mn></mrow><annotation encoding="application/x-tex">1.96</annotation></semantics></math></span> standard errors of the truth. At 80% accuracy:</p>
+<table><thead><tr><th>Test examples</th><th>95% range, in points</th></tr></thead><tbody><tr><td>100</td><td>± 7.8</td></tr><tr><td>1,000</td><td>± 2.5</td></tr><tr><td>10,000</td><td>± 0.8</td></tr></tbody></table>
+<p>Because of the square root, halving the error bar takes <strong>four times</strong> as much data. If two models differ by one point and your test set has 100 examples, you have learned nothing about which is better.</p>
+<h3>A Guarantee: Hoeffding&#x27;s Inequality</h3>
+<p>The error bar above is an approximation. In 1963 Wassily Hoeffding proved a bound that always holds, for any accuracy and any <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi mathvariant="normal">∣</mi><mover accent="true"><mi>a</mi><mo>^</mo></mover><mo>−</mo><mi>a</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mi>ε</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mtext>  </mtext><mo>≤</mo><mtext>  </mtext><mn>2</mn><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>n</mi><msup><mi>ε</mi><mn>2</mn></msup></mrow></msup></mrow><annotation encoding="application/x-tex">P\big(|\hat{a} - a| \geq \varepsilon\big) \;\leq\; 2\,e^{-2n\varepsilon^2}</annotation></semantics></math></span>
+<p><strong>Where it comes from.</strong> Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Z_i</annotation></semantics></math></span> be 1 if example <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> is right and 0 if not, minus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>, so that each <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Z</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">Z_i</annotation></semantics></math></span> averages zero. For any <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s &gt; 0</annotation></semantics></math></span>, the score is too high by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span> exactly when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>s</mi><mo>∑</mo><msub><mi>Z</mi><mi>i</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">e^{s\sum Z_i}</annotation></semantics></math></span> is at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>s</mi><mi>n</mi><mi>ε</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{sn\varepsilon}</annotation></semantics></math></span>. A positive quantity with average <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span> can only reach <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span> with probability at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mi mathvariant="normal">/</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\mu/t</annotation></semantics></math></span> (Markov&#x27;s inequality), and independent averages multiply:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mover accent="true"><mi>a</mi><mo>^</mo></mover><mo>−</mo><mi>a</mi><mo>≥</mo><mi>ε</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>≤</mo><mtext>  </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi><mi>n</mi><mi>ε</mi></mrow></msup><munderover><mo>∏</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi mathvariant="double-struck">E</mi><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><msup><mi>e</mi><mrow><mi>s</mi><msub><mi>Z</mi><mi>i</mi></msub></mrow></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo></mrow><annotation encoding="application/x-tex">P(\hat{a} - a \geq \varepsilon) \;\leq\; e^{-sn\varepsilon}\prod_{i=1}^n \mathbb{E}\big[e^{sZ_i}\big]</annotation></semantics></math></span>
+<p>Hoeffding&#x27;s lemma says that for a zero-average variable in a range of width 1, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><msup><mi>e</mi><mrow><mi>s</mi><mi>Z</mi></mrow></msup><mo stretchy="false">]</mo><mo>≤</mo><msup><mi>e</mi><mrow><msup><mi>s</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\mathbb{E}[e^{sZ}] \leq e^{s^2/8}</annotation></semantics></math></span>. So the bound is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi><mi>n</mi><mi>ε</mi><mo>+</mo><mi>n</mi><msup><mi>s</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>8</mn></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-sn\varepsilon + ns^2/8}</annotation></semantics></math></span>. Choose the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> that makes it smallest, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>4</mn><mi>ε</mi></mrow><annotation encoding="application/x-tex">s = 4\varepsilon</annotation></semantics></math></span>, and it becomes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>n</mi><msup><mi>ε</mi><mn>2</mn></msup></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-2n\varepsilon^2}</annotation></semantics></math></span>. The same argument covers scores that are too low, which gives the factor 2.</p>
+<p>To be within 5 points with 95% certainty, solve for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>. This guarantee asks for 738 examples. The approximation, at 80% accuracy, asks for 246. Guarantees cost more.</p>
+<h3>The Price of Looking Many Times</h3>
+<p>Now test <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span> models on the same test set. The chance that <em>at least one</em> score is off by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span> is at most the sum of the separate chances:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>k</mi></munder><mi mathvariant="normal">∣</mi><msub><mover accent="true"><mi>a</mi><mo>^</mo></mover><mi>k</mi></msub><mo>−</mo><msub><mi>a</mi><mi>k</mi></msub><mi mathvariant="normal">∣</mi><mo>≥</mo><mi>ε</mi><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mtext>  </mtext><mo>≤</mo><mtext>  </mtext><mn>2</mn><mi>K</mi><mtext> </mtext><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>n</mi><msup><mi>ε</mi><mn>2</mn></msup></mrow></msup></mrow><annotation encoding="application/x-tex">P\Big(\max_k |\hat{a}_k - a_k| \geq \varepsilon\Big) \;\leq\; 2K\,e^{-2n\varepsilon^2}</annotation></semantics></math></span>
+<p>Solved for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span>, with certainty <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">1 - \delta</annotation></semantics></math></span>:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>ε</mi><mo>=</mo><msqrt><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>K</mi><mi mathvariant="normal">/</mi><mi>δ</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>n</mi></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">\varepsilon = \sqrt{\frac{\ln(2K/\delta)}{2n}}</annotation></semantics></math></span>
+<p>The good news is the logarithm: trying 1,000 models instead of one does not make the test set 1,000 times weaker. The bad news is that the winner is picked <em>because</em> its score is high.</p>
+<p>Here every model is a coin flip, with a real accuracy of 50%:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>With 100 test examples, the best of 1,000 coin flips scores 64%. With 2,000 examples it scores only 53%. A larger test set survives more looking.</p>
+<p>[sidenote: The bound assumes the models were decided before anyone saw a score. If each new model is designed in reaction to the last score, the damage can be much worse. That is the problem the reusable holdout was built for.]</p>
+<h3>Cross-Validation</h3>
+<p>Split the data into <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> folds. For each fold <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>, train on everything else and grade on fold <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>, then average:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>CV</mtext><mi>k</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>k</mi></munderover><msub><mover accent="true"><mi mathvariant="script">L</mi><mo>^</mo></mover><mrow><mtext>fold </mtext><mi>j</mi></mrow></msub><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><msup><mover accent="true"><mi>w</mi><mo>^</mo></mover><mrow><mo stretchy="false">(</mo><mo>−</mo><mi>j</mi><mo stretchy="false">)</mo></mrow></msup><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow><annotation encoding="application/x-tex">\text{CV}_k = \frac{1}{k}\sum_{j=1}^{k}\hat{\mathcal{L}}_{\text{fold } j}\big(\hat{w}^{(-j)}\big)</annotation></semantics></math></span>
+<p>Every example is used for testing exactly once, and never by a model that trained on it. There is a small catch.</p>
+<p>Each model sees only a share <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">(k-1)/k</annotation></semantics></math></span> of the data, so it is a little worse than the final model trained on all of it, and the estimate is slightly pessimistic.</p>
+<p>More folds reduce that bias and cost more training runs. The fold scores are not independent either, since their training sets overlap, so treat error bars made from them as rough.</p>
+<h3>Leave One Out, for Free</h3>
+<p>With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">k = m</annotation></semantics></math></span>, every fold is one example. That sounds like <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> fits. For least squares, one fit is enough.</p>
+<p>Recall from linear regression that the predictions are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>P</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">\hat{y} = Py</annotation></semantics></math></span>. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">h_i</annotation></semantics></math></span> be the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>-th diagonal entry of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span>, which is how strongly example <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> pulls its own prediction.</p>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>y</mi><mo>~</mo></mover><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{y}_i</annotation></semantics></math></span> be the prediction for example <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> from the model trained without it.</p>
+<p>Put example <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> back with a new target <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>y</mi><mo>~</mo></mover><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\tilde{y}_i</annotation></semantics></math></span>. The line we fitted without it passes through that point. Its squared error there is zero, so the line remains optimal.</p>
+<p>Going from this dataset to the real one changes only target <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>, by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>~</mo></mover><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i - \tilde{y}_i</annotation></semantics></math></span>. Predictions are linear in the targets, so prediction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> moves by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">h_i</annotation></semantics></math></span> times that:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>~</mo></mover><mi>i</mi></msub><mo>=</mo><msub><mi>h</mi><mi>i</mi></msub><mtext> </mtext><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>~</mo></mover><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat{y}_i - \tilde{y}_i = h_i\,(y_i - \tilde{y}_i)</annotation></semantics></math></span>
+<p>Rearrange to get the left-out miss from the ordinary one:</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><menclose notation="box"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="false"><mstyle scriptlevel="0" displaystyle="true"><mrow><mtext> </mtext><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>~</mo></mover><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>h</mi><mi>i</mi></msub></mrow></mfrac><mtext> </mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\,y_i - \tilde{y}_i = \frac{y_i - \hat{y}_i}{1 - h_i}\,}</annotation></semantics></math></span>
+<p>An example with a large <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">h_i</annotation></semantics></math></span> drags the fit towards itself, so its ordinary miss is the most misleading.</p>
+<h3>Work it out by hand</h3>
+<p>The same five points as in the linear regression lesson. Is a line really better than always predicting the average? We grade both by leaving one out.</p>
+<p><strong>Data.</strong> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>5</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><mn>4</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mtext> </mtext><mo stretchy="false">(</mo><mn>5</mn><mo separator="true">,</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1, 2),\ (2, 4),\ (3, 5),\ (4, 4),\ (5, 5)</annotation></semantics></math></span></p>
+<p><strong>Step 1: the training scores.</strong> The average is 4, with misses <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-2, 0, 1, 0, 1</annotation></semantics></math></span>. Their squares add up to 6, so the mean is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>1.2</mn></mrow><annotation encoding="application/x-tex">6/5 = 1.2</annotation></semantics></math></span>. The line <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>2.2</mn><mo>+</mo><mn>0.6</mn><mtext> </mtext><mi>x</mi></mrow><annotation encoding="application/x-tex">\hat{y} = 2.2 + 0.6\,x</annotation></semantics></math></span> has misses <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.8</mn><mo separator="true">,</mo><mn>0.6</mn><mo separator="true">,</mo><mn>1.0</mn><mo separator="true">,</mo><mo>−</mo><mn>0.6</mn><mo separator="true">,</mo><mo>−</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">-0.8, 0.6, 1.0, -0.6, -0.2</annotation></semantics></math></span>. Their squares add up to 2.4, so the mean is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.48</mn></mrow><annotation encoding="application/x-tex">0.48</annotation></semantics></math></span>.</p>
+<p><strong>Step 2: leave out the first point, the long way.</strong> The other four points are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mo stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>5</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mo stretchy="false">(</mo><mn>4</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mo stretchy="false">(</mo><mn>5</mn><mo separator="true">,</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2,4), (3,5), (4,4), (5,5)</annotation></semantics></math></span>, with averages 3.5 and 4.5. Their slope is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>1.5</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo>−</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo>−</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mn>1.5</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0.5</mn><mo stretchy="false">)</mo></mrow><mrow><msup><mn>1.5</mn><mn>2</mn></msup><mo>+</mo><msup><mn>0.5</mn><mn>2</mn></msup><mo>+</mo><msup><mn>0.5</mn><mn>2</mn></msup><mo>+</mo><msup><mn>1.5</mn><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">w = \frac{(-1.5)(-0.5) + (-0.5)(0.5) + (0.5)(-0.5) + (1.5)(0.5)}{1.5^2 + 0.5^2 + 0.5^2 + 1.5^2} = \frac{1}{5} = 0.2</annotation></semantics></math></span>
+<p>and the intercept is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.5</mn><mo>−</mo><mn>0.2</mn><mo>×</mo><mn>3.5</mn><mo>=</mo><mn>3.8</mn></mrow><annotation encoding="application/x-tex">4.5 - 0.2 \times 3.5 = 3.8</annotation></semantics></math></span>. At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x = 1</annotation></semantics></math></span> this line predicts <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.0</mn></mrow><annotation encoding="application/x-tex">4.0</annotation></semantics></math></span>. The true value is 2, so the miss is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></span>, not <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">-0.8</annotation></semantics></math></span>.</p>
+<p><strong>Step 3: the shortcut.</strong> For a line, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub><mo>=</mo><mfrac><mn>1</mn><mi>m</mi></mfrac><mo>+</mo><mfrac><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><msub><mo>∑</mo><mi>j</mi></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">h_i = \frac{1}{m} + \frac{(x_i - \bar{x})^2}{\sum_j (x_j - \bar{x})^2}</annotation></semantics></math></span>. For the first point that is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>+</mo><mfrac><mn>4</mn><mn>10</mn></mfrac><mo>=</mo><mn>0.6</mn></mrow><annotation encoding="application/x-tex">\frac{1}{5} + \frac{4}{10} = 0.6</annotation></semantics></math></span>, so the left-out miss is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.8</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>0.6</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-0.8 / (1 - 0.6) = -2</annotation></semantics></math></span>. It matches.</p>
+<p><strong>Step 4: all five points.</strong></p>
+<table><thead><tr><th>x</th><th>h</th><th>Miss</th><th>Left-out miss</th><th>Its square</th></tr></thead><tbody><tr><td>1</td><td>0.6</td><td>−0.8</td><td>−2.00</td><td>4.000</td></tr><tr><td>2</td><td>0.3</td><td>0.6</td><td>0.86</td><td>0.735</td></tr><tr><td>3</td><td>0.2</td><td>1.0</td><td>1.25</td><td>1.563</td></tr><tr><td>4</td><td>0.3</td><td>−0.6</td><td>−0.86</td><td>0.735</td></tr><tr><td>5</td><td>0.6</td><td>−0.2</td><td>−0.50</td><td>0.250</td></tr></tbody></table>
+<p>The squares add up to 7.28, so the mean is <strong>1.46</strong>.</p>
+<p><strong>Step 5: the average model.</strong> Every <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">h_i</annotation></semantics></math></span> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">1/5</annotation></semantics></math></span>, so each miss grows by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>0.8</mn><mo>=</mo><mn>1.25</mn></mrow><annotation encoding="application/x-tex">1/0.8 = 1.25</annotation></semantics></math></span>. The misses become <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2.5</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1.25</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1.25</mn></mrow><annotation encoding="application/x-tex">-2.5, 0, 1.25, 0, 1.25</annotation></semantics></math></span>, with a mean square of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9.375</mn><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo></mrow><annotation encoding="application/x-tex">9.375/5 =</annotation></semantics></math></span> <strong>1.88</strong>.</p>
+<p><strong>Step 6: compare.</strong></p>
+<table><thead><tr><th>Model</th><th>Training score</th><th>Left-out score</th></tr></thead><tbody><tr><td>Always the average</td><td>1.20</td><td>1.88</td></tr><tr><td>Line</td><td>0.48</td><td>1.46</td></tr></tbody></table>
+<p>The line still wins, but by much less than the training scores suggested. They said it was 2.5 times better. The honest figure is about 1.3 times.</p>
+<h3>Count independent predictions</h3>
+<p>A retailer holds ten receipts per customer. Suppose each receipt independently has an 80% chance of going into training. A held-out receipt then has probability 0.2 raised to nine of having no sibling in training.</p>
+<p>Almost every test customer is familiar. A model that memorizes shoppers can appear excellent on this split. For a new shopper, the model lacks the very information that made it successful.</p>
+<p>A customer-level split keeps all ten receipts together. For a forecast about returning customers, a time split can instead provide the history that will really be available.</p>
+<h2>In Practice</h2>
+<h3>Leakage: The Test Set Gets Into Training</h3>
+<p><strong>Leakage</strong> means that information which will not be available in real use slipped into training. It rarely looks like a mistake. Below, the features are random numbers and the labels depend on nothing, so no model can do better than 50%. One pipeline picks the 10 most promising features using all the data and <em>then</em> cross-validates. Slide to the right:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>With 2,000 random features, the first pipeline reports almost 90%. Among so many, some match the labels by accident, including the labels of the examples that were meant to be held out.</p>
+<p>In 2002 Christophe Ambroise and Geoffrey McLachlan showed that published cancer predictions based on thousands of genes had exactly this flaw.</p>
+<p>A 2023 survey by Sayash Kapoor and Arvind Narayanan found leakage problems in field after field of science.</p>
+<p>The rule that prevents it: <strong>everything that learns from data belongs inside the training fold</strong>. That includes scaling, filling in missing values, choosing features and removing outliers.</p>
+<h3>Split the Way You Will Use It</h3>
+<p>A random split assumes that tomorrow&#x27;s examples look like today&#x27;s, in no particular order. Often they do not. This model predicts a price by copying the closest day it knows:</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The random split says the average miss is 0.72. Splitting by time says 2.96. Only the second question is the one you will face, because you never get to train on next week.</p>
+<table><thead><tr><th>Your data</th><th>Trap</th><th>Better split</th></tr></thead><tbody><tr><td>Daily prices, demand, weather</td><td>Neighboring days are nearly copies</td><td>Train on the past, test on the future</td></tr><tr><td>Several scans per patient</td><td>The model recognizes the patient</td><td>Keep each patient on one side</td></tr><tr><td>Photos from a few cameras</td><td>The model learns the camera</td><td>Hold out whole cameras</td></tr><tr><td>A rare class, 1 in 100</td><td>A fold may contain none</td><td>Stratify by class</td></tr><tr><td>The same record entered twice</td><td>Test examples are in training</td><td>Remove copies before splitting</td></tr></tbody></table>
+<h3>Which Method When</h3>
+<table><thead><tr><th>Situation</th><th>Use</th></tr></thead><tbody><tr><td>Plenty of data, or slow training</td><td>One split into three piles</td></tr><tr><td>A few hundred to a few thousand examples</td><td>5 or 10 folds, plus a test set</td></tr><tr><td>Very few examples</td><td>Leave one out, or repeated 10-fold</td></tr><tr><td>Choosing settings and grading with no spare data</td><td>Nested cross-validation: choose inside, grade outside</td></tr></tbody></table>
+<h3>Warning Signs</h3>
+<ul>
+<li>A score far better than anyone else&#x27;s. Suspect leakage first.</li>
+<li>One feature does nearly all the work. Ask whether you would know its value at prediction time.</li>
+<li>The validation score keeps rising while the test score stays still. You are fitting the validation set.</li>
+<li>The test set was &quot;only checked a few times&quot;. Then it is a validation set, and you need a new one.</li>
+</ul>
+<p>After choosing, it is normal to retrain the winning recipe on <em>all</em> the data before using it. The test score then describes a slightly smaller version of your model, which is a fair and usually cautious estimate.</p>
+<h3>Write the split as a promise</h3>
+<p>Finish the sentence “When this model runs, it will see…” with the population and date. Test the split by counting overlapping identifiers and checking the latest timestamp used to construct each training feature.</p>
+<h2>Implementation</h2>
+<h3>Leave One Out, Three Ways</h3>
+<p>The long way, the shortcut, and scikit-learn, on the worked example:</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.linear_model import LinearRegression
+from sklearn.dummy import DummyRegressor
+from sklearn.model_selection import cross_val_score, LeaveOneOut
+
+x = np.array([1, 2, 3, 4, 5]).reshape(-1, 1)
+y = np.array([2, 4, 5, 4, 5])
+
+def leave_one_out(make_model):
+    misses = []
+    for i in range(len(y)):
+        keep = np.arange(len(y)) != i              # everyone except example i
+        model = make_model().fit(x[keep], y[keep])
+        misses.append(y[i] - model.predict(x[[i]])[0])
+    return np.array(misses)
+
+for name, make in [(&quot;average&quot;, DummyRegressor), (&quot;line&quot;, LinearRegression)]:
+    train = np.mean((y - make().fit(x, y).predict(x)) ** 2)
+    e = leave_one_out(make)
+    print(f&quot;{name:&lt;8} training {train:.3f}   left out {np.mean(e**2):.3f}   misses {e.round(2)}&quot;)
+
+# The shortcut: one fit, then divide each miss by 1 - h
+X = np.column_stack([np.ones(5), x])
+H = X @ np.linalg.inv(X.T @ X) @ X.T
+print(&quot;shortcut &quot;, ((y - H @ y) / (1 - np.diag(H))).round(2))
+
+# The same thing in scikit-learn
+s = cross_val_score(LinearRegression(), x, y, cv=LeaveOneOut(), scoring=&quot;neg_mean_squared_error&quot;)
+print(&quot;sklearn  &quot;, round(-s.mean(), 3))
+</code></pre>
+<h3>Catching a Leak</h3>
+<p>Pure noise again. The only difference between the two pipelines is <em>when</em> the features are chosen:</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.feature_selection import SelectKBest, f_classif
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.pipeline import make_pipeline
+
+rng = np.random.default_rng(0)
+wrong, right, fresh = [], [], []
+for _ in range(20):
+    X = rng.normal(size=(50, 1000))        # 50 examples, 1000 features of pure noise
+    y = np.repeat([0, 1], 25)              # labels that depend on nothing
+    folds = StratifiedKFold(5, shuffle=True, random_state=0)
+
+    # Wrong: the feature chooser has already seen every label
+    chooser = SelectKBest(f_classif, k=10).fit(X, y)
+    X10 = chooser.transform(X)
+    wrong.append(cross_val_score(LogisticRegression(), X10, y, cv=folds).mean())
+
+    # Right: the chooser is part of the model, so it is refitted in every round
+    model = make_pipeline(SelectKBest(f_classif, k=10), LogisticRegression())
+    right.append(cross_val_score(model, X, y, cv=folds).mean())
+
+    # The truth: brand new examples
+    X_new, y_new = rng.normal(size=(1000, 1000)), rng.integers(0, 2, 1000)
+    fresh.append(model.fit(X, y).score(X_new, y_new))
+
+print(f&quot;choose first, then cross-validate: {np.mean(wrong):.0%}&quot;)
+print(f&quot;choose inside every round:         {np.mean(right):.0%}&quot;)
+print(f&quot;1,000 brand new examples:          {np.mean(fresh):.0%}&quot;)
+</code></pre>
+<p>The wrong way reports 84% on data that contains nothing. The right way lands near 50%, where the brand new examples are. <code>make_pipeline</code> is the habit to copy: it bundles every step that learns from data, so cross-validation refits all of them each time.</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>A 1-nearest-neighbor model scores 100% on its training data. What does that tell you?</p>
+<p>Your test score has an error bar of 4 points with 400 examples. How many examples do you need for 2 points?</p>
+<p>You standardize each feature using the mean of the whole dataset, then run 5-fold cross-validation. What is wrong?</p>
+<p>You have ten X-rays from each of 200 patients and want to diagnose new patients. How should you split?</p>
+<p>How many independent examples would halve the standard error from a test set of 100?</p>
+</blockquote>
+<h2>Summary</h2>
+<p><strong>Core ideas:</strong></p>
+<ul>
+<li>A model is picked because it fits the training data, so its training score is too good on average</li>
+<li>A test set gives an honest estimate only if it influenced no decision</li>
+<li>The error bar on a test score shrinks with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{n}</annotation></semantics></math></span>, so half the error needs four times the data</li>
+<li>Cross-validation lets every example take a turn at being the test</li>
+</ul>
+<p><strong>In practice:</strong></p>
+<ul>
+<li>Split first, then do everything else inside the training part</li>
+<li>Split by time, person or source if that is how the model will be used</li>
+<li>Be suspicious of results that look too good</li>
+</ul>
+<p><strong>Where to go next:</strong></p>
+<ul>
+<li><a href="/topic/overfitting-article">Overfitting</a>, for what causes the gap you can now measure</li>
+<li><a href="/topic/regularization-article">Regularization</a>, for a knob to tune with your validation set</li>
+</ul>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Validation set</strong>. Examples used to choose between models.</li>
+<li><strong>Test set</strong>. Examples reserved for evaluating the final choice.</li>
+</ul>
+<h2>References</h2>
+<h3>The Originals</h3>
+<ul>
+<li>
+<p>Stone, M. (1974). <a href="https://doi.org/10.1111/j.2517-6161.1974.tb00994.x">Cross-Validatory Choice and Assessment of Statistical Predictions</a>. <em>Journal of the Royal Statistical Society, Series B</em>, 36(2), 111-133. <strong>Start here:</strong> the first three pages tell the whole early history.</p>
+</li>
+<li>
+<p>Larson, S. C. (1931). <a href="https://doi.org/10.1037/h0072400">The Shrinkage of the Coefficient of Multiple Correlation</a>. <em>Journal of Educational Psychology</em>, 22(1), 45-55.</p>
+</li>
+<li>
+<p>Highleyman, W. H. (1962). <a href="https://doi.org/10.1002/j.1538-7305.1962.tb02426.x">The Design and Analysis of Pattern Recognition Experiments</a>. <em>Bell System Technical Journal</em>, 41(2), 723-744.</p>
+</li>
+<li>
+<p>Hoeffding, W. (1963). <a href="https://doi.org/10.1080/01621459.1963.10500830">Probability Inequalities for Sums of Bounded Random Variables</a>. <em>Journal of the American Statistical Association</em>, 58(301), 13-30.</p>
+</li>
+<li>
+<p>Geisser, S. (1975). <a href="https://doi.org/10.1080/01621459.1975.10479865">The Predictive Sample Reuse Method with Applications</a>. <em>Journal of the American Statistical Association</em>, 70(350), 320-328.</p>
+</li>
+</ul>
+<h3>What Came After</h3>
+<ul>
+<li>
+<p>Kohavi, R. (1995). <a href="https://www.ijcai.org/Proceedings/95-2/Papers/016.pdf">A Study of Cross-Validation and Bootstrap for Accuracy Estimation and Model Selection (PDF)</a>. <em>IJCAI</em>, 1137-1143.</p>
+</li>
+<li>
+<p>Ambroise, C., &amp; McLachlan, G. J. (2002). <a href="https://doi.org/10.1073/pnas.102102699">Selection Bias in Gene Extraction on the Basis of Microarray Gene-Expression Data</a>. <em>PNAS</em>, 99(10), 6562-6566.</p>
+</li>
+<li>
+<p>Dwork, C., et al. (2015). <a href="https://doi.org/10.1126/science.aaa9375">The Reusable Holdout: Preserving Validity in Adaptive Data Analysis</a>. <em>Science</em>, 349(6248), 636-638. A longer version is <a href="https://arxiv.org/abs/1506.02629">free on arXiv</a>.</p>
+</li>
+<li>
+<p>Recht, B., Roelofs, R., Schmidt, L., &amp; Shankar, V. (2019). <a href="https://arxiv.org/abs/1902.10811">Do ImageNet Classifiers Generalize to ImageNet?</a> <em>ICML</em>.</p>
+</li>
+<li>
+<p>Kapoor, S., &amp; Narayanan, A. (2023). <a href="https://doi.org/10.1016/j.patter.2023.100804">Leakage and the Reproducibility Crisis in Machine-Learning-Based Science</a>. <em>Patterns</em>, 4(9), 100804.</p>
+</li>
+</ul>
+<h3>The History</h3>
+<ul>
+<li>
+<p>Arlot, S., &amp; Celisse, A. (2010). <a href="https://arxiv.org/abs/0907.4728">A Survey of Cross-Validation Procedures for Model Selection</a>. <em>Statistics Surveys</em>, 4, 40-79.</p>
+</li>
+<li>
+<p>Munson, J. H., Duda, R. O., &amp; Hart, P. E. (1968). <a href="https://www.gwern.net/doc/ai/highleyman/1968-munson.pdf">Experiments with Highleyman&#x27;s Data (PDF)</a>. <em>IEEE Transactions on Computers</em>, C-17(4), 399-401. The source of the 2.1% and 41.7% above.</p>
+</li>
+<li>
+<p>Hardt, M., &amp; Recht, B. <a href="https://arxiv.org/abs/2102.05242">Patterns, Predictions, and Actions</a>. The chapter on datasets tells the story of Highleyman&#x27;s cards.</p>
+</li>
+</ul>
+<h2>Related Concepts</h2>
+<p><a href="/topic/overfitting-article">Overfitting</a> · <a href="/topic/regularization-article">Regularization</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

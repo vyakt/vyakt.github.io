@@ -6,7 +6,7 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Mean, Variance and Standard Deviation — Pratyaksha</title>
+    <!--seo-head--><title>Mean, Variance and Standard Deviation — Pratyaksha</title>
     <meta name="description" content="How much does one late trip change your usual commute?" />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/mean-variance-article" />
     <meta property="og:type" content="article" />
@@ -14,7 +14,8 @@
     <meta property="og:title" content="Mean, Variance and Standard Deviation — Pratyaksha" />
     <meta property="og:description" content="How much does one late trip change your usual commute?" />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/mean-variance-article" />
-    <meta name="twitter:card" content="summary" />    
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","url":"https://www.pratyaksha.in/topic/mean-variance-article","description":"How much does one late trip change your usual commute?","dateModified":"2026-12-21","headline":"Mean, Variance and Standard Deviation","publisher":{"@type":"Organization","name":"Pratyaksha","url":"https://www.pratyaksha.in"},"image":"https://www.pratyaksha.in/images/lessons/mean-variance.svg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Machine Learning","item":"https://www.pratyaksha.in/machine-learning"},{"@type":"ListItem","position":3,"name":"Mean, Variance and Standard Deviation","item":"https://www.pratyaksha.in/topic/mean-variance-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
@@ -23,8 +24,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- KaTeX CSS for math rendering -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.0/dist/katex.min.css" />
-    <script type="module" crossorigin src="/assets/index-DcSm3Bc9.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-2y0UkZuI.css">
+    <script type="module" crossorigin src="/assets/index-Dpxj1em1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-C-HMtZfR.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DX_PrFHn.css">
   </head>
 
   <body>
@@ -38,7 +40,77 @@
         }
       })();
     </script>
-    <div id="root"></div>
+    <!--seo-root--><div id="root"><main class="static-reading"><nav><a href="/">Pratyaksha</a> · <a href="/courses">Courses</a> · <a href="/articles">Articles</a></nav><article><h1>Mean, Variance and Standard Deviation</h1><p>How much does one late trip change your usual commute?</p><h2>Prerequisites</h2>
+<p><a href="/topic/intro-to-data-article">From Real-World Data to Machine Learning</a></p>
+<h2>Evolution</h2>
+<h3>1805: Least squares in print</h3>
+<p>Legendre published a method for reconciling inconsistent measurements. Squaring each discrepancy prevented positive and negative errors from cancelling when choosing a fit.</p>
+<h3>1918: Variance as a quantity to divide</h3>
+<p>Fisher used variance to separate sources of variation. Squaring the deviations made it possible to add the contributions of uncorrelated components.</p>
+<h3>1925: Statistics for researchers</h3>
+<p>Statistical Methods for Research Workers showed how to use sampling distributions and estimates of variation in experiments. The distinction between a sample and its population matters when estimating spread.</p>
+<h2>Intuition</h2>
+<p>A bus that takes 20 minutes every day and one that alternates between 10 and 30 have the same average. If you leave home 25 minutes before work, only one of those schedules gets you there every time.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>How much does one late trip change your usual commute?</h3>
+<p>Move the last journey from 20 to 40 minutes. All three bars show gaps from the new mean. Even the two unchanged trips now sit below average.</p>
+<h2>Mathematics</h2>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Why take a square root?</h3>
+<p>Set the last journey to 35. Total travel time is 75 minutes. Sharing it equally gives 25 minutes per trip. The three gaps from that average are −5, −5 and 10.</p>
+<p>Adding the gaps gives zero. That happens for every dataset because subtracting the mean n times removes the entire total. Squaring each gap gives 25, 25 and 100. Their average is 50 minutes squared.</p>
+<p>A spread of √50 is about 7.07 minutes. Compare that with the mean of 25. If you convert all trips to seconds, the variance grows by 3,600 while the standard deviation grows by 60.</p>
+<p>In the population formula, n counts the trips and μ is their mean. Read the sum as one squared gap per trip. The square root turns variance σ² into the standard deviation σ.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>μ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo separator="true">,</mo><mspace width="1em"></mspace><mi>σ</mi><mo>=</mo><msqrt><msup><mi>σ</mi><mn>2</mn></msup></msqrt></mrow><annotation encoding="application/x-tex">\sigma^2=\frac{1}{n}\sum_i(x_i-\mu)^2,\quad \sigma=\sqrt{\sigma^2}</annotation></semantics></math></span>
+<h2>In Practice</h2>
+<h3>Spread in practice</h3>
+<p>Compare arrival times at the same hour on both routes.</p>
+<p>Report mean and spread together. Use the sample variance with denominator n − 1 when estimating population variance from independent draws.</p>
+<h3>Where it can go wrong</h3>
+<p>A rare traffic jam can pull both numbers upward. Inspect a histogram and the median before describing a typical commute.</p>
+<h2>Implementation</h2>
+<h3>Reproduce the chart</h3>
+<p>The input is <strong>last trip (min)</strong>. Each line prints the input, the measurements (Trip A, Trip B, Trip C) and the result (population sd (min)).</p>
+<pre><code class="language-python">from math import sqrt
+
+def experiment(x):
+    times = [20, 20, x]
+    mean = sum(times) / 3
+    bars = [t - mean for t in times]
+    result = sqrt(sum((v * v for v in bars)) / 3)
+    return bars, result
+
+for x in [10, 15, 20, 25, 30, 35, 40]:
+    bars, result = experiment(x)
+    print(x, [round(v, 5) for v in bars], round(result, 5))
+</code></pre>
+<h3>Work with a dataset</h3>
+<p>Compare the two standard deviations printed for each route. Estimating the mean from the same three trips leaves only two independent gaps. The third is fixed by the first two. That explains the sample variance denominator.</p>
+<pre><code class="language-python">from statistics import mean, pstdev, stdev
+for trips in [[20, 20, 20], [20, 20, 35], [15, 25, 35]]:
+    print(&quot;Minutes&quot;, trips, &quot;mean&quot;, mean(trips))
+    print(&quot;Population SD&quot;, pstdev(trips), &quot;sample SD&quot;, stdev(trips))
+</code></pre>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>Add five minutes to every journey. What changes?</p>
+<p>In the experiment, set “Last trip (min)” to 25. Which value do you get for “Population SD (min)” (rounded)?</p>
+<p>Two routes have the same mean. Does the one with smaller standard deviation always have fewer late journeys at a particular deadline?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>For three trips of 20, 20 and 35 minutes the mean is 25. The deviations are −5, −5 and 10. Their squares average 50, so the standard deviation is about 7.07 minutes.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Standard deviation</strong> — The root mean square distance from the population mean.</li>
+</ul>
+<h2>References</h2>
+<p><a href="https://docs.python.org/3/library/statistics.html">docs.python.org · Mean, Variance and Standard Deviation</a></p>
+<h2>Related Concepts</h2>
+<p><a href="/topic/covariance-article">Covariance and Correlation</a> · <a href="/topic/feature-scaling-article">Normalization and Standardization</a></p></article></main></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>
