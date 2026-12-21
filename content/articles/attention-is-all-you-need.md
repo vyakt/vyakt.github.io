@@ -7,7 +7,6 @@ searchDescription: "Change a word’s attention score and follow the effect on a
 authors:
   - name: Arun Ayyar
     github: oldmonkABA
-    affiliation: Pratyaksha
 date: 2024-01-15
 tags:
   - deep-learning
