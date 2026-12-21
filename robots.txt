@@ -3,3 +3,4 @@ Allow: /
 Disallow: /editor
 
 Sitemap: https://www.pratyaksha.in/sitemap.xml
+Sitemap: https://www.pratyaksha.in/boom-and-bust/sitemap.xml
