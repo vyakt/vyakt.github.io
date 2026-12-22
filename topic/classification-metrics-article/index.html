@@ -31,7 +31,7 @@
          2048px original. -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-BJRU_1Mw.js"></script>
+    <script type="module" crossorigin src="/assets/index-Dclt7g8v.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
     <link rel="stylesheet" crossorigin href="/assets/index-VLPkJPiJ.css">
   </head>
@@ -47,7 +47,7 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="classification-metrics-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Metrics: Binary Classification, </span>Lesson 5 of 12</span></nav><article><h1>Metrics: Binary Classification</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Metrics%3A%20Binary%20Classification%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fclassification-metrics-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Metrics%3A%20Binary%20Classification&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fclassification-metrics-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fclassification-metrics-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>A bank flags a genuine train ticket and clears a gift card bought with a stolen card. How well does its model work?</p><h2>Prerequisites</h2>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="classification-metrics-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Metrics: Binary Classification, </span>Lesson 5 of 11</span></nav><article><h1>Metrics: Binary Classification</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Metrics%3A%20Binary%20Classification%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fclassification-metrics-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Metrics%3A%20Binary%20Classification&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fclassification-metrics-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fclassification-metrics-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>A bank flags a genuine train ticket and clears a gift card bought with a stolen card. How well does its model work?</p><h2>Prerequisites</h2>
 <p>You only need fractions and percentages. We will build a <a href="/topic/confusion-matrix-article">confusion matrix</a> from the bank’s decisions.</p>
 <h2>Evolution</h2>
 <h3>2006: Precision, recall and ROC curves</h3>
@@ -216,6 +216,9 @@
 <p>The average score across all pairs equals the shaded <strong>area under the ROC curve (AUC)</strong>. It measures how well the model ranks frauds above genuine payments.</p>
 <p>Switch to <strong>Clear all</strong>. We give every payment the same score of zero. Every pair ties, so AUC is 0.5. This is the rule that achieved 99% accuracy.</p>
 <p>Change the cutoff and you move along the ROC curve. The scores keep their order, so AUC stays the same.</p>
+<p>Can AUC improve while accuracy stays the same? Consider just four payments. The frauds score 90 and 20. The genuine payments score 70 and 30. At a cutoff of 50, the bank flags the 90 and the 70. It gets two decisions right.</p>
+<p>The fraud at 90 beats both genuine payments. The fraud at 20 beats neither. The model wins two of four pairs, so AUC is 0.50.</p>
+<p>Now raise the second fraud’s score from 20 to 40. It moves ahead of the genuine payment at 30 but stays below the cutoff. The model wins three of four pairs. AUC rises to 0.75 while accuracy stays at 50%.</p>
 <h3>Precision–recall curve</h3>
 <p>The bank has an AUC of 0.9626. The review team still finds fraud in only 18.52% of its alerts at a cutoff of 50. How can both be true?</p>
 <p>AUC describes the order of the scores. The team cares about the mix of payments on its desk. To see that mix, plot <strong>recall</strong> across and <strong>precision</strong> up.</p>
@@ -403,7 +406,7 @@ print(f&quot;Total cost: ₹{cost:,}&quot;)
 <li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics">Scikit-learn guide to classification metrics</a></li>
 </ul>
 <h2>Related Concepts</h2>
-<p>In <a href="/topic/roc-auc-article">ROC curves and AUC</a>, change a payment’s rank and see how the area changes. In <a href="/topic/precision-recall-article">precision–recall curves</a>, explore a different review queue with a limited budget.</p></article></main><div id="root"></div><!--end-seo-root-->
+<p>In <a href="/topic/precision-recall-article">precision–recall curves</a>, explore a different review queue with a limited budget.</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>
