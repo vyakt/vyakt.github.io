@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.pratyaksha.in/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/machine-learning</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/courses</loc>
@@ -18,11 +18,27 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/map</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pratyaksha.in/algorithm-guide</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pratyaksha.in/glossary</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pratyaksha.in/paths</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pratyaksha.in/math-playground</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/ml-lab</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/compare</loc>
@@ -93,7 +109,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/adaboost-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/additive-models-article</loc>
@@ -109,7 +125,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/bagging-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/bayesian-networks-article</loc>
@@ -125,7 +141,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/calibration-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/catboost-article</loc>
@@ -133,7 +149,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/categorical-encoding-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/class-imbalance-article</loc>
@@ -141,7 +157,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/classification-metrics-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/cluster-metrics-article</loc>
@@ -149,7 +165,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/collaborative-filtering-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/confusion-matrix-article</loc>
@@ -157,7 +173,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/content-filtering-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/convexity-article</loc>
@@ -173,15 +189,15 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/curse-of-dimensionality-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/data-leakage-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/dbscan-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/derivatives-article</loc>
@@ -189,15 +205,15 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/distance-measures-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/distributions-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/eda-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/eigenvectors-svd-article</loc>
@@ -213,7 +229,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/extra-trees-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/feature-engineering-article</loc>
@@ -221,11 +237,11 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/feature-importance-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/feature-scaling-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/feature-selection-article</loc>
@@ -233,7 +249,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/fp-growth-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/fuzzy-c-means-article</loc>
@@ -241,15 +257,15 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/gaussian-mixtures-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/gaussian-processes-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/gradient-boosting-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/gradient-descent-article</loc>
@@ -257,7 +273,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/hdbscan-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/hidden-markov-models-article</loc>
@@ -265,7 +281,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/hierarchical-clustering-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/hyperparameter-search-article</loc>
@@ -281,7 +297,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/intro-to-data-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/isolation-forest-article</loc>
@@ -297,11 +313,11 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/knn-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/label-propagation-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/label-spreading-article</loc>
@@ -309,7 +325,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/lda-projection-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/lda-qda-article</loc>
@@ -317,7 +333,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/learning-curves-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/learning-from-examples-article</loc>
@@ -325,7 +341,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/lightgbm-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/lime-article</loc>
@@ -337,11 +353,11 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/local-outlier-factor-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/logistic-regression-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/loss-functions-article</loc>
@@ -357,7 +373,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/mean-shift-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/mean-variance-article</loc>
@@ -365,19 +381,19 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/ml-concepts-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/modulation-techniques</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/multiclass-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/naive-bayes-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/nmf-article</loc>
@@ -389,7 +405,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/optics-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/outliers-article</loc>
@@ -417,7 +433,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/polynomial-regression-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/precision-recall-article</loc>
@@ -433,7 +449,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/regression-metrics-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/regularization-article</loc>
@@ -453,15 +469,15 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/sarima-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/self-training-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/shap-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/spectral-clustering-article</loc>
@@ -477,7 +493,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/svr-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/training-test-data-article</loc>
@@ -489,7 +505,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/tsne-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/umap-article</loc>
