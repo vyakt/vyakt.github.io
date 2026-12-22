@@ -6,34 +6,34 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
-    <!--seo-head--><title>Accuracy, Precision, Recall and F1 with Examples — Pratyaksha</title>
-    <meta name="description" content="Count faulty items and false alarms in a batch of 100. Change the false alarm count to compare accuracy, precision, recall and F1 on the same predictions." />
+    <!--seo-head--><title>Binary Classification Metrics: Accuracy, Precision, Recall and F1 — Pratyaksha</title>
+    <meta name="description" content="Use a bank’s fraud alerts to calculate accuracy, precision, recall and F1. Move the threshold and see why a bank can miss every fraud and still score 99%." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/classification-metrics-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
-    <meta property="og:title" content="Accuracy, Precision, Recall and F1 with Examples — Pratyaksha" />
-    <meta property="og:description" content="Count faulty items and false alarms in a batch of 100. Change the false alarm count to compare accuracy, precision, recall and F1 on the same predictions." />
+    <meta property="og:title" content="Binary Classification Metrics: Accuracy, Precision, Recall and F1 — Pratyaksha" />
+    <meta property="og:description" content="Use a bank’s fraud alerts to calculate accuracy, precision, recall and F1. Move the threshold and see why a bank can miss every fraud and still score 99%." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/classification-metrics-article" />
-    <meta property="og:image" content="https://www.pratyaksha.in/social/2ee07f43e0b39609.png" />
-    <meta property="og:image:alt" content="Accuracy, Precision, Recall and F1 with Examples — Pratyaksha" />
+    <meta property="og:image" content="https://www.pratyaksha.in/social/cb348d4ae0d3c49f.png" />
+    <meta property="og:image:alt" content="Binary Classification Metrics: Accuracy, Precision, Recall and F1 — Pratyaksha" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Accuracy, Precision, Recall and F1 with Examples — Pratyaksha" />
-    <meta name="twitter:description" content="Count faulty items and false alarms in a batch of 100. Change the false alarm count to compare accuracy, precision, recall and F1 on the same predictions." />
-    <meta name="twitter:image" content="https://www.pratyaksha.in/social/2ee07f43e0b39609.png" />
-    <meta name="twitter:image:alt" content="Accuracy, Precision, Recall and F1 with Examples — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/2ee07f43e0b39609.png","url":"https://www.pratyaksha.in/topic/classification-metrics-article","description":"Count faulty items and false alarms in a batch of 100. Change the false alarm count to compare accuracy, precision, recall and F1 on the same predictions.","dateModified":"2026-12-22","headline":"Accuracy, Precision, Recall and F1","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Model Evaluation and Selection","item":"https://www.pratyaksha.in/course/model-evaluation"},{"@type":"ListItem","position":4,"name":"Accuracy, Precision, Recall and F1","item":"https://www.pratyaksha.in/topic/classification-metrics-article"}]}]}</script><!--end-seo-head-->    
+    <meta name="twitter:title" content="Binary Classification Metrics: Accuracy, Precision, Recall and F1 — Pratyaksha" />
+    <meta name="twitter:description" content="Use a bank’s fraud alerts to calculate accuracy, precision, recall and F1. Move the threshold and see why a bank can miss every fraud and still score 99%." />
+    <meta name="twitter:image" content="https://www.pratyaksha.in/social/cb348d4ae0d3c49f.png" />
+    <meta name="twitter:image:alt" content="Binary Classification Metrics: Accuracy, Precision, Recall and F1 — Pratyaksha" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/cb348d4ae0d3c49f.png","url":"https://www.pratyaksha.in/topic/classification-metrics-article","description":"Use a bank’s fraud alerts to calculate accuracy, precision, recall and F1. Move the threshold and see why a bank can miss every fraud and still score 99%.","dateModified":"2026-12-22","headline":"Metrics: Binary Classification","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Model Evaluation and Selection","item":"https://www.pratyaksha.in/course/model-evaluation"},{"@type":"ListItem","position":4,"name":"Metrics: Binary Classification","item":"https://www.pratyaksha.in/topic/classification-metrics-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
          2048px original. -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-DDoytXRO.js"></script>
+    <script type="module" crossorigin src="/assets/index-BJRU_1Mw.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-CDi_Qrlh.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-VLPkJPiJ.css">
   </head>
 
   <body>
@@ -47,79 +47,363 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Accuracy, Precision, Recall and F1, </span>Lesson 5 of 12</span></nav><article><h1>Accuracy, Precision, Recall and F1</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Accuracy%2C%20Precision%2C%20Recall%20and%20F1%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fclassification-metrics-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Accuracy%2C%20Precision%2C%20Recall%20and%20F1&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fclassification-metrics-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fclassification-metrics-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>How expensive are extra false alarms?</p><h2>Prerequisites</h2>
-<p><a href="/topic/confusion-matrix-article">The Confusion Matrix</a></p>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="classification-metrics-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Metrics: Binary Classification, </span>Lesson 5 of 12</span></nav><article><h1>Metrics: Binary Classification</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Metrics%3A%20Binary%20Classification%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fclassification-metrics-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Metrics%3A%20Binary%20Classification&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fclassification-metrics-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fclassification-metrics-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>A bank flags a genuine train ticket and clears a gift card bought with a stolen card. How well does its model work?</p><h2>Prerequisites</h2>
+<p>You only need fractions and percentages. We will build a <a href="/topic/confusion-matrix-article">confusion matrix</a> from the bank’s decisions.</p>
 <h2>Evolution</h2>
-<h3>2006: ROC and precision–recall curves</h3>
-<p>The authors related points and dominance in the two spaces. A false-positive rate that looks small can still translate into many unwanted alerts when negatives are abundant.</p>
-<p><a href="https://pages.cs.wisc.edu/~shavlik/abstracts/davis.icml06.abstract.html">Jesse Davis and Mark Goadrich</a></p>
-<h3>2015: Precision with rare positives</h3>
-<p>Their comparison showed why precision–recall plots are informative for imbalanced binary datasets. Precision makes the burden of reviewing false alarms visible.</p>
+<h3>2006: Precision, recall and ROC curves</h3>
+<p>The bank can ask two questions about its false alarms. What share of genuine payments did it flag? What share of its alerts were wrong? The answers use different totals.</p>
+<p>Jesse Davis and Mark Goadrich studied the link between two ways to plot a model’s performance. An ROC curve compares recall with the false positive rate. A precision–recall curve compares precision with recall.</p>
+<h3>2015: Rare events</h3>
+<p>A bank may flag only a small share of genuine payments. That can still mean thousands of false alarms. Takaya Saito and Marc Rehmsmeier showed why precision–recall plots help when the event of interest is rare.</p>
 <h2>Intuition</h2>
-<p>An inspection team has ten faulty items to find in a batch of a hundred. The detector finds eight. How much inspection time will those eight discoveries cost?</p>
+<h3>Introduction</h3>
+<p>A bank uses a model to flag payments it suspects are fraudulent. It clears the rest.</p>
+<p>Let&#x27;s see how well it works on 100 past payments. The bank knows which payments were genuine and which were frauds. It kept these payments out of the training data.</p>
+<p>Watch the train ticket. The customer bought it with her own card. Where does the model send it?</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>How expensive are extra false alarms?</h3>
-<p>A detector catches 8 of 10 faulty parts among 100. Keep those catches fixed and add false alarms. Compare the four scores.</p>
-<p>With four false alarms, inspectors open 12 cases to find eight defects. <a href="/topic/precision-recall-article">Precision</a> is 8/12, about 67%. Recall stays at 8/10 because the detector still finds the same eight faulty items.</p>
+<p>The model flagged the train ticket. A genuine customer had to wait while the bank checked her payment.</p>
+<p>The gift card went through. Someone bought it with a stolen card.</p>
+<h3>Predictions and actual outcomes</h3>
+<p>The bank&#x27;s records show <strong>50 frauds and 50 genuine payments</strong>. We chose equal groups for this example.</p>
+<p>The model flagged 47 payments. Were all 47 frauds? Look at the first four payments again.</p>
+<table><thead><tr><th>Payment</th><th>What actually happened</th><th>Model&#x27;s decision</th></tr></thead><tbody><tr><td>Train ticket</td><td>Genuine</td><td>Flagged</td></tr><tr><td>Phone</td><td>Fraud</td><td>Flagged</td></tr><tr><td>Groceries</td><td>Genuine</td><td>Cleared</td></tr><tr><td>Gift card</td><td>Fraud</td><td>Cleared</td></tr></tbody></table>
+<p>The model flagged 2 genuine payments, including the train ticket. It also cleared 5 frauds, including the gift card.</p>
+<h3>Confusion matrix</h3>
+<p>The bank wants to find fraud. We call fraud the <strong>positive</strong> class and genuine payments the <strong>negative</strong> class.</p>
+<p>The <strong>confusion matrix</strong> groups the payments by what happened and what the model decided. Read across a row to follow one type of payment. Read down a column to check one decision.</p>
+<table><thead><tr><th>Actual payment</th><th>Flagged</th><th>Cleared</th><th>Total</th></tr></thead><tbody><tr><td>Fraud</td><td>TP · True positive (45)</td><td>FN · False negative (5)</td><td>50</td></tr><tr><td>Genuine</td><td>FP · False positive (2)</td><td>TN · True negative (48)</td><td>50</td></tr><tr><td>Total</td><td>47</td><td>53</td><td>100</td></tr></tbody></table>
+<p>Start with the train ticket. It was genuine, so find the genuine row. The model flagged it, so look in the flagged column. The ticket is one of the two <strong>false positives (FP)</strong>.</p>
+<p>The word <strong>false</strong> tells us the model was wrong. The word <strong>positive</strong> tells us it predicted fraud.</p>
+<p>Now find the gift card. It was a fraud, but the model cleared it. That puts it in the fraud row and the cleared column. It was a <strong>false negative (FN)</strong>.</p>
+<h3>Accuracy</h3>
+<p>How often was the model right?</p>
+<p>Read the diagonal of the matrix. The model caught 45 frauds. These are the <strong>true positives (TP)</strong>. It cleared 48 genuine payments. These are the <strong>true negatives (TN)</strong>.</p>
+<p><strong>Accuracy</strong> is the share of all payments the model classified correctly. Add TP and TN to count the correct decisions. Add all four cells to count every payment.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Accuracy</mtext><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>+</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>+</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow><mo>+</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>+</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{Accuracy}=\frac{\mathrm{TP}+\mathrm{TN}}{\mathrm{TP}+\mathrm{TN}+\mathrm{FP}+\mathrm{FN}}</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Accuracy</mtext><mo>=</mo><mfrac><mrow><mn>45</mn><mo>+</mo><mn>48</mn></mrow><mn>100</mn></mfrac><mo>=</mo><mn>93</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\text{Accuracy}=\frac{45+48}{100}=93\%</annotation></semantics></math></span>
+<p>That leaves seven mistakes. How many of them sent a genuine payment to the review desk?</p>
+<h3>Precision</h3>
+<p>Imagine you work at the bank&#x27;s review desk. You have 47 alerts to check. <strong>How many of those alerts are actually frauds?</strong></p>
+<p>Read down the <strong>Flagged</strong> column. The model caught 45 frauds (TP). The other 2 alerts were false alarms (FP), including the train ticket.</p>
+<p><strong>Precision</strong> is the share of flagged payments that were fraudulent. We divide by TP + FP because both kinds of alerts reach the review desk.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Precision</mtext><mo>=</mo><mfrac><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>+</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{Precision}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}}</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Precision</mtext><mo>=</mo><mfrac><mn>45</mn><mrow><mn>45</mn><mo>+</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mn>45</mn><mn>47</mn></mfrac><mo>≈</mo><mn>95.74</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\text{Precision}=\frac{45}{45+2}=\frac{45}{47}\approx95.74\%</annotation></semantics></math></span>
+<p>If the model had cleared the train ticket, you would have had one fewer false alarm. The same 45 frauds would now be among 46 alerts. Precision would rise to 97.83%.</p>
+<h3>Recall</h3>
+<p>Now imagine you are investigating the stolen card. The gift card purchase never reached the review desk. <strong>How many of the actual frauds did the model catch?</strong></p>
+<p>Read across the <strong>Fraud</strong> row. The bank confirmed 50 frauds. The model caught 45 (TP) and missed 5 (FN), including the gift card.</p>
+<p><strong>Recall</strong> is the share of actual frauds the model caught. We divide by TP + FN because the bank counts every fraud, including the ones the model missed.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Recall</mtext><mo>=</mo><mfrac><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>+</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Recall</mtext><mo>=</mo><mfrac><mn>45</mn><mrow><mn>45</mn><mo>+</mo><mn>5</mn></mrow></mfrac><mo>=</mo><mfrac><mn>45</mn><mn>50</mn></mfrac><mo>=</mo><mn>90</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\text{Recall}=\frac{45}{45+5}=\frac{45}{50}=90\%</annotation></semantics></math></span>
+<p>If the model had flagged the gift card too, it would have caught 46 of the 50 frauds. Recall would have risen to 92%.</p>
+<p>Both calculations start with the same 45 frauds. <strong>Precision</strong> compares them with all 47 alerts. <strong>Recall</strong> compares them with all 50 frauds.</p>
+<h3>F1 score</h3>
+<p>Suppose the model flagged every payment. It would catch every fraud. Recall would be 100%, but only half the alerts would be right.</p>
+<p>Now suppose it flagged only the phone purchase. The one alert would be right. Precision would be 100%, but the model would catch just 1 of the 50 frauds.</p>
+<p>How can the bank compare models when it cares about both?</p>
+<p>The <strong>F1 score</strong> combines precision and recall into one number. It gives them equal weight. A low value for either pulls the score down.</p>
+<p>Go back to the original model. Imagine putting two lists side by side. The first contains the 47 alerts. The second contains the 50 confirmed frauds.</p>
+<p>The model caught 45 frauds. They appear on both lists. Each one accounts for two entries. The train ticket appears only on the alert list. The gift card appears only on the fraud list.</p>
+<p>F1 measures the share of all the entries that belong to payments on both lists. Each true positive appears twice. Each false positive and each false negative appears once.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>+</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>+</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">F_1=\frac{2\,\mathrm{TP}}{2\,\mathrm{TP}+\mathrm{FP}+\mathrm{FN}}</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mn>45</mn></mrow><mrow><mn>47</mn><mo>+</mo><mn>50</mn></mrow></mfrac><mo>=</mo><mfrac><mn>90</mn><mn>97</mn></mfrac><mo>≈</mo><mn>92.78</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">F_1=\frac{2\times45}{47+50}=\frac{90}{97}\approx92.78\%</annotation></semantics></math></span>
+<p>This is the <strong>harmonic mean</strong> of precision and recall. If we write precision as P and recall as R, the same calculation takes this form.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>P</mi><mi>R</mi></mrow><mrow><mi>P</mi><mo>+</mo><mi>R</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">F_1=\frac{2PR}{P+R}</annotation></semantics></math></span>
+<p>F1 tells us how well the two lists agree. It cannot tell the bank whether delaying a train ticket costs more than missing a gift card fraud. That decision still belongs to the bank.</p>
+<p>The bank missed five frauds. Could it catch more of them? What would happen to genuine customers if it tried?</p>
 <h2>Mathematics</h2>
+<h3>How the model makes a decision</h3>
+<p>So far, we have seen the model flag some payments and clear others. How does it decide which payments to flag?</p>
+<p>The model gives each payment a score from 0 to 100. A higher score means the model suspects fraud more strongly.</p>
+<p>The bank flags any payment with a score of 50 or more. It clears the rest. Let&#x27;s revisit the first four payments.</p>
+<table><thead><tr><th>Payment</th><th style="text-align:right">Score</th><th>Decision</th><th>Actual</th></tr></thead><tbody><tr><td>Train ticket</td><td style="text-align:right">55</td><td>Flagged</td><td>Genuine</td></tr><tr><td>Phone</td><td style="text-align:right">85</td><td>Flagged</td><td>Fraud</td></tr><tr><td>Groceries</td><td style="text-align:right">15</td><td>Cleared</td><td>Genuine</td></tr><tr><td>Gift card</td><td style="text-align:right">45</td><td>Cleared</td><td>Fraud</td></tr></tbody></table>
+<p>The bank chose 50 as its cutoff. We call this the <strong>decision threshold</strong>.</p>
+<p>Could the bank have caught the gift card fraud by choosing a different threshold? Lower the threshold until the gift card moves to <strong>Flagged</strong>.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>Count what enters each denominator</h3>
-<p>Set false alarms to 8. The team inspects sixteen items to find eight faults. Precision is 8/16. Recall is 8/10 because two of the ten faults slipped through.</p>
-<p>F1 takes the harmonic mean of precision and recall. Substituting their count formulas cancels the common factors. You get twice the hits divided by twice the hits plus false alarms plus misses.</p>
-<p>Here that is 16/26, about 0.615. The 82 correctly ignored items contribute to accuracy, which is 90%. They never enter F1. Clearing every item also reaches 90% accuracy on this batch.</p>
-<p>P denotes precision and R denotes recall. If a model never raises an alert, precision has a zero denominator. State how you handle that case when comparing scores.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="1em"></mspace><mi>R</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac><mo separator="true">,</mo><mspace width="1em"></mspace><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>P</mi><mi>R</mi></mrow><mrow><mi>P</mi><mo>+</mo><mi>R</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R}</annotation></semantics></math></span>
+<p>The gift card moves at 45. Its score stays the same. The bank changed the rule.</p>
+<p>Can you catch the gift card fraud and clear the train ticket at the same time? The train ticket scored 55. Any threshold low enough to flag the gift card will also flag the ticket.</p>
+<h3>A change in the confusion matrix</h3>
+<p>Now apply the rule to all 100 payments. Start at 50. Each filled circle represents a flagged payment. Each outline represents a payment the bank cleared.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Select <strong>Pin to compare</strong> at 50. Move the slider one step left to 40. Only two payments change columns. Both scored 45.</p>
+<ul>
+<li>The gift card moves from <strong>FN to TP</strong>. The bank catches a fraud it missed.</li>
+<li>A genuine payment moves from <strong>TN to FP</strong>. Another customer has to wait.</li>
+</ul>
+<table><thead><tr><th>Result</th><th style="text-align:right">Cutoff 50</th><th style="text-align:right">Cutoff 40</th></tr></thead><tbody><tr><td>Frauds caught (TP)</td><td style="text-align:right">45</td><td style="text-align:right">46</td></tr><tr><td>False alarms (FP)</td><td style="text-align:right">2</td><td style="text-align:right">3</td></tr><tr><td>Frauds missed (FN)</td><td style="text-align:right">5</td><td style="text-align:right">4</td></tr><tr><td>Genuine payments cleared (TN)</td><td style="text-align:right">48</td><td style="text-align:right">47</td></tr></tbody></table>
+<p>The bank corrects one mistake and makes another. It still gets 93 decisions right.</p>
+<p>The review desk now sees 49 alerts. Of those, 46 are frauds. <strong>Precision falls</strong> because the new pair of alerts is only half right. <strong>Recall rises</strong> because the bank catches one more of the same 50 frauds.</p>
+<table><thead><tr><th>Metric</th><th style="text-align:right">Cutoff 50</th><th style="text-align:right">Cutoff 40</th></tr></thead><tbody><tr><td>Accuracy</td><td style="text-align:right">93%</td><td style="text-align:right">93%</td></tr><tr><td>Precision</td><td style="text-align:right">95.74%</td><td style="text-align:right">93.88%</td></tr><tr><td>Recall</td><td style="text-align:right">90%</td><td style="text-align:right">92%</td></tr><tr><td>F1</td><td style="text-align:right">92.78%</td><td style="text-align:right">92.93%</td></tr></tbody></table>
+<h3>F1 and the two lists</h3>
+<p>The list of confirmed frauds still has 50 entries. The alert list grows from 47 to 49. The gift card now appears on both lists. The new false alarm appears only on the alert list.</p>
+<p>At 50, the lists shared 45 payments. At 40, they share 46.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mn>50</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mn>45</mn></mrow><mrow><mn>47</mn><mo>+</mo><mn>50</mn></mrow></mfrac><mo>=</mo><mfrac><mn>90</mn><mn>97</mn></mfrac></mrow><annotation encoding="application/x-tex">F_1(50)=\frac{2\times45}{47+50}=\frac{90}{97}</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mn>40</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mn>46</mn></mrow><mrow><mn>49</mn><mo>+</mo><mn>50</mn></mrow></mfrac><mo>=</mo><mfrac><mn>92</mn><mn>99</mn></mfrac></mrow><annotation encoding="application/x-tex">F_1(40)=\frac{2\times46}{49+50}=\frac{92}{99}</annotation></semantics></math></span>
+<p>F1 rises slightly even though accuracy stays the same. The bank has to check two extra payments to catch one more fraud.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Precision and recall at the extremes</h3>
+<p>Try to catch every fraud in the panel with all 100 payments. Then try to make every alert correct.</p>
+<ul>
+<li>At 0, the model flags all 100 payments. Recall reaches 100%, but precision is only 50%.</li>
+<li>At 90, all 18 alerts are correct. Precision reaches 100%, but the bank misses 32 frauds. Recall falls to 36%.</li>
+<li>At 100, the bank gets no alerts. <strong>Precision is undefined</strong> because its denominator is zero. The panel marks precision with an asterisk and displays zero in this case.</li>
+</ul>
+<h3>The harmonic mean</h3>
+<p>Think back to the model that flagged only the phone. Its precision was 100% and its recall was 2%. Their ordinary average is 51%. Yet the model missed 49 of the 50 frauds.</p>
+<p>The alert list has one entry. The fraud list has 50. Only the phone appears on both. Its two entries give an F1 score of just 2/51, or 3.92%.</p>
+<p>Here is how the two lists lead to the harmonic mean. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> be the number of alerts and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> the number of actual frauds. Suppose the model caught at least one fraud.</p>
+<p>Precision is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi mathvariant="normal">/</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">P=\mathrm{TP}/A</annotation></semantics></math></span>. Recall is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mi mathvariant="normal">/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">R=\mathrm{TP}/B</annotation></semantics></math></span>. Divide the top and bottom of the list formula by the number of true positives.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow><mrow><mi>A</mi><mo>+</mo><mi>B</mi></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mrow><mi>A</mi><mi mathvariant="normal">/</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>+</mo><mi>B</mi><mi mathvariant="normal">/</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow></mrow></mfrac></mrow><annotation encoding="application/x-tex">F_1=\frac{2\,\mathrm{TP}}{A+B}=\frac{2}{A/\mathrm{TP}+B/\mathrm{TP}}</annotation></semantics></math></span>
+<p>The terms in the denominator are the reciprocals of precision and recall.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>2</mn><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>P</mi><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>R</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mi>P</mi><mi>R</mi></mrow><mrow><mi>P</mi><mo>+</mo><mi>R</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">F_1=\frac{2}{1/P+1/R}=\frac{2PR}{P+R}</annotation></semantics></math></span>
+<p>If the lists have no payments in common, use the count formula. F1 is zero if at least one list has entries. If both lists are empty, F1 is undefined.</p>
 <h2>In Practice</h2>
-<h3>Precision and recall in practice</h3>
-<p>Choose the positive class explicitly. For several classes, macro averaging gives each class equal weight. Micro averaging pools counts before calculating a score.</p>
-<h3>Where it can go wrong</h3>
-<p>F1 ignores true negatives. A high F1 can still involve too many reviews. Decide how to handle a denominator of zero.</p>
+<h3>Class imbalance</h3>
+<p>Our first sample contained equal numbers of frauds and genuine payments. The review team found fraud in 45 of its 47 alerts. Would a day at the bank look like that?</p>
+<p>Let&#x27;s use a second dataset. The bank processed <strong>10,000 payments</strong>. Its records show <strong>9,900 genuine payments and 100 frauds</strong>. Only 1% of payments were fraudulent. We call this share the <strong>prevalence</strong> of fraud.</p>
+<p>Suppose the bank clears every payment. How accurate would this simple rule be?</p>
+<p>Start with <strong>Clear all</strong>. Follow the orange path from the 100 frauds. Find them in the confusion matrix. Then switch to <strong>Bank model</strong> and watch the four counts change before the metrics appear.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The <strong>Clear all</strong> rule gets 9,900 decisions right. Its accuracy is <strong>99%</strong>, yet it misses every fraud. Recall and F1 are zero. Precision is undefined because there are no alerts.</p>
+<p>The bank’s model catches 90 frauds. Its accuracy is lower, at <strong>95.94%</strong>. Why?</p>
+<h3>Fraud prevalence and precision</h3>
+<p>For this example, we kept the same mix of scores within each group as in the first sample. The bank still flags scores of 50 or more. It catches 90% of frauds and flags 4% of genuine payments.</p>
+<table><thead><tr><th>Actual payment</th><th style="text-align:right">Flagged</th><th style="text-align:right">Cleared</th></tr></thead><tbody><tr><td>Fraud</td><td style="text-align:right">90</td><td style="text-align:right">10</td></tr><tr><td>Genuine</td><td style="text-align:right">396</td><td style="text-align:right">9,504</td></tr></tbody></table>
+<p>The model catches 90 frauds that the simple rule missed. It also stops 396 genuine payments. Each false alarm counts as a mistake in accuracy, just like a missed fraud.</p>
+<p>The review team now has 486 alerts. Only 90 are frauds.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Precision</mtext><mo>=</mo><mfrac><mn>90</mn><mrow><mn>90</mn><mo>+</mo><mn>396</mn></mrow></mfrac><mo>≈</mo><mn>18.52</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\text{Precision}=\frac{90}{90+396}\approx18.52\%</annotation></semantics></math></span>
+<p>Set the slider to 50% to recreate the original mix. Select <strong>Pin to compare</strong>. Move to 1%. The total stays at 10,000 payments. Watch what happens to the alert list.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Precision falls from 95.74% to 18.52%. Recall stays at 90%. The model behaves the same way within each group. There are now many more genuine payments that can trigger false alarms.</p>
+<h3>True positive rate and false positive rate</h3>
+<p>The bank wants fewer false alarms. If it raises the cutoff, how many frauds will it miss?</p>
+<p>Read the <strong>fraud row</strong>. Of 100 frauds, the model caught 90. This is recall, also called the <strong>true positive rate (TPR)</strong>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo>=</mo><mfrac><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mrow><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi></mrow><mo>+</mo><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>90</mn><mn>100</mn></mfrac><mo>=</mo><mn>90</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\mathrm{TPR}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}=\frac{90}{100}=90\%</annotation></semantics></math></span>
+<p>Read the <strong>genuine row</strong>. Of 9,900 genuine payments, the model flagged 396. This is the <strong>false positive rate (FPR)</strong>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">R</mi></mrow><mo>=</mo><mfrac><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mrow><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">P</mi></mrow><mo>+</mo><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">N</mi></mrow></mrow></mfrac><mo>=</mo><mfrac><mn>396</mn><mn>9900</mn></mfrac><mo>=</mo><mn>4</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">\mathrm{FPR}=\frac{\mathrm{FP}}{\mathrm{FP}+\mathrm{TN}}=\frac{396}{9900}=4\%</annotation></semantics></math></span>
+<p>The remaining 96% of genuine payments went through. That share is called <strong>specificity</strong>.</p>
+<p>Notice the denominator. The review team sees 396 false alarms among 486 alerts. The false positive rate asks about those same 396 payments among <strong>all 9,900 genuine payments</strong>.</p>
+<h3>ROC curve</h3>
+<p>Place the false positive rate on the horizontal axis and the true positive rate on the vertical axis. At a cutoff of 50, the point sits 4% across and 90% up.</p>
+<p>Move the cutoff to 60. The bank flags 198 genuine payments and catches 84 frauds. The point moves left to 2% and down to 84%.</p>
+<p>Select <strong>Trace curve</strong>. The cutoff starts at 100 and falls one step at a time. Watch the two rows of the matrix change as each point appears.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The line joining these points is the <strong>receiver operating characteristic (ROC) curve</strong>. At the bottom left the model flags nothing. At the top right it flags everything.</p>
+<p>The bank would like to reach the top left. There it would catch every fraud without stopping a genuine payment. The dashed diagonal shows what we would expect from random ranking.</p>
+<h3>Area under the ROC curve (AUC)</h3>
+<p>Go back to the gift card and the train ticket. The fraud scored 45. The genuine payment scored 55. The model put the genuine payment first.</p>
+<p>Now compare the phone with the groceries. The fraud scored 85. The genuine payment scored 15. This time the fraud ranked higher.</p>
+<p>Choose one fraud and one genuine payment. Give the model a point when the fraud scores higher, half a point for a tie and zero otherwise. Select <strong>Next pair</strong> to try all three cases.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Each of the 100 frauds can be paired with each of the 9,900 genuine payments. That gives us 990,000 pairs. The model wins 940,500 comparisons and ties 24,948.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">U</mi><mi mathvariant="normal">C</mi></mrow><mo>=</mo><mfrac><mrow><mn>940500</mn><mo>+</mo><mn>24948</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><mn>990000</mn></mfrac><mo>=</mo><mn>0.9626</mn></mrow><annotation encoding="application/x-tex">\mathrm{AUC}=\frac{940500+24948/2}{990000}=0.9626</annotation></semantics></math></span>
+<p>The average score across all pairs equals the shaded <strong>area under the ROC curve (AUC)</strong>. It measures how well the model ranks frauds above genuine payments.</p>
+<p>Switch to <strong>Clear all</strong>. We give every payment the same score of zero. Every pair ties, so AUC is 0.5. This is the rule that achieved 99% accuracy.</p>
+<p>Change the cutoff and you move along the ROC curve. The scores keep their order, so AUC stays the same.</p>
+<h3>Precision–recall curve</h3>
+<p>The bank has an AUC of 0.9626. The review team still finds fraud in only 18.52% of its alerts at a cutoff of 50. How can both be true?</p>
+<p>AUC describes the order of the scores. The team cares about the mix of payments on its desk. To see that mix, plot <strong>recall</strong> across and <strong>precision</strong> up.</p>
+<p>Select <strong>Trace curve</strong>. We begin at 90, the highest cutoff in our experiment that produces alerts. At 100 precision is undefined.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>At 90 the model flags 36 payments. Every alert is right, but 64 frauds go through. At 50 it catches 90 frauds and sends 486 alerts. At zero it flags everything, so precision equals the fraud rate of 1%.</p>
+<p>The dots show the choices available at the tested cutoffs. The lines help you follow the dots. Payments with the same score move together.</p>
+<h3>Threshold selection and review costs</h3>
+<p>Suppose the team can check 300 alerts a day. Each review costs ₹20. Each missed fraud costs ₹5,000. Assume reviewers catch every fraud they see.</p>
+<p>At 50 the team would need to check 486 alerts. At 60 it can handle all 282. It pays ₹5,640 for reviews and loses ₹80,000 on 16 missed frauds.</p>
+<table><thead><tr><th>Cutoff</th><th style="text-align:right">Reviews</th><th style="text-align:right">Missed frauds</th><th style="text-align:right">Total cost</th></tr></thead><tbody><tr><td>40</td><td style="text-align:right">686</td><td style="text-align:right">8</td><td style="text-align:right">₹53,720</td></tr><tr><td>50</td><td style="text-align:right">486</td><td style="text-align:right">10</td><td style="text-align:right">₹59,720</td></tr><tr><td>60</td><td style="text-align:right">282</td><td style="text-align:right">16</td><td style="text-align:right">₹85,640</td></tr><tr><td>80</td><td style="text-align:right">258</td><td style="text-align:right">40</td><td style="text-align:right">₹205,160</td></tr><tr><td>Clear all</td><td style="text-align:right">0</td><td style="text-align:right">100</td><td style="text-align:right">₹500,000</td></tr></tbody></table>
+<p>The first two rows assume the bank could check every alert. Both exceed the limit. Among the choices that fit, the bank chooses <strong>60</strong>. Moving from 80 to 60 adds 24 reviews. All 24 catch frauds in this dataset.</p>
+<p>These costs and the score distributions are illustrative. Before adopting a cutoff, check it on recent payments the bank has kept aside.</p>
 <h2>Implementation</h2>
-<h3>Reproduce the chart</h3>
-<p>The input is <strong>false alarms</strong>. Each line prints the input, the measurements (Accuracy, Precision, Recall, F1) and the result (f1 score).</p>
-<pre><code class="language-python">def experiment(x):
-    tp = 8
-    fn = 2
-    tn = 90 - x
-    bars = [(tp + tn) / 100, tp / (tp + x), tp / 10, 2 * tp / (2 * tp + x + fn)]
-    result = bars[3]
-    return bars, result
+<h3>The original payments</h3>
+<p>Can we reproduce the four cells from the animation? Start with the same 100 payments. Each row below groups payments with the same score.</p>
+<p>The train ticket is the genuine payment at 55. The gift card is the fraud at 45. Look for the other payment at 45. It explains why lowering the cutoff creates a new false alarm.</p>
+<table><thead><tr><th style="text-align:right">Score</th><th style="text-align:right">Fraud</th><th style="text-align:right">Genuine</th></tr></thead><tbody><tr><td style="text-align:right">95</td><td style="text-align:right">18</td><td style="text-align:right">0</td></tr><tr><td style="text-align:right">85</td><td style="text-align:right">12</td><td style="text-align:right">1</td></tr><tr><td style="text-align:right">75</td><td style="text-align:right">7</td><td style="text-align:right">0</td></tr><tr><td style="text-align:right">65</td><td style="text-align:right">5</td><td style="text-align:right">0</td></tr><tr><td style="text-align:right">55</td><td style="text-align:right">3</td><td style="text-align:right">1</td></tr><tr><td style="text-align:right">45</td><td style="text-align:right">1</td><td style="text-align:right">1</td></tr><tr><td style="text-align:right">35</td><td style="text-align:right">1</td><td style="text-align:right">2</td></tr><tr><td style="text-align:right">25</td><td style="text-align:right">1</td><td style="text-align:right">5</td></tr><tr><td style="text-align:right">15</td><td style="text-align:right">1</td><td style="text-align:right">17</td></tr><tr><td style="text-align:right">5</td><td style="text-align:right">1</td><td style="text-align:right">23</td></tr></tbody></table>
+<p>Run the blocks in order. The first two need only Python. Each payment has two labels. The first records what happened. The second records what the model predicted.</p>
+<p>For the actual label, 1 means fraud and 0 means genuine. For the prediction, 1 means flagged and 0 means cleared. The train ticket gives the pair (0, 1). The gift card gives (1, 0).</p>
+<pre><code class="language-python"># Each row gives the score, fraud count and genuine count.
+groups = [
+    (95, 18, 0), (85, 12, 1), (75, 7, 0), (65, 5, 0),
+    (55, 3, 1), (45, 1, 1), (35, 1, 2), (25, 1, 5),
+    (15, 1, 17), (5, 1, 23)
+]
+scores, truth = [], []
+for score, fraud, genuine in groups:
+    scores.extend([score] * (fraud + genuine))
+    truth.extend([1] * fraud + [0] * genuine)
 
-for x in [0, 1, 2, 4, 8, 12, 20, 30, 50, 90]:
-    bars, result = experiment(x)
-    print(x, [round(v, 5) for v in bars], round(result, 5))
+def decisions(cutoff):
+    return [int(score &gt;= cutoff) for score in scores]
+
+def counts(cutoff):
+    pairs = list(zip(truth, decisions(cutoff)))
+    tp = pairs.count((1, 1))
+    fp = pairs.count((0, 1))
+    fn = pairs.count((1, 0))
+    tn = pairs.count((0, 0))
+    return tp, fp, fn, tn
+
+# Report the counts in the order TP, FP, FN, TN.
+print(counts(50))  # (45, 2, 5, 48)
+print(counts(40))  # (46, 3, 4, 47)
 </code></pre>
-<h3>Work with a dataset</h3>
-<p>Read the support column alongside each class score. Macro averaging gives every class the same weight. Weighted averaging lets common classes dominate. Check which one matches the decision the inspection team faces.</p>
-<pre><code class="language-python">from sklearn.datasets import load_iris
-X, y = load_iris(return_X_y=True)
-from sklearn.model_selection import train_test_split
-X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
-from sklearn.tree import DecisionTreeClassifier
-tree = DecisionTreeClassifier(max_depth=3, random_state=42)
-from sklearn.metrics import classification_report
-print(classification_report(truth, tree.fit(X, y).predict(test)))
+<h3>Metrics from the four cells</h3>
+<p>The function returns TP, FP, FN and TN in that order. At 50 you should see (45, 2, 5, 48). At 40 you should see (46, 3, 4, 47).</p>
+<p>The next block converts those counts into the four metrics. We display zero if a denominator is zero. This is a reporting choice. At 100, for example, precision is undefined because there are no alerts.</p>
+<pre><code class="language-python">def ratio(a, b):
+    return a / b if b else 0.0
+
+def metrics(tp, fp, fn, tn):
+    accuracy = ratio(tp + tn, tp + fp + fn + tn)
+    precision = ratio(tp, tp + fp)
+    recall = ratio(tp, tp + fn)
+    f1 = ratio(2 * tp, 2 * tp + fp + fn)
+    return accuracy, precision, recall, f1
+
+for cutoff in range(0, 101, 10):
+    values = metrics(*counts(cutoff))
+    names = (&quot;Accuracy&quot;, &quot;Precision&quot;, &quot;Recall&quot;, &quot;F1&quot;)
+    print(cutoff, {k: f&quot;{v:.2%}&quot; for k, v in zip(names, values)})
 </code></pre>
+<p>Compare 50 with 40. Accuracy stays at 93%. Now compare 60 with 70. Raising the cutoff removes five frauds from the alert list. The same false alarm remains. Precision falls from 42/43 to 37/38.</p>
+<h3>A check with scikit-learn</h3>
+<p>This block checks all four metrics at every cutoff. The library normally puts label 0 first. We ask for label 1 first so the top row shows frauds, just as it did in the animation.</p>
+<pre><code class="language-python">from math import isclose
+from sklearn.metrics import (
+    accuracy_score, confusion_matrix, precision_score,
+    recall_score, f1_score
+)
+
+for cutoff in range(0, 101, 10):
+    predicted = decisions(cutoff)
+    expected = (
+        accuracy_score(truth, predicted),
+        precision_score(truth, predicted, zero_division=0),
+        recall_score(truth, predicted, zero_division=0),
+        f1_score(truth, predicted, zero_division=0)
+    )
+    actual = metrics(*counts(cutoff))
+    assert all(isclose(a, b) for a, b in zip(actual, expected))
+
+print(confusion_matrix(truth, decisions(50), labels=[1, 0]))
+</code></pre>
+<p>Read the printed matrix by row. The fraud row shows 45 caught and 5 missed. The genuine row shows 2 flagged and 48 cleared. The train ticket belongs in the bottom left cell.</p>
+<h3>The second dataset</h3>
+<p>Keep each group’s score distribution fixed. Each fraud in the first sample contributes two payments to the second dataset. Each genuine payment contributes 198. This gives us 100 frauds and 9,900 genuine payments.</p>
+<pre><code class="language-python">day_truth, day_scores = [], []
+for score, fraud, genuine in groups:
+    day_truth.extend([1] * (2 * fraud) + [0] * (198 * genuine))
+    day_scores.extend([score] * (2 * fraud + 198 * genuine))
+
+def full_day(cutoff):
+    flags = [int(score &gt;= cutoff) for score in day_scores]
+    matrix = confusion_matrix(day_truth, flags, labels=[1, 0])
+    (tp, fn), (fp, tn) = matrix
+    return tp, fp, fn, tn
+
+print(full_day(50))  # TP, FP, FN, TN
+print(metrics(*full_day(50)))
+</code></pre>
+<p>The four cells are 90, 396, 10 and 9,504 in that order. Precision is about 18.52%.</p>
+<h3>ROC, AUC and precision–recall in Python</h3>
+<p>Give the functions the original scores so they can compare different cutoffs. Use a constant score for the rule that clears every payment.</p>
+<pre><code class="language-python">from sklearn.metrics import roc_auc_score, roc_curve, precision_recall_curve
+
+fpr, tpr, cutoffs = roc_curve(day_truth, day_scores, drop_intermediate=False)
+precision, recall, limits = precision_recall_curve(day_truth, day_scores)
+print(&quot;Model AUC&quot;, roc_auc_score(day_truth, day_scores))
+print(&quot;Constant AUC&quot;, roc_auc_score(day_truth, [0] * len(day_truth)))
+
+for cutoff, x, y in zip(cutoffs, fpr, tpr):
+    print(f&quot;Score &gt;= {cutoff:g}: FPR {x:.0%}, TPR {y:.0%}&quot;)
+for cutoff, r, p in zip(limits, recall, precision):
+    print(f&quot;Score &gt;= {cutoff}: recall {r:.0%}, precision {p:.2%}&quot;)
+</code></pre>
+<p>The library uses the scores it finds in the data. It reports 55 where our slider uses 50. The two cutoffs flag the same payments because no payment scored between 50 and 54. The precision–recall loop prints only points with a score threshold.</p>
+<h3>The review limit</h3>
+<p>The team can check 300 alerts. Keep the cutoffs that fit, then choose the least expensive one.</p>
+<pre><code class="language-python">options = []
+for cutoff in range(0, 101, 10):
+    tp, fp, fn, tn = full_day(cutoff)
+    reviews = tp + fp
+    cost = 20 * reviews + 5000 * fn
+    if reviews &lt;= 300:
+        options.append((cost, cutoff, reviews, fn))
+
+cost, cutoff, reviews, missed = min(options)
+print(f&quot;Cutoff {cutoff}, {reviews:,} reviews, {missed} missed&quot;)
+print(f&quot;Total cost: ₹{cost:,}&quot;)
+</code></pre>
+<p>The lowest feasible cost is ₹85,640 at a cutoff of 60. Try lowering the limit to 260. How many extra frauds does the bank miss?</p>
 <h2>Test Yourself</h2>
 <blockquote>
-<p>Which score stays fixed as false alarms increase here?</p>
-<p>In the experiment, set “False alarms” to 12. Which value do you get for “F1 score” (rounded)?</p>
-<p>How accurate is a detector that clears every item when ten out of one hundred are faulty?</p>
+<p>The model flagged the genuine train ticket and cleared the fraudulent gift card. Which cells do they occupy, in that order?</p>
+<p>The model caught 45 frauds. The review desk received 47 alerts. The bank confirmed 50 frauds. Which fractions give precision and recall?</p>
+<p>Suppose the model clears the train ticket. All other decisions stay the same. What changes?</p>
+<p>The gift card and a genuine payment both scored 45. What happens when the cutoff drops from 50 to 40?</p>
+<p>The bank adds 100 genuine payments. The model clears all of them. What happens to accuracy and F1?</p>
+<p>The bank clears every payment on a day with 100 frauds and 9,900 genuine payments. Which result is correct?</p>
+<p>The model still catches 90% of frauds and flags 4% of genuine payments. Why does precision fall when fraud becomes rare?</p>
+<p>The bank flags 90 frauds and 396 genuine payments. Which point belongs on the ROC curve?</p>
+<p>A rule gives every payment the same score. What is its ROC AUC?</p>
+<p>The bank changes only its cutoff. What stays the same?</p>
+<p>The desk receives 486 alerts and 90 are frauds. The bank confirmed 100 frauds. Which point belongs on the precision–recall curve?</p>
+<p>The team can check 300 alerts. Each review costs ₹20 and each missed fraud costs ₹5,000. Which option fits the limit at the lowest cost?</p>
 </blockquote>
 <h2>Summary</h2>
-<p>Precision answers how many alerts were correct. Recall answers how many actual cases triggered an alert.</p>
+<p>The model flagged a genuine train ticket and cleared a fraudulent gift card. Both count as mistakes in <strong>accuracy</strong>. They affect the other metrics differently.</p>
+<ul>
+<li><strong>Precision</strong> starts with the alerts. The train ticket is a false alarm.</li>
+<li><strong>Recall</strong> starts with the frauds. The gift card is a missed fraud.</li>
+<li><strong>F1</strong> compares the two lists. Both mistakes lower the score.</li>
+</ul>
+<p>At the same cutoff, the model caught 90% of frauds in both datasets. When fraud fell to 1% of payments, precision fell from 95.74% to 18.52%.</p>
+<p>The <strong>ROC curve</strong> shows how many genuine payments the bank flags as it catches more frauds. <strong>AUC</strong> measures ranking across all cutoffs. The <strong>precision–recall curve</strong> shows how many alerts are right at each level of recall. The bank still needs its review limit and costs to choose a cutoff.</p>
 <h2>Glossary</h2>
 <ul>
-<li><strong>Recall</strong> — The fraction of actual positives found by the model.</li>
+<li><strong>Positive class</strong> means the event the model tries to find. Here it is fraud.</li>
+<li><strong>True positive (TP)</strong> means a fraud the model flagged.</li>
+<li><strong>False positive (FP)</strong> means a genuine payment the model flagged.</li>
+<li><strong>False negative (FN)</strong> means a fraud the model cleared.</li>
+<li><strong>True negative (TN)</strong> means a genuine payment the model cleared.</li>
+<li><strong>Accuracy</strong> is the share of all decisions that were right.</li>
+<li><strong>Precision</strong> is the share of alerts that were frauds.</li>
+<li><strong>Recall</strong>, also called <strong>sensitivity</strong>, is the share of frauds the model caught.</li>
+<li><strong>F1</strong> is the harmonic mean of precision and recall.</li>
+<li><strong>Threshold</strong> is the lowest score that triggers an alert.</li>
+<li><strong>Prevalence</strong> is the share of payments that are fraudulent.</li>
+<li><strong>Specificity</strong> is the share of genuine payments the model cleared.</li>
+<li><strong>False positive rate</strong> is the share of genuine payments the model flagged.</li>
+<li><strong>True positive rate (TPR)</strong> is another name for recall.</li>
+<li><strong>ROC curve</strong> plots the true positive rate against the false positive rate as the threshold changes.</li>
+<li><strong>ROC AUC</strong> is the area under the ROC curve. It gives the share of fraud–genuine pairs ranked correctly, counting ties as half.</li>
+<li><strong>Precision–recall curve</strong> plots precision against recall as the threshold changes.</li>
 </ul>
 <h2>References</h2>
-<p><a href="https://scikit-learn.org/stable/modules/model_evaluation.html">scikit-learn.org · Accuracy, Precision, Recall and F1</a></p>
+<ul>
+<li><a href="https://pages.cs.wisc.edu/~shavlik/abstracts/davis.icml06.abstract.html">Davis and Goadrich on ROC and precision–recall curves</a></li>
+<li><a href="https://doi.org/10.1371/journal.pone.0118432">Saito and Rehmsmeier on rare events</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics">Scikit-learn guide to classification metrics</a></li>
+</ul>
 <h2>Related Concepts</h2>
-<p>Start with the four counts in a <a href="/topic/confusion-matrix-article">confusion matrix</a>. Then trace a <a href="/topic/precision-recall-article">precision–recall curve</a> to see how the tradeoff changes across thresholds.</p></article></main><div id="root"></div><!--end-seo-root-->
+<p>In <a href="/topic/roc-auc-article">ROC curves and AUC</a>, change a payment’s rank and see how the area changes. In <a href="/topic/precision-recall-article">precision–recall curves</a>, explore a different review queue with a limited budget.</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>
