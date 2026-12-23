@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.pratyaksha.in/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/machine-learning</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/courses</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/articles</loc>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/map</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/algorithm-guide</loc>
@@ -85,7 +85,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/course/model-evaluation</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/course/probabilistic-models</loc>
@@ -141,7 +141,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/calibration-article</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/catboost-article</loc>
@@ -161,7 +161,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/cluster-metrics-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/collaborative-filtering-article</loc>
@@ -185,7 +185,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/cross-validation-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/curse-of-dimensionality-article</loc>
@@ -392,6 +392,10 @@
     <lastmod>2026-12-22</lastmod>
   </url>
   <url>
+    <loc>https://www.pratyaksha.in/topic/multiclass-metrics-article</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
     <loc>https://www.pratyaksha.in/topic/naive-bayes-article</loc>
     <lastmod>2026-12-22</lastmod>
   </url>
@@ -429,11 +433,11 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/poisson-regression-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/polynomial-regression-article</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/probability-article</loc>
@@ -445,7 +449,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/regression-metrics-article</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/regularization-article</loc>
@@ -457,7 +461,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/robust-regression-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/sarima-article</loc>
@@ -485,7 +489,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/svr-article</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/training-test-data-article</loc>

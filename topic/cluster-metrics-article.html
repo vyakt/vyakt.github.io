@@ -7,12 +7,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
     <!--seo-head--><title>Silhouette, ARI and Davies–Bouldin Scores Compared — Pratyaksha</title>
-    <meta name="description" content="Calculate a point’s silhouette score and compare ways to evaluate clusters. Learn when to use the adjusted Rand index or the Davies–Bouldin score." />
+    <meta name="description" content="Move a pickup between courier zones. Calculate silhouette and Davies–Bouldin from distances, then use the adjusted Rand index to compare reference assignments." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/cluster-metrics-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Silhouette, ARI and Davies–Bouldin Scores Compared — Pratyaksha" />
-    <meta property="og:description" content="Calculate a point’s silhouette score and compare ways to evaluate clusters. Learn when to use the adjusted Rand index or the Davies–Bouldin score." />
+    <meta property="og:description" content="Move a pickup between courier zones. Calculate silhouette and Davies–Bouldin from distances, then use the adjusted Rand index to compare reference assignments." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/cluster-metrics-article" />
     <meta property="og:image" content="https://www.pratyaksha.in/social/85fc202060978d8f.png" />
     <meta property="og:image:alt" content="Silhouette, ARI and Davies–Bouldin Scores Compared — Pratyaksha" />
@@ -21,19 +21,19 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Silhouette, ARI and Davies–Bouldin Scores Compared — Pratyaksha" />
-    <meta name="twitter:description" content="Calculate a point’s silhouette score and compare ways to evaluate clusters. Learn when to use the adjusted Rand index or the Davies–Bouldin score." />
+    <meta name="twitter:description" content="Move a pickup between courier zones. Calculate silhouette and Davies–Bouldin from distances, then use the adjusted Rand index to compare reference assignments." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/85fc202060978d8f.png" />
     <meta name="twitter:image:alt" content="Silhouette, ARI and Davies–Bouldin Scores Compared — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/85fc202060978d8f.png","url":"https://www.pratyaksha.in/topic/cluster-metrics-article","description":"Calculate a point’s silhouette score and compare ways to evaluate clusters. Learn when to use the adjusted Rand index or the Davies–Bouldin score.","dateModified":"2026-12-21","headline":"Clustering Metrics: Silhouette, ARI and Davies–Bouldin","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Model Evaluation and Selection","item":"https://www.pratyaksha.in/course/model-evaluation"},{"@type":"ListItem","position":4,"name":"Clustering Metrics: Silhouette, ARI and Davies–Bouldin","item":"https://www.pratyaksha.in/topic/cluster-metrics-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/85fc202060978d8f.png","url":"https://www.pratyaksha.in/topic/cluster-metrics-article","description":"Move a pickup between courier zones. Calculate silhouette and Davies–Bouldin from distances, then use the adjusted Rand index to compare reference assignments.","dateModified":"2026-12-23","headline":"Metrics: Clustering","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Model Evaluation and Selection","item":"https://www.pratyaksha.in/course/model-evaluation"},{"@type":"ListItem","position":4,"name":"Metrics: Clustering","item":"https://www.pratyaksha.in/topic/cluster-metrics-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
          2048px original. -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-DPTKcVdY.js"></script>
+    <script type="module" crossorigin src="/assets/index-BO4kXbf-.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-VLPkJPiJ.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CLJF_7rn.css">
   </head>
 
   <body>
@@ -47,74 +47,171 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="cluster-metrics-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Clustering Metrics: Silhouette, ARI and Davies–Bouldin, </span>Lesson 7 of 10</span></nav><article><h1>Clustering Metrics: Silhouette, ARI and Davies–Bouldin</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Clustering%20Metrics%3A%20Silhouette%2C%20ARI%20and%20Davies%E2%80%93Bouldin%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcluster-metrics-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Clustering%20Metrics%3A%20Silhouette%2C%20ARI%20and%20Davies%E2%80%93Bouldin&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcluster-metrics-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcluster-metrics-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Does a point fit the group it joined?</p><h2>Prerequisites</h2>
-<p><a href="/topic/k-means-article">K-Means Clustering</a></p>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading review-typography" data-topic="cluster-metrics-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Metrics: Clustering, </span>Lesson 8 of 11</span></nav><article><h1>Metrics: Clustering</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Metrics%3A%20Clustering%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcluster-metrics-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Metrics%3A%20Clustering&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcluster-metrics-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcluster-metrics-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>A courier has six pickups along one road. Which depot should serve the stop near the boundary?</p><h2>Prerequisites</h2>
+<p>You need a mean and the distance between two numbers. We will use kilometres along a straight road.</p>
 <h2>Evolution</h2>
 <h3>1974: A variance ratio for clusters</h3>
 <p>The authors used a ratio of between-group to within-group variation to evaluate partitions. A single score made different candidate cluster counts easier to compare.</p>
 <h3>1987: Silhouettes</h3>
 <p>Silhouette plots compared each observation with its own cluster and its nearest alternative. This made it possible to inspect poor individual assignments as well as the overall average.</p>
 <h2>Intuition</h2>
-<p>A point near the edge of a cluster could fit either group. Compare how far it sits from its current neighbors with how far it sits from the nearest alternative group.</p>
+<h3>Introduction</h3>
+<p>A courier operates two vans along a nine-kilometre road. One starts at the west end and one at the east end. Each morning the dispatcher divides the pickups into two groups so that each van can take a short route.</p>
+<p>Today the pickup list contains six stops. The numbers give the distance from the west end.</p>
+<table><thead><tr><th>Pickup</th><th style="text-align:right">A</th><th style="text-align:right">B</th><th style="text-align:right">C</th><th style="text-align:right">D</th><th style="text-align:right">E</th><th style="text-align:right">F</th></tr></thead><tbody><tr><td>Kilometre</td><td style="text-align:right">0</td><td style="text-align:right">1</td><td style="text-align:right">3</td><td style="text-align:right">7</td><td style="text-align:right">8</td><td style="text-align:right">9</td></tr><tr><td>Proposed zone</td><td style="text-align:right">West</td><td style="text-align:right">West</td><td style="text-align:right">West</td><td style="text-align:right">East</td><td style="text-align:right">East</td><td style="text-align:right">East</td></tr></tbody></table>
+<p>The dispatcher can see two groups of stops. There is no answer sheet giving the correct van for each pickup. How can we check the proposed grouping before sending either van?</p>
+<h3>Cluster membership</h3>
+<p>Select <strong>C</strong> and keep it in West. The arcs join C to all the other stops. Follow the two short arcs to A and B. The distances are three and two kilometres.</p>
+<p>Now look east. The distances from C to D, E and F are four, five and six kilometres. C seems to have more in common with its neighbours in West.</p>
 <blockquote>
-<p>Enable JavaScript for this interactive example.</p>
+<p><strong>Distances within and between clusters</strong></p>
+<p>With C at kilometre 3 in West, its mean distance to A and B is 2.5 km. Its mean distance to East is 5 km. Assign C to East at the same location and these means exchange places.</p>
 </blockquote>
-<h3>Does a point fit the group it joined?</h3>
-<p>Its average distance to peers is two. Change the mean distance to the nearest other group. The sign of the silhouette tells you which group is closer on average.</p>
+<p>Select <strong>C in East</strong>. We have changed the assignment without moving the customer. The neighbours that used to be nearby now belong to the other van. The dispatcher wants a way to flag assignments like this.</p>
+<p>Return C to West and move it to kilometre five. Now the neighbouring stops have stayed put but the location has changed. You can change the grouping and the geography separately.</p>
 <h2>Mathematics</h2>
+<h3>Mean distances</h3>
+<p>Return C to kilometre three in West. Its distances to its own neighbours are three and two. We leave out the distance from C to itself. Including that zero would make small groups look particularly close.</p>
+<p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> for the average distance from C to the other members of its own group.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><mn>3</mn><mo>−</mo><mn>0</mn><mi mathvariant="normal">∣</mi><mo>+</mo><mi mathvariant="normal">∣</mi><mn>3</mn><mo>−</mo><mn>1</mn><mi mathvariant="normal">∣</mi></mrow><mn>2</mn></mfrac><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">a=\frac{|3-0|+|3-1|}{2}=2.5</annotation></semantics></math></span>
+<p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> for the average distance to the closest alternative group. Here there is only one alternative.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>b</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><mn>3</mn><mo>−</mo><mn>7</mn><mi mathvariant="normal">∣</mi><mo>+</mo><mi mathvariant="normal">∣</mi><mn>3</mn><mo>−</mo><mn>8</mn><mi mathvariant="normal">∣</mi><mo>+</mo><mi mathvariant="normal">∣</mi><mn>3</mn><mo>−</mo><mn>9</mn><mi mathvariant="normal">∣</mi></mrow><mn>3</mn></mfrac><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">b=\frac{|3-7|+|3-8|+|3-9|}{3}=5</annotation></semantics></math></span>
+<p>With several other groups, calculate the mean distance to each group separately and keep the smallest mean. A single nearby pickup from a distant group need not make that group a good alternative.</p>
+<h3>Silhouette score</h3>
+<p>The difference <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b-a</annotation></semantics></math></span> is positive when the pickup is closer to its own neighbours on average. Measured in kilometres the difference is 2.5. Measured in metres it would be 2,500. We want the judgement to survive a change of units.</p>
+<p>Divide by the larger of the two distances. The <strong>silhouette</strong> of C becomes</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mi>C</mi></msub><mo>=</mo><mfrac><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>5</mn><mo>−</mo><mn>2.5</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mn>0.5.</mn></mrow><annotation encoding="application/x-tex">s_C=\frac{b-a}{\max(a,b)}=\frac{5-2.5}{5}=0.5.</annotation></semantics></math></span>
+<p>Select C in East at the same location. Now <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">a=5</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>2.5</mn></mrow><annotation encoding="application/x-tex">b=2.5</annotation></semantics></math></span>. The denominator stays at five and the score becomes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">-0.5</annotation></semantics></math></span>.</p>
+<p>A value near one means the alternative group is much farther away. A value near zero means the means are similar. A negative value invites a closer look at the assignment.</p>
+<p>For a pickup alone in its group, there are no peers to average. The usual convention assigns it a silhouette of zero. The score for the whole partition requires at least two groups and fewer groups than pickups.</p>
+<h3>Mean silhouette score</h3>
+<p>Repeat the calculation with each pickup as the starting point. When C is at kilometre three in West, the scores look like this.</p>
+<table><thead><tr><th>Pickup</th><th style="text-align:right">A</th><th style="text-align:right">B</th><th style="text-align:right">C</th><th style="text-align:right">D</th><th style="text-align:right">E</th><th style="text-align:right">F</th></tr></thead><tbody><tr><td>Silhouette</td><td style="text-align:right">0.750</td><td style="text-align:right">0.786</td><td style="text-align:right">0.500</td><td style="text-align:right">0.735</td><td style="text-align:right">0.850</td><td style="text-align:right">0.804</td></tr></tbody></table>
+<p>Use the unrounded values and divide their sum by six. The mean silhouette is about 0.7376. With C assigned to East it falls to 0.5258.</p>
+<p>The move changes the averages for A and B as well. They lose a neighbour. D, E and F gain one. Recalculate every pickup after a move, even when only one label changes.</p>
+<h3>Davies–Bouldin score</h3>
+<p>The dispatcher could also describe each zone by a centre and a typical distance from that centre. Set C to kilometre three in West in the next view. The dashed marks show the centres.</p>
 <blockquote>
-<p>Enable JavaScript for this interactive example.</p>
+<p><strong>Cluster centres and scatter</strong></p>
+<p>At kilometre 3 with C in West the centres are 4/3 and 8. The mean distances to those centres are 10/9 and 2/3. The Davies–Bouldin score is 0.2667.</p>
 </blockquote>
-<h3>Score one assignment</h3>
-<p>Measure the distance from the point to every other member of its own group. Exclude the point itself. Suppose the mean is 2. Repeat for each other cluster and keep the smallest of their mean distances.</p>
-<p>If the nearest alternative mean is 5, the gap is 3. Divide by the larger distance, 5, to get 0.6. If the alternative mean falls to 1, the score becomes −1/2.</p>
-<p>Averaging these scores gives a silhouette for the partition. Plot the distribution within each group. A large tight group can mask a small group with many negative scores.</p>
-<p>For point i, a is the mean distance within its group and b is the smallest mean distance to a different group. The usual convention assigns zero to a singleton.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>b</mi><mi>i</mi></msub><mo>−</mo><msub><mi>a</mi><mi>i</mi></msub></mrow><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>b</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">s_i=\frac{b_i-a_i}{\max(a_i,b_i)}</annotation></semantics></math></span>
+<p>The West centre is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>3</mn><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">(0+1+3)/3=4/3</annotation></semantics></math></span>. It does not have to be an actual pickup. Measure each West stop’s absolute distance to that centre. Their average is the group’s <strong>scatter</strong>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mi>W</mi></msub><mo>=</mo><mfrac><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>+</mo><mn>5</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mfrac><mn>10</mn><mn>9</mn></mfrac></mrow><annotation encoding="application/x-tex">S_W=\frac{4/3+1/3+5/3}{3}=\frac{10}{9}</annotation></semantics></math></span>
+<p>The East centre is eight. Its scatter is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>3</mn><mo>=</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">(1+0+1)/3=2/3</annotation></semantics></math></span>. The distance between centres is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>−</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>=</mo><mn>20</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">8-4/3=20/3</annotation></semantics></math></span>.</p>
+<p>The <strong>Davies–Bouldin</strong> comparison adds the two scatters and divides by the distance between centres. A smaller value indicates tighter groups relative to the gap between them.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mrow><mi>W</mi><mi>E</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>S</mi><mi>W</mi></msub><mo>+</mo><msub><mi>S</mi><mi>E</mi></msub></mrow><mrow><mi mathvariant="normal">∣</mi><msub><mi>μ</mi><mi>W</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>E</mi></msub><mi mathvariant="normal">∣</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>10</mn><mi mathvariant="normal">/</mi><mn>9</mn><mo>+</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><mrow><mn>20</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></mfrac><mo>≈</mo><mn>0.2667</mn></mrow><annotation encoding="application/x-tex">D_{WE}=\frac{S_W+S_E}{|\mu_W-\mu_E|}=\frac{10/9+2/3}{20/3}\approx0.2667</annotation></semantics></math></span>
+<p>With two zones, both see the same comparison. With more zones, each zone keeps its largest ratio against another zone. The Davies–Bouldin score averages those worst ratios, giving each zone equal weight.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mi>B</mi><mo>=</mo><mfrac><mn>1</mn><mi>K</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>j</mi><mo mathvariant="normal">≠</mo><mi>i</mi></mrow></munder><mfrac><mrow><msub><mi>S</mi><mi>i</mi></msub><mo>+</mo><msub><mi>S</mi><mi>j</mi></msub></mrow><mrow><mo stretchy="false">∥</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>−</mo><msub><mi>μ</mi><mi>j</mi></msub><mo stretchy="false">∥</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">DB=\frac{1}{K}\sum_{i=1}^K\max_{j\ne i}\frac{S_i+S_j}{\lVert\mu_i-\mu_j\rVert}</annotation></semantics></math></span>
+<p>Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span> counts the zones and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\mu_i</annotation></semantics></math></span> is the centre of zone <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>. Inspect coincident centres separately. A zero distance between centres leaves the ratio without a meaningful denominator.</p>
 <h2>In Practice</h2>
-<h3>Cluster scores in practice</h3>
-<p>With reference labels use the adjusted Rand index (ARI), which compares pair agreements after chance correction.</p>
-<p>Davies–Bouldin averages each group’s worst ratio of combined scatter to center separation. Lower is better for that ratio.</p>
-<h3>Where it can go wrong</h3>
-<p>Compactness scores may penalize valid curved groups. Decide how to treat noise points. A silhouette score needs at least two groups and fewer groups than observations.</p>
+<h3>Comparing partitions</h3>
+<p>Move C to kilometre four. Switch its assignment between West and East. Keep the road fixed while comparing the results.</p>
+<table><thead><tr><th>Assignment at kilometre four</th><th style="text-align:right">Mean silhouette</th><th style="text-align:right">Davies–Bouldin</th></tr></thead><tbody><tr><td>C in West</td><td style="text-align:right">0.6472</td><td style="text-align:right">0.3509</td></tr><tr><td>C in East</td><td style="text-align:right">0.6129</td><td style="text-align:right">0.3077</td></tr></tbody></table>
+<p>The higher silhouette favours West. The lower Davies–Bouldin score favours East. The first calculation follows each pickup to its neighbours. The second reduces each zone to a centre and a scatter.</p>
+<p>The dispatcher also knows the East van can take only three parcels. Assigning C to East creates a fourth pickup. That constraint can settle a question the geometry leaves open.</p>
+<h3>Reference labels</h3>
+<p>Suppose the courier now receives the contractual service map. The reference puts A, B and C together, and D, E and F together. We have a new question. How closely does a proposed assignment follow the contract?</p>
+<p>The software calls its groups zero and one. The contract calls them West and East. Swapping the names of two groups leaves the routes intact. Compare which pickups travel together instead.</p>
+<blockquote>
+<p><strong>Pairwise agreement</strong></p>
+<p>The contract has six pairs together. With C in East the proposal has seven pairs together. Four pairs are together in both partitions. Five pairs change status.</p>
+</blockquote>
+<p>Choose C in East. The pair AB travels together in both plans. AC used to travel together and now splits. CD used to travel separately and now shares a van.</p>
+<p>Each of six pickups can pair with five others. Dividing by two removes duplicate orders such as AB and BA. We have 15 distinct pairs.</p>
+<table><thead><tr><th>Pair status</th><th style="text-align:right">Together in proposal</th><th style="text-align:right">Apart in proposal</th></tr></thead><tbody><tr><td>Together in contract</td><td style="text-align:right">4</td><td style="text-align:right">2</td></tr><tr><td>Apart in contract</td><td style="text-align:right">3</td><td style="text-align:right">6</td></tr></tbody></table>
+<p>The plans agree on four pairs that travel together and six pairs that stay apart. The simple agreement rate, called the <strong>Rand index</strong>, is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mi mathvariant="normal">/</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">10/15</annotation></semantics></math></span>.</p>
+<h3>Adjusted Rand index</h3>
+<p>Even a random reassignment can put some of the same pairs together. Keep each plan’s group sizes fixed. Under random matching, a pair together in the contract has a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi mathvariant="normal">/</mi><mn>15</mn></mrow><annotation encoding="application/x-tex">7/15</annotation></semantics></math></span> chance of being together in the proposal.</p>
+<p>The contract has six such pairs. The expected overlap is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>7</mn><mi mathvariant="normal">/</mi><mn>15</mn><mo>=</mo><mn>2.8</mn></mrow><annotation encoding="application/x-tex">6\times7/15=2.8</annotation></semantics></math></span>. The observed overlap is four. The <strong>adjusted Rand index</strong> subtracts that expectation and scales the remainder using the mean of the two together-counts.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">I</mi></mrow><mo>=</mo><mfrac><mrow><mn>4</mn><mo>−</mo><mn>2.8</mn></mrow><mrow><mo stretchy="false">(</mo><mn>6</mn><mo>+</mo><mn>7</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>−</mo><mn>2.8</mn></mrow></mfrac><mo>=</mo><mfrac><mn>1.2</mn><mn>3.7</mn></mfrac><mo>≈</mo><mn>0.3243</mn></mrow><annotation encoding="application/x-tex">\mathrm{ARI}=\frac{4-2.8}{(6+7)/2-2.8}=\frac{1.2}{3.7}\approx0.3243</annotation></semantics></math></span>
+<p>Choose C in West. Every pair agrees and ARI is one. An ARI near zero indicates agreement close to the chance baseline. A negative ARI indicates less agreement than that baseline.</p>
+<p>Moving a pickup along the road while keeping both sets of labels fixed cannot change ARI. Changing a label can. The calculation uses no distances.</p>
+<h3>Distance measures</h3>
+<p>On a straight road a kilometre is a reasonable measure of separation. Add a river with a single bridge and nearby addresses may be a long drive apart. A silhouette based on travel time may answer the dispatch question better.</p>
+<p>The centre calculation needs coordinates and a meaningful centre. Curved routes, unequal densities or a poor choice of units can give a poor score to a useful grouping.</p>
+<p>Inspect the route and the individual pickups before trusting a single average.</p>
 <h2>Implementation</h2>
-<h3>Reproduce the chart</h3>
-<p>The input is <strong>other-group distance</strong>. Each line prints the input, the measurements (Within, Nearest other) and the result (silhouette).</p>
-<pre><code class="language-python">def experiment(x):
-    bars = [2, x]
-    result = (x - 2) / max(bars)
-    return bars, result
+<h3>Pairwise distances</h3>
+<p>Use a single coordinate for each pickup. A list of six single-coordinate rows gives the shape scikit-learn expects. We will build the distances by hand first.</p>
+<pre><code class="language-python">from statistics import mean
 
-for x in [0.5, 1, 1.5, 2, 3, 4, 5, 6, 8, 10]:
-    bars, result = experiment(x)
-    print(x, [round(v, 5) for v in bars], round(result, 5))
+road = [0, 1, 3, 7, 8, 9]
+contract = [0, 0, 0, 1, 1, 1]
+other = [0, 0, 1, 1, 1, 1]
+
+def silhouette_at(i, xs, groups):
+    same = [abs(x-xs[i]) for j, x in enumerate(xs)
+            if i != j and groups[j] == groups[i]]
+    if not same:
+        return 0
+    a = mean(same)
+    b = min(mean(abs(x-xs[i]) for x, g in zip(xs, groups) if g == k)
+            for k in set(groups) if k != groups[i])
+    return (b-a)/max(a, b) if max(a, b) else 0
+
+for groups in [contract, other]:
+    print([round(silhouette_at(i, road, groups), 3) for i in range(6)])
 </code></pre>
-<h3>Work with a dataset</h3>
-<p>Compare the silhouette at two, three and four centers. The synthetic points form compact clouds. Repeat with curved clusters before trusting a distance-based score to choose between shapes.</p>
-<pre><code class="language-python">from sklearn.datasets import make_blobs
-X, labels = make_blobs(n_samples=90, centers=3, cluster_std=0.5, random_state=42)
-from sklearn.cluster import KMeans
-from sklearn.metrics import silhouette_score
-for k in [2, 3, 4]:
-    groups = KMeans(n_clusters=k, random_state=42, n_init=10).fit_predict(X)
-    print(k, silhouette_score(X, groups))
+<h3>Cluster scores in Python</h3>
+<p>Check the hand calculation for every pickup and every slider position. Look at the two rows for kilometre four.</p>
+<pre><code class="language-python">from math import isclose
+from sklearn.metrics import silhouette_score, davies_bouldin_score
+
+for c in range(2, 7):
+    xs = [0, 1, c, 7, 8, 9]
+    X = [[x] for x in xs]
+    for g in [contract, other]:
+        hand = mean(silhouette_at(i, xs, g) for i in range(6))
+        assert isclose(hand, silhouette_score(X, g))
+        print(c, g[2], round(hand, 4), round(davies_bouldin_score(X, g), 4))
+</code></pre>
+<h3>Pair counts and ARI</h3>
+<p>Generate the pairs once. The last check renames the two reference zones. No pickup switches companions.</p>
+<pre><code class="language-python">from itertools import combinations
+from sklearn.metrics import adjusted_rand_score
+
+def together(labels):
+    return {(i, j) for i, j in combinations(range(6), 2)
+            if labels[i] == labels[j]}
+
+a, b = together(contract), together(other)
+expected = len(a)*len(b)/15
+ari = (len(a &amp; b)-expected)/((len(a)+len(b))/2-expected)
+print(len(a), len(b), len(a &amp; b), ari)
+assert isclose(ari, adjusted_rand_score(contract, other))
+assert adjusted_rand_score(contract, [1-x for x in contract]) == 1
 </code></pre>
 <h2>Test Yourself</h2>
 <blockquote>
+<p>Which stops enter C’s own-group mean when C is in West?</p>
+<p>What is C’s silhouette when a is 2.5 and b is 5?</p>
 <p>What does a negative silhouette suggest?</p>
-<p>In the experiment, set “Other-group distance” to 4. Which value do you get for “Silhouette” (rounded)?</p>
-<p>One point is closer on average to another cluster than its own. What sign does its silhouette have?</p>
+<p>Which direction usually indicates more compact and separated groups under Davies–Bouldin?</p>
+<p>How many unordered pairs can we form from six pickups?</p>
+<p>What happens to ARI if the group names swap everywhere in one plan?</p>
+<p>Which score needs a second partition in this lesson?</p>
+<p>What changes when only C’s location changes?</p>
+<p>Why might the dispatcher reject a lower Davies–Bouldin score?</p>
 </blockquote>
 <h2>Summary</h2>
-<p>A silhouette near zero means a point is about as close on average to another cluster as it is to its own. Inspect those points near the boundary.</p>
+<p>A silhouette starts at one pickup and compares its neighbours. Davies–Bouldin starts at a zone centre and compares scatter with separation. ARI starts with pairs of pickups and compares two assignments.</p>
+<p>Choose the question first. The contract, van capacity and road network may each have a bearing on the final route.</p>
 <h2>Glossary</h2>
 <ul>
-<li><strong>Silhouette</strong> — A normalized comparison of within-group and nearest-other-group distances.</li>
+<li><strong>Partition</strong> assigns each pickup to one group.</li>
+<li><strong>Silhouette</strong> is a scaled comparison of two mean distances.</li>
+<li><strong>Centre</strong> is the mean position of a group here.</li>
+<li><strong>Scatter</strong> is the mean distance to that centre.</li>
+<li><strong>Davies–Bouldin score</strong> averages the largest scatter-to-separation ratio of each group.</li>
+<li><strong>Adjusted Rand index</strong> measures pair agreement after correcting for chance.</li>
 </ul>
 <h2>References</h2>
-<p><a href="https://scikit-learn.org/stable/modules/clustering.html">scikit-learn.org · Clustering Metrics: Silhouette, ARI and Davies–Bouldin</a></p>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/clustering.html#clustering-evaluation">Scikit-learn guide to clustering evaluation</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.adjusted_rand_score.html">Adjusted Rand score</a></li>
+</ul>
 <h2>Related Concepts</h2>
-<p>Use the <a href="/compare">clustering playground</a> to produce different partitions. Compare the compact groups of <a href="/topic/k-means-article">K-means</a> with the curved groups that <a href="/topic/dbscan-article">DBSCAN</a> can find.</p></article></main><div id="root"></div><!--end-seo-root-->
+<p>Compare the groups formed by <a href="/topic/k-means-article">K-means</a> with the shapes that <a href="/topic/dbscan-article">DBSCAN</a> can follow.</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

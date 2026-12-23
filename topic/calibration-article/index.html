@@ -7,12 +7,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
     <!--seo-head--><title>How to Check Probability Calibration in Classifiers — Pratyaksha</title>
-    <meta name="description" content="An 80% rain forecast comes true six times in ten. Measure the calibration gap and learn how to check predicted probabilities against observed frequencies." />
+    <meta name="description" content="Group rain forecasts, build a reliability diagram and calculate a Brier score. Fit a probability correction on one set of days and check it on fresh observations." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/calibration-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="How to Check Probability Calibration in Classifiers — Pratyaksha" />
-    <meta property="og:description" content="An 80% rain forecast comes true six times in ten. Measure the calibration gap and learn how to check predicted probabilities against observed frequencies." />
+    <meta property="og:description" content="Group rain forecasts, build a reliability diagram and calculate a Brier score. Fit a probability correction on one set of days and check it on fresh observations." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/calibration-article" />
     <meta property="og:image" content="https://www.pratyaksha.in/social/4c2e9d290b03624f.png" />
     <meta property="og:image:alt" content="How to Check Probability Calibration in Classifiers — Pratyaksha" />
@@ -21,19 +21,19 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="How to Check Probability Calibration in Classifiers — Pratyaksha" />
-    <meta name="twitter:description" content="An 80% rain forecast comes true six times in ten. Measure the calibration gap and learn how to check predicted probabilities against observed frequencies." />
+    <meta name="twitter:description" content="Group rain forecasts, build a reliability diagram and calculate a Brier score. Fit a probability correction on one set of days and check it on fresh observations." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/4c2e9d290b03624f.png" />
     <meta name="twitter:image:alt" content="How to Check Probability Calibration in Classifiers — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/4c2e9d290b03624f.png","url":"https://www.pratyaksha.in/topic/calibration-article","description":"An 80% rain forecast comes true six times in ten. Measure the calibration gap and learn how to check predicted probabilities against observed frequencies.","dateModified":"2026-12-22","headline":"Probability Calibration","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Model Evaluation and Selection","item":"https://www.pratyaksha.in/course/model-evaluation"},{"@type":"ListItem","position":4,"name":"Probability Calibration","item":"https://www.pratyaksha.in/topic/calibration-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/4c2e9d290b03624f.png","url":"https://www.pratyaksha.in/topic/calibration-article","description":"Group rain forecasts, build a reliability diagram and calculate a Brier score. Fit a probability correction on one set of days and check it on fresh observations.","dateModified":"2026-12-23","headline":"Probability Calibration","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Model Evaluation and Selection","item":"https://www.pratyaksha.in/course/model-evaluation"},{"@type":"ListItem","position":4,"name":"Probability Calibration","item":"https://www.pratyaksha.in/topic/calibration-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
          2048px original. -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-DPTKcVdY.js"></script>
+    <script type="module" crossorigin src="/assets/index-BO4kXbf-.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-VLPkJPiJ.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CLJF_7rn.css">
   </head>
 
   <body>
@@ -47,8 +47,8 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="calibration-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Probability Calibration, </span>Lesson 8 of 10</span></nav><article><h1>Probability Calibration</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Probability%20Calibration%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcalibration-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Probability%20Calibration&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcalibration-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcalibration-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Do eight out of ten likely events happen?</p><h2>Prerequisites</h2>
-<p><a href="/topic/logistic-regression-article">Logistic Regression: From Probability to Prediction</a></p>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading review-typography" data-topic="calibration-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Probability Calibration, </span>Lesson 9 of 11</span></nav><article><h1>Probability Calibration</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Probability%20Calibration%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcalibration-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Probability%20Calibration&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcalibration-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcalibration-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>A weather app forecasts an 80% chance of rain. The café owner has saved ten such forecasts. How should she check them?</p><h2>Prerequisites</h2>
+<p>You need percentages and averages. We will score forecasts using a record of rainy and dry days.</p>
 <h2>Evolution</h2>
 <h3>1950: Scoring probability forecasts</h3>
 <p>Brier proposed scoring forecasts by squared differences between probabilities and observed events. It gave forecasters a way to assess more than the final yes-or-no decision.</p>
@@ -56,68 +56,161 @@
 <h3>2005: Comparing calibrated classifiers</h3>
 <p>The authors compared the probability estimates produced by several learning algorithms and studied how calibration changed their quality.</p>
 <h2>Intuition</h2>
-<p>A weather app issues ten forecasts with an 80% chance of rain. It rains six times. The app sounds too confident. How much can ten observations really tell us?</p>
+<h3>Introduction</h3>
+<p>A café has tables on a terrace. At eight each morning the owner checks a weather app before deciding whether to move the cushions inside.</p>
+<p>On Monday the app gives an 80% chance of rain. The terrace stays dry. On Tuesday the same forecast appears and it rains before lunch.</p>
+<p>The owner opens her notebook. She has recorded the probability shown at eight, before the staff set the tables. She also recorded whether it rained at the café between eight in the morning and six in the evening.</p>
+<p>The event matters. A shower at the airport after midnight would tell her little about a forecast for the café during business hours. We will assume the app forecasts precisely the event in her notebook.</p>
+<h3>Observed frequency</h3>
+<p>The owner finds ten days with an 80% forecast. She counts six rainy days. Use the slider to see how each additional rainy day changes the fraction.</p>
 <blockquote>
-<p>Enable JavaScript for this interactive example.</p>
+<p><strong>Forecast and observed frequency</strong></p>
+<p>Rain on six of ten days gives an observed rate of 60%. The forecast exceeds that rate by 20 percentage points. With eight rainy days the gap is zero.</p>
 </blockquote>
-<h3>Do eight out of ten likely events happen?</h3>
-<p>Ten forecasts each give a probability of 0.8. Change the number of events that actually happen. The signed gap separates overconfidence from underprediction.</p>
-<p>Six rainy days out of ten give an observed frequency of 0.6. The forecasts overshoot by 0.2, or 20 percentage points. Ten days offer limited evidence. Repeat this check on <a href="/topic/training-test-data-article">held-out forecasts</a> from more dates.</p>
+<p>The app gave the same probability to all ten days. Across those days the observed rain rate is 60%. The gap is 20 percentage points. Would the owner be justified in replacing the next 80% forecast with 60%?</p>
+<p>Think about a second notebook. If the next ten such forecasts contain nine rainy days, the combined record would contain 15 rainy days out of 20. The rate would move from 60% to 75%.</p>
+<p>A probability describes a pattern across comparable occasions. A dry Monday is compatible with an 80% forecast. A persistent gap across many comparable mornings gives us a reason to investigate.</p>
+<h3>Forecast groups</h3>
+<p>The app in this example issues only three probabilities. The owner collects ten examples of each. These are illustrative observations.</p>
+<table><thead><tr><th>App forecast</th><th style="text-align:right">Days</th><th style="text-align:right">Rain</th><th style="text-align:right">Dry</th><th style="text-align:right">Observed rain</th></tr></thead><tbody><tr><td>20%</td><td style="text-align:right">10</td><td style="text-align:right">4</td><td style="text-align:right">6</td><td style="text-align:right">40%</td></tr><tr><td>50%</td><td style="text-align:right">10</td><td style="text-align:right">5</td><td style="text-align:right">5</td><td style="text-align:right">50%</td></tr><tr><td>80%</td><td style="text-align:right">10</td><td style="text-align:right">6</td><td style="text-align:right">4</td><td style="text-align:right">60%</td></tr></tbody></table>
+<p>On average, the app forecasts rain half the time. It rained on 15 of the 30 days. The overall numbers agree. Look at the first and last rows separately. The app puts the two groups farther apart than the outcomes suggest.</p>
+<p>We call a forecast <strong>calibrated</strong> when the event occurs at about its stated probability over many comparable cases at each forecast level.</p>
 <h2>Mathematics</h2>
+<h3>Reliability diagram</h3>
+<p>Read the app probability across the horizontal axis. Read the observed fraction of rainy days up the vertical axis. The first row of the notebook gives a point at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.20</mn><mo separator="true">,</mo><mn>0.40</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.20,0.40)</annotation></semantics></math></span>. It lies above the diagonal.</p>
 <blockquote>
-<p>Enable JavaScript for this interactive example.</p>
+<p><strong>Reliability diagram</strong></p>
+<p>The points are (0.2, 0.4), (0.5, 0.5) and (0.8, 0.6). Only the middle point is on the line of agreement. Each group contains ten days.</p>
 </blockquote>
-<h3>Turn a forecast into a frequency</h3>
-<p>Group forecasts with similar probabilities. In this group the average prediction is 0.8. Six rainy days give an observed frequency of 0.6. The signed gap is +0.2.</p>
-<p>Even a perfectly calibrated forecast has sampling variation. With independent days and probability 0.8, the count has standard deviation √(10 × 0.8 × 0.2), about 1.26 days.</p>
-<p>Repeat with many groups and plot average prediction against observed frequency. Points near the diagonal indicate agreement. Show the group sizes so readers can judge the amount of evidence.</p>
-<p>Among cases assigned probability p, the positive fraction should approach p. With continuous forecasts, group nearby scores to estimate this relationship.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo>∣</mo><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">P(Y=1\mid\hat p=p)=p</annotation></semantics></math></span>
+<p>The diagonal marks exact agreement. Above the line the event occurs more frequently than forecast. Below it the event occurs less frequently. The distance up or down records the size of the gap.</p>
+<p>This plot is a <strong>reliability diagram</strong>. Move the rainy-day count in the 80% group. Only the rightmost point moves. Its horizontal coordinate stays at 0.8 because the forecast was issued before the outcome.</p>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span> equal one when it rains and zero when it stays dry. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>p</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat p</annotation></semantics></math></span> be the forecast. In a population with a calibrated forecast, the conditional probability satisfies</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mn>1</mn><mo>∣</mo><mover accent="true"><mi>p</mi><mo>^</mo></mover><mo>=</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">P(Y=1\mid\hat p=p)=p.</annotation></semantics></math></span>
+<p>The vertical line inside the expression means “among days with this forecast”. We estimate the probability on the left by counting rainy days in that group and dividing by the group size.</p>
+<h3>Sampling variation</h3>
+<p>Suppose ten days are independent and the true probability on each is 0.8. We expect eight rainy days. The standard deviation of the count under these assumptions is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msqrt><mrow><mi>n</mi><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>10</mn><mo>×</mo><mn>0.8</mn><mo>×</mo><mn>0.2</mn></mrow></msqrt><mo>≈</mo><mn>1.26</mn><mtext> days</mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\sqrt{np(1-p)}=\sqrt{10\times0.8\times0.2}\approx1.26\text{ days}.</annotation></semantics></math></span>
+<p>For the observed fraction, divide by ten. The resulting standard deviation is about 12.6 percentage points. A change of one day alone moves the plotted rate by ten points.</p>
+<p>The probability of six or fewer rainy days under that simple model is about 12.1%. The Python section calculates it. Seeing six rain days gives a reason to collect more records before changing the app.</p>
+<p>Rainy weather can last for days. If the outcomes are correlated, the independent-day calculation can understate the uncertainty. Keep the dates so you can check whether many observations came from the same weather system.</p>
+<h3>Brier score</h3>
+<p>The café owner would like one number for all 30 forecasts. For each day subtract the outcome from the probability and square the difference.</p>
+<p>On a rainy day with an 80% forecast the loss is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.8</mn><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>0.04</mn></mrow><annotation encoding="application/x-tex">(0.8-1)^2=0.04</annotation></semantics></math></span>. On a dry day it is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.8</mn><mo>−</mo><mn>0</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>0.64</mn></mrow><annotation encoding="application/x-tex">(0.8-0)^2=0.64</annotation></semantics></math></span>. A confident forecast pays a large penalty when the other outcome occurs.</p>
+<p>In the group with six rainy days and four dry days the total is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>0.04</mn><mo>+</mo><mn>4</mn><mo>×</mo><mn>0.64</mn><mo>=</mo><mn>2.80</mn></mrow><annotation encoding="application/x-tex">6\times0.04+4\times0.64=2.80</annotation></semantics></math></span>. The group’s mean is 0.28.</p>
+<p>The <strong>Brier score</strong> for a binary event averages those squared differences across all the days. Lower is better.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mi>S</mi><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mo stretchy="false">(</mo><msub><mover accent="true"><mi>p</mi><mo>^</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mn>2.8</mn><mo>+</mo><mn>2.5</mn><mo>+</mo><mn>2.8</mn></mrow><mn>30</mn></mfrac><mo>=</mo><mn>0.27</mn></mrow><annotation encoding="application/x-tex">BS=\frac{1}{N}\sum_{i=1}^{N}(\hat p_i-y_i)^2=\frac{2.8+2.5+2.8}{30}=0.27</annotation></semantics></math></span>
+<p>The middle group contributes 2.5 because either outcome is half a unit from 0.5 and each squared error is 0.25.</p>
+<h3>Expected Brier loss</h3>
+<p>Suppose the true chance of rain is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span>. A forecast of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> incurs loss <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(1-p)^2</annotation></semantics></math></span> when it rains and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">p^2</annotation></semantics></math></span> otherwise. Weight the losses by their true probabilities.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>q</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo stretchy="false">)</mo><msup><mi>p</mi><mn>2</mn></msup><mo>=</mo><mi>q</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mi>p</mi><mo>−</mo><mi>q</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">q(1-p)^2+(1-q)p^2=q(1-q)+(p-q)^2</annotation></semantics></math></span>
+<p>The first term is the variation in the outcome at that true probability. The second is the penalty for reporting a different probability. It vanishes when the forecast equals <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span>.</p>
+<p>Across different groups, a model can also improve its Brier score by separating days with genuinely different chances of rain. A reliability diagram and a Brier score answer different questions.</p>
 <h2>In Practice</h2>
-<h3>Calibration in practice</h3>
-<p>Fit a sigmoid or isotonic calibration map using predictions held out from base-model fitting. Check calibration and <a href="/topic/loss-functions-article">log loss</a> on a separate set.</p>
-<h3>Where it can go wrong</h3>
-<p>Small bins fluctuate. A constant forecast equal to prevalence can be calibrated while giving no useful ranking.</p>
+<h3>Recalibration</h3>
+<p>The owner writes a small lookup table. She replaces 20% with 40%, leaves 50% unchanged and replaces 80% with 60%. These are the rain rates in the first notebook. We will call this rule <strong>Recalibrated</strong>.</p>
+<p>Select <strong>First 30 days</strong>. Switch between Original and Recalibrated. The corrected points sit on the diagonal. The Brier score falls from 0.2700 to about 0.2433.</p>
+<blockquote>
+<p><strong>Calibration on fresh data</strong></p>
+<p>The next 30 days contain three, five and seven rainy days per ten. Both the original and corrected forecasts score 0.23. A constant 50% forecast scores 0.25.</p>
+</blockquote>
+<p>The correction used the answers from the first notebook. Agreement there follows from how we built the rule. Freeze the lookup table and choose <strong>Fresh 30 days</strong>.</p>
+<p>The new notebook has three rainy days in the low group, five in the middle and seven in the high group. The original 80% forecast is ten points too high. The corrected 60% forecast is ten points too low.</p>
+<p>The same pattern appears at the low end. Both rules now have a Brier score of 0.23. The improvement on the first notebook did not survive this check. A tie on 30 further days is still limited evidence.</p>
+<h3>Constant forecasts</h3>
+<p>Select <strong>Constant</strong>. The owner issues 50% every morning. The table keeps the original groups visible for accounting. The chart combines all mornings with this one forecast into a single point.</p>
+<p>It rained on half the days. That single point is perfectly aligned with the diagonal. Yet the forecast gives the owner no way to distinguish a relatively dry morning from a relatively wet one.</p>
+<p>In the fresh notebook the 20% group has three rain days and the 80% group has seven. The original app preserved that ordering. The constant forecast lost it. Its Brier score is 0.25.</p>
+<h3>Probability bins</h3>
+<p>A real app might issue 71%, 74% and 78%. There may be too few exact repeats to estimate a rate for each. Put similar predictions into intervals and show the number of observations in each interval.</p>
+<p>Use the average forecast in the interval for the horizontal coordinate. Use the observed fraction for the vertical coordinate. Wide intervals can hide opposing gaps. Narrow intervals can contain only a handful of examples.</p>
+<p>For a general classifier, train the predictor on one set of observations. Use a separate set to learn a correction.</p>
+<p>A sigmoid fits a smooth curve. Isotonic regression fits a nondecreasing sequence and can follow local variation when enough data are available.</p>
+<p>Keep an untouched period for the final evaluation. If the app changes its underlying model or the café moves, revisit the correction. A calibration map belongs to a particular forecasting process and population.</p>
+<h3>Decision thresholds</h3>
+<p>Suppose moving the cushions costs ₹60 and leaving them outside in rain costs ₹100. Assume moving them avoids the entire loss. The expected cost of leaving them outside is ₹100 times the rain probability.</p>
+<p>Above 60% the cheaper choice is to move them. At exactly 60% the costs tie. The original high forecast and the corrected high forecast can therefore lead to different actions even though their ranking of days is identical.</p>
 <h2>Implementation</h2>
-<h3>Reproduce the chart</h3>
-<p>The input is <strong>observed events</strong>. Each line prints the input, the measurements (Forecast, Observed) and the result (forecast minus frequency).</p>
-<pre><code class="language-python">def experiment(x):
-    bars = [0.8, x / 10]
-    result = bars[0] - bars[1]
-    return bars, result
+<h3>Forecast data</h3>
+<p>Each group contains ten days. Keep a group identifier so that a correction learned on the first set can be applied unchanged to the next.</p>
+<pre><code class="language-python">from statistics import mean
+from math import comb
 
-for x in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]:
-    bars, result = experiment(x)
-    print(x, [round(v, 5) for v in bars], round(result, 5))
+def notebook(counts):
+    groups, rain = [], []
+    for k, n in enumerate(counts):
+        groups.extend([k]*10)
+        rain.extend([1]*n + [0]*(10-n))
+    return groups, rain
+
+first = notebook([4, 5, 6])
+fresh = notebook([3, 5, 7])
+original = [0.2, 0.5, 0.8]
+chance = sum(comb(10, k)*0.8**k*0.2**(10-k) for k in range(7))
+print(round(chance, 4))
 </code></pre>
-<h3>Work with a dataset</h3>
-<p>The returned arrays put observed fractions first and average predictions second. Empty bins disappear. Fit any recalibration map on predictions from held-out folds, then check it on fresh examples.</p>
-<pre><code class="language-python">from sklearn.datasets import load_iris
-X, y = load_iris(return_X_y=True)
-from sklearn.model_selection import train_test_split
-X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
-from sklearn.linear_model import LogisticRegression
-from sklearn.calibration import calibration_curve
-model = LogisticRegression().fit(X, y == 1)
-score = model.predict_proba(test)[:, 1]
-print(calibration_curve(truth == 1, score))
+<p>The count calculation gives 0.1209. It assumes independent days with probability 0.8. The notebook reconstruction is for grouping and scoring, so the order of days inside each group is immaterial.</p>
+<h3>Fitting a calibration map</h3>
+<p>Estimate the rain rate for each original group using only the first notebook. The correction is a table with three entries. It needs a separate rule for a forecast value that never appeared during fitting.</p>
+<pre><code class="language-python">groups, rain = first
+corrected = [mean(y for g, y in zip(groups, rain) if g == k)
+             for k in range(3)]
+print(corrected)
+
+def score(data, rule):
+    group, outcomes = data
+    predictions = [rule[g] for g in group]
+    return mean((p-y)**2 for p, y in zip(predictions, outcomes))
+
+for data in [first, fresh]:
+    for rule in [original, corrected, [0.5]*3]:
+        print(rule, round(score(data, rule), 4))
 </code></pre>
+<h3>Calibration curves in Python</h3>
+<p>The library returns the observed fractions first. Use the average predictions for the horizontal axis. The three bins below separate the three original probabilities.</p>
+<pre><code class="language-python">from sklearn.calibration import calibration_curve
+from sklearn.metrics import brier_score_loss
+from math import isclose
+
+for data in [first, fresh]:
+    group, outcomes = data
+    for rule in [original, corrected, [0.5]*3]:
+        p = [rule[g] for g in group]
+        assert isclose(score(data, rule), brier_score_loss(outcomes, p))
+    p = [original[g] for g in group]
+    observed, predicted = calibration_curve(outcomes, p, n_bins=3)
+    print(list(zip(predicted, observed)))
+</code></pre>
+<p>Try replacing the fresh counts with four, five and six. Which rule wins now? Make that change only in the second notebook so the fitted correction stays fixed.</p>
 <h2>Test Yourself</h2>
 <blockquote>
-<p>When is this bin exactly calibrated in the sample?</p>
-<p>In the experiment, set “Observed events” to 5. Which value do you get for “Forecast minus frequency” (rounded)?</p>
-<p>Do six rainy days among ten forecasts of 80% prove the model is miscalibrated?</p>
+<p>The café stays dry after an 80% forecast. What can we conclude?</p>
+<p>Rain occurs six times on ten days with an 80% forecast. What is forecast minus observed?</p>
+<p>Which point represents the low group in the first notebook?</p>
+<p>What is the Brier loss on a dry day with an 80% forecast?</p>
+<p>Why does the lookup table fit the first notebook perfectly on the diagram?</p>
+<p>What is the Brier score of the original app on the fresh days?</p>
+<p>Why does the constant rule produce one point?</p>
+<p>What might a very wide probability interval conceal?</p>
+<p>At a rain probability of 60%, which action has lower expected cost?</p>
 </blockquote>
 <h2>Summary</h2>
-<p>Among many cases assigned a probability close to 0.8, about eight in ten should be positive. Check several probability ranges separately.</p>
+<p>The café checks a probability across comparable mornings. A reliability diagram locates the gaps. A Brier score counts the size of probability errors across individual outcomes.</p>
+<p>Use different observations to fit and evaluate a correction. A probability can agree with the overall rain rate yet offer no help in choosing which mornings need attention.</p>
 <h2>Glossary</h2>
 <ul>
-<li><strong>Reliability diagram</strong> — A graph of observed frequency against average predicted probability.</li>
+<li><strong>Calibration</strong> is agreement between forecast probabilities and event frequencies across comparable cases.</li>
+<li><strong>Reliability diagram</strong> plots observed rates against average forecasts.</li>
+<li><strong>Bin</strong> is a group of similar forecast probabilities.</li>
+<li><strong>Brier score</strong> averages squared errors between probabilities and binary outcomes.</li>
+<li><strong>Recalibration</strong> learns a mapping from model outputs to revised probabilities.</li>
 </ul>
 <h2>References</h2>
-<p><a href="https://scikit-learn.org/stable/modules/calibration.html">scikit-learn.org · Probability Calibration</a></p>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/calibration.html">Scikit-learn guide to probability calibration</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html">Brier score loss</a></li>
+</ul>
 <h2>Related Concepts</h2>
-<p>A model can rank cases well by <a href="/topic/classification-metrics-article#roc-curve">ROC AUC</a> and still give unreliable probabilities. That matters when <a href="/topic/self-training-article">self-training</a> accepts labels based on confidence.</p></article></main><div id="root"></div><!--end-seo-root-->
+<p>Compare the ranking measured by <a href="/topic/classification-metrics-article#roc-curve">ROC AUC</a> with the probabilities used in <a href="/topic/self-training-article">self-training</a>.</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

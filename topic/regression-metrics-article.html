@@ -7,12 +7,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
     <!--seo-head--><title>How MAE, MSE, RMSE and R² Measure Regression Fit — Pratyaksha</title>
-    <meta name="description" content="Change one large travel-time error and compare MAE, MSE, RMSE, R² and MAPE. See which regression metrics stay in minutes and which reward different fits." />
+    <meta name="description" content="Compare delivery forecasts with MAE, MSE, RMSE, R² and MAPE. Move one estimate, check a mean baseline and see how the cost of a delay changes the choice." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/regression-metrics-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="How MAE, MSE, RMSE and R² Measure Regression Fit — Pratyaksha" />
-    <meta property="og:description" content="Change one large travel-time error and compare MAE, MSE, RMSE, R² and MAPE. See which regression metrics stay in minutes and which reward different fits." />
+    <meta property="og:description" content="Compare delivery forecasts with MAE, MSE, RMSE, R² and MAPE. Move one estimate, check a mean baseline and see how the cost of a delay changes the choice." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/regression-metrics-article" />
     <meta property="og:image" content="https://www.pratyaksha.in/social/8ebe38cee7139021.png" />
     <meta property="og:image:alt" content="How MAE, MSE, RMSE and R² Measure Regression Fit — Pratyaksha" />
@@ -21,19 +21,19 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="How MAE, MSE, RMSE and R² Measure Regression Fit — Pratyaksha" />
-    <meta name="twitter:description" content="Change one large travel-time error and compare MAE, MSE, RMSE, R² and MAPE. See which regression metrics stay in minutes and which reward different fits." />
+    <meta name="twitter:description" content="Compare delivery forecasts with MAE, MSE, RMSE, R² and MAPE. Move one estimate, check a mean baseline and see how the cost of a delay changes the choice." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/8ebe38cee7139021.png" />
     <meta name="twitter:image:alt" content="How MAE, MSE, RMSE and R² Measure Regression Fit — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/8ebe38cee7139021.png","url":"https://www.pratyaksha.in/topic/regression-metrics-article","description":"Change one large travel-time error and compare MAE, MSE, RMSE, R² and MAPE. See which regression metrics stay in minutes and which reward different fits.","dateModified":"2026-12-22","headline":"Regression Metrics: MAE, MSE, RMSE, R² and MAPE","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Model Evaluation and Selection","item":"https://www.pratyaksha.in/course/model-evaluation"},{"@type":"ListItem","position":4,"name":"Regression Metrics: MAE, MSE, RMSE, R² and MAPE","item":"https://www.pratyaksha.in/topic/regression-metrics-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/8ebe38cee7139021.png","url":"https://www.pratyaksha.in/topic/regression-metrics-article","description":"Compare delivery forecasts with MAE, MSE, RMSE, R² and MAPE. Move one estimate, check a mean baseline and see how the cost of a delay changes the choice.","dateModified":"2026-12-23","headline":"Metrics: Regression","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Model Evaluation and Selection","item":"https://www.pratyaksha.in/course/model-evaluation"},{"@type":"ListItem","position":4,"name":"Metrics: Regression","item":"https://www.pratyaksha.in/topic/regression-metrics-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
          2048px original. -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-DPTKcVdY.js"></script>
+    <script type="module" crossorigin src="/assets/index-BO4kXbf-.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-VLPkJPiJ.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CLJF_7rn.css">
   </head>
 
   <body>
@@ -47,78 +47,170 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="regression-metrics-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Regression Metrics: MAE, MSE, RMSE, R² and MAPE, </span>Lesson 6 of 10</span></nav><article><h1>Regression Metrics: MAE, MSE, RMSE, R² and MAPE</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Regression%20Metrics%3A%20MAE%2C%20MSE%2C%20RMSE%2C%20R%C2%B2%20and%20MAPE%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fregression-metrics-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Regression%20Metrics%3A%20MAE%2C%20MSE%2C%20RMSE%2C%20R%C2%B2%20and%20MAPE&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fregression-metrics-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fregression-metrics-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>How much should one large error matter?</p><h2>Prerequisites</h2>
-<p><a href="/topic/loss-functions-article">Loss Functions: What Counts as a Mistake?</a></p>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading review-typography" data-topic="regression-metrics-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Metrics: Regression, </span>Lesson 7 of 11</span></nav><article><h1>Metrics: Regression</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Metrics%3A%20Regression%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fregression-metrics-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Metrics%3A%20Regression&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fregression-metrics-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fregression-metrics-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>A delivery estimate misses by ten minutes. How much should that trip count when the shop chooses a route planner?</p><h2>Prerequisites</h2>
+<p>You need averages and squares. We will calculate the scores for three deliveries by hand.</p>
 <h2>Evolution</h2>
 <h3>1805: Least squares in print</h3>
 <p>Legendre published a method for reconciling inconsistent measurements. Squaring each discrepancy prevented positive and negative errors from cancelling when choosing a fit.</p>
 <h3>1809: A model of measurement error</h3>
 <p>Gauss connected a bell-shaped model of errors with least squares. Under independent errors with a shared normal distribution centered at zero, the most likely fit minimizes squared discrepancies.</p>
 <h2>Intuition</h2>
-<p>Two route planners have different weaknesses. One is always a few minutes late. The other is usually right and occasionally very wrong. The error measure determines which planner you would choose.</p>
+<h3>Introduction</h3>
+<p>A bakery sends the same van on a short delivery, a trip across town and a longer run to a hotel. The driver takes 10, 20 and 30 minutes. The dispatcher kept the estimates that two route planners made before the van left.</p>
+<p>The bakery wants to put one of those planners on its order page. Customers will use the estimate to decide when to come downstairs.</p>
+<table><thead><tr><th>Delivery</th><th style="text-align:right">Actual minutes</th><th style="text-align:right">Planner A</th><th style="text-align:right">Planner B</th></tr></thead><tbody><tr><td>Local</td><td style="text-align:right">10</td><td style="text-align:right">11</td><td style="text-align:right">15</td></tr><tr><td>Across town</td><td style="text-align:right">20</td><td style="text-align:right">19</td><td style="text-align:right">25</td></tr><tr><td>Hotel</td><td style="text-align:right">30</td><td style="text-align:right">40</td><td style="text-align:right">35</td></tr></tbody></table>
+<p>The first customer expects the van a minute after it arrives. The next expects it a minute early. For the hotel, Planner A leaves the receptionist expecting the van ten minutes after the driver gets there.</p>
+<h3>Signed error</h3>
+<p>Choose <strong>Planner A</strong> and move the last estimate to 30. The first two estimates still miss by a minute each. What happens to the mean error?</p>
 <blockquote>
-<p>Enable JavaScript for this interactive example.</p>
+<p><strong>Actual and predicted times</strong></p>
+<p>At a hotel estimate of 30 the errors are +1, −1 and 0. The mean error is zero. The mean absolute error is two thirds of a minute. At 40 the absolute errors sum to 12 minutes.</p>
 </blockquote>
-<h3>How much should one large error matter?</h3>
-<p>Actual travel times are 10, 20 and 30 minutes. Forecasts are 11, 19 and a final time you control. Both bars are measured in minutes.</p>
-<p>Set the last forecast to 40 minutes. Absolute misses are 1, 1 and 10, so MAE is 4 minutes. RMSE is the square root of (1 + 1 + 100)/3, about 5.83 minutes. Which number better reflects the cost of missing a train?</p>
+<p>We subtract the actual time from the estimate. A positive error means the estimate was too long. A negative error means the van took longer than promised.</p>
+<p>The first two errors cancel. The hotel estimate is exactly right. The average of the three signed errors is zero, although two customers received the wrong time.</p>
+<p>The dispatcher might find the direction useful. A planner that usually underestimates the trip keeps people waiting. To measure the size of a typical miss, we need a way to count errors in either direction.</p>
+<h3>Absolute error</h3>
+<p>Put the last estimate back at 40. Ignore the signs for a moment. Planner A misses by one minute, one minute and ten minutes. Those misses add up to 12 minutes across three trips.</p>
+<p>Planner B misses by five minutes every time. Its total is 15 minutes. If every minute of error costs the bakery the same amount, choose A.</p>
+<p>The hotel has a different arrangement. If the driver and the receiving team miss each other by more than eight minutes, the driver must book a second unloading slot. Which planner would the hotel prefer?</p>
 <h2>Mathematics</h2>
+<h3>Mean absolute error</h3>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">y_i</annotation></semantics></math></span> be the actual time and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\hat y_i</annotation></semantics></math></span> the estimate for trip <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>=</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">e_i=\hat y_i-y_i</annotation></semantics></math></span>. The vertical bars around an error tell us to take its magnitude. The sample contains <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> trips.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">E</mi></mrow><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi mathvariant="normal">∣</mi><msub><mi>e</mi><mi>i</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>10</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mn>4</mn><mtext> minutes</mtext></mrow><annotation encoding="application/x-tex">\mathrm{MAE}=\frac{1}{n}\sum_{i=1}^n |e_i|=\frac{1+1+10}{3}=4\text{ minutes}</annotation></semantics></math></span>
+<p>The <strong>mean absolute error</strong> gives each additional minute the same weight. If the last estimate increases from 40 to 41, the total absolute error rises by a minute. The average rises by a third of a minute.</p>
+<h3>Mean squared error and RMSE</h3>
+<p>Now give a larger miss more influence. Select Planner A. Move the last estimate from 30 to 31, then from 40 to 41. Both moves add a minute. Watch the last column of the table.</p>
 <blockquote>
-<p>Enable JavaScript for this interactive example.</p>
+<p><strong>Squared errors and R²</strong></p>
+<p>Moving from zero error to one adds one squared minute. Moving from ten to eleven adds 21. With the last estimate at 40 the sum is 102 and the mean is 34.</p>
 </blockquote>
-<h3>Compare the same three misses</h3>
-<p>Set the final forecast to 40. The errors are 1, −1 and 10. Signed errors can cancel. Taking absolute values gives an average of 12/3 = 4 minutes.</p>
-<p>Squaring instead gives 1 + 1 + 100 = 102. Divide by three and take the square root. RMSE is √34, or 5.83 minutes. The last ride supplies nearly all the <a href="/topic/loss-functions-article">squared error</a>.</p>
-<p>The actual times have mean 20 and total squared deviation 200. Relative to that constant prediction the model explains 1 − 102/200 = 0.49 of the variation. On new data this score can fall below zero.</p>
-<p>Each e is a prediction minus its observation. All three scores average over n predictions. For MSE the units are squared, so the square root is needed to report minutes again.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>M</mi><mi>A</mi><mi>E</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><mi mathvariant="normal">∣</mi><msub><mi>e</mi><mi>i</mi></msub><mi mathvariant="normal">∣</mi></mrow><mi>n</mi></mfrac><mo separator="true">,</mo><mspace width="1em"></mspace><mi>M</mi><mi>S</mi><mi>E</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><msubsup><mi>e</mi><mi>i</mi><mn>2</mn></msubsup></mrow><mi>n</mi></mfrac><mo separator="true">,</mo><mspace width="1em"></mspace><mi>R</mi><mi>M</mi><mi>S</mi><mi>E</mi><mo>=</mo><msqrt><mrow><mi>M</mi><mi>S</mi><mi>E</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">MAE=\frac{\sum|e_i|}{n},\quad MSE=\frac{\sum e_i^2}{n},\quad RMSE=\sqrt{MSE}</annotation></semantics></math></span>
+<p>The first move changes the squared error from zero to one. The second changes it from 100 to 121. A further minute matters more when the estimate is already far away.</p>
+<p>The <strong>mean squared error</strong> averages these squares. For A, the hotel alone contributes 100 of the 102 squared minutes.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msubsup><mi>e</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>100</mn></mrow><mn>3</mn></mfrac><mo>=</mo><mn>34</mn><msup><mtext> minutes</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{MSE}=\frac{1}{n}\sum_{i=1}^n e_i^2=\frac{1+1+100}{3}=34\text{ minutes}^2</annotation></semantics></math></span>
+<p>A dispatcher reads a clock in minutes. Take the square root after averaging to return to those units. The result is the <strong>root mean squared error</strong>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>=</mo><msqrt><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow></msqrt><mo>=</mo><msqrt><mn>34</mn></msqrt><mo>≈</mo><mn>5.83</mn><mtext> minutes</mtext></mrow><annotation encoding="application/x-tex">\mathrm{RMSE}=\sqrt{\mathrm{MSE}}=\sqrt{34}\approx5.83\text{ minutes}</annotation></semantics></math></span>
+<p>Taking the square root of each square before averaging would give us MAE again. The order of these operations determines how much influence the ten-minute miss keeps.</p>
+<h3>Model comparison</h3>
+<p>Planner B contributes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mo>+</mo><mn>25</mn><mo>+</mo><mn>25</mn><mo>=</mo><mn>75</mn></mrow><annotation encoding="application/x-tex">25+25+25=75</annotation></semantics></math></span> squared minutes. Its MSE is 25 and its RMSE is five minutes. The table now gives two answers to the dispatcher’s question.</p>
+<table><thead><tr><th>Measure</th><th style="text-align:right">Planner A</th><th style="text-align:right">Planner B</th></tr></thead><tbody><tr><td>MAE in minutes</td><td style="text-align:right">4</td><td style="text-align:right">5</td></tr><tr><td>MSE in squared minutes</td><td style="text-align:right">34</td><td style="text-align:right">25</td></tr><tr><td>RMSE in minutes</td><td style="text-align:right">5.83</td><td style="text-align:right">5</td></tr></tbody></table>
+<p>MAE favours A. RMSE favours B. MSE and RMSE always rank models in the same order on the same predictions because a square root preserves the order of nonnegative numbers.</p>
+<p>For any one planner, RMSE is at least as large as MAE. The difference comes from variation in the sizes of the misses. With B all three sizes are equal, so the two scores coincide.</p>
+<h3>Coefficient of determination (R²)</h3>
+<p>Imagine writing the same estimate on every order. Once the trips are over, the average of 10, 20 and 30 is 20 minutes. Predicting 20 for all of them gives squared errors of 100, zero and 100.</p>
+<p>The lower bar in the animation shows that reference total. The upper bar shows the planner’s sum of squared errors, often abbreviated <strong>SSE</strong>.</p>
+<p>The coefficient of determination, <strong>R²</strong>, measures the reduction in squared error relative to that reference. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">\bar y</annotation></semantics></math></span> for the mean of the observed times.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>y</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mn>102</mn><mn>200</mn></mfrac><mo>=</mo><mn>0.49</mn></mrow><annotation encoding="application/x-tex">R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}=1-\frac{102}{200}=0.49</annotation></semantics></math></span>
+<p>Planner A reduces squared error by 49% relative to this constant. Planner B reduces it by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>75</mn><mi mathvariant="normal">/</mi><mn>200</mn><mo>=</mo><mn>0.625</mn></mrow><annotation encoding="application/x-tex">1-75/200=0.625</annotation></semantics></math></span>. Neither number tells us how many trips arrived on time.</p>
+<p>Set the hotel estimate to 45. The model total becomes 227. The reference total stays at 200. The score falls to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>227</mn><mi mathvariant="normal">/</mi><mn>200</mn><mo>=</mo><mo>−</mo><mn>0.135</mn></mrow><annotation encoding="application/x-tex">1-227/200=-0.135</annotation></semantics></math></span>. The mean would have done better on these trips.</p>
+<p>The reference uses the mean of the trips being scored. We only know it after observing the outcomes.</p>
+<p>For a real dispatch comparison, also test an estimate the bakery could have issued in advance, such as last week’s typical time for each route.</p>
+<p>If every trip takes the same time, the reference error is zero. The fraction above is undefined. Check how your software handles that case before averaging scores across routes.</p>
 <h2>In Practice</h2>
-<h3>Regression scores in practice</h3>
-<p>R² compares squared errors with predicting the observed mean.</p>
-<p>Here it is 1 − 102/200 = 0.49. MAPE averages absolute errors divided by absolute actuals. Here the three percentages are 10%, 5% and about 33.3%.</p>
-<h3>Where it can go wrong</h3>
-<p>MAPE is undefined at zero actuals. R² can be negative on new data. Compare against a practical baseline in the units people use.</p>
+<h3>Mean absolute percentage error</h3>
+<p>A one-minute miss is a tenth of a ten-minute trip. The same minute is a twentieth of a twenty-minute trip. The bakery may care about error relative to the time each customer expected to spend waiting.</p>
+<p>Divide each absolute error by the magnitude of its actual time. Average the fractions and express the result as a percentage. This is <strong>mean absolute percentage error</strong>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">E</mi></mrow><mo>=</mo><mfrac><mrow><mn>100</mn><mi mathvariant="normal">%</mi></mrow><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mfrac><mrow><mi mathvariant="normal">∣</mi><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mi mathvariant="normal">∣</mi></mrow><mrow><mi mathvariant="normal">∣</mi><msub><mi>y</mi><mi>i</mi></msub><mi mathvariant="normal">∣</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{MAPE}=\frac{100\%}{n}\sum_i\frac{|y_i-\hat y_i|}{|y_i|}</annotation></semantics></math></span>
+<p>Planner A gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>10</mn><mi mathvariant="normal">%</mi><mo>+</mo><mn>5</mn><mi mathvariant="normal">%</mi><mo>+</mo><mn>33.33</mn><mi mathvariant="normal">%</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>3</mn><mo>≈</mo><mn>16.11</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">(10\%+5\%+33.33\%)/3\approx16.11\%</annotation></semantics></math></span>. Each trip gets one vote after we divide by its own duration.</p>
+<blockquote>
+<p><strong>Percentage error near zero</strong></p>
+<p>Hold the first estimate at 11. An actual duration of one minute gives a 1,000% absolute error on that order. At zero the percentage cannot be calculated. MAE remains available.</p>
+</blockquote>
+<p>Move the first trip down to one minute. Keep the estimate at 11. The difference is ten minutes, exactly the size of the hotel miss. Yet the first trip contributes 1,000% and the hotel contributes about 33%.</p>
+<p>At zero minutes the customer collected the order at the bakery. There is no duration to divide by. Reporting an enormous number in place of the division can make a month of deliveries look worse because one person walked in.</p>
+<p>If collections and deliveries are distinct services, report them separately. If the question concerns minutes lost across both services, an absolute error still has meaning at zero.</p>
+<h3>Cost of errors</h3>
+<p>Return to the original trips. Suppose a minute of error costs ₹10 and a hotel miss greater than eight minutes adds a ₹200 rebooking fee.</p>
+<p>Planner A costs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>×</mo><mn>10</mn><mo>+</mo><mn>200</mn><mo>=</mo><mn>320</mn></mrow><annotation encoding="application/x-tex">12\times10+200=320</annotation></semantics></math></span> rupees. Planner B costs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>150</mn></mrow><annotation encoding="application/x-tex">15\times10=150</annotation></semantics></math></span> rupees. The bakery would choose B for this arrangement.</p>
+<p>A squared error also favours B here. It does not tell the bakery that the difference is ₹170. If you know the price of a specific mistake, calculate it directly.</p>
+<h3>Asymmetric costs</h3>
+<p>Suppose the bakery mainly wants to avoid making someone wait outside. With our sign convention, a negative error means the van arrived after the estimate. An early arrival has a different consequence.</p>
+<p>Report the fraction of late trips and the minutes late alongside the average error.</p>
+<p>Compare the planners on the same future routes. Check hotel trips separately if their fees differ. Collect more trips before estimating a monthly budget.</p>
 <h2>Implementation</h2>
-<h3>Reproduce the chart</h3>
-<p>The input is <strong>final forecast</strong>. Each line prints the input, the measurements (MAE, RMSE) and the result (rmse in minutes).</p>
-<pre><code class="language-python">from math import e, sqrt
+<h3>Regression metrics in Python</h3>
+<p>Run these blocks in order. The first calculation follows the table. The MAPE result is a percentage. A missing percentage is represented by <code>None</code>.</p>
+<pre><code class="language-python">from math import sqrt
+from statistics import mean
 
-def experiment(x):
-    errors = [1, -1, x - 30]
-    mse = sum((e * e for e in errors)) / 3
-    bars = [sum(map(abs, errors)) / 3, sqrt(mse)]
-    result = bars[1]
-    return bars, result
+actual = [10, 20, 30]
+A = [11, 19, 40]
+B = [15, 25, 35]
 
-for x in [15, 20, 25, 28, 29, 30, 31, 32, 35, 40, 45]:
-    bars, result = experiment(x)
-    print(x, [round(v, 5) for v in bars], round(result, 5))
+def evaluate(y, estimates):
+    errors = [p - t for p, t in zip(estimates, y)]
+    squares = [e**2 for e in errors]
+    reference = sum((t - mean(y))**2 for t in y)
+    return {
+        &quot;MAE&quot;: mean(abs(e) for e in errors),
+        &quot;MSE&quot;: mean(squares),
+        &quot;RMSE&quot;: sqrt(mean(squares)),
+        &quot;R2&quot;: 1 - sum(squares)/reference if reference else None,
+        &quot;MAPE&quot;: 100*mean(abs(e/t) for e, t in zip(errors, y))
+                if all(y) else None,
+    }
+
+for planner in [A, B]:
+    print(evaluate(actual, planner))
 </code></pre>
-<h3>Work with a dataset</h3>
-<p>The two forecasts in the second example reverse their ranking under MAE and RMSE. Write down the cost of one nine-minute delay and compare it with four three-minute delays before choosing a metric.</p>
-<pre><code class="language-python">from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-truth = [10, 20, 30, 40]
-for pred in [[13, 23, 33, 43], [10, 20, 30, 49]]:
-    print(&quot;MAE&quot;, mean_absolute_error(truth, pred))
-    print(&quot;RMSE&quot;, mean_squared_error(truth, pred)**0.5)
-    print(&quot;R squared&quot;, r2_score(truth, pred))
+<h3>Verification with scikit-learn</h3>
+<p>For each hotel estimate, compare our result with scikit-learn. The library returns a fraction for MAPE, so multiply by 100 for the percentage shown here.</p>
+<pre><code class="language-python">from math import isclose
+from sklearn.metrics import mean_absolute_error, mean_squared_error
+from sklearn.metrics import r2_score, mean_absolute_percentage_error
+
+for last in range(15, 51):
+    p = [11, 19, last]
+    result = evaluate(actual, p)
+    assert isclose(result[&quot;MAE&quot;], mean_absolute_error(actual, p))
+    assert isclose(result[&quot;MSE&quot;], mean_squared_error(actual, p))
+    assert isclose(result[&quot;R2&quot;], r2_score(actual, p))
+    assert isclose(result[&quot;MAPE&quot;], 100*mean_absolute_percentage_error(actual, p))
+
+print(evaluate(actual, [11, 19, 45]))
+print(evaluate([0, 20, 30], A))
 </code></pre>
+<p>The first result has a negative R². The second keeps the errors in minutes and leaves the percentage undefined.</p>
+<h3>Cost calculation</h3>
+<p>The hotel is the last entry in each list. Try changing the rebooking fee. At what fee do the two planners cost the same?</p>
+<pre><code class="language-python">def cost(estimates, fee):
+    misses = [abs(p-t) for p, t in zip(estimates, actual)]
+    return 10*sum(misses) + (fee if misses[-1] &gt; 8 else 0)
+
+for fee in [0, 30, 200]:
+    print(fee, cost(A, fee), cost(B, fee))
+</code></pre>
+<p>At ₹30 the fee exactly cancels A’s three-minute advantage. The forecasts stayed fixed throughout the comparison.</p>
 <h2>Test Yourself</h2>
 <blockquote>
-<p>Which score has squared units?</p>
-<p>In the experiment, set “Final forecast” to 30. Which value do you get for “RMSE in minutes” (rounded)?</p>
-<p>One planner misses by 3 on four trips. Another misses by 9 once and gets three trips right. Which has smaller MAE?</p>
+<p>The van takes 20 minutes and the estimate is 19. What is the signed error here?</p>
+<p>The errors are +1, −1 and zero. What is the MAE?</p>
+<p>Planner A has squared errors of 1, 1 and 100. What is RMSE?</p>
+<p>Which planner has the smaller MAE on the original trips?</p>
+<p>Which planner has the smaller RMSE?</p>
+<p>What does an R² of −0.135 mean here?</p>
+<p>What happens to MAPE for a zero-minute collection?</p>
+<p>A ₹30 hotel fee is added to A. Each minute costs ₹10. Who wins?</p>
+<p>Why are MAE and RMSE both five for B?</p>
 </blockquote>
 <h2>Summary</h2>
-<p>Squaring errors makes RMSE sensitive to occasional large misses. MAE reports the average size of a miss in the original units.</p>
+<p>A signed error retains direction. MAE counts minutes. Squaring gives large misses more influence. RMSE brings that calculation back to minutes. R² compares squared error with a constant reference.</p>
+<p>MAPE asks how large the miss is relative to each actual value. Check the denominator. Where the bakery knows its costs, translate the errors into money before choosing a planner.</p>
 <h2>Glossary</h2>
 <ul>
-<li><strong>Residual magnitude</strong> — The absolute gap between a prediction and its observed target.</li>
+<li><strong>Error</strong> is the estimate minus the actual time in this lesson.</li>
+<li><strong>MAE</strong> averages the magnitudes of the errors.</li>
+<li><strong>MSE</strong> averages their squares.</li>
+<li><strong>RMSE</strong> takes the square root of MSE.</li>
+<li><strong>R²</strong> measures the reduction in squared error relative to the observed mean.</li>
+<li><strong>MAPE</strong> averages individual absolute percentage errors.</li>
 </ul>
 <h2>References</h2>
-<p><a href="https://scikit-learn.org/stable/modules/model_evaluation.html">scikit-learn.org · Regression Metrics: MAE, MSE, RMSE, R² and MAPE</a></p>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html#regression-metrics">Scikit-learn guide to regression metrics</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_percentage_error.html">Mean absolute percentage error</a></li>
+</ul>
 <h2>Related Concepts</h2>
-<p>Choose a <a href="/topic/loss-functions-article">loss function</a> that reflects the cost of mistakes. Compare the resulting forecasts on <a href="/topic/training-test-data-article">held-out data</a> to estimate performance on future trips.</p></article></main><div id="root"></div><!--end-seo-root-->
+<p>Compare the penalties used by <a href="/topic/loss-functions-article">loss functions</a>. Use <a href="/topic/training-test-data-article">held-out data</a> to measure performance on trips the planner has never seen.</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

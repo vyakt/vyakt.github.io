@@ -7,12 +7,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
     <!--seo-head--><title>How K-Fold Cross-Validation Works in Python — Pratyaksha</title>
-    <meta name="description" content="Change one fold’s accuracy and recompute the average. Learn how K-fold cross-validation evaluates a model and why the spread of scores matters." />
+    <meta name="description" content="Follow ten deliveries through five training and validation rounds. Compare mean and median forecasts, then test grouped and time-ordered splits for leakage." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/cross-validation-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="How K-Fold Cross-Validation Works in Python — Pratyaksha" />
-    <meta property="og:description" content="Change one fold’s accuracy and recompute the average. Learn how K-fold cross-validation evaluates a model and why the spread of scores matters." />
+    <meta property="og:description" content="Follow ten deliveries through five training and validation rounds. Compare mean and median forecasts, then test grouped and time-ordered splits for leakage." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/cross-validation-article" />
     <meta property="og:image" content="https://www.pratyaksha.in/social/7f5987a9c2df96f7.png" />
     <meta property="og:image:alt" content="How K-Fold Cross-Validation Works in Python — Pratyaksha" />
@@ -21,19 +21,19 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="How K-Fold Cross-Validation Works in Python — Pratyaksha" />
-    <meta name="twitter:description" content="Change one fold’s accuracy and recompute the average. Learn how K-fold cross-validation evaluates a model and why the spread of scores matters." />
+    <meta name="twitter:description" content="Follow ten deliveries through five training and validation rounds. Compare mean and median forecasts, then test grouped and time-ordered splits for leakage." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/7f5987a9c2df96f7.png" />
     <meta name="twitter:image:alt" content="How K-Fold Cross-Validation Works in Python — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/7f5987a9c2df96f7.png","url":"https://www.pratyaksha.in/topic/cross-validation-article","description":"Change one fold’s accuracy and recompute the average. Learn how K-fold cross-validation evaluates a model and why the spread of scores matters.","dateModified":"2026-12-21","headline":"Cross-Validation","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Model Evaluation and Selection","item":"https://www.pratyaksha.in/course/model-evaluation"},{"@type":"ListItem","position":4,"name":"Cross-Validation","item":"https://www.pratyaksha.in/topic/cross-validation-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/7f5987a9c2df96f7.png","url":"https://www.pratyaksha.in/topic/cross-validation-article","description":"Follow ten deliveries through five training and validation rounds. Compare mean and median forecasts, then test grouped and time-ordered splits for leakage.","dateModified":"2026-12-23","headline":"Cross-Validation","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Model Evaluation and Selection","item":"https://www.pratyaksha.in/course/model-evaluation"},{"@type":"ListItem","position":4,"name":"Cross-Validation","item":"https://www.pratyaksha.in/topic/cross-validation-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
          2048px original. -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-DPTKcVdY.js"></script>
+    <script type="module" crossorigin src="/assets/index-BO4kXbf-.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-VLPkJPiJ.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CLJF_7rn.css">
   </head>
 
   <body>
@@ -47,75 +47,185 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="cross-validation-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Cross-Validation, </span>Lesson 2 of 10</span></nav><article><h1>Cross-Validation</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Cross-Validation%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcross-validation-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Cross-Validation&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcross-validation-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcross-validation-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>How much can a single difficult fold change the score?</p><h2>Prerequisites</h2>
-<p><a href="/topic/training-test-data-article">Training and Test Data: The Exam You Never Show the Student</a></p>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading review-typography" data-topic="cross-validation-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Cross-Validation, </span>Lesson 2 of 11</span></nav><article><h1>Cross-Validation</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Cross-Validation%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcross-validation-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Cross-Validation&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcross-validation-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcross-validation-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>A dispatcher tests a delivery estimate on two trips. Would a different pair give the same verdict?</p><h2>Prerequisites</h2>
+<p>You need an average, a median and the size of a difference. We will fit a small forecasting rule by hand.</p>
 <h2>Evolution</h2>
 <h3>1974: Cross-validatory choice</h3>
 <p>Stone studied how predictions on omitted observations could guide the choice and assessment of statistical procedures.</p>
 <h3>1995: Resampling for model selection</h3>
 <p>Kohavi compared cross-validation and bootstrap estimates on classification problems. Fold construction and sample size affected the reliability of estimated accuracy.</p>
 <h2>Intuition</h2>
-<p>Two models score 88% and 90% on one small test set. Would the ranking survive a different choice of test rows? Cross-validation moves the held-out boundary and repeats the fit.</p>
+<h3>Introduction</h3>
+<p>A dispatcher has ten completed deliveries. The booking screen needs a default travel time before a driver accepts a job. The dispatcher is considering two rules.</p>
+<p>The first rule uses the mean duration of past trips. The second sorts the durations and takes the middle value. With an even number of trips, it averages the middle two. That value is the median.</p>
+<p>The dispatcher has already taken care of a separate final test. The next week’s deliveries will stay out of the comparison until a rule has been chosen. Here are the ten earlier trips in time order.</p>
+<table><thead><tr><th style="text-align:right">Trip</th><th>Customer</th><th style="text-align:right">Minutes</th></tr></thead><tbody><tr><td style="text-align:right">1</td><td>A</td><td style="text-align:right">10</td></tr><tr><td style="text-align:right">2</td><td>B</td><td style="text-align:right">12</td></tr><tr><td style="text-align:right">3</td><td>C</td><td style="text-align:right">14</td></tr><tr><td style="text-align:right">4</td><td>D</td><td style="text-align:right">16</td></tr><tr><td style="text-align:right">5</td><td>E</td><td style="text-align:right">40</td></tr><tr><td style="text-align:right">6</td><td>A</td><td style="text-align:right">11</td></tr><tr><td style="text-align:right">7</td><td>B</td><td style="text-align:right">13</td></tr><tr><td style="text-align:right">8</td><td>C</td><td style="text-align:right">15</td></tr><tr><td style="text-align:right">9</td><td>D</td><td style="text-align:right">17</td></tr><tr><td style="text-align:right">10</td><td>E</td><td style="text-align:right">42</td></tr></tbody></table>
+<p>Customer E lives beyond a toll plaza. Both journeys to E took much longer than the trips into town.</p>
+<h3>Training and validation sets</h3>
+<p>Imagine putting the first two trip records in an envelope. The dispatcher can inspect the other eight. The mean of those eight durations is 21 minutes. Write 21 on both predictions before opening the envelope.</p>
+<p>The real times were ten and twelve minutes. The estimates missed by eleven and nine minutes. The average size of a miss was ten minutes.</p>
+<p>Switch to <strong>Training median</strong>. The two middle times in the remaining records are 15 and 16. The estimate is 15.5 minutes. This time the misses average 4.5 minutes.</p>
 <blockquote>
-<p>Enable JavaScript for this interactive example.</p>
+<p><strong>Training and validation folds</strong></p>
+<p>Round one checks rows 1 and 2. The other eight values sum to 168. Their mean of 21 misses by 11 and 9 minutes. In round two, rows 3 and 4 are checked and the training mean changes to 20.</p>
 </blockquote>
-<h3>How much can a single difficult fold change the score?</h3>
-<p>Five equally sized folds take turns as the validation set. Four accuracies are fixed. Lower the fifth to simulate a harder slice of the data.</p>
+<p>Move to round five. The envelope now holds 17 and 42. The mean rule predicts 16.375. The median rule predicts 13.5. The first rule has the smaller error on this pair.</p>
+<p>The choice of envelope changed the apparent winner. Before trusting either result, the dispatcher decides to try every envelope in a fixed set.</p>
+<h3>K-fold cross-validation</h3>
+<p>Divide the ten rows into five pairs. Each pair becomes the validation set once. We call each part a <strong>fold</strong>. In every round the other eight trips form the training set.</p>
+<p>Select <strong>Play</strong>. Follow row one. It is checked in the first round, then returns to the training data for each remaining round. The estimate must be recalculated every time the training data change.</p>
+<p>This procedure is <strong>five-fold cross-validation</strong>. Each of the ten trips gets a prediction from a rule fitted without that trip. We will compare both rules using exactly the same folds.</p>
 <h2>Mathematics</h2>
+<h3>Validation error</h3>
+<p>Use the mean rule. In round three we put trips five and six aside. The remaining times add up to 139 minutes. The fitted prediction is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>139</mn><mi mathvariant="normal">/</mi><mn>8</mn><mo>=</mo><mn>17.375</mn></mrow><annotation encoding="application/x-tex">139/8=17.375</annotation></semantics></math></span> minutes.</p>
+<p>The held-out times are 40 and 11. The two absolute errors are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mn>40</mn><mo>−</mo><mn>17.375</mn><mi mathvariant="normal">∣</mi><mo>=</mo><mn>22.625</mn></mrow><annotation encoding="application/x-tex">|40-17.375|=22.625</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mn>11</mn><mo>−</mo><mn>17.375</mn><mi mathvariant="normal">∣</mi><mo>=</mo><mn>6.375</mn></mrow><annotation encoding="application/x-tex">|11-17.375|=6.375</annotation></semantics></math></span>. Their mean is 14.5 minutes.</p>
 <blockquote>
-<p>Enable JavaScript for this interactive example.</p>
+<p><strong>Error by fold</strong></p>
+<p>The training mean produces fold errors of 10, 5, 14.5, 6.25 and 13.125 minutes. The corresponding median errors are 4.5, 1, 14.5, 1 and 16 minutes.</p>
 </blockquote>
-<h3>Follow one row across five fits</h3>
-<p>Divide 100 rows into groups of 20. The first group is held out once and used for training four times. A row in that group receives exactly one prediction from a model trained without it.</p>
-<p>At a fifth score of 50%, the five models get 16, 18, 17, 19 and 10 answers right. Their combined count is 80 out of 100. Equal fold sizes let us take the simple mean.</p>
-<p>The last group contributes half the mistakes. Check whether it contains a different time period or a difficult customer segment. Overlapping training sets also mean the five scores are dependent.</p>
-<p>The score s for fold k comes from a model fitted on the other folds. With unequal fold sizes and a per-row metric, weight each score by its number of validation rows.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>s</mi><mo>ˉ</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>K</mi></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><msub><mi>s</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\bar s=\frac1K\sum_{k=1}^K s_k</annotation></semantics></math></span>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">V_k</annotation></semantics></math></span> contain the row numbers in fold <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi><mrow><mo stretchy="false">(</mo><mo>−</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msubsup></mrow><annotation encoding="application/x-tex">\hat y_i^{(-k)}</annotation></semantics></math></span> be the prediction for trip <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> after fitting on all the other folds. The superscript reminds us which observations were left out.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mi>k</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mi>k</mi></msub><mi mathvariant="normal">∣</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>V</mi><mi>k</mi></msub></mrow></munder><mi mathvariant="normal">∣</mi><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><msubsup><mover accent="true"><mi>y</mi><mo>^</mo></mover><mi>i</mi><mrow><mo stretchy="false">(</mo><mo>−</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></msubsup><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">E_k=\frac{1}{|V_k|}\sum_{i\in V_k}|y_i-\hat y_i^{(-k)}|</annotation></semantics></math></span>
+<p>This is the <strong>mean absolute error</strong> for the fold. It measures the size of an error in minutes. The signs disappear before the errors are added.</p>
+<h3>Mean validation error</h3>
+<p>Read down the estimates first. The mean changes sharply in rounds three and five. Each of those training sets has lost one of the long trips to customer E.</p>
+<table><thead><tr><th style="text-align:right">Round</th><th>Held-out rows</th><th style="text-align:right">Fitted mean</th><th style="text-align:right">Mean rule MAE</th><th style="text-align:right">Median rule MAE</th></tr></thead><tbody><tr><td style="text-align:right">1</td><td>1, 2</td><td style="text-align:right">21</td><td style="text-align:right">10</td><td style="text-align:right">4.5</td></tr><tr><td style="text-align:right">2</td><td>3, 4</td><td style="text-align:right">20</td><td style="text-align:right">5</td><td style="text-align:right">1</td></tr><tr><td style="text-align:right">3</td><td>5, 6</td><td style="text-align:right">17.375</td><td style="text-align:right">14.5</td><td style="text-align:right">14.5</td></tr><tr><td style="text-align:right">4</td><td>7, 8</td><td style="text-align:right">20.25</td><td style="text-align:right">6.25</td><td style="text-align:right">1</td></tr><tr><td style="text-align:right">5</td><td>9, 10</td><td style="text-align:right">16.375</td><td style="text-align:right">13.125</td><td style="text-align:right">16</td></tr></tbody></table>
+<p>Every fold contains two trips. Giving each fold equal weight therefore gives each delivery equal weight. The cross-validation result for the mean rule is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>E</mi><mo>ˉ</mo></mover><mo>=</mo><mfrac><mrow><mn>10</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>14.5</mn><mo>+</mo><mn>6.25</mn><mo>+</mo><mn>13.125</mn></mrow><mn>5</mn></mfrac><mo>=</mo><mn>9.775</mn><mtext> minutes</mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\bar E=\frac{10+5+14.5+6.25+13.125}{5}=9.775\text{ minutes}.</annotation></semantics></math></span>
+<p>For the median rule the total of the five fold scores is 37 minutes. Dividing by five gives 7.4 minutes. The median wins this comparison on average, although its worst fold is worse than the mean’s worst fold.</p>
+<h3>Out-of-fold predictions</h3>
+<p>Collect the two estimates from each round and place them beside the corresponding original records. Every row now has one <strong>out-of-fold prediction</strong>. The mean rule repeats 21 twice, then 20 twice, and so on.</p>
+<p>If the folds have different sizes, averaging those individual absolute errors gives the pooled error per trip. Weight each fold’s MAE by its size.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>E</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>k</mi></munder><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mi>k</mi></msub><mi mathvariant="normal">∣</mi><msub><mi>E</mi><mi>k</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>k</mi></munder><mi mathvariant="normal">∣</mi><msub><mi>V</mi><mi>k</mi></msub><mi mathvariant="normal">∣</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">E_{\mathrm{pooled}}=\frac{\sum_k |V_k| E_k}{\sum_k |V_k|}</annotation></semantics></math></span>
+<p>For example, suppose a weekday fold has eight trips with average error two and a weekend fold has two trips with average error ten. The unweighted mean of the two scores is six. The pooled error per trip is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>8</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>10</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>10</mn><mo>=</mo><mn>3.6</mn></mrow><annotation encoding="application/x-tex">(8\times2+2\times10)/10=3.6</annotation></semantics></math></span>.</p>
+<p>The formula works here because MAE is an average of individual losses. For a score such as F1, adding predictions across folds and calculating a single F1 can give a different answer from averaging fold scores.</p>
+<h3>Variation across folds</h3>
+<p>A fold containing a long trip can change the result substantially. Look at the individual errors before quoting the mean. If the dispatcher may have to cover the toll road, those large misses matter.</p>
+<p>Any two training sets in this five-fold example share six of their eight rows.</p>
+<p>That overlap makes the fold scores dependent. Their spread describes these splits. Treating them as independent experiments can give misleading uncertainty estimates.</p>
 <h2>In Practice</h2>
-<h3>Cross-validation in practice</h3>
-<p>Use stratified folds for class proportions, group folds for repeated customers and forward splits for future predictions. Fit preprocessing again inside each fold.</p>
-<h3>Where it can go wrong</h3>
-<p>Selecting the best settings and reporting the same cross-validation score is optimistic. Use an outer evaluation loop or an untouched <a href="/topic/training-test-data-article">test set</a>.</p>
+<h3>Grouped cross-validation</h3>
+<p>Suppose the booking screen is intended for customers the dispatcher has never served. In our first split, trip one is hidden but trip six remains visible. Both belong to customer A.</p>
+<p>The simple mean rule never looks up a customer identifier. A more elaborate model might memorise a customer’s usual route. Testing it on a second delivery to the same address could make the task much easier.</p>
+<p>Select <strong>By customer</strong>. Both trips from a customer now leave the training set together. Go to round five. The dispatcher must estimate both toll-road trips using only the shorter journeys.</p>
+<blockquote>
+<p><strong>Split strategies</strong></p>
+<p>Customer E’s two trips are 40 and 42 minutes. Leaving both out gives a training mean of 13.5 and MAE of 27.5. In forward evaluation the first two trips provide the initial history.</p>
+</blockquote>
+<p>The remaining trips average 13.5 minutes. The two errors are 26.5 and 28.5 minutes. Their average is 27.5. Across all five customer groups the mean rule scores 11 minutes and the median rule scores 7.8.</p>
+<p>The grouped split measures performance on unseen customers. It may be the wrong design for a service that mainly forecasts repeat deliveries to known locations. Decide which experience the next customer will have.</p>
+<h3>Time series splits</h3>
+<p>A dispatcher working on Tuesday cannot use a journey completed on Friday. The first animation allowed later trips to help predict earlier ones. That is a problem when the intended task is forecasting forward in time.</p>
+<p>Select <strong>Forward in time</strong>. The first two trips now provide the initial history. Fit on those two, predict the next two, then add the completed pair to the history. The grey records are still in the future.</p>
+<p>The first estimate is eleven minutes. The next trips take 14 and 16 minutes. The mean absolute error is four. There are four rounds because we needed a first pair to get started.</p>
+<table><thead><tr><th>Design</th><th style="text-align:right">Mean rule MAE</th><th style="text-align:right">Median rule MAE</th></tr></thead><tbody><tr><td>Five pairs by row</td><td style="text-align:right">9.775</td><td style="text-align:right">7.400</td></tr><tr><td>Five customers</td><td style="text-align:right">11.000</td><td style="text-align:right">7.800</td></tr><tr><td>Four forward rounds</td><td style="text-align:right">8.698</td><td style="text-align:right">8.875</td></tr></tbody></table>
+<p>The mean rule narrowly wins the forward comparison. It would be risky to draw a firm conclusion from eight evaluated deliveries.</p>
+<p>Each row of this table asks a different question. Choose the design before inspecting which score is smallest.</p>
+<h3>Data leakage</h3>
+<p>Suppose some distances are missing. Filling those gaps with the mean distance across all ten trips lets the validation records influence a training decision. This is <strong>data leakage</strong>.</p>
+<p>In each round, calculate replacement values using the training rows. Apply those same values to the validation rows. Fit scaling, feature selection and any other learned preparation inside that round too.</p>
+<p>For classification, a stratified split can keep roughly the same proportion of each class in each fold. It cannot keep a customer together or keep the future hidden by itself. Start with the constraint that matters for deployment.</p>
+<h3>Model selection</h3>
+<p>The dispatcher used the cross-validation results to choose a rule. The winner benefited from that selection. Keep the next week untouched while comparing choices, including any settings tried after studying the errors.</p>
+<p>Once the dispatcher decides, fit the chosen procedure on all ten available trips. Score it once on the reserved week. This checks the full decision process on journeys that had no say in it.</p>
+<p>If the data cannot support a separate test period, nested cross-validation can separate the two jobs.</p>
+<p>An inner set of folds selects a setting. An outer fold checks the selected procedure. Both levels must respect time and customer boundaries.</p>
 <h2>Implementation</h2>
-<h3>Reproduce the chart</h3>
-<p>The input is <strong>fifth accuracy (%)</strong>. Each line prints the input, the measurements (Fold 1, Fold 2, Fold 3, Fold 4, Fold 5) and the result (mean accuracy (%)).</p>
-<pre><code class="language-python">def experiment(x):
-    bars = [80, 90, 85, 95, x]
-    result = sum(bars) / len(bars)
-    return bars, result
+<h3>Fold construction</h3>
+<p>Run these blocks in order. We will work with row numbers starting at zero in Python. Add one when printing them to match the animation.</p>
+<pre><code class="language-python">from statistics import mean, median
+from math import isclose
 
-for x in [40, 50, 60, 70, 80, 90, 100]:
-    bars, result = experiment(x)
-    print(x, [round(v, 5) for v in bars], round(result, 5))
+times = [10, 12, 14, 16, 40, 11, 13, 15, 17, 42]
+customers = list(&quot;ABCDEABCDE&quot;)
+indices = list(range(len(times)))
+
+def evaluate(splits, rule):
+    scores = []
+    for train, check in splits:
+        assert set(train).isdisjoint(check)
+        estimate = rule([times[i] for i in train])
+        error = mean(abs(times[i]-estimate) for i in check)
+        print([i+1 for i in check], estimate, error)
+        scores.append(error)
+    return mean(scores)
+
+pairs = []
+for i in range(0, 10, 2):
+    check = [i, i+1]
+    pairs.append(([j for j in indices if j not in check], check))
+
+print(evaluate(pairs, mean))
+print(evaluate(pairs, median))
 </code></pre>
-<h3>Work with a dataset</h3>
-<p>Read each fold score before averaging. Use the same folds when comparing candidates. If you use those scores to select settings, evaluate the selected procedure on untouched data or in an outer validation loop.</p>
-<pre><code class="language-python">from sklearn.datasets import load_iris
-X, y = load_iris(return_X_y=True)
-from sklearn.model_selection import train_test_split
-X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
-from sklearn.tree import DecisionTreeClassifier
-tree = DecisionTreeClassifier(max_depth=3, random_state=42)
+<h3>Grouped and forward splits</h3>
+<p>The first loop holds out a customer’s entire history. The second uses only a prefix of the log. Each check still covers two deliveries.</p>
+<pre><code class="language-python">grouped = []
+for name in &quot;ABCDE&quot;:
+    train = [i for i in indices if customers[i] != name]
+    check = [i for i in indices if customers[i] == name]
+    grouped.append((train, check))
+
+forward = [(indices[:i], indices[i:i+2]) for i in range(2, 10, 2)]
+for train, check in forward:
+    assert max(train) &lt; min(check)
+
+for splits in [grouped, forward]:
+    for rule in [mean, median]:
+        print(round(evaluate(splits, rule), 4))
+</code></pre>
+<h3>Verification with scikit-learn</h3>
+<p>A dummy regressor can fit a constant using the training mean or median. The input column is a placeholder because the rule ignores features. The library negates MAE for its scoring interface. Change the sign back to report minutes.</p>
+<pre><code class="language-python">from sklearn.dummy import DummyRegressor
+from sklearn.model_selection import KFold, GroupKFold, TimeSeriesSplit
 from sklearn.model_selection import cross_val_score
-scores = cross_val_score(tree, X, y, cv=4)
-print(scores, scores.mean())
+
+X = [[i] for i in indices]
+designs = [
+    (pairs, KFold(5).split(X)),
+    (grouped, GroupKFold(5).split(X, groups=customers)),
+    (forward, TimeSeriesSplit(n_splits=4, test_size=2).split(X)),
+]
+for manual, generated in designs:
+    folds = list(generated)
+    for name, rule in [(&quot;mean&quot;, mean), (&quot;median&quot;, median)]:
+        model = DummyRegressor(strategy=name)
+        errors = -cross_val_score(model, X, times, cv=folds,
+                                  scoring=&quot;neg_mean_absolute_error&quot;)
+        assert isclose(errors.mean(), evaluate(manual, rule))
+        print(name, errors, errors.mean())
 </code></pre>
+<p>The library can list customers in a different order. Check which rows travel together and compare the means. The order of the forward rounds must still follow the dates.</p>
 <h2>Test Yourself</h2>
 <blockquote>
-<p>How often does one row serve as validation in one ordinary five-fold run?</p>
-<p>In the experiment, set “Fifth accuracy (%)” to 70. Which value do you get for “Mean accuracy (%)” (rounded)?</p>
-<p>Should two folds with very different sizes contribute equally when measuring accuracy per row?</p>
+<p>How many trips train the rule in an ordinary round here?</p>
+<p>Why does the fitted mean change between rounds?</p>
+<p>What is the first mean prediction?</p>
+<p>The actual times are 10 and 12 with a forecast of 21. What is the MAE?</p>
+<p>Who wins the ordinary five-fold comparison?</p>
+<p>What should be held out together to test a new address?</p>
+<p>Why are there four forward rounds?</p>
+<p>Where should a missing-value replacement be learned?</p>
+<p>When should the dispatcher inspect next week’s final test?</p>
 </blockquote>
 <h2>Summary</h2>
-<p>Each fold tests a fresh fit on a different slice of the data. Look at the weakest fold before relying on the average.</p>
+<p>A validation score belongs to a particular fitted rule and a particular set of held-out records. Rotate the records and refit each time. Compare models on identical splits.</p>
+<p>A new trip, a new customer and a future week call for different boundaries. Match the split to the forecast the dispatcher must actually make.</p>
 <h2>Glossary</h2>
 <ul>
-<li><strong>Fold</strong> — A subset of rows held together during a validation rotation.</li>
+<li><strong>Fold</strong> is one part of the data used for validation.</li>
+<li><strong>Out-of-fold prediction</strong> comes from a model that did not train on the row being predicted.</li>
+<li><strong>Grouped split</strong> keeps related records on the same side of the boundary.</li>
+<li><strong>Forward split</strong> restricts training to the available past.</li>
+<li><strong>Leakage</strong> lets information enter training that would be unavailable at prediction time.</li>
+<li><strong>Nested cross-validation</strong> uses separate rounds for selection and evaluation.</li>
 </ul>
 <h2>References</h2>
-<p><a href="https://scikit-learn.org/stable/modules/cross_validation.html">scikit-learn.org · Cross-Validation</a></p>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/cross_validation.html">Scikit-learn guide to cross-validation</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">Time series splits</a></li>
+</ul>
 <h2>Related Concepts</h2>
-<p>Use the folds to compare settings in <a href="/topic/hyperparameter-search-article">hyperparameter search</a>. Fit each preprocessing step inside its fold to prevent <a href="/topic/data-leakage-article">data leakage</a>.</p></article></main><div id="root"></div><!--end-seo-root-->
+<p>Check for <a href="/topic/data-leakage-article">data leakage</a> when comparing settings in <a href="/topic/hyperparameter-search-article">hyperparameter search</a>. Use <a href="/topic/regression-metrics-article">regression metrics</a> to choose an error measure. For a routing model, compare <a href="/topic/multiclass-metrics-article">per-class scores and their averages</a>.</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

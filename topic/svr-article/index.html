@@ -7,12 +7,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
     <!--seo-head--><title>Support Vector Regression (SVR) Explained Visually — Pratyaksha</title>
-    <meta name="description" content="How late can a train arrive before the prediction incurs a penalty? Change the error and trace the epsilon-insensitive loss in support vector regression." />
+    <meta name="description" content="Move a tolerance band around three train times, calculate excess errors and refit a linear support vector regression model at different values of C." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/svr-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Support Vector Regression (SVR) Explained Visually — Pratyaksha" />
-    <meta property="og:description" content="How late can a train arrive before the prediction incurs a penalty? Change the error and trace the epsilon-insensitive loss in support vector regression." />
+    <meta property="og:description" content="Move a tolerance band around three train times, calculate excess errors and refit a linear support vector regression model at different values of C." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/svr-article" />
     <meta property="og:image" content="https://www.pratyaksha.in/social/bb8a3fa81dcd2dc2.png" />
     <meta property="og:image:alt" content="Support Vector Regression (SVR) Explained Visually — Pratyaksha" />
@@ -21,19 +21,19 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Support Vector Regression (SVR) Explained Visually — Pratyaksha" />
-    <meta name="twitter:description" content="How late can a train arrive before the prediction incurs a penalty? Change the error and trace the epsilon-insensitive loss in support vector regression." />
+    <meta name="twitter:description" content="Move a tolerance band around three train times, calculate excess errors and refit a linear support vector regression model at different values of C." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/bb8a3fa81dcd2dc2.png" />
     <meta name="twitter:image:alt" content="Support Vector Regression (SVR) Explained Visually — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/bb8a3fa81dcd2dc2.png","url":"https://www.pratyaksha.in/topic/svr-article","description":"How late can a train arrive before the prediction incurs a penalty? Change the error and trace the epsilon-insensitive loss in support vector regression.","dateModified":"2026-12-22","headline":"Support Vector Regression","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Support Vector Regression","item":"https://www.pratyaksha.in/topic/svr-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/bb8a3fa81dcd2dc2.png","url":"https://www.pratyaksha.in/topic/svr-article","description":"Move a tolerance band around three train times, calculate excess errors and refit a linear support vector regression model at different values of C.","dateModified":"2026-12-23","headline":"Support Vector Regression","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Support Vector Regression","item":"https://www.pratyaksha.in/topic/svr-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
          2048px original. -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-DPTKcVdY.js"></script>
+    <script type="module" crossorigin src="/assets/index-BO4kXbf-.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-VLPkJPiJ.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CLJF_7rn.css">
   </head>
 
   <body>
@@ -47,75 +47,147 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="svr-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Support Vector Regression, </span>Lesson 26 of 31</span></nav><article><h1>Support Vector Regression</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Support%20Vector%20Regression%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fsvr-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Support%20Vector%20Regression&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fsvr-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fsvr-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>How close does a prediction need to be? Give a train arrival forecast a five-minute tolerance.</p><h2>Prerequisites</h2>
-<p><a href="/topic/svm-article">Support Vector Machines</a> · <a href="/topic/loss-functions-article">Loss Functions</a></p>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading review-typography" data-topic="svr-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Support Vector Regression, </span>Lesson 26 of 31</span></nav><article><h1>Support Vector Regression</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Support%20Vector%20Regression%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fsvr-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Support%20Vector%20Regression&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fsvr-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fsvr-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>A passenger allows the timetable a five-minute margin. How much should a forecast lose when the train is eight minutes late?</p><h2>Prerequisites</h2>
+<p>You need the difference between an estimate and an observation. We will use minutes since departure throughout.</p>
 <h2>Evolution</h2>
 <h3>1995: Soft margins</h3>
 <p>Soft margins let a classifier pay for points inside its margin. In regression, the allowance surrounds a numerical prediction.</p>
 <h3>1997: Support vector regression</h3>
 <p>Support vector regression combined a flatness penalty with a tolerance around a prediction function.</p>
 <h2>Intuition</h2>
+<h3>Introduction</h3>
+<p>A passenger checks a rail app before leaving home. The train is due at the station in twenty minutes. It arrives after 28. The app missed by eight minutes.</p>
+<p>The operator gives its timetable a five-minute margin either way. For this service measure, the first five minutes of the miss are allowed. The train went three minutes beyond the allowance.</p>
+<p>A colleague asks about the previous stop. The app gave ten minutes and the train arrived after seven. The three-minute miss is inside the allowance. The passenger still saw a difference, but the service measure charges nothing for it.</p>
+<h3>Prediction tolerance</h3>
+<p>The operator has saved the predictions for three stops on one route. Every time is measured from the same departure. We use the stop number as a deliberately simple input.</p>
+<table><thead><tr><th style="text-align:right">Stop</th><th style="text-align:right">Predicted minutes</th><th style="text-align:right">Actual minutes</th><th style="text-align:right">Absolute error</th></tr></thead><tbody><tr><td style="text-align:right">1</td><td style="text-align:right">10</td><td style="text-align:right">7</td><td style="text-align:right">3</td></tr><tr><td style="text-align:right">2</td><td style="text-align:right">20</td><td style="text-align:right">28</td><td style="text-align:right">8</td></tr><tr><td style="text-align:right">3</td><td style="text-align:right">30</td><td style="text-align:right">36</td><td style="text-align:right">6</td></tr></tbody></table>
 <blockquote>
-<p>Enable JavaScript for this interactive example.</p>
+<p><strong>Prediction band</strong></p>
+<p>At a five-minute tolerance the allowed intervals are 5 to 15, 15 to 25 and 25 to 35. The actual times are 7, 28 and 36. Only the latter two lie beyond the band.</p>
 </blockquote>
-<h3>A forecast with some room</h3>
-<p>Suppose the train arrives three minutes early. The prediction is close enough for your five-minute tolerance. Move the error to eight minutes late. Only three minutes exceed the allowance.</p>
-<p>Draw that allowance above and below every prediction. The result is a tube of width <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>ε</mi></mrow><annotation encoding="application/x-tex">2\varepsilon</annotation></semantics></math></span>. Points strictly inside the tube contribute no loss.</p>
-<p>Imagine a timetable app that promises accuracy within five minutes. A four-minute miss costs nothing under this rule. An eight-minute miss contributes three minutes of excess error. Compare that with <a href="/topic/regression-metrics-article">mean absolute error</a>, which counts all eight.</p>
+<p>The line joins the estimates. Each point shows an observed arrival. The tinted band reaches five minutes above and five minutes below the line. The orange segments show what the operator counts.</p>
+<p>Move the tolerance to zero. Every minute of error now counts. Increase the tolerance to eight. All three observations now fit inside or on the band. The original time estimates have stayed exactly the same.</p>
+<p>The operator can widen the allowance and improve this particular score without improving any prediction. We need to agree on the allowance before comparing timetables.</p>
 <h2>Mathematics</h2>
+<h3>Epsilon-insensitive loss</h3>
+<p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math></span> for the number of minutes allowed on each side. The whole band is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>ε</mi></mrow><annotation encoding="application/x-tex">2\varepsilon</annotation></semantics></math></span> minutes wide. For an actual time <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> and an estimate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math></span>, begin with the absolute error.</p>
+<p>Subtract the allowance. If the result is negative, replace it with zero. This gives the <strong>epsilon-insensitive loss</strong>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mi>ε</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi mathvariant="normal">∣</mi><mi>y</mi><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>−</mo><mi>ε</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L_\varepsilon(y,f(x))=\max(0,|y-f(x)|-\varepsilon)</annotation></semantics></math></span>
 <blockquote>
-<p>Enable JavaScript for this interactive example.</p>
+<p><strong>Excess error by stop</strong></p>
+<p>At five minutes the excess errors are zero, three and one. At six they are zero, two and zero. At eight they are all zero. The line stays fixed throughout.</p>
 </blockquote>
-<h3>Add the excess errors</h3>
-<p>The three absolute errors in the chart are 3, 8 and 6. With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\varepsilon=5</annotation></semantics></math></span> their losses are 0, 3 and 1. The total is 4.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>L</mi><mi>ε</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>f</mi><mo stretchy="false">)</mo><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi mathvariant="normal">∣</mi><mi>y</mi><mo>−</mo><mi>f</mi><mi mathvariant="normal">∣</mi><mo>−</mo><mi>ε</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">L_\varepsilon(y,f)=\max(0,|y-f|-\varepsilon)</annotation></semantics></math></span>
-<p>For a linear score <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>w</mi><mi>T</mi></msup><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">f(x)=w^T x+b</annotation></semantics></math></span>, training minimizes</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi mathvariant="normal">∥</mi><mi>w</mi><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>L</mi><mi>ε</mi></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo separator="true">,</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\tfrac12\|w\|^2+C\sum_i L_\varepsilon(y_i,f(x_i)).</annotation></semantics></math></span>
-<p>The first term favors a flatter line. C sets the cost of exceeding the tube. Points on or beyond the edges can become support vectors. A kernel lets the tube follow a curved function.</p>
-<h3>What does one unit of tolerance buy?</h3>
-<p>At epsilon 5 the three absolute errors of 3, 8 and 6 cost 0, 3 and 1. Increase epsilon to 6. They now cost 0, 2 and 0. One extra unit of tolerance saves two units of total loss.</p>
-<p>Below 3 all three observations lie outside the tube. Each extra unit then saves three units of loss. Above 8 there is no remaining saving for this fixed fit.</p>
-<p>During training, C multiplies these losses. If a steeper fit adds 1 to the weight penalty and saves 2 in total loss, it wins when 2C exceeds 1. Refitting can change which observations determine the tube.</p>
+<p>Bring the tolerance back to five. The first stop contributes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>3</mn><mo>−</mo><mn>5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\max(0,3-5)=0</annotation></semantics></math></span>. The second contributes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">8-5=3</annotation></semantics></math></span> and the third contributes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">6-5=1</annotation></semantics></math></span>. The sum is four minutes.</p>
+<p>For this line we can write the total as a function of the allowance alone.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo stretchy="false">(</mo><mi>ε</mi><mo stretchy="false">)</mo><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>3</mn><mo>−</mo><mi>ε</mi><mo stretchy="false">)</mo><mo>+</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>8</mn><mo>−</mo><mi>ε</mi><mo stretchy="false">)</mo><mo>+</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>6</mn><mo>−</mo><mi>ε</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">E(\varepsilon)=\max(0,3-\varepsilon)+\max(0,8-\varepsilon)+\max(0,6-\varepsilon)</annotation></semantics></math></span>
+<p>Between zero and three, every extra minute of tolerance removes three minutes from the total. Between three and six, only two stops contribute. Between six and eight, only the second stop contributes.</p>
+<p>At exactly six the last train lies on the boundary and contributes zero. Remember that point when we look at which observations help determine a fitted line.</p>
+<h3>Linear SVR</h3>
+<p>So far the timetable supplied the predictions. <strong>Support vector regression</strong>, or SVR, learns a rule that produces predictions.</p>
+<p>Start with a line <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">f(x)=wx+b</annotation></semantics></math></span>. The slope <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span> describes the extra minutes per stop. The intercept <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> moves the line up or down.</p>
+<p>We could search for the line with the smallest total excess. Several lines may fit inside the same band. The standard linear SVR objective also puts a cost on the size of the slope.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo stretchy="false">(</mo><mi>w</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>w</mi><mn>2</mn></msup><mo>+</mo><mi>C</mi><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi mathvariant="normal">∣</mi><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mo stretchy="false">(</mo><mi>w</mi><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><mi>b</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>−</mo><mi>ε</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">J(w,b)=\frac{1}{2}w^2+C\sum_{i=1}^{n}\max(0,|y_i-(wx_i+b)|-\varepsilon)</annotation></semantics></math></span>
+<p>The first term favours a flatter line. The second charges for every minute outside the allowance. The positive constant <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span> controls the cost of those excess minutes relative to the slope penalty.</p>
+<p>The original timetable has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">w=10</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b=0</annotation></semantics></math></span>. At a tolerance of five the objective is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mo>+</mo><mn>4</mn><mi>C</mi></mrow><annotation encoding="application/x-tex">50+4C</annotation></semantics></math></span>. Try another line, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>8</mn><mi>x</mi><mo>+</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">f(x)=8x+7</annotation></semantics></math></span>. It predicts 15, 23 and 31. The absolute misses are eight, five and five minutes.</p>
+<p>Only the first stop exceeds the allowance, by three minutes. This second line has objective <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>+</mo><mn>3</mn><mi>C</mi></mrow><annotation encoding="application/x-tex">32+3C</annotation></semantics></math></span>. Its slope penalty and its excess loss are both smaller. The original timetable cannot be the best linear SVR fit for these data.</p>
+<h3>The penalty parameter C</h3>
+<p>A third possibility is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>11</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(x)=11x+1</annotation></semantics></math></span>. It predicts 12, 23 and 34. All three stops lie inside or on the band. The objective is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>11</mn><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>60.5</mn></mrow><annotation encoding="application/x-tex">11^2/2=60.5</annotation></semantics></math></span>.</p>
+<p>Compare the last two lines at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">C=4</annotation></semantics></math></span>. The line with slope eight costs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>+</mo><mn>12</mn><mo>=</mo><mn>44</mn></mrow><annotation encoding="application/x-tex">32+12=44</annotation></semantics></math></span>. The steeper line costs 60.5. At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">C=20</annotation></semantics></math></span> the first cost rises to 92 while the second stays at 60.5.</p>
+<p>A switch between these two candidates occurs when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>32</mn><mo>+</mo><mn>3</mn><mi>C</mi><mo>=</mo><mn>60.5</mn></mrow><annotation encoding="application/x-tex">32+3C=60.5</annotation></semantics></math></span>. That comparison alone cannot identify the optimum for every value of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span>. The fitting algorithm can consider other slopes and intercepts as well.</p>
 <h2>In Practice</h2>
-<h3>Choose a meaningful tolerance</h3>
-<p>Set epsilon in the target’s units. If you standardize the target, convert the tolerance too. A tolerance of five minutes becomes 5 divided by the training <a href="/topic/mean-variance-article">standard deviation</a>.</p>
-<p>Scale input features inside the pipeline. Compare C, epsilon and gamma on validation data. Track the fraction of errors within tolerance as well as the mean absolute error.</p>
-<p>An RBF model may rely on many support vectors. Measure inference time and check predictions outside the training range.</p>
-<h3>Translate a tolerance into original units</h3>
-<p>Suppose training targets have standard deviation 20 minutes. A standardized epsilon of 0.2 then means four minutes. Convert predictions back before computing service-level errors or comparing them with an unscaled baseline.</p>
+<h3>Model fitting</h3>
+<p>Keep the allowance at five. Choose each value of <strong>C</strong> in the next animation. The diagram uses fitted values from the Python example. The points stay where they were. The estimated arrival times move.</p>
+<blockquote>
+<p><strong>SVR fits at different values of C</strong></p>
+<p>With C equal to one, the fitted line is 2x + 22. With C equal to four it is 8x + 7. With C equal to twenty it is 11x + 1. The excess totals are 15, three and zero.</p>
+</blockquote>
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">C=1</annotation></semantics></math></span> the line is quite flat. It predicts 24, 26 and 28. The first estimate misses by 17 minutes. The fit accepts 12 minutes of excess at that stop in exchange for a small slope penalty.</p>
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">C=20</annotation></semantics></math></span> the first two observations touch opposite sides of the band. The third lies strictly inside. Look for the circles around the first two observations.</p>
+<h3>Support vectors</h3>
+<p>A point strictly inside the band can move a little without affecting its zero loss. In a fitted SVR, the observations with nonzero coefficients in the model’s weighted representation are called <strong>support vectors</strong>.</p>
+<p>Points outside the band can influence the fit. Points exactly on the edge can also hold it in place while contributing zero excess. An edge point need not have a nonzero coefficient.</p>
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">C=4</annotation></semantics></math></span> stops two and three both touch the band. In the fit shown here, only stop three of those two appears in the support list. The first stop is outside and also appears in the list.</p>
+<p>The algorithm can be written as a weighted sum of comparisons between the new input and these support inputs.</p>
+<p>A kernel changes how the comparisons are made. A radial basis function kernel can fit a curved relation between input and arrival time.</p>
+<h3>Units and scaling</h3>
+<p>The tolerance has the units of the prediction target. If the training times have standard deviation 20 minutes and we divide centred times by 20, a five-minute tolerance becomes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi mathvariant="normal">/</mi><mn>20</mn><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">5/20=0.25</annotation></semantics></math></span> in the new units.</p>
+<p>Changing the input units changes the numerical slope. That changes its penalty.</p>
+<p>Scale the input features using only the training data and tune <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span> on the scaled problem. The demonstration keeps the raw stop numbers so we can check the slopes by hand.</p>
+<h3>Model evaluation</h3>
+<p>None of these three stops is a fresh test. Check the proposed timetable on later journeys. Report the share of arrivals within five minutes, their mean absolute error and the excess minutes among severe delays.</p>
+<p>A very early train can leave a passenger stranded. A symmetric band treats a ten-minute early arrival and a ten-minute late arrival alike. Review the two sides separately when their consequences differ.</p>
 <h2>Implementation</h2>
-<h3>Count support vectors</h3>
+<h3>Excess error in Python</h3>
+<p>Run the blocks in order. The first function reproduces the fixed timetable. Notice that the prediction array stays outside the tolerance loop.</p>
 <pre><code class="language-python">import numpy as np
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.svm import SVR
-rng = np.random.default_rng(7)
-X = rng.uniform(0, 10, (160, 1))
-y = 30 + 8*np.sin(X[:, 0]) + rng.normal(0, 2, 160)
-for eps in (1, 3, 5):
-    model = make_pipeline(StandardScaler(), SVR(C=15, epsilon=eps))
-    model.fit(X[:120], y[:120])
-    errors = abs(y[120:] - model.predict(X[120:]))
-    print(eps, len(model[-1].support_), errors.mean(), (errors &lt;= 5).mean())
+
+X = np.array([[1.], [2.], [3.]])
+actual = np.array([7., 28., 36.])
+scheduled = np.array([10., 20., 30.])
+
+def excess(predicted, epsilon):
+    return np.maximum(0, np.abs(actual-predicted)-epsilon)
+
+for epsilon in range(11):
+    loss = excess(scheduled, epsilon)
+    print(epsilon, loss, loss.sum())
 </code></pre>
-<p>The evaluation tolerance stays at five minutes even as the training tube changes. That keeps the comparison fair.</p>
+<h3>Linear SVR in Python</h3>
+<p>Use the linear kernel and leave the inputs in the units shown on the chart. The library stores support indices starting at zero. Add one to recover the stop numbers.</p>
+<pre><code class="language-python">from sklearn.svm import SVR
+
+for c in [1, 4, 20]:
+    model = SVR(kernel=&quot;linear&quot;, C=c, epsilon=5).fit(X, actual)
+    pred = model.predict(X)
+    w, b = model.coef_[0, 0], model.intercept_[0]
+    loss = excess(pred, 5).sum()
+    print(&quot;C&quot;, c, &quot;slope&quot;, w, &quot;intercept&quot;, b)
+    print(&quot;Times&quot;, pred, &quot;support stops&quot;, model.support_+1)
+    print(&quot;Excess&quot;, loss, &quot;objective&quot;, w*w/2+c*loss)
+</code></pre>
+<p>The fitted objectives are 17, 44 and 60.5. The value of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span> changes the objective itself, so comparing those three objective numbers is not a way to select <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span>.</p>
+<h3>Validation metrics</h3>
+<p>Calculate the fraction inside the band and the average absolute error. Try a second set of observed times from a later run before making a decision.</p>
+<pre><code class="language-python">def service_report(y, pred, epsilon):
+    misses = np.abs(y-pred)
+    return {
+        &quot;within_band&quot;: float(np.mean(misses &lt;= epsilon + 1e-9)),
+        &quot;mae&quot;: float(misses.mean()),
+        &quot;total_excess&quot;: float(np.maximum(0, misses-epsilon).sum())
+    }
+
+print(service_report(actual, scheduled, 5))
+print(service_report(actual, model.predict(X), 5))
+</code></pre>
+<p>The last fitted line places all three stops within five minutes. It still misses the arrivals by five, five and two minutes. Its mean absolute error is four minutes.</p>
 <h2>Test Yourself</h2>
 <blockquote>
-<p>At error −8 and tolerance 5, what is the loss?</p>
-<p>What is the full tube width at epsilon 5?</p>
-<p>What does C control?</p>
+<p>An arrival misses by eight minutes. The allowance is five. What is the loss?</p>
+<p>What is the full width of a band with epsilon five?</p>
+<p>What is the total excess for the fixed timetable at epsilon six?</p>
+<p>Which term favours a flatter linear prediction?</p>
+<p>What does increasing C do at fixed epsilon?</p>
+<p>Can a support vector contribute zero excess?</p>
+<p>What is five minutes in units of a 20-minute standard deviation?</p>
+<p>What should guide the final choice of C?</p>
 </blockquote>
 <h2>Summary</h2>
-<p>Decide how much error matters. Fit a function that stays flat while limiting excess errors. Compare models using a fixed evaluation rule.</p>
+<p>The margin describes how much error the operator accepts. Excess loss counts the part beyond it. SVR balances that loss against the complexity of the fitted rule. A wider margin and a newly fitted forecast are separate changes.</p>
 <h2>Glossary</h2>
 <ul>
-<li><strong>Epsilon</strong>. The error allowance on each side of a prediction.</li>
-<li><strong>Support vector</strong>. A training row with a nonzero contribution to the fitted kernel prediction.</li>
+<li><strong>Epsilon</strong> is the allowed error on either side of a prediction.</li>
+<li><strong>Excess loss</strong> is the absolute error beyond that allowance.</li>
+<li><strong>C</strong> weights the training loss in the objective.</li>
+<li><strong>Support vector</strong> is a training observation with a nonzero coefficient in the fitted kernel representation.</li>
 </ul>
 <h2>References</h2>
-<p><a href="https://scikit-learn.org/stable/modules/svm.html">Scikit-learn guide to Support Vector Regression</a></p>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/svm.html#regression">Scikit-learn guide to support vector regression</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html">SVR parameters and fitted attributes</a></li>
+</ul>
 <h2>Related Concepts</h2>
-<p>Compare the tolerance band with the classification margin in <a href="/topic/svm-article">SVM</a>. Try <a href="/topic/robust-regression-article">Huber loss</a> when small errors should still count.</p></article></main><div id="root"></div><!--end-seo-root-->
+<p>Compare the band with the classification margin in <a href="/topic/svm-article">support vector machines</a>. Explore <a href="/topic/robust-regression-article">Huber loss</a> when small misses should also count.</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

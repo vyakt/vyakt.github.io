@@ -7,12 +7,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
     <!--seo-head--><title>Poisson Regression for Count Data with Exposure — Pratyaksha</title>
-    <meta name="description" content="Compare call counts across shifts of different lengths. Calculate expected calls with Poisson regression and see how exposure affects the forecast." />
+    <meta name="description" content="Fit hourly order rates with unequal opening times. Calculate a Poisson rate ratio, use a log exposure offset and estimate the chance of exceeding capacity." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/poisson-regression-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Poisson Regression for Count Data with Exposure — Pratyaksha" />
-    <meta property="og:description" content="Compare call counts across shifts of different lengths. Calculate expected calls with Poisson regression and see how exposure affects the forecast." />
+    <meta property="og:description" content="Fit hourly order rates with unequal opening times. Calculate a Poisson rate ratio, use a log exposure offset and estimate the chance of exceeding capacity." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/poisson-regression-article" />
     <meta property="og:image" content="https://www.pratyaksha.in/social/4a884e6fda128950.png" />
     <meta property="og:image:alt" content="Poisson Regression for Count Data with Exposure — Pratyaksha" />
@@ -21,19 +21,19 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Poisson Regression for Count Data with Exposure — Pratyaksha" />
-    <meta name="twitter:description" content="Compare call counts across shifts of different lengths. Calculate expected calls with Poisson regression and see how exposure affects the forecast." />
+    <meta name="twitter:description" content="Fit hourly order rates with unequal opening times. Calculate a Poisson rate ratio, use a log exposure offset and estimate the chance of exceeding capacity." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/4a884e6fda128950.png" />
     <meta name="twitter:image:alt" content="Poisson Regression for Count Data with Exposure — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/4a884e6fda128950.png","url":"https://www.pratyaksha.in/topic/poisson-regression-article","description":"Compare call counts across shifts of different lengths. Calculate expected calls with Poisson regression and see how exposure affects the forecast.","dateModified":"2026-12-21","headline":"Poisson Regression","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Poisson Regression","item":"https://www.pratyaksha.in/topic/poisson-regression-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/4a884e6fda128950.png","url":"https://www.pratyaksha.in/topic/poisson-regression-article","description":"Fit hourly order rates with unequal opening times. Calculate a Poisson rate ratio, use a log exposure offset and estimate the chance of exceeding capacity.","dateModified":"2026-12-23","headline":"Poisson Regression","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Poisson Regression","item":"https://www.pratyaksha.in/topic/poisson-regression-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
          2048px original. -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-DPTKcVdY.js"></script>
+    <script type="module" crossorigin src="/assets/index-BO4kXbf-.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-VLPkJPiJ.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CLJF_7rn.css">
   </head>
 
   <body>
@@ -47,73 +47,157 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="poisson-regression-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Poisson Regression, </span>Lesson 29 of 31</span></nav><article><h1>Poisson Regression</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Poisson%20Regression%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fpoisson-regression-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Poisson%20Regression&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fpoisson-regression-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fpoisson-regression-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>How does doubling exposure affect a count forecast?</p><h2>Prerequisites</h2>
-<p><a href="/topic/linear-regression-article">Linear Regression: The Line That Started It All</a></p>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading review-typography" data-topic="poisson-regression-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Poisson Regression, </span>Lesson 29 of 31</span></nav><article><h1>Poisson Regression</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Poisson%20Regression%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fpoisson-regression-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Poisson%20Regression&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fpoisson-regression-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fpoisson-regression-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>The café received more orders during its longer shift. Did customers arrive at a faster rate?</p><h2>Prerequisites</h2>
+<p>You need a rate per hour and an average. We will introduce the logarithm through multiplication of rates.</p>
 <h2>Evolution</h2>
 <h3>1922: A theory of estimation</h3>
 <p>Fisher organized a theory of estimation around the likelihood of the observed sample. The data stay fixed while different parameter values compete to explain them.</p>
 <h3>1972: Generalized linear models</h3>
 <p>A link function connected the expected response to a linear predictor. Count and binary outcomes could share a fitting framework while keeping distinct probability models.</p>
 <h2>Intuition</h2>
-<p>A three-hour shift received more calls than a one-hour shift. Before you blame the staffing pattern, account for how long the phones were open. Rates describe activity per unit time. Counts accumulate over the shift.</p>
+<h3>Introduction</h3>
+<p>A café takes advance orders for lunch. The kitchen records the number of orders it accepts while the order window is open. The owner wants to plan staffing for a three-hour window on Saturday.</p>
+<p>On a weekday the café accepted seven orders in three hours. On Saturday it accepted four in two hours. The weekday count is larger, but the café had an extra hour in which to receive orders.</p>
+<p>Here is the complete trial log. Each row represents a separate shift. We will treat orders as arrivals and assume the café accepted every request in these windows.</p>
+<table><thead><tr><th>Shift</th><th>Day type</th><th style="text-align:right">Hours open</th><th style="text-align:right">Orders</th></tr></thead><tbody><tr><td>A</td><td>Weekday</td><td style="text-align:right">1</td><td style="text-align:right">1</td></tr><tr><td>B</td><td>Weekday</td><td style="text-align:right">3</td><td style="text-align:right">7</td></tr><tr><td>C</td><td>Weekend</td><td style="text-align:right">2</td><td style="text-align:right">4</td></tr><tr><td>D</td><td>Weekend</td><td style="text-align:right">4</td><td style="text-align:right">11</td></tr></tbody></table>
+<h3>Exposure</h3>
+<p>The first two shifts cover four hours and eight orders. That gives two orders per hour. The weekend shifts cover six hours and 15 orders. That gives 2.5 orders per hour.</p>
+<p>The time for which orders could arrive is the <strong>exposure</strong>. In this example it is measured in hours. Exposure can also mean kilometres driven, devices operating or other opportunities for an event.</p>
 <blockquote>
-<p>Enable JavaScript for this interactive example.</p>
+<p><strong>Order rates and exposure</strong></p>
+<p>The weekday rate is two orders per hour. The weekend rate is 2.5. A three-hour weekend window has expected count 7.5. A four-hour window has expected count ten.</p>
 </blockquote>
-<h3>How does doubling exposure affect a count forecast?</h3>
-<p>A repair shop expects two calls per hour at baseline.</p>
-<p>Each additional technician on duty marks a busier shift with a fitted rate ratio of 1.25. Compare one hour and three hours of exposure.</p>
+<p>Select Weekend and move the slider from one to three hours. The expected count increases from 2.5 to 7.5. Each bar shows the accumulated forecast by the end of that hour.</p>
+<p>The kitchen cannot receive half an order. The forecast is an average across comparable windows.</p>
+<p>If the café repeatedly opened for three hours under these conditions, we would expect the average count to be close to 7.5 under the fitted model.</p>
+<h3>Pooled rates</h3>
+<p>It is tempting to calculate the rate in each weekday shift and average the two answers. The first rate is one. The second is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">7/3</annotation></semantics></math></span>. Their simple mean is about 1.67.</p>
+<p>That calculation gives the one-hour shift the same influence as the three-hour shift. To estimate the rate for an hour of operation, pool the counts and the hours. The resulting rate is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>7</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">(1+7)/(1+3)=2</annotation></semantics></math></span>.</p>
+<p>The difference matters most when windows have very different lengths. Preserve the original counts and exposure in the log so you can reconstruct the totals.</p>
 <h2>Mathematics</h2>
+<h3>Expected counts</h3>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span> be the time open and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> the expected orders per hour. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span> for the expected number of orders during that particular window.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>μ</mi><mo>=</mo><mi>t</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">\mu=t\lambda</annotation></semantics></math></span>
+<p>At the weekend rate, the three-hour forecast is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>2.5</mn><mo>=</mo><mn>7.5</mn></mrow><annotation encoding="application/x-tex">3\times2.5=7.5</annotation></semantics></math></span>. We have assumed the rate is stable during that window. If lunchtime and the quiet afternoon have different rates, model those periods separately.</p>
+<h3>Rate ratios and the log link</h3>
+<p>Use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math></span> for weekdays and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=1</annotation></semantics></math></span> for weekends. The ratio of weekend to weekday rates is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.5</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>1.25</mn></mrow><annotation encoding="application/x-tex">2.5/2=1.25</annotation></semantics></math></span>. A weekend hour has a fitted rate 25% higher than a weekday hour.</p>
+<p>Start at two and multiply by 1.25 when the indicator is one. Raising the multiplier to the power zero gives one, so the same expression also handles a weekday.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>λ</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mo>×</mo><msup><mn>1.25</mn><mi>x</mi></msup></mrow><annotation encoding="application/x-tex">\lambda(x)=2\times1.25^x</annotation></semantics></math></span>
 <blockquote>
-<p>Enable JavaScript for this interactive example.</p>
+<p><strong>Log link and offset</strong></p>
+<p>For a three-hour weekday period the log mean is log 3 plus log 2. At the weekend we add log 1.25. Exponentiating gives expected counts of six and 7.5 respectively.</p>
 </blockquote>
-<h3>Turn a rate into a count</h3>
-<p>A Poisson model describes a nonnegative integer count with mean μ. The model can predict 7.5 calls even though no individual shift receives half a call.</p>
-<p>Start with log rate = log 2 + x log 1.25. Exponentiating gives 2 times 1.25 raised to the number of extra technicians. At two extra technicians the rate is 3.125 per hour.</p>
-<p>For a three-hour shift multiply by three to get 9.375. In the log equation this amounts to adding log 3 with a fixed coefficient of one. That term is called an exposure offset.</p>
-<p>The exposure t must be positive. The intercept β₀ is the log rate at zero extra technicians. Exponentiating β₁ gives the rate ratio for one additional technician.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>log</mi><mo>⁡</mo><mi>E</mi><mo stretchy="false">[</mo><mi>Y</mi><mo>∣</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">]</mo><mo>=</mo><mi>log</mi><mo>⁡</mo><mi>t</mi><mo>+</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><mi>x</mi></mrow><annotation encoding="application/x-tex">\log E[Y\mid x,t]=\log t+\beta_0+\beta_1x</annotation></semantics></math></span>
+<p>A logarithm turns a product into a sum. Take natural logarithms on both sides, including the opening time, to obtain the model used in <strong>Poisson regression</strong> with a log link.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>log</mi><mo>⁡</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>=</mo><mi>log</mi><mo>⁡</mo><msub><mi>t</mi><mi>i</mi></msub><mo>+</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>β</mi><mn>1</mn></msub><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\log\mu_i=\log t_i+\beta_0+\beta_1x_i</annotation></semantics></math></span>
+<p>Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>0</mn></msub><mo>=</mo><mi>log</mi><mo>⁡</mo><mn>2</mn><mo>≈</mo><mn>0.6931</mn></mrow><annotation encoding="application/x-tex">\beta_0=\log 2\approx0.6931</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mn>1</mn></msub><mo>=</mo><mi>log</mi><mo>⁡</mo><mn>1.25</mn><mo>≈</mo><mn>0.2231</mn></mrow><annotation encoding="application/x-tex">\beta_1=\log 1.25\approx0.2231</annotation></semantics></math></span>. Exponentiating the linear expression gives a positive expected count. The coefficient itself is on the log scale. Exponentiate it to recover the <strong>rate ratio</strong>.</p>
+<p>The term <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>log</mi><mo>⁡</mo><msub><mi>t</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\log t_i</annotation></semantics></math></span> is an <strong>offset</strong>. Its coefficient is fixed at one because the expected count doubles when the time doubles at a fixed rate. An ordinary fitted coefficient on log time would allow a different relationship.</p>
+<h3>Poisson distribution</h3>
+<p>The fitted mean is only part of the model. A Poisson distribution assigns probabilities to each possible count <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">k=0,1,2,\ldots</annotation></semantics></math></span> given the expected count <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mi>k</mi><mo>∣</mo><mi>μ</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>μ</mi></mrow></msup><mfrac><msup><mi>μ</mi><mi>k</mi></msup><mrow><mi>k</mi><mo stretchy="false">!</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P(Y=k\mid\mu)=e^{-\mu}\frac{\mu^k}{k!}</annotation></semantics></math></span>
+<p>The factorial <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false">!</mo></mrow><annotation encoding="application/x-tex">k!</annotation></semantics></math></span> multiplies the integers from one through <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>, with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo stretchy="false">!</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0!=1</annotation></semantics></math></span>. For zero orders the probability simplifies to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>μ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-\mu}</annotation></semantics></math></span>. At an expected count of two, an empty hour has probability about 13.53%.</p>
+<p>A Poisson count has conditional mean and variance both equal to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>. For the Saturday window the standard deviation is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>7.5</mn></msqrt><mo>≈</mo><mn>2.74</mn></mrow><annotation encoding="application/x-tex">\sqrt{7.5}\approx2.74</annotation></semantics></math></span> orders. The forecast alone is not a guarantee about how many staff will be needed.</p>
+<h3>Maximum likelihood estimation</h3>
+<p>Consider just the weekday shifts. For each shift <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> the expected count is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>t</mi><mi>i</mi></msub><mi>λ</mi></mrow><annotation encoding="application/x-tex">t_i\lambda</annotation></semantics></math></span>. Under independent Poisson counts, multiply the observed-count probabilities to measure how well a candidate rate fits all the observations.</p>
+<p>Taking logarithms turns that product into a sum. Collect the terms that depend on the rate. The remaining terms are constant while we change <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">ℓ</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">(</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>y</mi><mi>i</mi></msub><mo fence="true">)</mo></mrow><mi>log</mi><mo>⁡</mo><mi>λ</mi><mo>−</mo><mi>λ</mi><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>t</mi><mi>i</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">t</mi></mrow></mrow><annotation encoding="application/x-tex">\ell(\lambda)=\left(\sum_i y_i\right)\log\lambda-\lambda\sum_i t_i+\mathrm{constant}</annotation></semantics></math></span>
+<p>The slope with respect to the rate is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>y</mi><mi>i</mi></msub><mi mathvariant="normal">/</mi><mi>λ</mi><mo>−</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\sum_i y_i/\lambda-\sum_i t_i</annotation></semantics></math></span>. Setting it to zero gives</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>λ</mi><mo>^</mo></mover><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>y</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>t</mi><mi>i</mi></msub></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\hat\lambda=\frac{\sum_i y_i}{\sum_i t_i}.</annotation></semantics></math></span>
+<p>The pooled estimate from the order book is the maximum likelihood estimate. With an intercept and just one binary indicator, the model can fit one rate per day type. Additional features generally require a numerical fit.</p>
 <h2>In Practice</h2>
-<h3>Poisson regression in practice</h3>
-<p>Use a log exposure offset for unequal periods. Compare fitted counts with observed totals in bins of predicted rate.</p>
-<h3>Where it can go wrong</h3>
-<p>The Poisson model ties conditional variance to the mean. Excess variability can call for a negative binomial model. Staffing here reflects demand and need not cause calls.</p>
+<h3>Capacity planning</h3>
+<p>Suppose the kitchen can prepare eight orders in a window. Choose Weekend, three hours and a capacity of eight. The expected count is below capacity. The owner wants the probability of receiving at least nine orders.</p>
+<blockquote>
+<p><strong>Probability of exceeding capacity</strong></p>
+<p>For a three-hour window, a weekend mean of 7.5 gives about a 33.80% chance of more than eight orders. The corresponding weekday probability is about 15.28%.</p>
+</blockquote>
+<p>The green bars cover counts the kitchen can handle. The orange bars mark the counts above the limit. The calculation includes the very small probability of orders beyond the last visible bar.</p>
+<p>Add the probabilities for zero through eight orders. Subtract that result from one to include every larger count.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>&gt;</mo><mn>8</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow><mn>8</mn></munderover><msup><mi>e</mi><mrow><mo>−</mo><mn>7.5</mn></mrow></msup><mfrac><msup><mn>7.5</mn><mi>k</mi></msup><mrow><mi>k</mi><mo stretchy="false">!</mo></mrow></mfrac><mo>≈</mo><mn>0.3380</mn></mrow><annotation encoding="application/x-tex">P(Y&gt;8)=1-\sum_{k=0}^{8}e^{-7.5}\frac{7.5^k}{k!}\approx0.3380</annotation></semantics></math></span>
+<p>A kitchen staffed for eight orders would face excess demand in roughly one out of three such windows if the model held. Compare that with the cost of adding a worker. The choice depends on what an unfilled order costs.</p>
+<h3>Zero exposure and missing orders</h3>
+<p>If the window never opened, exposure is zero. The logarithm of zero is undefined. A closed shift provides no information about the arrival rate while open. Record the closure separately and investigate any orders attributed to that period.</p>
+<p>A positive exposure with zero orders is different. The café was available and no one ordered. That row belongs in the rate calculation.</p>
+<p>The kitchen may also close the order window when it reaches capacity. The log would then record accepted orders only. Track requests that arrive after the cutoff before interpreting the fitted rate as unconstrained demand.</p>
+<h3>Overdispersion</h3>
+<p>A tour group can place several orders together. A local event can bring an unexpected rush. Either can produce more variation than the Poisson model allows for similar shifts.</p>
+<p>Compare counts among shifts with similar predicted means and exposures. Pooling quiet hours with busy ones inflates the overall variance even when each group individually follows a Poisson model.</p>
+<p>If extra variation persists, examine omitted features, dependence between orders and alternatives such as a negative binomial model. Compare predicted overflow probabilities with the frequency of actual overflows on later weekends.</p>
+<p>Our four illustrative shifts determine the arithmetic. They cannot establish whether the Poisson assumptions are adequate or whether weekends themselves cause the difference.</p>
 <h2>Implementation</h2>
-<h3>Reproduce the chart</h3>
-<p>The input is <strong>extra technicians</strong>. Each line prints the input, the measurements (One hour, Three hours) and the result (expected calls in three hours).</p>
-<pre><code class="language-python">def experiment(x):
-    rate = 2 * 1.25 ** x
-    bars = [rate, 3 * rate]
-    result = bars[1]
-    return bars, result
+<h3>Hourly rates in Python</h3>
+<p>Keep counts and exposure separate. Run the blocks in order. A weekend indicator of one identifies the last two rows.</p>
+<pre><code class="language-python">import numpy as np
+from math import log, exp, factorial, isclose
 
-for x in [0, 1, 2, 3, 4, 5, 6]:
-    bars, result = experiment(x)
-    print(x, [round(v, 5) for v in bars], round(result, 5))
+weekend = np.array([0, 0, 1, 1])
+hours = np.array([1., 3., 2., 4.])
+orders = np.array([1, 7, 4, 11])
+assert np.all(hours &gt; 0)
+
+rates = []
+for value in [0, 1]:
+    mask = weekend == value
+    rates.append(orders[mask].sum()/hours[mask].sum())
+print(rates, log(rates[0]), log(rates[1]/rates[0]))
 </code></pre>
-<h3>Work with a dataset</h3>
-<p>The code uses equal exposure for every row. With unequal exposures, fit rates using exposure as the sample weight, then multiply predictions by future exposure. Check for extra variability within groups with similar predicted rates.</p>
+<h3>Exposure weights</h3>
+<p>Fit the hourly rates and weight each row by its hours. Without a penalty this gives the same coefficient estimates as fitting Poisson counts with a log exposure offset. The exposure multiplies each rate contribution to the objective.</p>
 <pre><code class="language-python">from sklearn.linear_model import PoissonRegressor
-X = [[1], [2], [3], [4], [5], [6]]
-y = [1, 3, 2, 4, 7, 9]
-model = PoissonRegressor(alpha=0.1).fit(X, y)
-print(model.predict([[3.5], [8]]))
+
+X = weekend.reshape(-1, 1)
+model = PoissonRegressor(alpha=0, tol=1e-10, max_iter=500)
+model.fit(X, orders/hours, sample_weight=hours)
+hourly = model.predict([[0], [1]])
+print(hourly, exp(model.coef_[0]))
+assert np.allclose(hourly, rates, atol=1e-6)
+print(&quot;Expected counts&quot;, model.predict(X)*hours)
 </code></pre>
+<p>The fitted counts are two, six, five and ten. Within each day type their totals reproduce the observed totals. That does not mean the model predicted each shift correctly.</p>
+<h3>Overflow probability</h3>
+<p>Compute the probability below the limit first. Compare with the survival function in SciPy, which evaluates the probability above the specified count.</p>
+<pre><code class="language-python">from scipy.stats import poisson
+
+def overflow(mu, capacity):
+    covered = sum(exp(-mu)*mu**k/factorial(k)
+                  for k in range(capacity+1))
+    return 1-covered
+
+for rate in rates:
+    mu = 3*rate
+    risk = overflow(mu, 8)
+    assert isclose(risk, poisson.sf(8, mu))
+    print(mu, round(risk, 4))
+</code></pre>
+<p>Try increasing the capacity one order at a time. Find the smallest capacity that makes the Saturday overflow probability less than 10%. The calculation still assumes the fitted rate is known.</p>
 <h2>Test Yourself</h2>
 <blockquote>
-<p>If exposure doubles at a fixed rate, what happens to the expected count?</p>
-<p>In the experiment, set “Extra technicians” to 3. Which value do you get for “Expected calls in three hours” (rounded)?</p>
-<p>At a fixed hourly rate, what happens when the observation window doubles?</p>
+<p>Which quantity is exposure in the café log?</p>
+<p>What is the pooled weekday rate?</p>
+<p>Why can the forecast be 7.5 orders?</p>
+<p>What does a weekend rate ratio of 1.25 mean?</p>
+<p>What coefficient multiplies log exposure in the offset?</p>
+<p>Which observation belongs in the fit?</p>
+<p>Which event exceeds a capacity of eight?</p>
+<p>What should be checked before concluding there is excess variation?</p>
 </blockquote>
 <h2>Summary</h2>
-<p>The log link turns each unit increase in a feature into a multiplier on the expected count. A coefficient of 0.69 roughly doubles that expectation.</p>
+<p>The café’s rate describes orders per hour. Exposure turns that rate into an expected count.</p>
+<p>The log link turns rate multipliers into additive coefficients. The Poisson distribution lets the owner calculate a probability of exceeding capacity.</p>
 <h2>Glossary</h2>
 <ul>
-<li><strong>Offset</strong> — A known contribution to the linear predictor with coefficient fixed at one.</li>
+<li><strong>Exposure</strong> measures opportunities for events.</li>
+<li><strong>Rate</strong> is the expected number of events per unit of exposure.</li>
+<li><strong>Offset</strong> is a known contribution to the linear predictor with a fixed coefficient.</li>
+<li><strong>Rate ratio</strong> compares rates by division.</li>
+<li><strong>Overdispersion</strong> means conditional variation exceeds the assumed model variance.</li>
 </ul>
 <h2>References</h2>
-<p><a href="https://scikit-learn.org/stable/modules/linear_model.html">scikit-learn.org · Poisson Regression</a></p>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/linear_model.html#generalized-linear-models">Generalised linear models in scikit-learn</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.PoissonRegressor.html">Poisson regression estimator</a></li>
+</ul>
 <h2>Related Concepts</h2>
-<p>Estimate a rate with <a href="/topic/maximum-likelihood-article">maximum likelihood</a>. If a predictor has a curved effect on demand, explore <a href="/topic/additive-models-article">generalized additive models</a>.</p></article></main><div id="root"></div><!--end-seo-root-->
+<p>Explore <a href="/topic/maximum-likelihood-article">maximum likelihood</a> or model a curved relationship with <a href="/topic/additive-models-article">generalised additive models</a>.</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

@@ -7,12 +7,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
     <!--seo-head--><title>How Polynomial Regression Fits Curves in Python — Pratyaksha</title>
-    <meta name="description" content="Add a squared feature to a straight-line model and watch the fit bend. Measure the change in error and reproduce polynomial regression in Python." />
+    <meta name="description" content="Fit linear and quadratic models to delivery times. Calculate squared errors, compare validation results and explore extrapolation in Python." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/polynomial-regression-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="How Polynomial Regression Fits Curves in Python — Pratyaksha" />
-    <meta property="og:description" content="Add a squared feature to a straight-line model and watch the fit bend. Measure the change in error and reproduce polynomial regression in Python." />
+    <meta property="og:description" content="Fit linear and quadratic models to delivery times. Calculate squared errors, compare validation results and explore extrapolation in Python." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/polynomial-regression-article" />
     <meta property="og:image" content="https://www.pratyaksha.in/social/fc2b20cf01276743.png" />
     <meta property="og:image:alt" content="How Polynomial Regression Fits Curves in Python — Pratyaksha" />
@@ -21,19 +21,19 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="How Polynomial Regression Fits Curves in Python — Pratyaksha" />
-    <meta name="twitter:description" content="Add a squared feature to a straight-line model and watch the fit bend. Measure the change in error and reproduce polynomial regression in Python." />
+    <meta name="twitter:description" content="Fit linear and quadratic models to delivery times. Calculate squared errors, compare validation results and explore extrapolation in Python." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/fc2b20cf01276743.png" />
     <meta name="twitter:image:alt" content="How Polynomial Regression Fits Curves in Python — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/fc2b20cf01276743.png","url":"https://www.pratyaksha.in/topic/polynomial-regression-article","description":"Add a squared feature to a straight-line model and watch the fit bend. Measure the change in error and reproduce polynomial regression in Python.","dateModified":"2026-12-22","headline":"Polynomial Regression","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Polynomial Regression","item":"https://www.pratyaksha.in/topic/polynomial-regression-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/fc2b20cf01276743.png","url":"https://www.pratyaksha.in/topic/polynomial-regression-article","description":"Fit linear and quadratic models to delivery times. Calculate squared errors, compare validation results and explore extrapolation in Python.","dateModified":"2026-12-23","headline":"Polynomial Regression","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Polynomial Regression","item":"https://www.pratyaksha.in/topic/polynomial-regression-article"}]}]}</script><!--end-seo-head-->    
     <!-- Icons. /favicon.ico is requested by browsers whether or not it is
          declared, so it exists at the root; both are generated from
          images/pratyaksha-logo.webp at icon sizes rather than linking that
          2048px original. -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-DPTKcVdY.js"></script>
+    <script type="module" crossorigin src="/assets/index-BO4kXbf-.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-VLPkJPiJ.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CLJF_7rn.css">
   </head>
 
   <body>
@@ -47,72 +47,137 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="polynomial-regression-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Polynomial Regression, </span>Lesson 18 of 31</span></nav><article><h1>Polynomial Regression</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Polynomial%20Regression%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fpolynomial-regression-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Polynomial%20Regression&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fpolynomial-regression-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fpolynomial-regression-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Fit a bend in a line by adding a column. How much does the new column change the error?</p><h2>Prerequisites</h2>
-<p><a href="/topic/linear-regression-article">Linear Regression</a></p>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading review-typography" data-topic="polynomial-regression-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Polynomial Regression, </span>Lesson 18 of 31</span></nav><article><h1>Polynomial Regression</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Polynomial%20Regression%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fpolynomial-regression-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Polynomial%20Regression&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fpolynomial-regression-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fpolynomial-regression-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>An extra kilometre adds four minutes near the bakery and ten minutes near the far end of town. How should the dispatcher estimate the next trip?</p><h2>Prerequisites</h2>
+<p>A square is a number multiplied by itself. We will build the extra column of the model by hand.</p>
 <h2>Evolution</h2>
 <h3>1805: Least squares</h3>
 <p>Least squares can fit coefficients for any fixed set of input columns. One column can be the square of another.</p>
 <h3>1970: Stabilizing the weights</h3>
 <p>Ridge regression helps when several powers of the same input produce strongly related columns.</p>
 <h2>Intuition</h2>
+<h3>Introduction</h3>
+<p>A bakery is deciding whether to accept orders six kilometres away. The dispatcher has times for five trial runs along the same road. The driver started at the bakery each time.</p>
+<table><thead><tr><th style="text-align:right">Distance in km</th><th style="text-align:right">Travel time in minutes</th><th style="text-align:right">Extra time since the previous distance</th></tr></thead><tbody><tr><td style="text-align:right">1</td><td style="text-align:right">7</td><td style="text-align:right">—</td></tr><tr><td style="text-align:right">2</td><td style="text-align:right">11</td><td style="text-align:right">4</td></tr><tr><td style="text-align:right">3</td><td style="text-align:right">17</td><td style="text-align:right">6</td></tr><tr><td style="text-align:right">4</td><td style="text-align:right">25</td><td style="text-align:right">8</td></tr><tr><td style="text-align:right">5</td><td style="text-align:right">35</td><td style="text-align:right">10</td></tr></tbody></table>
+<p>The driver spends four extra minutes getting from the first distance to the second. The last kilometre adds ten minutes. A straight line has to use the same increase for every kilometre.</p>
+<h3>Linear fit</h3>
+<p>At setting zero, the line in the chart adds seven minutes per kilometre. Compare the estimate with the dots at the first, middle and last distances. Each orange segment is a miss.</p>
 <blockquote>
-<p>Enable JavaScript for this interactive example.</p>
+<p><strong>Distance and travel time</strong></p>
+<p>The fitted line predicts 5, 12, 19, 26 and 33 minutes. It underestimates both ends and overestimates the middle. At six kilometres the line predicts 40 minutes.</p>
 </blockquote>
-<h3>What changes when x doubles?</h3>
-<p>Read the predictions at 1 and 2. They rise from 2 to 5. At −2 the prediction is also 5. A single straight line cannot go down to the center and rise again.</p>
-<p>Add a column containing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math></span>. A linear regression on that column can fit this particular curve. With an additional x column, the lowest point can move away from zero.</p>
+<p>The first and last dots sit above the line. The middle three sit below it. The errors have an order. The dispatcher wonders whether the model needs a way to change the time it adds per kilometre.</p>
+<p>Move the bend setting from zero to four. The two ends rise and the middle drops. The fitted curve now passes through all five dots. The estimate for a six-kilometre trip has changed too.</p>
+<p>The trips are illustrative. A real curve might reflect traffic lights, a steep section or the time of day. The recorded distances alone cannot tell us the cause.</p>
 <h2>Mathematics</h2>
+<h3>Squared features</h3>
+<p>Write the distance as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>. Create a column by multiplying every distance by itself.</p>
+<table><thead><tr><th style="text-align:right">Distance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span></th><th style="text-align:right">Square <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math></span></th><th style="text-align:right">Minutes</th></tr></thead><tbody><tr><td style="text-align:right">1</td><td style="text-align:right">1</td><td style="text-align:right">7</td></tr><tr><td style="text-align:right">2</td><td style="text-align:right">4</td><td style="text-align:right">11</td></tr><tr><td style="text-align:right">3</td><td style="text-align:right">9</td><td style="text-align:right">17</td></tr><tr><td style="text-align:right">4</td><td style="text-align:right">16</td><td style="text-align:right">25</td></tr><tr><td style="text-align:right">5</td><td style="text-align:right">25</td><td style="text-align:right">35</td></tr></tbody></table>
+<p>The first column increases by one each time. The second increases by three, five, seven and nine. Add those increases together and we recover the four, six, eight and ten minutes from the delivery log.</p>
+<p>An intercept of five puts the first prediction at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">5+1+1=7</annotation></semantics></math></span>. The fitted rule is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>5</mn><mo>+</mo><mi>x</mi><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\hat y=5+x+x^2.</annotation></semantics></math></span>
+<p>The intercept gives the rule’s value at zero. The log starts at one kilometre. We have no direct evidence that a collection at the bakery takes five minutes.</p>
+<h3>Quadratic coefficients</h3>
+<p>The general quadratic is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>b</mi><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\hat y=b+w_1x+w_2x^2</annotation></semantics></math></span>. The unknown numbers multiply known columns. This makes the model linear in its coefficients even though the plotted line bends with distance.</p>
+<p>For this small table we can find the weights without a solver. The change from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x+1</annotation></semantics></math></span> is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\hat y(x+1)-\hat y(x)=w_1+w_2(2x+1).</annotation></semantics></math></span>
+<p>Successive increases differ by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>w</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">2w_2</annotation></semantics></math></span>. In the log they differ by two minutes, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w_2=1</annotation></semantics></math></span>. The first increase gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">4=w_1+3</annotation></semantics></math></span>, hence <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">w_1=1</annotation></semantics></math></span>. The first observation supplies <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>7</mn><mo>−</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">b=7-1-1=5</annotation></semantics></math></span>.</p>
+<p>Real timings rarely line up exactly. A least-squares fit chooses the coefficients that minimise the sum of squared differences between observed and estimated times.</p>
+<h3>Least squares</h3>
+<p>The animation measures position relative to the middle distance. Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">z=x-3</annotation></semantics></math></span>. The five positions become <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn><mo separator="true">,</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-2,-1,0,1,2</annotation></semantics></math></span>. Their average is zero and their squared values average two.</p>
+<p>The fitted straight line is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>19</mn><mo>+</mo><mn>7</mn><mi>z</mi></mrow><annotation encoding="application/x-tex">19+7z</annotation></semantics></math></span>. The mean duration is 19. The slope comes from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msub><mi>z</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>y</mi><mi>i</mi></msub><mo>−</mo><mn>19</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo>∑</mo><msubsup><mi>z</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><mn>70</mn><mi mathvariant="normal">/</mi><mn>10</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">\sum z_i(y_i-19)/\sum z_i^2=70/10=7</annotation></semantics></math></span>.</p>
+<p>The slider adds a bend term. Subtracting two from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">z^2</annotation></semantics></math></span> keeps the mean prediction fixed at 19. Each slider step adds 0.25 to the coefficient <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>19</mn><mo>+</mo><mn>7</mn><mi>z</mi><mo>+</mo><mi>c</mi><mo stretchy="false">(</mo><msup><mi>z</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat y=19+7z+c(z^2-2)</annotation></semantics></math></span>
 <blockquote>
-<p>Enable JavaScript for this interactive example.</p>
+<p><strong>Curvature and squared error</strong></p>
+<p>Setting four gives c = 1 and zero training error. Setting two gives c = 0.5 and a squared error total of 3.5. Setting six gives c = 1.5 and the same total of 3.5.</p>
 </blockquote>
-<h3>Fit the bend by hand</h3>
-<p>For inputs −2, −1, 0, 1 and 2, the observations are 5, 2, 1, 2 and 5. Fix the intercept at 1. Try a model <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>c</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1+cx^2</annotation></semantics></math></span>.</p>
-<p>The errors are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(1-c)x^2</annotation></semantics></math></span>. Square and sum them.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>SSE</mtext><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><mn>16</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>16</mn><mo stretchy="false">)</mo><mo>=</mo><mn>34</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\text{SSE}=(1-c)^2(16+1+0+1+16)=34(1-c)^2</annotation></semantics></math></span>
-<p>The minimum is at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math></span>. For a general quadratic we fit <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>+</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">b+w_1 x+w_2 x^2</annotation></semantics></math></span>. Each unknown weight still multiplies a known column. The usual least squares machinery works unchanged.</p>
-<h3>Where the extra column comes from</h3>
-<p>For a quadratic model, the observation x = −2 becomes the row (1,−2,4). The observation x = 2 becomes (1,2,4). Both rows share the squared coordinate and differ in the sign of the linear coordinate.</p>
-<p>Subtract their fitted values. Equal observed heights force the linear coefficient to zero for an exact fit. The observation at zero fixes the intercept at one. The value at two then gives 1 + 4c = 5.</p>
-<p>The solution c = 1 predicts 10 at x = 3. A higher-degree model can agree on all five training points and disagree at three. Adding any multiple of x(x²−1)(x²−4) preserves the five observed values.</p>
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c=0</annotation></semantics></math></span> the five actual times minus the predictions are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo separator="true">,</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mo>−</mo><mn>2</mn><mo separator="true">,</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2,-1,-2,-1,2</annotation></semantics></math></span>. These are precisely the entries in the new column <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>z</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">z^2-2</annotation></semantics></math></span>. The bend accounts for a fraction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> of each miss.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mn>14</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{SSE}=(1-c)^2(4+1+4+1+4)=14(1-c)^2</annotation></semantics></math></span>
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=1</annotation></semantics></math></span> the error is zero. Substituting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>x</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">z=x-3</annotation></semantics></math></span> into the fitted equation gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>+</mo><mi>x</mi><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">5+x+x^2</annotation></semantics></math></span> again. We have described the same curve with a different origin.</p>
 <h2>In Practice</h2>
-<h3>Where a high degree hurts</h3>
-<p>Try predicting outside the training interval. A high power can produce extreme values there. Choose the degree on validation data and inspect the edges of the fitted curve.</p>
-<p>With several features, a degree-two expansion includes interactions such as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><msub><mi>x</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">x_1x_2</annotation></semantics></math></span>. Count the expanded columns before trying a high degree. Scale them before a ridge penalty.</p>
-<h3>Test the edge of the range</h3>
-<p>Hold out the largest input values and compare the prediction there with an ordinary shuffled split. If large powers overwhelm the solver, center and scale the original column before constructing the powers.</p>
+<h3>Extrapolation</h3>
+<p>The bakery wants a prediction at six kilometres. The line gives 40 minutes and the quadratic gives 47. Both have moved past the last observed point. Prediction outside the range of observed distances is called <strong>extrapolation</strong>.</p>
+<p>The dispatcher tries a more flexible rule. Take the fitted quadratic and add the following term with an adjustable coefficient <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mi>k</mi><mn>20</mn></mfrac><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{k}{20}(x-1)(x-2)(x-3)(x-4)(x-5)</annotation></semantics></math></span>
+<p>At every observed distance, one factor is zero. The extra term leaves all five predictions unchanged. At six the product is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mn>4</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>120</mn></mrow><annotation encoding="application/x-tex">5\times4\times3\times2\times1=120</annotation></semantics></math></span>, so the extra term becomes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">6k</annotation></semantics></math></span>.</p>
+<blockquote>
+<p><strong>Predictions beyond the data</strong></p>
+<p>Curve numbers zero, one and two use k equal to −1, 0 and 1. They predict 41, 47 and 53 minutes at six kilometres. Every curve fits the five training times exactly.</p>
+</blockquote>
+<p>All three curves tie on the training trips. The bakery cannot settle the delivery promise by looking at those errors again. A trial run at the new distance would be more informative.</p>
+<h3>Validation at the boundary</h3>
+<p>Before the new route is available, pretend the five-kilometre trip has yet to happen. Fit the line and the quadratic on the first four distances. Predict the fifth and compare with 35.</p>
+<p>The fitted line gives 30 minutes. The quadratic gives 35. This is one useful check on the direction of travel. It provides little evidence about performance at much greater distances or during a festival.</p>
+<p>A random split can leave the test distances surrounded by training distances. That measures interpolation. When the business plans to expand the delivery radius, include checks near and beyond the training boundary.</p>
+<h3>Feature interactions</h3>
+<p>Suppose <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> records rainfall. A degree-two expansion of distance and rain can include <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">xr</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">r^2</annotation></semantics></math></span>. The product allows the effect of distance to depend on rainfall.</p>
+<p>Every new column needs data to support it. Large powers can also put columns on very different scales. Centre or scale the inputs within each training fold. Compare a small set of degrees before adding further interactions.</p>
 <h2>Implementation</h2>
-<h3>Inspect the expanded table</h3>
+<h3>Polynomial features in Python</h3>
+<p>Run these blocks in order. We use a column of distances. The transformer adds powers. The regression step supplies the intercept, so we leave the constant column out of the transformer.</p>
 <pre><code class="language-python">import numpy as np
-from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
 from sklearn.pipeline import make_pipeline
-X = np.arange(-2, 3)[:, None]
-y = [5, 2, 1, 2, 5]
-for degree in (1, 2, 4):
-    model = make_pipeline(PolynomialFeatures(degree, include_bias=False),
-                          LinearRegression()).fit(X, y)
-    print(model[0].get_feature_names_out())
-    print(model[1].coef_.round(3), model.predict([[3]]))
+
+X = np.arange(1, 6).reshape(-1, 1)
+y = np.array([7, 11, 17, 25, 35])
+print(PolynomialFeatures(2, include_bias=False).fit_transform(X))
+
+def planner(degree):
+    return make_pipeline(PolynomialFeatures(degree, include_bias=False),
+                         LinearRegression())
 </code></pre>
-<p>Change the last observation to 6. Compare the predictions at 3 again.</p>
+<h3>Model comparison</h3>
+<p>For the rehearsal, fit the entire pipeline on the first four rows only. Refit on all five before asking about kilometre six.</p>
+<pre><code class="language-python">for degree in [1, 2]:
+    model = planner(degree).fit(X[:4], y[:4])
+    print(&quot;At five&quot;, model.predict([[5]]).round(3))
+    model.fit(X, y)
+    print(&quot;Training SSE&quot;, round(sum((y-model.predict(X))**2), 5))
+    print(&quot;At six&quot;, model.predict([[6]]).round(3))
+
+print(model[-1].intercept_, model[-1].coef_)
+</code></pre>
+<p>The fitted intercept is approximately five. The two coefficients are both one, up to floating-point rounding.</p>
+<h3>Higher-degree terms</h3>
+<p>The final calculation constructs three curves directly. Each must pass through the original five points.</p>
+<pre><code class="language-python">from math import prod
+
+def alternative(x, k):
+    return 5 + x + x*x + k*prod(x-i for i in range(1, 6))/20
+
+for k in [-1, 0, 1]:
+    assert [alternative(x, k) for x in range(1, 6)] == y.tolist()
+    print(k, alternative(6, k), alternative(7, k))
+</code></pre>
+<p>At seven kilometres the extra term has grown to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>36</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">36k</annotation></semantics></math></span>. A small change in the fitted rule can have a large consequence outside the observed region.</p>
 <h2>Test Yourself</h2>
 <blockquote>
-<p>At x = −2, what does 1 + x² predict?</p>
-<p>What is the fixed-intercept squared error at c = 0?</p>
-<p>Where should you choose the degree?</p>
+<p>How much longer is the five-kilometre trip than the four-kilometre trip?</p>
+<p>Which feature lets the increase per kilometre change in the quadratic?</p>
+<p>Why can least squares fit this curve?</p>
+<p>What is the prediction at three kilometres with c equal to one?</p>
+<p>What is the training SSE at c equal to zero?</p>
+<p>Why does the fifth-degree term vanish at the observed distances?</p>
+<p>How many minutes does the original quadratic predict at six kilometres?</p>
+<p>Which rehearsal best matches expansion beyond the current routes?</p>
 </blockquote>
 <h2>Summary</h2>
-<p>Build powers and interactions, then fit the coefficients. Check the predicted shape beyond the observed range.</p>
+<p>A squared distance column lets the estimated time change by a different amount for each kilometre. The model still fits coefficients by least squares. Test the curve where the next prediction will be used.</p>
 <h2>Glossary</h2>
 <ul>
-<li><strong>Degree</strong>. The largest total power in a polynomial.</li>
-<li><strong>Interaction</strong>. A term formed by multiplying different inputs.</li>
-<li><strong>Extrapolation</strong>. Predicting beyond the training range.</li>
+<li><strong>Degree</strong> is the largest power in a one-feature polynomial.</li>
+<li><strong>Interaction</strong> is a product of features that lets their effects depend on each other.</li>
+<li><strong>Interpolation</strong> predicts within the observed input range.</li>
+<li><strong>Extrapolation</strong> predicts beyond it.</li>
 </ul>
 <h2>References</h2>
-<p><a href="https://scikit-learn.org/stable/modules/preprocessing.html">Scikit-learn guide to Polynomial Regression</a></p>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.PolynomialFeatures.html">Polynomial feature expansion</a></li>
+</ul>
 <h2>Related Concepts</h2>
-<p>Compare the fit against <a href="/topic/linear-regression-article">linear regression</a> on the same points in the <a href="/compare">playground</a>. Check for <a href="/topic/overfitting-article">overfitting</a> before raising the degree.</p></article></main><div id="root"></div><!--end-seo-root-->
+<p>Compare the fit with <a href="/topic/linear-regression-article">linear regression</a> and inspect <a href="/topic/overfitting-article">overfitting</a> when the training sample is small.</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

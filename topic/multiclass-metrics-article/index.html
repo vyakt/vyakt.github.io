@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+    <!--seo-head--><title>Multiclass Metrics: Confusion Matrix, Micro, Macro and Weighted F1 — Pratyaksha</title>
+    <meta name="description" content="Follow 100 support tickets through a multiclass confusion matrix. Calculate per-class precision, recall and F1, then compare micro, macro and weighted averages." />
+    <link rel="canonical" href="https://www.pratyaksha.in/topic/multiclass-metrics-article" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pratyaksha" />
+    <meta property="og:title" content="Multiclass Metrics: Confusion Matrix, Micro, Macro and Weighted F1 — Pratyaksha" />
+    <meta property="og:description" content="Follow 100 support tickets through a multiclass confusion matrix. Calculate per-class precision, recall and F1, then compare micro, macro and weighted averages." />
+    <meta property="og:url" content="https://www.pratyaksha.in/topic/multiclass-metrics-article" />
+    <meta property="og:image" content="https://www.pratyaksha.in/social/19538696d1cb0720.png" />
+    <meta property="og:image:alt" content="Multiclass Metrics: Confusion Matrix, Micro, Macro and Weighted F1 — Pratyaksha" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Multiclass Metrics: Confusion Matrix, Micro, Macro and Weighted F1 — Pratyaksha" />
+    <meta name="twitter:description" content="Follow 100 support tickets through a multiclass confusion matrix. Calculate per-class precision, recall and F1, then compare micro, macro and weighted averages." />
+    <meta name="twitter:image" content="https://www.pratyaksha.in/social/19538696d1cb0720.png" />
+    <meta name="twitter:image:alt" content="Multiclass Metrics: Confusion Matrix, Micro, Macro and Weighted F1 — Pratyaksha" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/19538696d1cb0720.png","url":"https://www.pratyaksha.in/topic/multiclass-metrics-article","description":"Follow 100 support tickets through a multiclass confusion matrix. Calculate per-class precision, recall and F1, then compare micro, macro and weighted averages.","dateModified":"2026-12-23","headline":"Metrics: Multiclass Classification","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Model Evaluation and Selection","item":"https://www.pratyaksha.in/course/model-evaluation"},{"@type":"ListItem","position":4,"name":"Metrics: Multiclass Classification","item":"https://www.pratyaksha.in/topic/multiclass-metrics-article"}]}]}</script><!--end-seo-head-->    
+    <!-- Icons. /favicon.ico is requested by browsers whether or not it is
+         declared, so it exists at the root; both are generated from
+         images/pratyaksha-logo.webp at icon sizes rather than linking that
+         2048px original. -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="module" crossorigin src="/assets/index-BO4kXbf-.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CLJF_7rn.css">
+  </head>
+
+  <body>
+    <!-- SPA redirect handler for GitHub Pages -->
+    <script>
+      (function() {
+        var redirect = sessionStorage.getItem('spa-redirect');
+        if (redirect) {
+          sessionStorage.removeItem('spa-redirect');
+          window.history.replaceState(null, '', redirect);
+        }
+      })();
+    </script>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading review-typography" data-topic="multiclass-metrics-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/model-evaluation">Model Evaluation and Selection</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Metrics: Multiclass Classification, </span>Lesson 6 of 11</span></nav><article><h1>Metrics: Multiclass Classification</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Metrics%3A%20Multiclass%20Classification%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fmulticlass-metrics-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Metrics%3A%20Multiclass%20Classification&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fmulticlass-metrics-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fmulticlass-metrics-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>A support desk routes 82 out of 100 tickets correctly. What happens to the customers who need help with account security?</p><h2>Prerequisites</h2>
+<p>You need fractions and percentages. We will count every decision before calculating a score.</p>
+<h2>Evolution</h2>
+<h3>1997: Pairwise coupling</h3>
+<p>Pairwise coupling combined probabilities from two-class comparisons to estimate a distribution over several classes. Pairwise decisions need a rule that brings the separate answers together.</p>
+<p><a href="https://proceedings.neurips.cc/paper/1997/file/70feb62b69f16e0238f741fab228fec2-Paper.pdf">Trevor Hastie and Robert Tibshirani</a></p>
+<h3>2004: Revisiting one against all</h3>
+<p>The authors compared multiclass strategies using well-tuned binary classifiers. Their results made a case for keeping one-vs-rest as a serious baseline.</p>
+<p><a href="https://www.jmlr.org/papers/v5/rifkin04a.html">Ryan Rifkin and Aldebaro Klautau</a></p>
+<h2>Intuition</h2>
+<h3>Introduction</h3>
+<p>A customer writes, “Someone changed my address. I never asked for that.”</p>
+<p>The message goes to Orders. An agent checks the delivery address, reads the last sentence again and passes the ticket to Security. The customer has already waited in the wrong queue.</p>
+<p>The shop uses a model to choose the first team that reads each message. Orders handles deliveries. Returns handles refunds. Security handles account access. Every ticket gets exactly one destination.</p>
+<p>The shop has saved 100 tickets that the model never saw during training. An experienced agent has read each message and recorded the team that should have handled it first. We will use those decisions as our reference.</p>
+<h3>Accuracy</h3>
+<p>Select <strong>Replay</strong>. Each ticket carries its correct team’s colour. The letter shows where the model sent it. Watch for a Security ticket carrying an O.</p>
+<blockquote>
+<p><strong>Ticket classification</strong></p>
+<p>Of the 60 Orders tickets, 54 went to Orders, five to Returns and one to Security. The corresponding counts are 3, 24, 3 for Returns and 4, 2, 4 for Security.</p>
+</blockquote>
+<p>The model gets 82 tickets right. If the manager picked a ticket at random, the chance of finding the right first assignment would be 82%. This is the model’s <strong>accuracy</strong> on these tickets.</p>
+<p>Now read the bottom queue in the table. Security should have handled ten tickets. It received only four of those ten. The other six customers had to rely on someone passing their messages along.</p>
+<p>The manager has a second concern. How many tickets in the Security inbox really belong there? The team received eight. Only four needed its help.</p>
+<p>These questions start from different lists. One starts with the ten customers who needed Security. The other starts with the eight messages that reached Security. The same four messages appear on both lists.</p>
+<h3>Confusion matrix</h3>
+<p>We can put all three teams’ lists into one table. Read across a row to follow the tickets that belong to a team. Read down a column to inspect the inbox the model created.</p>
+<table><thead><tr><th>Actual team</th><th style="text-align:right">Orders</th><th style="text-align:right">Returns</th><th style="text-align:right">Security</th><th style="text-align:right">Total</th></tr></thead><tbody><tr><td>Orders</td><td style="text-align:right">54</td><td style="text-align:right">5</td><td style="text-align:right">1</td><td style="text-align:right">60</td></tr><tr><td>Returns</td><td style="text-align:right">3</td><td style="text-align:right">24</td><td style="text-align:right">3</td><td style="text-align:right">30</td></tr><tr><td>Security</td><td style="text-align:right">4</td><td style="text-align:right">2</td><td style="text-align:right">4</td><td style="text-align:right">10</td></tr><tr><td>Received</td><td style="text-align:right">61</td><td style="text-align:right">31</td><td style="text-align:right">8</td><td style="text-align:right">100</td></tr></tbody></table>
+<p>The diagonal runs from the top left to the bottom right. Its entries are the correct assignments. Everything off that diagonal is a transfer somebody may have to make.</p>
+<p>The table is called a <strong>confusion matrix</strong>. The cell containing four in the Security row and Orders column includes messages like the one about the changed address.</p>
+<h2>Mathematics</h2>
+<h3>Class counts</h3>
+<p>Select <strong>Security</strong>. Treat Security as the positive class and combine the other two teams into a single negative class. This is a way to count decisions. We can do it with the predictions we already have.</p>
+<blockquote>
+<p><strong>Counts by class</strong></p>
+<p>Security has four true positives, six false negatives, four false positives and 86 true negatives. Orders has 54, six, seven and 33. Returns has 24, six, seven and 63.</p>
+</blockquote>
+<p>The diagonal cell gives us four <strong>true positives</strong> (TP). The other entries on that row are the four tickets sent to Orders and the two sent to Returns. They give us six <strong>false negatives</strong> (FN).</p>
+<p>The remaining entries in the Security column give us four <strong>false positives</strong> (FP). The model sent one Orders ticket and three Returns tickets to Security.</p>
+<p>The rest of the table contains 86 <strong>true negatives</strong> (TN) for Security. An Orders ticket sent to Returns belongs here. The model made a routing mistake, but it correctly kept that message out of Security.</p>
+<h3>Precision and recall</h3>
+<p>A team that receives messages from other queues spends time reading them. <strong>Precision</strong> measures the share of its inbox that belongs there.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi></mrow></mfrac><mo>=</mo><mfrac><mn>4</mn><mrow><mn>4</mn><mo>+</mo><mn>4</mn></mrow></mfrac><mo>=</mo><mn>0.50</mn></mrow><annotation encoding="application/x-tex">P=\frac{TP}{TP+FP}=\frac{4}{4+4}=0.50</annotation></semantics></math></span>
+<p>A customer who goes to the wrong team may wait longer. <strong>Recall</strong> measures the share of all tickets needing that team that reached it directly.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo>=</mo><mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac><mo>=</mo><mfrac><mn>4</mn><mrow><mn>4</mn><mo>+</mo><mn>6</mn></mrow></mfrac><mo>=</mo><mn>0.40</mn></mrow><annotation encoding="application/x-tex">R=\frac{TP}{TP+FN}=\frac{4}{4+6}=0.40</annotation></semantics></math></span>
+<p>The number of tickets that actually belong to a class is its <strong>support</strong>. Security has support ten, even though eight messages arrive in its inbox.</p>
+<h3>Per-class F1</h3>
+<p>Think of keeping both lists on the desk. The inbox contains eight tickets. The reference list contains ten. Each correct ticket appears twice across the two lists.</p>
+<p>The <strong>F1 score</strong> counts the copies of the matching tickets and divides by the combined length of the lists. This is also the harmonic mean of precision and recall.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>T</mi><mi>P</mi></mrow><mrow><mn>2</mn><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mn>4</mn></mrow><mrow><mn>8</mn><mo>+</mo><mn>10</mn></mrow></mfrac><mo>=</mo><mfrac><mn>8</mn><mn>18</mn></mfrac><mo>≈</mo><mn>0.4444</mn></mrow><annotation encoding="application/x-tex">F_1=\frac{2TP}{2TP+FP+FN}=\frac{2\times4}{8+10}=\frac{8}{18}\approx0.4444</annotation></semantics></math></span>
+<p>Choose Orders in the animation. Orders receives 61 messages, needs 60 and gets 54 of those. Its F1 is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>108</mn><mi mathvariant="normal">/</mi><mn>121</mn></mrow><annotation encoding="application/x-tex">108/121</annotation></semantics></math></span>. Repeating the calculation for Returns gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn><mi mathvariant="normal">/</mi><mn>61</mn></mrow><annotation encoding="application/x-tex">48/61</annotation></semantics></math></span>.</p>
+<table><thead><tr><th>Team</th><th style="text-align:right">Support</th><th style="text-align:right">Precision</th><th style="text-align:right">Recall</th><th style="text-align:right">F1</th></tr></thead><tbody><tr><td>Orders</td><td style="text-align:right">60</td><td style="text-align:right">88.52%</td><td style="text-align:right">90%</td><td style="text-align:right">89.26%</td></tr><tr><td>Returns</td><td style="text-align:right">30</td><td style="text-align:right">77.42%</td><td style="text-align:right">80%</td><td style="text-align:right">78.69%</td></tr><tr><td>Security</td><td style="text-align:right">10</td><td style="text-align:right">50%</td><td style="text-align:right">40%</td><td style="text-align:right">44.44%</td></tr></tbody></table>
+<h3>Macro average</h3>
+<p>Suppose each team sends a representative to the weekly review. Each representative brings one F1 score. Give all three representatives an equal vote.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mrow><mn>1</mn><mo separator="true">,</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi></mrow></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mrow><mo fence="true">(</mo><mfrac><mn>108</mn><mn>121</mn></mfrac><mo>+</mo><mfrac><mn>48</mn><mn>61</mn></mfrac><mo>+</mo><mfrac><mn>8</mn><mn>18</mn></mfrac><mo fence="true">)</mo></mrow><mo>≈</mo><mn>0.7080</mn></mrow><annotation encoding="application/x-tex">F_{1,\mathrm{macro}}=\frac{1}{3}\left(\frac{108}{121}+\frac{48}{61}+\frac{8}{18}\right)\approx0.7080</annotation></semantics></math></span>
+<p>This <strong>macro average</strong> gives Security one third of the influence. Calculate each team’s F1 first. Averaging precision and recall separately and then taking their harmonic mean generally gives a different result.</p>
+<h3>Weighted average</h3>
+<p>Now imagine that every ticket carries the F1 score of the team it actually needed. The Orders score appears 60 times. The Security score appears ten times.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mrow><mn>1</mn><mo separator="true">,</mo><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>=</mo><mfrac><mrow><mn>60</mn><msub><mi>F</mi><mrow><mn>1</mn><mo separator="true">,</mo><mi>O</mi></mrow></msub><mo>+</mo><mn>30</mn><msub><mi>F</mi><mrow><mn>1</mn><mo separator="true">,</mo><mi>R</mi></mrow></msub><mo>+</mo><mn>10</mn><msub><mi>F</mi><mrow><mn>1</mn><mo separator="true">,</mo><mi>S</mi></mrow></msub></mrow><mn>100</mn></mfrac><mo>≈</mo><mn>0.8160</mn></mrow><annotation encoding="application/x-tex">F_{1,\mathrm{weighted}}=\frac{60F_{1,O}+30F_{1,R}+10F_{1,S}}{100}\approx0.8160</annotation></semantics></math></span>
+<p>The weights come from the row totals. A team cannot increase its weight simply by receiving more predictions. A change in the mix of incoming requests, however, changes the weights.</p>
+<h3>Micro average</h3>
+<p>Follow the address-change ticket again. Security recorded one missed ticket. Orders recorded one unwanted ticket. The same wrong assignment contributes one FN to its real team and one FP to its predicted team.</p>
+<p>The <strong>micro average</strong> adds the counts before computing a score. The 82 correct tickets produce 82 true positives. The 18 errors contribute 18 false positives and 18 false negatives.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mrow><mn>1</mn><mo separator="true">,</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi></mrow></mrow></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mn>82</mn></mrow><mrow><mn>2</mn><mo>×</mo><mn>82</mn><mo>+</mo><mn>18</mn><mo>+</mo><mn>18</mn></mrow></mfrac><mo>=</mo><mn>0.82</mn></mrow><annotation encoding="application/x-tex">F_{1,\mathrm{micro}}=\frac{2\times82}{2\times82+18+18}=0.82</annotation></semantics></math></span>
+<p>Micro precision and micro recall also equal 82%. The equality with accuracy follows because every ticket has exactly one true team and one predicted team, and we counted all teams.</p>
+<p>If a ticket can carry several labels, one ticket can contribute several correct labels and a missed label. The counting argument changes. The same warning applies if the report includes only a subset of classes.</p>
+<h2>In Practice</h2>
+<h3>Model comparison</h3>
+<p>The shop tests another model on the same messages. Select <strong>Model B</strong>. Follow the Security row, then check the Orders row. The diagonal total stays at 82.</p>
+<blockquote>
+<p><strong>F1 scores by model</strong></p>
+<p>Model B routes the three rows as 50, 8, 2 and 3, 24, 3 and 1, 1, 8. Both models have 82% accuracy. Macro F1 rises from 70.80% to 77.82%.</p>
+</blockquote>
+<p>Security now gets eight of the ten tickets it needs. It also receives five false alarms. Its precision rises to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi mathvariant="normal">/</mi><mn>13</mn></mrow><annotation encoding="application/x-tex">8/13</annotation></semantics></math></span> and recall rises to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi mathvariant="normal">/</mi><mn>10</mn></mrow><annotation encoding="application/x-tex">8/10</annotation></semantics></math></span>. The team has to read 13 messages instead of eight.</p>
+<p>Orders gets 50 of its 60 tickets directly. It used to get 54. The shop has traded four correct Orders assignments for four correct Security assignments in the totals.</p>
+<h3>Capacity and recall</h3>
+<p>Suppose the shop can process 14 Security tickets in this batch. The team requires at least 75% recall. Model B meets both conditions. Model A fits the workload but misses the recall requirement.</p>
+<p>If the team can process only 12, neither model meets both conditions. Changing the averaging method cannot create room in the queue. The shop needs a different routing rule, another reviewer or a revised service target.</p>
+<p>The matrix can reveal which transfers to investigate. Read the four Security tickets that Model A sent to Orders. Do they mention addresses, deliveries or changed phone numbers? The table tells us where to look. The messages tell us why.</p>
+<h3>Small samples and missing classes</h3>
+<p>Security has only ten examples. Moving one correct ticket changes its measured recall by ten percentage points. Report the count beside the percentage and repeat the comparison on more messages before changing the service.</p>
+<p>Suppose a later batch contains Security tickets but the model never chooses Security. Precision would divide by zero. Recall would be zero. In the count formula, F1 is zero because there are misses and no matches.</p>
+<p>If the batch contains no Security requests either, the F1 denominator vanishes. Decide which teams the report covers and how to mark undefined scores. State that policy whenever you compare monthly averages.</p>
+<h2>Implementation</h2>
+<h3>Actual and predicted labels</h3>
+<p>The rows below hold counts in the order Orders, Returns, Security. Run the blocks in order. The first function expands each cell into the corresponding number of actual and predicted labels.</p>
+<pre><code class="language-python">teams = [&quot;Orders&quot;, &quot;Returns&quot;, &quot;Security&quot;]
+A = [[54, 5, 1], [3, 24, 3], [4, 2, 4]]
+B = [[50, 8, 2], [3, 24, 3], [1, 1, 8]]
+
+def ticket_log(matrix):
+    actual, sent = [], []
+    for i, row in enumerate(matrix):
+        for j, count in enumerate(row):
+            actual.extend([teams[i]] * count)
+            sent.extend([teams[j]] * count)
+    return actual, sent
+
+actual, sent = ticket_log(A)
+print(len(actual), sum(a == b for a, b in zip(actual, sent)))
+</code></pre>
+<p>This reconstruction preserves every count. It cannot tell us which individual customers would receive different decisions under the two models. We would need their ticket identifiers for that.</p>
+<h3>Per-class metrics</h3>
+<p>Keep the row and column order fixed. The following code prints support, inbox size and F1. Each team in this example appears in both lists.</p>
+<pre><code class="language-python">def report(matrix):
+    scores, weights = [], []
+    for i, row in enumerate(matrix):
+        hits = row[i]
+        support = sum(row)
+        inbox = sum(r[i] for r in matrix)
+        f1 = 2 * hits / (support + inbox)
+        scores.append(f1)
+        weights.append(support)
+        print(teams[i], support, inbox, round(f1, 4))
+    micro = sum(row[i] for i, row in enumerate(matrix)) / sum(weights)
+    macro = sum(scores) / len(scores)
+    weighted = sum(s*w for s, w in zip(scores, weights)) / sum(weights)
+    return micro, macro, weighted
+
+for model in [A, B]:
+    print([round(s, 4) for s in report(model)])
+</code></pre>
+<p>Model A gives 0.82, 0.7080 and 0.8160. Model B gives 0.82, 0.7782 and 0.8245. Keep full precision until the final display.</p>
+<h3>Verification with scikit-learn</h3>
+<p>The library accepts the individual labels. We explicitly list the teams and choose zero for any undefined score in this report.</p>
+<pre><code class="language-python">from sklearn.metrics import confusion_matrix, classification_report, f1_score
+from math import isclose
+
+for model in [A, B]:
+    y, pred = ticket_log(model)
+    assert confusion_matrix(y, pred, labels=teams).tolist() == model
+    print(classification_report(y, pred, labels=teams, digits=4, zero_division=0))
+    for method, value in zip([&quot;micro&quot;, &quot;macro&quot;, &quot;weighted&quot;], report(model)):
+        assert isclose(value, f1_score(y, pred, labels=teams,
+                                      average=method, zero_division=0))
+</code></pre>
+<p>Try moving one Security ticket from the Orders column to the Security column in a copy of Model A. Which teams gain F1? Which team keeps exactly the same score?</p>
+<h2>Test Yourself</h2>
+<blockquote>
+<p>A Security request goes to Orders. Which counts increase?</p>
+<p>What is the support of Security under Model A?</p>
+<p>Which fraction measures Security precision for Model A?</p>
+<p>What happens to Security when an Orders ticket goes to Returns?</p>
+<p>Which F1 average gives every team an equal vote?</p>
+<p>How many false positives enter the micro calculation for Model A?</p>
+<p>Which score stays fixed when switching from A to B?</p>
+<p>Which model meets a 12-ticket Security limit and 75% Security recall?</p>
+<p>What is precision if no ticket is sent to Security?</p>
+</blockquote>
+<h2>Summary</h2>
+<p>The support desk can count a single assignment in several ways. A row describes the customers who needed a team. A column describes the work that arrived there. The diagonal links the two.</p>
+<p>Micro F1 pools decisions. Macro F1 gives teams equal weight. Weighted F1 follows the observed mix of tickets. Keep individual team counts visible when a missed request matters.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Class</strong> is one of the possible destinations.</li>
+<li><strong>Support</strong> counts the actual examples of a class.</li>
+<li><strong>Precision</strong> is the fraction of a team’s inbox that belongs there.</li>
+<li><strong>Recall</strong> is the fraction of the team’s actual tickets that reached it.</li>
+<li><strong>F1</strong> is twice the number of matches divided by the total length of both lists.</li>
+<li><strong>Micro, macro and weighted</strong> describe how the class results are combined.</li>
+</ul>
+<h2>References</h2>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics">Scikit-learn guide to classification metrics</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html">Precision, recall, F-score and support</a></li>
+</ul>
+<h2>Related Concepts</h2>
+<p>Explore how <a href="/topic/multiclass-article">multiclass classifiers</a> choose a team. Follow one positive class through a changing threshold in <a href="/topic/classification-metrics-article">Metrics: Binary Classification</a>.</p></article></main><div id="root"></div><!--end-seo-root-->
+    <!-- The analytics tag is injected at build time by the analyticsTag plugin
+         in vite.config.ts, and only when both env vars are set. -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>
+  </body>
+
+</html>
