@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.pratyaksha.in/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/machine-learning</loc>
@@ -18,11 +18,11 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/map</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/algorithm-guide</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/glossary</loc>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/paths</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/math-playground</loc>
@@ -39,6 +39,10 @@
   <url>
     <loc>https://www.pratyaksha.in/ml-lab</loc>
     <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://www.pratyaksha.in/games</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/compare</loc>
