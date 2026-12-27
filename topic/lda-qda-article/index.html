@@ -24,10 +24,10 @@
     <meta name="twitter:description" content="Classify parts from two production lines. Compare the boundaries produced by linear and quadratic discriminant analysis when the classes have different spreads." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/110678bf80af303b.png" />
     <meta name="twitter:image:alt" content="LDA vs. QDA for Classification with Python — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/110678bf80af303b.png","url":"https://www.pratyaksha.in/topic/lda-qda-article","description":"Classify parts from two production lines. Compare the boundaries produced by linear and quadratic discriminant analysis when the classes have different spreads.","dateModified":"2026-12-21","headline":"Linear and Quadratic Discriminant Analysis","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Linear and Quadratic Discriminant Analysis","item":"https://www.pratyaksha.in/topic/lda-qda-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/110678bf80af303b.png","url":"https://www.pratyaksha.in/topic/lda-qda-article","description":"Classify parts from two production lines. Compare the boundaries produced by linear and quadratic discriminant analysis when the classes have different spreads.","dateModified":"2026-12-27","headline":"Linear and Quadratic Discriminant Analysis","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Linear and Quadratic Discriminant Analysis","item":"https://www.pratyaksha.in/topic/lda-qda-article"}]}]}</script><!--end-seo-head-->    
     <link rel="icon" href="/favicon.ico?v=flame-1" sizes="16x16 32x32 48x48 64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-BKJZrcUr.js"></script>
+    <script type="module" crossorigin src="/assets/index-iEryVHkA.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
     <link rel="stylesheet" crossorigin href="/assets/index-CrLWzd6N.css">
   </head>
@@ -43,62 +43,129 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="lda-qda-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Linear and Quadratic Discriminant Analysis, </span>Lesson 17 of 31</span></nav><article><h1>Linear and Quadratic Discriminant Analysis</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Linear%20and%20Quadratic%20Discriminant%20Analysis%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Flda-qda-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Linear%20and%20Quadratic%20Discriminant%20Analysis&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Flda-qda-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Flda-qda-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Two production lines make parts of different sizes. Which line most likely made the part you measured?</p><h2>Prerequisites</h2>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="lda-qda-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Linear and Quadratic Discriminant Analysis, </span>Lesson 17 of 31</span></nav><article><h1>Linear and Quadratic Discriminant Analysis</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Linear%20and%20Quadratic%20Discriminant%20Analysis%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Flda-qda-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Linear%20and%20Quadratic%20Discriminant%20Analysis&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Flda-qda-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Flda-qda-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>How can the machine that makes thicker rods on average also be the likely source of the thinnest rods?</p><h2>Prerequisites</h2>
 <p><a href="/topic/probability-article">Probability</a> · <a href="/topic/vectors-matrices-article">Vectors Matrices</a></p>
 <h2>Evolution</h2>
 <h3>1936: Discriminating between groups</h3>
-<p>Fisher looked for a projection that separated species relative to the spread within each species. The iris measurements in the Python example come from this setting.</p>
+<p>Fisher looked for a projection that separated species relative to the spread within each species.</p>
 <h3>1989: Regularizing the covariance</h3>
 <p>Regularized discriminant analysis explored compromises between a common covariance and a separate estimate for each group.</p>
 <h2>Intuition</h2>
+<h3>Introduction</h3>
+<p>During a shift change, steel rods from two machines end up in the same tray. A quality inspector needs to trace a rod back to the machine that made it.</p>
+<p>He measures its diameter. <strong>9.96 mm</strong>.</p>
+<p>The machines produce equal numbers of rods. In this simulated example, Machine A averages <strong>9.99 mm</strong> and Machine B averages <strong>10.01 mm</strong>. Which machine would the inspector suspect first?</p>
+<h3>Class Distributions</h3>
+<p>A is closer. The inspector checks the production records before committing to that answer.</p>
+<table><thead><tr><th>Diameter</th><th>Machine A</th><th>Machine B</th></tr></thead><tbody><tr><td>Average</td><td>9.99 mm</td><td>10.01 mm</td></tr><tr><td>Standard deviation</td><td>0.01 mm</td><td>0.02 mm</td></tr></tbody></table>
+<p>Machine A produces remarkably similar rods. Machine B varies more. Could B produce more of the very thin rods, even though it makes thicker rods on average?</p>
+<p>The first model gives both machines the same spread. Each bell shows where a machine’s diameters tend to fall.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>Which curve fits this measurement?</h3>
-<p>Imagine equal numbers of parts from two lines. A averages −1 on a centered scale. B averages +1. Both have a standard deviation of 1.</p>
-<p>At zero, either source is equally plausible. Move right. B becomes more likely. Move left and A wins. A single cut at zero separates the two decisions.</p>
-<p>Linear discriminant analysis (LDA) uses the same spread for both classes. What if B sometimes produces unusually small parts too? Open Mathematics and try −6.</p>
+<h3>Decision Boundaries</h3>
+<p>The dashed marker follows the rod’s diameter. With equal production, the taller curve at that marker points to the more likely machine.</p>
+<p>At <strong>10.00 mm</strong>, the curves meet. A wins on the left and B on the right. The colour change in the strip marks the <strong>decision boundary</strong>.</p>
+<h3>Linear Discriminant Analysis</h3>
+<p><strong>LDA</strong> pools the variation within the two machines. Both bells have the same width, so the nearer average wins here. At 9.96 mm, LDA gives Machine B just <strong>3.9%</strong>.</p>
+<p>What happens to the thin end of the strip when the inspector switches to <strong>QDA · Separate</strong>?</p>
+<h3>Quadratic Discriminant Analysis</h3>
+<p><strong>QDA</strong> gives each machine its own spread. A’s bell narrows and B’s widens. At 9.96 mm both curves sit close to the baseline. Their heights are about 0.0044 for A and 0.0088 for B. B now gets <strong>66.4%</strong>.</p>
+<p>The rod is three standard deviations below A’s average. It is only two and a half below B’s.</p>
+<p>The strip now changes colour twice. B wins at both extremes. A wins in the middle.</p>
+<h3>Multiple Features</h3>
+<p>The inspector measures the rod’s length as well. A averages <strong>99.90 mm</strong> and B averages <strong>100.10 mm</strong>. Both have a standard deviation of <strong>0.20 mm</strong>.</p>
+<p>At a length of 100.00 mm, neither machine gains an advantage. What changes when the length falls to <strong>99.80 mm</strong>?</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Each ellipse joins combinations of diameter and length that are equally likely under one machine’s model. The dot represents the measured rod.</p>
+<p>By 99.80 mm, the dot has crossed into A’s region. B’s estimate falls to <strong>42.1%</strong>. Switching to LDA straightens the boundary. Switching back to QDA bends it again.</p>
+<h3>Limitations</h3>
+<p>Very thin rods are rare on both machines. A prediction of B says which source fits better among the two candidates. It cannot establish that the rod meets a quality standard.</p>
 <h2>Mathematics</h2>
+<h3>Measurements</h3>
+<p>A quality inspector measures a rod with a diameter of <strong>9.96 mm</strong>. Machines A and B contribute equally to the tray. Their average diameters are 9.99 and 10.01 mm. Their standard deviations are 0.01 and 0.02 mm.</p>
+<p>The figure starts with separate spreads. The strip shows the machine with the higher score at each diameter.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>Two ways to estimate the spread</h3>
-<p>Quadratic discriminant analysis (QDA) lets each class have its own covariance. In one dimension this is the variance. We doubled B’s standard deviation to 2 in the second chart.</p>
-<p>With equal priors, take the natural log of the ratio of the two normal densities. The result is the log odds for B.</p>
+<h3>Units</h3>
+<p>The calculation is easier in hundredths of a millimetre from 10 mm. The figure measures density in these units. A diameter d in millimetres becomes x.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mo>−</mo><mn>10</mn></mrow><mn>0.01</mn></mfrac></mrow><annotation encoding="application/x-tex">x=\frac{d-10}{0.01}</annotation></semantics></math></span>
+<table><thead><tr><th>Quantity</th><th>Machine A</th><th>Machine B</th></tr></thead><tbody><tr><td>Mean</td><td>−1</td><td>+1</td></tr><tr><td>Standard deviation</td><td>1</td><td>2</td></tr><tr><td>Variance</td><td>1</td><td>4</td></tr></tbody></table>
+<p>The measured rod has x = −4. Its distances from the two means are 3 and 5.</p>
+<h3>Comparing Scores</h3>
+<p>The model uses a normal distribution for each machine. With equal prior probabilities, the odds for B are the height of B’s bell divided by the height of A’s bell. Taking the natural logarithm turns this ratio into a difference.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>log</mi><mo>⁡</mo><mfrac><mrow><msub><mi>f</mi><mi>B</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mrow><msub><mi>f</mi><mi>A</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">s(x)=\log\frac{f_B(x)}{f_A(x)}</annotation></semantics></math></span>
+<p>A positive score favours B. A negative score favours A. The bells cross wherever the score is zero.</p>
+<h3>Shared Variance</h3>
+<p>The samples are equally large. LDA pools their variances to get (1 + 4) / 2 = 2.5. The bells now have the same height at their peaks. Only the squared distances from the means enter the comparison.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>2.5</mn><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><mn>0.8</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">s(x)=\frac{(x+1)^2-(x-1)^2}{2(2.5)}=0.8x</annotation></semantics></math></span>
+<p>The squared terms cancel. This leaves a linear score with a single crossing at x = 0, or <strong>10.00 mm</strong>. At x = −4, the score is −3.2.</p>
+<h3>Separate Variances</h3>
+<p>QDA keeps both variances. Each squared distance is divided by twice its own variance. B’s bell is twice as wide and half as tall at its peak, which contributes the final term.</p>
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo>−</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>8</mn></mfrac><mo>−</mo><mi>log</mi><mo>⁡</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">s(x)=\frac{(x+1)^2}{2}-\frac{(x-1)^2}{8}-\log 2</annotation></semantics></math></span>
-<p>At zero we get about −0.318. A wins. At −6 we get about 5.68. B wins because its wider distribution gives more weight to extreme readings.</p>
-<p>Set both standard deviations to 1. The squared terms cancel, leaving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">s(x)=2x</annotation></semantics></math></span>. In several dimensions a shared covariance cancels the quadratic terms in the same way.</p>
-<h3>Why equal variances give one crossing</h3>
-<p>Take class means of −1 and 1 with a common variance of one. Equal priors give a log density ratio of ((x+1)²−(x−1)²)/2. Expanding cancels both squared terms and leaves 2x.</p>
-<p>The classes tie at zero. If the class centered at 1 is three times as common, add log 3 to its score. The crossing shifts left to −log(3)/2. A change of prior moves the threshold.</p>
-<p>With unequal variances the squared terms have different coefficients. They survive subtraction. A broader class can win in both tails while the narrow class wins near its mean. This explains the second boundary in a quadratic fit.</p>
+<p>The squared terms now have different coefficients. Their difference leaves a quadratic. At the inspector’s measurement the score is positive.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo stretchy="false">(</mo><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>9</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>25</mn><mn>8</mn></mfrac><mo>−</mo><mi>log</mi><mo>⁡</mo><mn>2</mn><mo>≈</mo><mn>0.682</mn></mrow><annotation encoding="application/x-tex">s(-4)=\frac{9}{2}-\frac{25}{8}-\log 2\approx0.682</annotation></semantics></math></span>
+<p>Converting log odds to a probability gives the reading in the figure.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo>∣</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></msup></mrow></mfrac><mo>≈</mo><mn>0.664</mn></mrow><annotation encoding="application/x-tex">P(B\mid x)=\frac{1}{1+e^{-s(x)}}\approx0.664</annotation></semantics></math></span>
+<p>Solving s(x) = 0 gives two boundaries, near <strong>9.9643 mm</strong> and <strong>10.0024 mm</strong>. The narrow bell wins between them.</p>
+<h3>Length</h3>
+<p>With <strong>Include length</strong> selected, the vertical axis shows length in millimetres. The example assumes that diameter and length are independent within each machine.</p>
+<p>Subtracting 100 mm from the length and dividing by 0.20 mm gives a second coordinate y. The two means become −0.5 and +0.5. Both variances are 1.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mtext>length</mtext></msub><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>y</mi><mo>+</mo><mn>0.5</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><mn>0.5</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">s_{\text{length}}(y)=\frac{(y+0.5)^2-(y-0.5)^2}{2}=y</annotation></semantics></math></span>
+<p>The combined score is s(x) + y. At 99.80 mm, y = −1. The QDA score falls from 0.682 to −0.318, so A wins. Along the boundary, y = −s(x). That gives a straight line for LDA and a parabola for this QDA model.</p>
 <h2>In Practice</h2>
-<h3>How much data do you have per class?</h3>
-<p>With ten features a symmetric <a href="/topic/covariance-article">covariance</a> has 55 distinct entries. QDA estimates those entries for each class. A rare class may have too few examples to estimate them reliably.</p>
-<p>Compare LDA with a shrinkage estimate and QDA with regularized covariances. Inspect class-specific errors. A highly correlated copy of an existing column can make the covariance singular.</p>
-<h3>Diagnose a singular covariance</h3>
-<p>Print the number of observations in each class and the rank of its centered matrix. Duplicate measurements can make a covariance singular even with plenty of rows.</p>
-<p>Compare shrinkage, feature removal and a shared covariance on identical folds.</p>
+<h3>Production Volumes</h3>
+<p>At 9.96 mm, the diameter alone gives B roughly twice the odds of A with equal production. What if A supplies three quarters of the tray?</p>
+<p>The prior odds for B are now 1 to 3. Multiplying by the density ratio gives odds of about 2 to 3. The inspector would favour A. The production records matter as much as the measurements here.</p>
+<h3>Sample Size</h3>
+<p>Each additional measurement makes the spread harder to estimate. With ten features, a symmetric <a href="/topic/covariance-article">covariance matrix</a> has 55 distinct entries. LDA estimates one such matrix. QDA estimates one per machine.</p>
+<p>If B has only a handful of labelled rods, its estimated curve can change sharply with one new reading. A useful comparison tests both models on the same later shifts and counts errors for each machine separately.</p>
+<h3>Redundant Measurements</h3>
+<p>Recording diameter in both inches and millimetres adds a column without adding information. The covariance matrix becomes singular. Removing the duplicate fixes that problem. When measurements are strongly correlated, shrinkage can also stabilise the estimate.</p>
 <h2>Implementation</h2>
-<h3>Fit both rules to flower measurements</h3>
-<pre><code class="language-python">from sklearn.datasets import load_iris
+<h3>Factory Records</h3>
+<p>The Python example builds five simulated rods per machine. Each group has one rod at its centre and a pair of rods on either side along each axis. The spacing makes the sample standard deviations match the factory records exactly.</p>
+<pre><code class="language-python">import numpy as np
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis as LDA
 from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis as QDA
-from sklearn.model_selection import cross_val_score
-X, y = load_iris(return_X_y=True)
-for model in [LDA(), LDA(solver=&quot;lsqr&quot;, shrinkage=&quot;auto&quot;), QDA(reg_param=0.1)]:
-    scores = cross_val_score(model, X, y, cv=5)
-    print(model, scores.round(3), scores.mean().round(3))
+
+# Each row holds diameter and length in millimetres.
+offsets = np.sqrt(2) * np.array([[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]])
+a = [9.99, 99.90] + offsets * [0.01, 0.20]
+b = [10.01, 100.10] + offsets * [0.02, 0.20]
+# Centre and scale both measurements as in the equations.
+def units(mm):
+    return (np.asarray(mm) - [10, 100]) / [0.01, 0.20]
+
+rods = units(np.vstack([a, b]))
+labels = [&quot;A&quot;] * len(a) + [&quot;B&quot;] * len(b)
+
+for model in (LDA(), QDA()):
+    print(type(model).__name__)
+    model.fit(rods[:, :1], labels)
+    for diameter in (9.96, 9.99, 10.00, 10.01):
+        p = model.predict_proba(units([[diameter, 100]])[:, :1])[0, 1]
+        print(f&quot;{diameter:.2f} mm, B {p:.1%}&quot;)
+
+    model.fit(rods, labels)
+    for length in (100.00, 99.80):
+        p = model.predict_proba(units([[9.96, length]]))[0, 1]
+        print(f&quot;9.96 by {length:.2f} mm, B {p:.1%}&quot;)
 </code></pre>
-<p>Look at the spread across folds. One flower can change a small fold’s score noticeably.</p>
+<h3>Results</h3>
+<p>The second probability column belongs to B. For the 9.96 mm rod, LDA gives B <strong>3.9%</strong> and QDA gives B <strong>66.4%</strong>. Adding a length of 99.80 mm brings QDA down to <strong>42.1%</strong>.</p>
+<p>These constructed records check the calculations. Estimating error rates requires a separate sample of labelled rods.</p>
 <h2>Test Yourself</h2>
 <blockquote>
-<p>What does LDA share across classes?</p>
-<p>Which model allows a wider distribution for B?</p>
-<p>What makes QDA fragile?</p>
+<p>The mean diameters are 9.99 and 10.01 mm. With a shared spread and equal priors, where do the machines tie?</p>
+<p>Why can QDA favour Machine B for a thin rod even though B has the larger mean diameter?</p>
+<p>The log odds for B from diameter are 0.682. Length contributes −1. Which machine wins?</p>
 </blockquote>
 <h2>Summary</h2>
-<p>Estimate class distributions and compare their scores. Shared covariance gives a linear boundary. Separate covariances can give curved boundaries.</p>
+<p>LDA shares a covariance matrix across classes, giving a linear decision boundary. QDA estimates a separate matrix for each class. In the factory example, the wider spread of Machine B lets it account for both very thin and very thick rods.</p>
 <h2>Glossary</h2>
 <ul>
 <li><strong>Discriminant score</strong>. A number used to choose between classes.</li>
@@ -108,7 +175,7 @@ for model in [LDA(), LDA(solver=&quot;lsqr&quot;, shrinkage=&quot;auto&quot;), Q
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/lda_qda.html">Scikit-learn guide to Linear and Quadratic Discriminant Analysis</a></p>
 <h2>Related Concepts</h2>
-<p>Study <a href="/topic/covariance-article">covariance</a> to understand the shape of each class. Compare the resulting rule with <a href="/topic/logistic-regression-article">logistic regression</a>, which estimates the class probability directly.</p></article></main><div id="root"></div><!--end-seo-root-->
+<p><a href="/topic/covariance-article">Covariance</a> describes how measurements vary together. <a href="/topic/logistic-regression-article">Logistic regression</a> estimates the class probability directly.</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>
