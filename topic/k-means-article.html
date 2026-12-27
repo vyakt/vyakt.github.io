@@ -7,12 +7,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
     <!--seo-head--><title>How K-Means Clustering Updates Centroids — Pratyaksha</title>
-    <meta name="description" content="Where should three pickup points go? Assign delivery addresses to their nearest centers and update the centroids to follow K-means clustering step by step." />
+    <meta name="description" content="Place pickup points for 17 homes. Follow one K-means update, calculate the centroid and compare cluster counts with the elbow method and silhouette score." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/k-means-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="How K-Means Clustering Updates Centroids — Pratyaksha" />
-    <meta property="og:description" content="Where should three pickup points go? Assign delivery addresses to their nearest centers and update the centroids to follow K-means clustering step by step." />
+    <meta property="og:description" content="Place pickup points for 17 homes. Follow one K-means update, calculate the centroid and compare cluster counts with the elbow method and silhouette score." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/k-means-article" />
     <meta property="og:image" content="https://www.pratyaksha.in/social/b6e246cc96622c82.png" />
     <meta property="og:image:alt" content="How K-Means Clustering Updates Centroids — Pratyaksha" />
@@ -21,13 +21,13 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="How K-Means Clustering Updates Centroids — Pratyaksha" />
-    <meta name="twitter:description" content="Where should three pickup points go? Assign delivery addresses to their nearest centers and update the centroids to follow K-means clustering step by step." />
+    <meta name="twitter:description" content="Place pickup points for 17 homes. Follow one K-means update, calculate the centroid and compare cluster counts with the elbow method and silhouette score." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/b6e246cc96622c82.png" />
     <meta name="twitter:image:alt" content="How K-Means Clustering Updates Centroids — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/b6e246cc96622c82.png","url":"https://www.pratyaksha.in/topic/k-means-article","description":"Where should three pickup points go? Assign delivery addresses to their nearest centers and update the centroids to follow K-means clustering step by step.","dateModified":"2026-12-21","headline":"K-Means Clustering","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Clustering","item":"https://www.pratyaksha.in/course/clustering"},{"@type":"ListItem","position":4,"name":"K-Means Clustering","item":"https://www.pratyaksha.in/topic/k-means-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/b6e246cc96622c82.png","url":"https://www.pratyaksha.in/topic/k-means-article","description":"Place pickup points for 17 homes. Follow one K-means update, calculate the centroid and compare cluster counts with the elbow method and silhouette score.","dateModified":"2026-12-27","headline":"K-Means Clustering","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Clustering","item":"https://www.pratyaksha.in/course/clustering"},{"@type":"ListItem","position":4,"name":"K-Means Clustering","item":"https://www.pratyaksha.in/topic/k-means-article"}]}]}</script><!--end-seo-head-->    
     <link rel="icon" href="/favicon.ico?v=flame-1" sizes="16x16 32x32 48x48 64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-CMuyEduB.js"></script>
+    <script type="module" crossorigin src="/assets/index-Cca6eBN6.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
     <link rel="stylesheet" crossorigin href="/assets/index-CrLWzd6N.css">
   </head>
@@ -43,84 +43,195 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="k-means-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/clustering">Clustering</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">K-Means Clustering, </span>Lesson 1 of 9</span></nav><article><h1>K-Means Clustering</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=K-Means%20Clustering%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fk-means-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=K-Means%20Clustering&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fk-means-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fk-means-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Where would you put three pickup points? Move each one closer to the people who use it.</p><h2>Prerequisites</h2>
-<p><a href="/topic/vectors-matrices-article">Vectors Matrices</a> · <a href="/topic/ml-concepts-article">Ml Concepts</a></p>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><link rel="preload" as="image" href="/images/lessons/pickup-homes.svg"/><link rel="preload" as="image" href="/images/lessons/pickup-distance.svg"/><main class="static-reading" data-topic="k-means-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/clustering">Clustering</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">K-Means Clustering, </span>Lesson 1 of 9</span></nav><article><h1>K-Means Clustering</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=K-Means%20Clustering%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fk-means-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=K-Means%20Clustering&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fk-means-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fk-means-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>A delivery company serves 17 households. Where should it put three pickup points?</p><h2>Prerequisites</h2>
+<p>You will need averages, squares and the coordinates of a point. You can review <a href="/topic/vectors-matrices-article">vectors and matrices</a> and <a href="/topic/ml-concepts-article">machine learning concepts</a>.</p>
 <h2>Evolution</h2>
 <h3>1957: Least squares quantization</h3>
-<p>Lloyd worked on representing many signal levels with a few values. Assigning each level to its nearest representative and averaging the assignments gave a way to improve those values.</p>
+<p>Stuart Lloyd studied how to represent many signal levels with a few values. His 1957 procedure alternated between choosing the nearest value and updating each value.</p>
 <h3>1967: The name k-means</h3>
-<p>MacQueen described a sequential procedure that updates a group mean when a new observation joins it. The experiment here updates the centers in batches.</p>
+<p>James MacQueen used the name k-means in 1967. His procedure could update a mean as each observation arrived. Here we update the centers after assigning all the observations.</p>
 <h2>Intuition</h2>
+<h3>Introduction</h3>
+<p>A delivery company serves 17 households in a neighbourhood. Every evening, a driver stops at each home to deliver parcels.</p>
+<p>The company wants to reduce the number of stops. It can afford to open three pickup points. The driver will leave the parcels there. Each household will collect its parcels from the nearest pickup point.</p>
+<p>Where would you put the three pickup points?</p>
+<p><img src="/images/lessons/pickup-homes.svg" alt="The neighbourhood. Each house marks one address. The grid lines are one kilometre apart."/></p>
+<p>Look at the house in the top right corner. Would you put a pickup point near it? That would save one family a long walk. It would also leave just two pickup points for the other 16 families.</p>
+<p>For now, assume every household makes one trip. Measure the distance in a straight line. We will worry about roads and available buildings later.</p>
+<h3>Assignment</h3>
+<p>Suppose the company tries three locations near the bottom left of the map. Call them A, B and C. Read the horizontal coordinate first.</p>
+<p>Follow the family at <strong>(1, 2)</strong>. Pickup point B is right outside their home.</p>
+<table><thead><tr><th>Pickup point</th><th>Location</th><th>Distance from the family</th></tr></thead><tbody><tr><td>A</td><td>(1, 1)</td><td>1 km</td></tr><tr><td>B</td><td>(1, 2)</td><td>0 km</td></tr><tr><td>C</td><td>(2, 1)</td><td>About 1.41 km</td></tr></tbody></table>
+<p>The family chooses B. Repeat this for every home. The homes using the same pickup point form a <strong>cluster</strong>.</p>
+<p>The family at (2, 2) is equally close to B and C. We will choose the first of the tied points in alphabetical order. With this rule, A serves one home, B serves six and C serves ten.</p>
+<h3>Updating the Centers</h3>
+<p>Most of the families using B live well to the north. Where could the company move B? Here are their addresses.</p>
+<table><thead><tr><th></th><th>Home 1</th><th>Home 2</th><th>Home 3</th><th>Home 4</th><th>Home 5</th><th>Home 6</th><th>Total</th></tr></thead><tbody><tr><td>Across</td><td>1</td><td>2</td><td>4</td><td>5</td><td>4</td><td>5</td><td>21</td></tr><tr><td>Up</td><td>2</td><td>2</td><td>5</td><td>5</td><td>6</td><td>6</td><td>26</td></tr></tbody></table>
+<p>Divide each total by six. The average location is <strong>(3.50, 4.33)</strong>, rounded to two decimal places. This location is the <strong>centroid</strong> of the group. Move B there. Do the same for A and C using their own groups.</p>
+<p>What happens to the family that had B right outside its home? A is still just one kilometre away.</p>
+<p>To compare plans, square each household’s distance and add the results. A walk of 1 km adds 1 to the score. A walk of 3 km adds 9. This gives long trips more weight. We want a smaller score.</p>
+<p>Select <strong>Move centers</strong>. The ring marks the family at (1, 2). Then select <strong>Reassign</strong>.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>Follow one delivery</h3>
-<p>Each dot is a delivery address. Each cross is a pickup point. A line connects an address to its nearest pickup point.</p>
-<p>Click <strong>Next step</strong>. Each cross moves to the average location of its assigned addresses. A few addresses may now have a closer option. Watch their lines change.</p>
-<p>Keep stepping until the centers settle. Record the sum of squared distances. Use <strong>New start</strong> and repeat. Did both runs finish at the same cost?</p>
-<h3>What does k control?</h3>
-<p>Set Groups to 2. Now the upper island has to compete with the two lower groups for a center. Try 4 and see where the extra center goes. The faraway address at (9, 6) has a strong pull.</p>
+<p>Moving the pickup points brings the score down from 331 to 100.63. The family now switches from B to A. The move also changes the nearest point for three other families. With the pickup points still in place, the score falls again to 64.00.</p>
+<p>The family that started at B now travels farther than it did at the start. The total score can improve even when one household loses out.</p>
+<h3>Convergence</h3>
+<p>The groups have changed. Should we move the pickup points again?</p>
+<p>Repeat the same two actions. Find the average location of each group. Then let every family choose its nearest pickup point again.</p>
+<p>This is <strong>K-means</strong>. The letter <strong>k</strong> stands for the number of groups we ask for. Here, k is 3. The <strong>means</strong> are the average locations.</p>
+<p>In the map below, each dot is a home and each cross is a pickup point. <strong>Next step</strong> now performs both actions together. Keep Groups at 3 for the first run.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The score falls from 331.00 to 64.00, then to 42.00 and finally to 40.05. At that point, taking the averages again leaves every center in place. The run has <strong>converged</strong>.</p>
+<h3>Initialization</h3>
+<p>Select <strong>New start</strong> once after the first run. The addresses have stayed the same. Only the starting pickup points have changed.</p>
+<p>Keep pressing <strong>Next step</strong> until the centers settle. This time the score stops at <strong>75.17</strong>. We already know a plan that costs less.</p>
+<p>The starting locations determine who joins each group first. Those groups determine where the centers move. A poor start can lead to a plan that the two steps cannot improve. This is why we try several starts for the same k and keep the best result we find.</p>
 <h2>Mathematics</h2>
+<h3>Distance</h3>
+<p>The map shows the 17 homes and the three starting pickup points. The orange rings mark the six homes assigned to B.</p>
+<p><img src="/images/lessons/pickup-distance.svg" alt="The home at B is one kilometre west and one kilometre north of C. The lower diagram shows the same trip in detail."/></p>
+<p>Find the home at <strong>(1, 2)</strong>. Pickup point B is right there. How far away is C?</p>
+<p>Follow the dashed lines in the lower diagram. Move 1 km to the right and 1 km down to reach <strong>C at (2, 1)</strong>. These two sides form a right angle. The solid diagonal is the direct route.</p>
+<p>The straight-line distance is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><msup><mn>1</mn><mn>2</mn></msup><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{1^2+1^2}=\sqrt{2}</annotation></semantics></math></span> km. Its square is 2 km².</p>
+<p>For a home at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(x,y)</annotation></semantics></math></span> and a center at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(u,v)</annotation></semantics></math></span>, the squared distance is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>d</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>u</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><mi>v</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">d^2=(x-u)^2+(y-v)^2.</annotation></semantics></math></span>
+<p>Now find the home at <strong>(9, 6)</strong> in the top right of the map. Compare its distance to each pickup point.</p>
+<table><thead><tr><th>Pickup point</th><th>Across (km)</th><th>Up (km)</th><th>Squared distance (km²)</th></tr></thead><tbody><tr><td>A (1, 1)</td><td>8</td><td>5</td><td>64 + 25 = 89</td></tr><tr><td>B (1, 2)</td><td>8</td><td>4</td><td>64 + 16 = 80</td></tr><tr><td>C (2, 1)</td><td>7</td><td>5</td><td>49 + 25 = 74</td></tr></tbody></table>
+<p>The smallest squared distance is 74, so this home chooses C. Taking square roots would leave the order unchanged.</p>
+<h3>Centroid</h3>
+<p>Look at the six orange rings on the map. The horizontal coordinates add up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">1+2+4+5+4+5=21</annotation></semantics></math></span>. The vertical coordinates add up to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>5</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>26</mn></mrow><annotation encoding="application/x-tex">2+2+5+5+6+6=26</annotation></semantics></math></span>.</p>
+<p>Suppose a group has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> homes. Average the horizontal coordinates to find how far across to go. Average the vertical coordinates to find how far up to go.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>c</mi><mo>=</mo><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>x</mi><mi>i</mi></msub><mo separator="true">,</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>y</mi><mi>i</mi></msub><mo fence="true">)</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">c=\left(\frac{1}{n}\sum_{i=1}^{n}x_i,\frac{1}{n}\sum_{i=1}^{n}y_i\right).</annotation></semantics></math></span>
+<p>For the original group at B, this gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>21</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo separator="true">,</mo><mn>26</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(21/6,26/6)</annotation></semantics></math></span>. We keep the full values for the next calculation.</p>
+<h3>Objective Function</h3>
+<p>The distant home contributes 74 to C’s total. Repeat the calculation for every home and group the results by pickup point.</p>
+<table><thead><tr><th>Pickup point</th><th>Homes</th><th>Sum of squared distances (km²)</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>0</td></tr><tr><td>B</td><td>6</td><td>101</td></tr><tr><td>C</td><td>10</td><td>230</td></tr><tr><td><strong>Total</strong></td><td><strong>17</strong></td><td><strong>331</strong></td></tr></tbody></table>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">p_i</annotation></semantics></math></span> be the position of home <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">z_i</annotation></semantics></math></span> tell us which center it uses. Then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><msub><mi>z</mi><mi>i</mi></msub></msub></mrow><annotation encoding="application/x-tex">c_{z_i}</annotation></semantics></math></span> is the position of that center.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>17</mn></munderover><mo stretchy="false">∥</mo><msub><mi>p</mi><mi>i</mi></msub><mo>−</mo><msub><mi>c</mi><msub><mi>z</mi><mi>i</mi></msub></msub><msup><mo stretchy="false">∥</mo><mn>2</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">J=\sum_{i=1}^{17}\lVert p_i-c_{z_i}\rVert^2.</annotation></semantics></math></span>
+<p>The double bars mean straight-line distance. This sum is the <strong>objective function</strong> we want to minimize. Scikit-learn calls the sum <strong>inertia</strong>. On our map its unit is km². It does not tell us how many kilometres people walk in total.</p>
+<h3>Minimization</h3>
+<p>Why did we use the mean? Imagine three homes on one street at positions 1, 2 and 3. Move the pickup point from 2 to 1 and look at the change in the score.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>Why the average?</h3>
-<p>Start with addresses at 1, 2 and 3. A center at 1 costs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">0+1+4=5</annotation></semantics></math></span>. A center at 2 costs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1+0+1=2</annotation></semantics></math></span>.</p>
-<p>For one group, write the cost of putting its center at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span>.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">J(c)=\sum_i (x_i-c)^2</annotation></semantics></math></span>
-<p>Its slope is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false">(</mo><mi>c</mi><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2\sum_i(c-x_i)</annotation></semantics></math></span>. Set it to zero and you get <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>c</mi><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">nc=\sum_i x_i</annotation></semantics></math></span>. The best center is the mean. In two dimensions we take the mean of each coordinate.</p>
-<h3>Why the cost falls</h3>
-<p>For each point <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_i</annotation></semantics></math></span>, let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>z</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">z_i</annotation></semantics></math></span> be its group and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">c_j</annotation></semantics></math></span> the center of group <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>J</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mi mathvariant="normal">∥</mi><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>c</mi><msub><mi>z</mi><mi>i</mi></msub></msub><msup><mi mathvariant="normal">∥</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">J=\sum_i\|x_i-c_{z_i}\|^2</annotation></semantics></math></span>
-<p>Choosing the nearest center minimizes each term for fixed centers. Moving each center to its group mean minimizes the cost for fixed assignments. Either step can keep the cost unchanged. Neither can raise it.</p>
-<p>This explains why the procedure settles. A different start can still find a better solution. The demo leaves an empty center where it is.</p>
-<h3>How much does one distant address move a center?</h3>
-<p>One cluster has four addresses with horizontal average 3. Their coordinates sum to 12. Add an address at 13 and the average becomes 25/5 = 5. Four existing addresses must share a two-unit shift.</p>
-<p>In general the new center equals the old center plus the displacement to the incoming point divided by the new count. A small group moves more than a large group in response to the same new address.</p>
-<p>If two equally good centers are available, the assignment rule breaks ties. Empty groups have no mean. Implementations need a policy such as restarting an empty center at a poorly represented point.</p>
+<p>At position 2 the score is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1+0+1=2</annotation></semantics></math></span>. At position 1 it is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">0+1+4=5</annotation></semantics></math></span>. Could a point between them do better?</p>
+<p>Move the center a distance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span> from the mean, so its position is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">2+t</annotation></semantics></math></span>. The score becomes</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo>−</mo><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><mn>2</mn><mo>+</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">(-1-t)^2+(-t)^2+(1-t)^2=2+3t^2.</annotation></semantics></math></span>
+<p>Every move away from 2 adds a positive amount. The same argument works for any group. Write its mean as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">\bar{x}</annotation></semantics></math></span>. When we expand the squares, the terms involving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sum_i(x_i-\bar{x})</annotation></semantics></math></span> disappear because deviations from the mean sum to zero.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mi>n</mi><mo stretchy="false">(</mo><mi>c</mi><mo>−</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\sum_i (x_i-c)^2=\sum_i(x_i-\bar{x})^2+n(c-\bar{x})^2.</annotation></semantics></math></span>
+<p>The first term stays fixed. The second is smallest when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mover accent="true"><mi>x</mi><mo>ˉ</mo></mover></mrow><annotation encoding="application/x-tex">c=\bar{x}</annotation></semantics></math></span>. On a map we can do this separately for each coordinate.</p>
+<p>With the assignments fixed, moving to the means cannot raise the score. With the centers fixed, switching to the nearest center cannot raise it either. Neither step checks every possible grouping.</p>
 <h2>In Practice</h2>
-<h3>Pick a useful number of groups</h3>
-<p>Fit several values of k. Record the cost, the size of the smallest group and the stability across starting points. The cost can reach zero if every distinct address gets its own center. Would that be a useful delivery plan?</p>
-<h3>Try two arcs</h3>
-<p>Select Two arcs and two groups. Try several starts. A nearest-center rule cuts the plane with a straight boundary between two centers. Switch to <a href="/topic/dbscan-article">DBSCAN</a> and follow the bends.</p>
-<p>Distances depend on the units. Standardize features with unrelated units. For a map in kilometers, keep both axes in kilometers. Check whether travel time would make more sense than straight-line distance.</p>
-<h3>Check the proposed pickup locations</h3>
-<p>A centroid can fall across a river or inside a private building. Snap it to an actual candidate pickup site and recompute travel costs. If the representative must be an observed location, compare a medoid-based solution.</p>
-<p>If you have a useful distance scale but no clear number of groups, compare <a href="/topic/mean-shift-article">mean shift</a>. Its bandwidth affects how many centers survive.</p>
+<h3>Choosing K</h3>
+<p>The company can afford three pickup points. Suppose it can negotiate a lower rent and open a fourth. How much would the extra location help?</p>
+<p>Here are results from the Python example below. For each k we tried several starts. The best of those runs with three centers scored 35.07, lower than either run we tried by hand.</p>
+<table><thead><tr><th>Pickup points</th><th>Squared distances (km²)</th><th>Homes in the smallest group</th></tr></thead><tbody><tr><td>1</td><td>162.59</td><td>17</td></tr><tr><td>2</td><td>86.52</td><td>6</td></tr><tr><td>3</td><td>35.07</td><td>5</td></tr><tr><td>4</td><td>18.67</td><td>1</td></tr><tr><td>5</td><td>10.67</td><td>1</td></tr></tbody></table>
+<h3>Elbow Method</h3>
+<p>Choose 3 and then 4. Watch the home at (9, 6) and the change in the line below the controls.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Adding the third point reduces the score by about 51.45. The fourth saves about 16.40. The fifth saves 8.00.</p>
+<p>The bend where the reductions become smaller is called the <strong>elbow</strong>. Here three pickup points are worth investigating. Some datasets have no clear bend.</p>
+<p>A pickup point for every home would bring the score to zero. The driver would be back to making 17 stops.</p>
+<h3>Silhouette Score</h3>
+<p>The company also wants to know whether the families in each group live close to one another. Consider the family at (1, 1) in the three-site plan.</p>
+<ul>
+<li>Find its average distance to the other five homes in its own group. Call this <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>. It is about 1.72 km.</li>
+<li>Find its average distance to the homes in each of the other groups. The averages are 5.88 km and 6.46 km. Call the smaller one <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span>.</li>
+</ul>
+<p>The <strong>silhouette score</strong> for this home compares those two distances. Here we use ordinary distances between homes.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mo>=</mo><mfrac><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow></mfrac><mo>≈</mo><mfrac><mrow><mn>5.88</mn><mo>−</mo><mn>1.72</mn></mrow><mn>5.88</mn></mfrac><mo>≈</mo><mn>0.71.</mn></mrow><annotation encoding="application/x-tex">s=\frac{b-a}{\max(a,b)}\approx\frac{5.88-1.72}{5.88}\approx0.71.</annotation></semantics></math></span>
+<p>A score near 1 means the home is much closer on average to its own group. A score near 0 means the averages are similar. A negative score means the home is closer on average to another group. A home in a group by itself gets 0 by convention.</p>
+<p>Average the scores across all homes to compare plans.</p>
+<table><thead><tr><th>Pickup points</th><th>Mean silhouette</th></tr></thead><tbody><tr><td>2</td><td>0.402</td></tr><tr><td>3</td><td>0.559</td></tr><tr><td>4</td><td>0.583</td></tr><tr><td>5</td><td>0.505</td></tr></tbody></table>
+<p>The four-site plan scores highest here. It gives the distant family a site of its own. If every site must serve at least three families, that plan fails the requirement. If the priority is to shorten the longest trip, the company might welcome it.</p>
+<h3>Feature Scaling</h3>
+<p>Suppose we write horizontal distances in metres and leave vertical distances in kilometres. A gap of 1 km across now contributes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>1000</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1000^2</annotation></semantics></math></span> to the score. The same gap upwards contributes only <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>1</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1^2</annotation></semantics></math></span>.</p>
+<p>Keep both axes in kilometres. For a different task, such as grouping customers by income and visits, decide how much each feature should influence distance. Standardizing each feature by subtracting its mean and dividing by its standard deviation is one possible starting point.</p>
+<h3>Limitations</h3>
+<p>A pickup point could land in a river. Choose a nearby building and recalculate the trips. If the center must be one of the observed locations, consider a <strong>medoid</strong>, a member of the group chosen to minimize the sum of distances to the others.</p>
+<p>A distant home can pull a mean a long way. The four northern homes around (4.5, 5.5) have a horizontal mean of 4.5. Add the home at (9, 6) and it rises to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>18</mn><mo>+</mo><mn>9</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>5.4</mn></mrow><annotation encoding="application/x-tex">(18+9)/5=5.4</annotation></semantics></math></span>.</p>
+<p>Shape matters too. In the Intuition map, select <strong>Two arcs</strong> and set Groups to 2. The boundary between two nearest centers is a straight line. It cannot follow both bends. Compare <a href="/topic/dbscan-article">DBSCAN</a> on the same points. If you know a useful distance scale, also explore <a href="/topic/mean-shift-article">mean shift</a>.</p>
 <h2>Implementation</h2>
-<h3>Compare starts on the same addresses</h3>
+<h3>Python</h3>
+<p>Use the same addresses in the same order. The first three rows give us the starting points A, B and C. The code prints the score after each assignment.</p>
 <pre><code class="language-python">import numpy as np
+
 X = np.array([[1,1],[1,2],[2,1],[2,2],[3,1],[4,2],[5,1],[6,2],
               [7,1],[7,2],[8,1],[8,2],[4,5],[5,5],[4,6],[5,6],[9,6]])
-from sklearn.cluster import KMeans
+
+def run(points, start):
+    centers = points[start:start+3].astype(float)
+    for step in range(100):
+        gaps = points[:, None, :] - centers
+        squared = (gaps ** 2).sum(axis=2)
+        labels = squared.argmin(axis=1)
+        cost = squared.min(axis=1).sum()
+        print(step, round(cost, 2))
+
+        updated = centers.copy()
+        for j in range(len(centers)):
+            group = points[labels == j]
+            if len(group):
+                updated[j] = group.mean(axis=0)
+        if np.allclose(centers, updated):
+            return centers
+        centers = updated
+    raise RuntimeError(&quot;The centers have not settled&quot;)
+
+print(run(X, 0))
+print(run(X, 3))
+</code></pre>
+<p>Each row in <code>squared</code> holds the squared distances from one home to all three centers. The function <code>argmin</code> picks the first minimum, which settles ties. If a center has no homes, we leave it in place because there is no mean to compute.</p>
+<p>The two runs finish at 40.05 and 75.17. Try changing the starting row to 6.</p>
+<h3>Scikit-learn</h3>
+<p>Use <strong>Run All Above</strong> to include the addresses from the first block. For each k, the model tries 20 initializations and keeps the result with the lowest inertia. The starting method, <strong>k-means++</strong>, favours homes far from the centers already chosen.</p>
+<pre><code class="language-python">from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
-for k in (2, 3, 4, 5):
-    model = KMeans(n_clusters=k, n_init=20, random_state=7).fit(X)
+for k in range(1, 6):
+    model = KMeans(n_clusters=k, init=&quot;k-means++&quot;,
+                   n_init=20, random_state=7).fit(X)
     labels = model.labels_
-    print(k, round(model.inertia_, 2), np.bincount(labels),
-          round(silhouette_score(X, labels), 3))
+    sizes = np.bincount(labels)
+    score = &quot;—&quot; if k == 1 else round(silhouette_score(X, labels), 3)
+    print(k, round(model.inertia_, 2), sizes, score)
     if k == 3:
-        print(model.cluster_centers_)
-        print(&quot;Group for (4, 5)&quot;, model.predict([[4, 5]]))
+        print(model.cluster_centers_.round(2))
+    if k == 4:
+        print(&quot;Homes using the site for (9, 6):&quot;, sizes[labels[-1]])
 </code></pre>
-<p>The browser begins with consecutive addresses. This code samples several starts and keeps the lowest cost. Compare positions and memberships. The numbering of the clusters can change.</p>
+<p>With one group there is no other group to compare against, so we skip the silhouette score. With four groups the extra line prints 1. Compare group sizes and positions when you repeat the experiment. Group numbers can change between runs.</p>
 <h2>Test Yourself</h2>
+<h3>Quiz</h3>
 <blockquote>
-<p>Which center minimizes squared distances for 1, 2 and 3?</p>
-<p>The cost stopped falling. What do you know?</p>
-<p>One input changes from meters to centimeters. What could change?</p>
+<p>A home at (1, 2) can use A at (1, 1) or B at (1, 2). Which does it choose?</p>
+<p>A home at (2, 2) is equally close to B and C. Which center gets it under our rule?</p>
+<p>The horizontal coordinates of six homes add up to 21. Where should their center sit horizontally?</p>
+<p>During the move to the means, what stays fixed?</p>
+<p>A home is 3 km from its pickup point. How much does it add to inertia?</p>
+<p>A run settles at 75.17. A second run with the same k settles at 40.05. What can we conclude?</p>
+<p>The mean silhouette is highest with four sites. One serves a single home. Every site must serve at least three homes. What follows?</p>
+<p>Only the horizontal coordinate changes from kilometres to metres. What happens to its squared contribution?</p>
+<p>A home has a mean distance of 2 km to its own group and 5 km to the nearest other group. What is its silhouette?</p>
+<p>A centroid lies in a river. What should the company check next?</p>
 </blockquote>
 <h2>Summary</h2>
-<p>Assign each point to the nearest center. Recompute the means. Repeat until the assignments settle. Check how the result changes with k, scale and initialization.</p>
+<p>Choose how many pickup points to try. Assign homes to the nearest point, move each point to its group’s mean and repeat. Compare several starts. Before choosing a plan, check the cost of an extra stop and which families benefit.</p>
 <h2>Glossary</h2>
 <ul>
-<li><strong>Centroid</strong>. The mean of the points in a group.</li>
+<li><strong>Cluster</strong>. Homes assigned to the same pickup point.</li>
+<li><strong>Centroid</strong>. The mean position of a group.</li>
 <li><strong>Inertia</strong>. The sum of squared distances to assigned centers.</li>
-<li><strong>Initialization</strong>. The choice of centers before the first assignment.</li>
+<li><strong>Initialization</strong>. The starting positions of the centers.</li>
+<li><strong>Silhouette</strong>. A comparison of distances within a group and to the nearest other group on average.</li>
 </ul>
 <h2>References</h2>
-<p><a href="https://scikit-learn.org/stable/modules/clustering.html">Scikit-learn guide to K-Means Clustering</a></p>
+<p><a href="https://scikit-learn.org/stable/modules/clustering.html#k-means">Scikit-learn guide to K-means</a> · <a href="https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html">KMeans parameters</a> · <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html">Silhouette score</a></p>
 <h2>Related Concepts</h2>
 <p>Try the same points with <a href="/topic/dbscan-article">DBSCAN</a> and <a href="/topic/hierarchical-clustering-article">hierarchical clustering</a> in the <a href="/compare">comparison playground</a>. Which groups still appear?</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
