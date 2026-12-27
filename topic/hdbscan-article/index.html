@@ -7,27 +7,27 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
     <!--seo-head--><title>How HDBSCAN Finds Clusters of Different Densities — Pratyaksha</title>
-    <meta name="description" content="Can a sparse bridge connect two dense groups? Change a core distance and calculate mutual reachability to see how HDBSCAN handles uneven density." />
+    <meta name="description" content="Build an HDBSCAN hierarchy from 18 crash locations. Watch groups split, calculate stability and see why a larger minimum cluster size changes the downtown result." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/hdbscan-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="How HDBSCAN Finds Clusters of Different Densities — Pratyaksha" />
-    <meta property="og:description" content="Can a sparse bridge connect two dense groups? Change a core distance and calculate mutual reachability to see how HDBSCAN handles uneven density." />
+    <meta property="og:description" content="Build an HDBSCAN hierarchy from 18 crash locations. Watch groups split, calculate stability and see why a larger minimum cluster size changes the downtown result." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/hdbscan-article" />
-    <meta property="og:image" content="https://www.pratyaksha.in/social/c9fa1cbf58cd6a9a.png" />
+    <meta property="og:image" content="https://www.pratyaksha.in/social/58b972298caa8a02.png" />
     <meta property="og:image:alt" content="How HDBSCAN Finds Clusters of Different Densities — Pratyaksha" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="How HDBSCAN Finds Clusters of Different Densities — Pratyaksha" />
-    <meta name="twitter:description" content="Can a sparse bridge connect two dense groups? Change a core distance and calculate mutual reachability to see how HDBSCAN handles uneven density." />
-    <meta name="twitter:image" content="https://www.pratyaksha.in/social/c9fa1cbf58cd6a9a.png" />
+    <meta name="twitter:description" content="Build an HDBSCAN hierarchy from 18 crash locations. Watch groups split, calculate stability and see why a larger minimum cluster size changes the downtown result." />
+    <meta name="twitter:image" content="https://www.pratyaksha.in/social/58b972298caa8a02.png" />
     <meta name="twitter:image:alt" content="How HDBSCAN Finds Clusters of Different Densities — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/c9fa1cbf58cd6a9a.png","url":"https://www.pratyaksha.in/topic/hdbscan-article","description":"Can a sparse bridge connect two dense groups? Change a core distance and calculate mutual reachability to see how HDBSCAN handles uneven density.","dateModified":"2026-12-22","headline":"HDBSCAN","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Clustering","item":"https://www.pratyaksha.in/course/clustering"},{"@type":"ListItem","position":4,"name":"HDBSCAN","item":"https://www.pratyaksha.in/topic/hdbscan-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/58b972298caa8a02.png","url":"https://www.pratyaksha.in/topic/hdbscan-article","description":"Build an HDBSCAN hierarchy from 18 crash locations. Watch groups split, calculate stability and see why a larger minimum cluster size changes the downtown result.","dateModified":"2026-12-27","headline":"HDBSCAN","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Clustering","item":"https://www.pratyaksha.in/course/clustering"},{"@type":"ListItem","position":4,"name":"HDBSCAN","item":"https://www.pratyaksha.in/topic/hdbscan-article"}]}]}</script><!--end-seo-head-->    
     <link rel="icon" href="/favicon.ico?v=flame-1" sizes="16x16 32x32 48x48 64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-Cca6eBN6.js"></script>
+    <script type="module" crossorigin src="/assets/index-B8ELzhVT.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
     <link rel="stylesheet" crossorigin href="/assets/index-CrLWzd6N.css">
   </head>
@@ -43,7 +43,7 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="hdbscan-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/clustering">Clustering</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">HDBSCAN, </span>Lesson 8 of 9</span></nav><article><h1>HDBSCAN</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=HDBSCAN%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fhdbscan-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=HDBSCAN&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fhdbscan-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fhdbscan-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Can a sparse bridge keep two dense groups together?</p><h2>Prerequisites</h2>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><link rel="preload" as="image" href="/images/lessons/city-crashes.svg"/><main class="static-reading" data-topic="hdbscan-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/clustering">Clustering</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">HDBSCAN, </span>Lesson 8 of 9</span></nav><article><h1>HDBSCAN</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=HDBSCAN%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fhdbscan-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=HDBSCAN&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fhdbscan-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fhdbscan-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Which crash hotspots survive as the neighborhood gets smaller? Follow the branches and compare their stability.</p><h2>Prerequisites</h2>
 <p><a href="/topic/optics-article">OPTICS</a></p>
 <h2>Evolution</h2>
 <h3>1996: Density-connected regions</h3>
@@ -53,64 +53,104 @@
 <h3>2013: A hierarchy of densities</h3>
 <p>Their hierarchical density method built clusters across density levels. Stability offered a way to choose groups that persist over a meaningful part of the hierarchy.</p>
 <h2>Intuition</h2>
-<p>A short chain of scattered observations can connect two clouds. HDBSCAN asks how dense the neighborhood is at both ends of a connection before it trusts that short link.</p>
+<h3>Introduction</h3>
+<p>A city has five years of crash reports. At a radius of 200 m the two downtown stretches stand out. At 400 m the bypass appears, but the two downtown stretches have merged.</p>
+<p><img src="/images/lessons/city-crashes.svg" alt="The 18 simulated crash sites. A–J lie downtown, K–Q follow the bypass and R lies to the north."/></p>
+<p>The <a href="/topic/optics-article">OPTICS plot</a> lets the engineer inspect several scales. The city now needs one map for a site visit. Could we keep the bypass at one scale and the two downtown groups at another?</p>
+<h3>Density Hierarchy</h3>
+<p>Imagine starting with a loose distance limit and tightening it. The isolated report R falls away. The bypass separates from downtown. Later, downtown itself splits.</p>
+<p>Press <strong>Play</strong>. Watch K and Q at the ends of the bypass. Watch the branch counts change as the distance limit falls. Each unit is 100 m.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>Can a sparse bridge keep two dense groups together?</h3>
-<p>Two nearby points are one unit apart. The first has core distance two. Make the second point more isolated. Its neighborhood starts to determine the cost of their connection.</p>
+<p>The branches record which reports stayed together. Even after the bypass branch ends, we can still choose it for the final map.</p>
+<h3>Stability</h3>
+<p>A group earns credit for every report that stays with it as the density requirement rises. This credit is called <strong>stability</strong>. The longer a report stays, the more it contributes.</p>
+<p>Choose <strong>Result</strong>. Compare the downtown branch with its two children together. At a minimum cluster size of three, the children earn more credit. The final map keeps both downtown groups and the bypass.</p>
+<p>Change the minimum size to four. The two downtown branches now end sooner. Which grouping wins?</p>
 <h2>Mathematics</h2>
+<h3>Core Distance</h3>
+<p>The city’s 18 reports lie on the map below. Use 100 m as one unit. Count three reports, including the starting report.</p>
+<p><img src="/images/lessons/city-crashes.svg" alt="The 18 simulated crash sites. A–J lie downtown, K–Q follow the bypass and R lies to the north."/></p>
+<p>K is four units from L and eight from M. Its three nearest distances are 0, 4 and 8, so its core distance is 8. From L, the distances to K and M are both 4. Its core distance is 4.</p>
+<h3>Mutual Reachability</h3>
+<p>A link must cover the gap and the core distances at both ends.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>d</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">r</mi></mrow></msub><mo stretchy="false">(</mo><mi>K</mi><mo separator="true">,</mo><mi>L</mi><mo stretchy="false">)</mo><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mn>8</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">}</mo><mo>=</mo><mn>8.</mn></mrow><annotation encoding="application/x-tex">d_{\rm mr}(K,L)=\max\{8,4,4\}=8.</annotation></semantics></math></span>
+<p>Reversing the link gives the same cost. This is why K drops away before L as the limit falls. A short direct gap alone cannot keep a sparse endpoint attached.</p>
+<h3>Tree Construction</h3>
+<p>Give every pair this adjusted distance. A minimum spanning tree connects all reports with the least total cost. Removing links from largest to smallest reveals the groups at each level.</p>
+<p>When a split leaves only one branch large enough, that branch keeps its identity. Smaller fragments drop out. When two branches qualify, both start as children. This gives the <strong>condensed tree</strong>.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>Turn a sparse link into an expensive edge</h3>
-<p>The two points are one unit apart. The first needs a radius of two to find enough neighbors. If the second needs four, a radius of two is insufficient for that endpoint.</p>
-<p>Taking the largest of the three distances gives four. A minimum spanning tree connects the observations using these adjusted costs. Cutting its longest edges first separates groups supported only by sparse links.</p>
-<p>Track branches as the density requirement increases. Small fragments drop out when the hierarchy is condensed. A long-lived group with many members can earn more stability than several short-lived descendants.</p>
-<p>The core distances c depend on the chosen minimum sample count. Taking the maximum over both endpoints and their separation makes this cost symmetric.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>d</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">r</mi></mrow></msub><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mi>c</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">d_{\rm mr}(a,b)=\max\{c(a),c(b),d(a,b)\}</annotation></semantics></math></span>
+<h3>Stability</h3>
+<p>Use the reciprocal of the distance limit as the density level, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">\lambda=1/d</annotation></semantics></math></span>. A smaller distance means a higher level. The levels describe spatial density across the same five years.</p>
+<p>Downtown separates from the bypass at distance 10 and splits at distance 3. All ten downtown reports stay until the split. Their total contribution is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mn>10</mn><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>10</mn><mo stretchy="false">)</mo><mo>≈</mo><mn>2.33.</mn></mrow><annotation encoding="application/x-tex">S_{\rm town}=10(1/3-1/10)\approx2.33.</annotation></semantics></math></span>
+<p>Focus on A–E. This branch begins at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math></span>. As the limit falls below 2, A and E leave. With a minimum size of three, B, C and D stay together until the limit falls below 1.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><mrow><mi>A</mi><mtext>–</mtext><mi>E</mi></mrow></msub><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo stretchy="false">)</mo><mo>+</mo><mn>3</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo stretchy="false">)</mo><mo>≈</mo><mn>2.33.</mn></mrow><annotation encoding="application/x-tex">S_{A\text{–}E}=2(1/2-1/3)+3(1-1/3)\approx2.33.</annotation></semantics></math></span>
+<p>F–J has the same stability. Together the two branches score about 4.67. That exceeds 2.33, so the default selection keeps the children.</p>
+<h3>Minimum Cluster Size</h3>
+<p>Raise the minimum size to four. When A and E leave, only three reports remain. The branch ends at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span>. Its stability falls to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo stretchy="false">)</mo><mo>≈</mo><mn>0.83</mn></mrow><annotation encoding="application/x-tex">5(1/2-1/3)\approx0.83</annotation></semantics></math></span>. Both children together score about 1.67. The parent now wins.</p>
 <h2>In Practice</h2>
-<h3>HDBSCAN in practice</h3>
-<p>Condense the hierarchy using a minimum cluster size. Select groups that persist across density levels. Inspect noise labels and membership strengths before naming clusters.</p>
-<h3>Where it can go wrong</h3>
-<p>Many small groups can disappear when minimum cluster size is large. Membership strengths depend on the fitted hierarchy.</p>
+<h3>Choosing Groups</h3>
+<p>The map shows ten downtown reports, seven bypass reports and one isolated report. Keep the minimum sample count at three so the neighborhood distances stay fixed.</p>
+<p><img src="/images/lessons/city-crashes.svg" alt="The 18 simulated crash sites. A–J lie downtown, K–Q follow the bypass and R lies to the north."/></p>
+<table><thead><tr><th>Minimum cluster size</th><th>Selected groups</th><th>Unassigned</th></tr></thead><tbody><tr><td>3</td><td>A–E, F–J, K–Q</td><td>R</td></tr><tr><td>4</td><td>A–J, K–Q</td><td>R</td></tr></tbody></table>
+<p>The minimum sample count controls the core distances. The minimum cluster size controls which branches can survive a split. Change one setting at a time.</p>
+<h3>Membership Strength</h3>
+<p>The bypass separates at distance 10. K and Q leave at 8. The other five reports stay until 4. The branch earns</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>8</mn><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>10</mn><mo stretchy="false">)</mo><mo>+</mo><mn>5</mn><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>10</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.80.</mn></mrow><annotation encoding="application/x-tex">2(1/8-1/10)+5(1/4-1/10)=0.80.</annotation></semantics></math></span>
+<p>K and Q still belong to the selected bypass group. Their membership strengths are 0.5, compared with 1 for the other five. A lower strength means an earlier exit from the branch.</p>
+<h3>Limitations</h3>
+<p>These groups summarize where reports concentrate. They do not measure how often a driver crashes per journey. Check traffic volumes, reporting coverage and road conditions before drawing that conclusion.</p>
 <h2>Implementation</h2>
-<h3>Reproduce the chart</h3>
-<p>The input is <strong>second core distance</strong>. Each line prints the input, the measurements (Direct, Core A, Core B) and the result (mutual reachability).</p>
-<pre><code class="language-python">def experiment(x):
-    bars = [1, 2, x]
-    result = max(bars)
-    return bars, result
-
-for x in [0.5, 1, 1.5, 2, 3, 4, 5, 6]:
-    bars, result = experiment(x)
-    print(x, [round(v, 5) for v in bars], round(result, 5))
-</code></pre>
-<h3>Work with a dataset</h3>
-<p>Compare labels and model.probabilities_ after changing the minimum cluster size. A weak membership signals that a row leaves its cluster early. A noise label alone cannot establish a data error.</p>
-<pre><code class="language-python">from sklearn.datasets import make_blobs
-X, labels = make_blobs(n_samples=90, centers=3, cluster_std=0.5, random_state=42)
+<h3>Input Data</h3>
+<p>The rows are the 18 crash sites A through R in units of 100 m. Compute each report’s third distance, counting itself, and check the link between K and L. Then vary only the minimum cluster size.</p>
+<h3>Scikit-learn</h3>
+<pre><code class="language-python">import numpy as np
 from sklearn.cluster import HDBSCAN
-from collections import Counter
-model = HDBSCAN(min_cluster_size=8)
-print(Counter(model.fit_predict(X).tolist()))  # -1 means noise
+
+X = np.array([
+    [0,3], [1,3], [2,3], [3,3], [4,3],
+    [7,3], [8,3], [9,3], [10,3], [11,3],
+    [21,3], [21,7], [21,11], [25,11],
+    [29,11], [29,7], [29,3], [1,18]
+])
+dist = np.linalg.norm(X[:, None] - X, axis=2)
+core = np.sort(dist, axis=1)[:, 2]
+print(&quot;K to L&quot;, max(core[10], core[11], dist[10, 11]))
+
+for size in (3, 4):
+    model = HDBSCAN(min_samples=3, min_cluster_size=size,
+                    cluster_selection_method=&quot;eom&quot;, copy=True).fit(X)
+    print(size, model.labels_)
+    print(&quot;Bypass&quot;, model.probabilities_[10:17].round(2))
 </code></pre>
+<p>The first ten labels form two groups at size three and one group at size four. The bypass keeps its own label in both runs. R gets −1. Compare group membership since the label numbers can change.</p>
 <h2>Test Yourself</h2>
+<h3>Quiz</h3>
 <blockquote>
-<p>Which endpoint can raise the edge cost?</p>
-<p>In the experiment, set “Second core distance” to 3. Which value do you get for “Mutual reachability” (rounded)?</p>
-<p>A close pair has one endpoint in a very sparse area. What can make their edge expensive?</p>
+<p>K and L are 4 units apart. Their core distances are 8 and 4. What is their mutual reachability distance?</p>
+<p>What happens to the density level when the distance limit falls from 10 to 2?</p>
+<p>A branch splits into groups of three and two. The minimum size is three. What happens?</p>
+<p>Downtown has stability 2.33. Its children together have 4.67. Which are selected by excess of mass?</p>
+<p>Why does raising the minimum size to four change the downtown result?</p>
+<p>What does a membership strength of 0.5 for K indicate?</p>
 </blockquote>
 <h2>Summary</h2>
-<p>HDBSCAN builds a hierarchy from density-adjusted distances. It condenses small branches and scores how long groups persist across density levels.</p>
+<p>HDBSCAN builds a hierarchy from density-adjusted distances. It compares a branch’s stability with the combined stability of its selected descendants. This lets different groups come from different levels.</p>
 <h2>Glossary</h2>
 <ul>
-<li><strong>Mutual reachability</strong> — A symmetric distance that accounts for density at both endpoints.</li>
+<li><strong>Mutual reachability</strong> uses the largest of two core distances and the direct gap.</li>
+<li><strong>Condensation</strong> removes fragments below the minimum cluster size.</li>
+<li><strong>Stability</strong> adds the density intervals contributed by members.</li>
+<li><strong>Excess of mass</strong> is the default selection rule used in this example.</li>
 </ul>
 <h2>References</h2>
-<p><a href="https://scikit-learn.org/stable/modules/clustering.html">scikit-learn.org · HDBSCAN</a></p>
+<p><a href="https://scikit-learn.org/stable/modules/clustering.html#hdbscan">Scikit-learn guide to HDBSCAN</a></p>
 <h2>Related Concepts</h2>
-<p>Start with the neighborhood rule in <a href="/topic/dbscan-article">DBSCAN</a>. Then read an <a href="/topic/optics-article">OPTICS reachability plot</a> to find the gaps between dense regions.</p></article></main><div id="root"></div><!--end-seo-root-->
+<p>Compare the single radius in <a href="/topic/dbscan-article">DBSCAN</a>, the ordered valleys in <a href="/topic/optics-article">OPTICS</a> and the merge tree in <a href="/topic/hierarchical-clustering-article">Hierarchical Clustering</a>.</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>

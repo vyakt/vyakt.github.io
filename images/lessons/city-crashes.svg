@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 286" font-family="system-ui,sans-serif" role="img">
+<title>Crash reports A to J downtown, K to Q on the bypass and R north of downtown</title>
+<rect width="470" height="286" rx="12" fill="#f0f5f2"/>
+  <path d="M0 76H224V286 M46 0V230 M116 76V286 M4 165H224 M224 121H470" fill="none" stroke="#dce7e2" stroke-width="8"/>
+  <path d="M0 233H470 M326 286V125Q326 121 330 121H434Q438 121 438 125V286 M46 0V76" fill="none" stroke="#cbd9d4" stroke-width="13"/>
+  <path d="M0 233H470 M326 286V121H438V286 M46 0V76" fill="none" stroke="white" stroke-width="2" stroke-dasharray="6 5"/>
+  <g font-size="17" font-weight="500" fill="#546c68" text-anchor="middle">
+   <text x="109" y="178">Downtown</text><text x="382" y="77">Bypass</text>
+   <path d="M302 29v6h70v-6" stroke="#546c68" fill="none" stroke-width="2"/>
+   <text x="337" y="55">500 m</text>
+  </g>
+
+<circle cx="32" cy="233" r="5.7" fill="#047971" stroke="#fff"/><text x="32" y="218" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">A</text>
+<circle cx="46" cy="233" r="5.7" fill="#047971" stroke="#fff"/><text x="46" y="260" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">B</text>
+<circle cx="60" cy="233" r="5.7" fill="#047971" stroke="#fff"/><text x="60" y="218" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">C</text>
+<circle cx="74" cy="233" r="5.7" fill="#047971" stroke="#fff"/><text x="74" y="260" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">D</text>
+<circle cx="88" cy="233" r="5.7" fill="#047971" stroke="#fff"/><text x="88" y="218" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">E</text>
+<circle cx="130" cy="233" r="5.7" fill="#047971" stroke="#fff"/><text x="130" y="260" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">F</text>
+<circle cx="144" cy="233" r="5.7" fill="#047971" stroke="#fff"/><text x="144" y="218" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">G</text>
+<circle cx="158" cy="233" r="5.7" fill="#047971" stroke="#fff"/><text x="158" y="260" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">H</text>
+<circle cx="172" cy="233" r="5.7" fill="#047971" stroke="#fff"/><text x="172" y="218" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">I</text>
+<circle cx="186" cy="233" r="5.7" fill="#047971" stroke="#fff"/><text x="186" y="260" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">J</text>
+<circle cx="326" cy="233" r="5.7" fill="#047971" stroke="#fff"/><text x="326" y="259" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">K</text>
+<circle cx="326" cy="177" r="5.7" fill="#047971" stroke="#fff"/><text x="307" y="183" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">L</text>
+<circle cx="326" cy="121" r="5.7" fill="#047971" stroke="#fff"/><text x="307" y="127" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">M</text>
+<circle cx="382" cy="121" r="5.7" fill="#047971" stroke="#fff"/><text x="382" y="107" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">N</text>
+<circle cx="438" cy="121" r="5.7" fill="#047971" stroke="#fff"/><text x="457" y="127" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">O</text>
+<circle cx="438" cy="177" r="5.7" fill="#047971" stroke="#fff"/><text x="457" y="183" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">P</text>
+<circle cx="438" cy="233" r="5.7" fill="#047971" stroke="#fff"/><text x="438" y="259" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">Q</text>
+<circle cx="46" cy="23" r="5.7" fill="#047971" stroke="#fff"/><text x="67" y="29" font-weight="600" font-size="17" text-anchor="middle" fill="#243a45">R</text>
+</svg>

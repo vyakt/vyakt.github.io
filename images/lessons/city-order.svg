@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 188" role="img" font-family="system-ui,sans-serif" font-size="17" fill="#254356" text-anchor="middle">
+<title>Reachability in units of 100 meters by visit order</title>
+<rect width="470" height="188" rx="10" fill="#f2f7f5"/>
+<text x="235" y="24">Reachability in units of 100 m</text>
+<g transform="translate(25.0 0)"><rect x="-8" width="16" y="152.0" height="0.0" fill="#047971" rx="2"/><text y="147.0">∞</text><text y="174">A</text></g>
+<g transform="translate(49.6 0)"><rect x="-8" width="16" y="138.4" height="13.6" fill="#047971" rx="2"/><text y="133.4">2</text><text y="174">B</text></g>
+<g transform="translate(74.2 0)"><rect x="-8" width="16" y="145.2" height="6.8" fill="#047971" rx="2"/><text y="140.2">1</text><text y="174">C</text></g>
+<g transform="translate(98.8 0)"><rect x="-8" width="16" y="145.2" height="6.8" fill="#047971" rx="2"/><text y="140.2">1</text><text y="174">D</text></g>
+<g transform="translate(123.4 0)"><rect x="-8" width="16" y="145.2" height="6.8" fill="#047971" rx="2"/><text y="140.2">1</text><text y="174">E</text></g>
+<g transform="translate(148.0 0)"><rect x="-8" width="16" y="131.6" height="20.4" fill="#bc5217" rx="2"/><text y="126.6">3</text><text y="174">F</text></g>
+<g transform="translate(172.6 0)"><rect x="-8" width="16" y="138.4" height="13.6" fill="#bc5217" rx="2"/><text y="133.4">2</text><text y="174">G</text></g>
+<g transform="translate(197.2 0)"><rect x="-8" width="16" y="145.2" height="6.8" fill="#bc5217" rx="2"/><text y="140.2">1</text><text y="174">H</text></g>
+<g transform="translate(221.8 0)"><rect x="-8" width="16" y="145.2" height="6.8" fill="#bc5217" rx="2"/><text y="140.2">1</text><text y="174">I</text></g>
+<g transform="translate(246.4 0)"><rect x="-8" width="16" y="145.2" height="6.8" fill="#bc5217" rx="2"/><text y="140.2">1</text><text y="174">J</text></g>
+<g transform="translate(271.0 0)"><rect x="-8" width="16" y="84.0" height="68.0" fill="#6355b4" rx="2"/><text y="79.0">10</text><text y="174">K</text></g>
+<g transform="translate(295.6 0)"><rect x="-8" width="16" y="97.6" height="54.4" fill="#6355b4" rx="2"/><text y="92.6">8</text><text y="174">L</text></g>
+<g transform="translate(320.2 0)"><rect x="-8" width="16" y="124.8" height="27.2" fill="#6355b4" rx="2"/><text y="119.8">4</text><text y="174">M</text></g>
+<g transform="translate(344.8 0)"><rect x="-8" width="16" y="124.8" height="27.2" fill="#6355b4" rx="2"/><text y="119.8">4</text><text y="174">N</text></g>
+<g transform="translate(369.4 0)"><rect x="-8" width="16" y="124.8" height="27.2" fill="#6355b4" rx="2"/><text y="119.8">4</text><text y="174">O</text></g>
+<g transform="translate(394.0 0)"><rect x="-8" width="16" y="124.8" height="27.2" fill="#6355b4" rx="2"/><text y="119.8">4</text><text y="174">P</text></g>
+<g transform="translate(418.6 0)"><rect x="-8" width="16" y="124.8" height="27.2" fill="#6355b4" rx="2"/><text y="119.8">4</text><text y="174">Q</text></g>
+<g transform="translate(443.2 0)"><rect x="-8" width="16" y="50.0" height="102.0" fill="#7e888c" rx="2"/><text y="45.0">15</text><text y="174">R</text></g>
+</svg>

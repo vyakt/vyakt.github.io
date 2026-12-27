@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 182" role="img" font-family="system-ui, sans-serif" text-anchor="middle">
+<title>Fuzzy C Means example</title>
+<rect width="560" height="182" rx="14" fill="#f6f8f7"/>
+<path d="M30 90L530 90" stroke="#94a6b1" stroke-width="2"/>
+<path d="M45.0 85L45.0 95" stroke="#94a6b1" stroke-width="2"/>
+<circle cx="45.0" cy="90" r="12" fill="#087469" stroke="white" stroke-width="2"/>
+<text x="45.0" y="125" fill="#23384a" font-size="21">0</text>
+<path d="M92.0 85L92.0 95" stroke="#94a6b1" stroke-width="2"/>
+<path d="M139.0 85L139.0 95" stroke="#94a6b1" stroke-width="2"/>
+<circle cx="139.0" cy="90" r="12" fill="#a64a19" stroke="white" stroke-width="2"/>
+<text x="139.0" y="125" fill="#23384a" font-size="21">2</text>
+<path d="M186.0 85L186.0 95" stroke="#94a6b1" stroke-width="2"/>
+<path d="M233.0 85L233.0 95" stroke="#94a6b1" stroke-width="2"/>
+<path d="M280.0 85L280.0 95" stroke="#94a6b1" stroke-width="2"/>
+<text x="280.0" y="125" fill="#23384a" font-size="21">5</text>
+<path d="M327.0 85L327.0 95" stroke="#94a6b1" stroke-width="2"/>
+<path d="M374.0 85L374.0 95" stroke="#94a6b1" stroke-width="2"/>
+<path d="M421.0 85L421.0 95" stroke="#94a6b1" stroke-width="2"/>
+<path d="M468.0 85L468.0 95" stroke="#94a6b1" stroke-width="2"/>
+<path d="M515.0 85L515.0 95" stroke="#94a6b1" stroke-width="2"/>
+<circle cx="515.0" cy="90" r="12" fill="#087469" stroke="white" stroke-width="2"/>
+<text x="515.0" y="125" fill="#23384a" font-size="21">10</text>
+<path d="M48.0 56L136.0 56" stroke="#087469" stroke-width="3"/>
+<text x="92.0" y="44" fill="#087469" font-size="21">2</text>
+<path d="M142.0 56L512.0 56" stroke="#a64a19" stroke-width="3"/>
+<text x="327.0" y="44" fill="#a64a19" font-size="21">8</text>
+<text x="280" y="162" fill="#23384a" font-size="21">Camping purchases out of ten</text>
+</svg>

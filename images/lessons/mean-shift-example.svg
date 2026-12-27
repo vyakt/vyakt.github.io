@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 182" role="img" font-family="system-ui, sans-serif" text-anchor="middle">
+<title>Mean Shift example</title>
+<rect width="560" height="182" rx="14" fill="#f6f8f7"/>
+<rect x="137.44" y="65" width="232.89" height="72" rx="12" fill="#d5eee7"/>
+<path d="M30 90L530 90" stroke="#94a6b1" stroke-width="2"/>
+<path d="M45.0 85L45.0 95" stroke="#94a6b1" stroke-width="2"/>
+<path d="M97.22 85L97.22 95" stroke="#94a6b1" stroke-width="2"/>
+<circle cx="97.22" cy="90" r="12" fill="#087469" stroke="white" stroke-width="2"/>
+<text x="97.22" y="125" fill="#23384a" font-size="21">1</text>
+<path d="M149.44 85L149.44 95" stroke="#94a6b1" stroke-width="2"/>
+<circle cx="149.44" cy="90" r="12" fill="#087469" stroke="white" stroke-width="2"/>
+<text x="149.44" y="125" fill="#23384a" font-size="21">2</text>
+<path d="M201.67 85L201.67 95" stroke="#94a6b1" stroke-width="2"/>
+<circle cx="201.67" cy="90" r="12" fill="#087469" stroke="white" stroke-width="2"/>
+<text x="201.67" y="125" fill="#23384a" font-size="21">3</text>
+<path d="M253.89 85L253.89 95" stroke="#94a6b1" stroke-width="2"/>
+<text x="253.89" y="125" fill="#23384a" font-size="21">4</text>
+<path d="M306.11 85L306.11 95" stroke="#94a6b1" stroke-width="2"/>
+<text x="306.11" y="125" fill="#23384a" font-size="21">5</text>
+<path d="M358.33 85L358.33 95" stroke="#94a6b1" stroke-width="2"/>
+<text x="358.33" y="125" fill="#23384a" font-size="21">6</text>
+<path d="M410.56 85L410.56 95" stroke="#94a6b1" stroke-width="2"/>
+<circle cx="410.56" cy="90" r="12" fill="#087469" stroke="white" stroke-width="2"/>
+<text x="410.56" y="125" fill="#23384a" font-size="21">7</text>
+<path d="M462.78 85L462.78 95" stroke="#94a6b1" stroke-width="2"/>
+<circle cx="462.78" cy="90" r="12" fill="#087469" stroke="white" stroke-width="2"/>
+<text x="462.78" y="125" fill="#23384a" font-size="21">8</text>
+<path d="M515.0 85L515.0 95" stroke="#94a6b1" stroke-width="2"/>
+<path d="M253.89 45L253.89 101" stroke="#a64a19" stroke-width="4"/>
+<text x="253.89" y="34" fill="#a64a19" font-size="21">Start at 4</text>
+<text x="280" y="162" fill="#23384a" font-size="21">Block number</text>
+</svg>

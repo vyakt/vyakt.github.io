@@ -7,27 +7,27 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
     <!--seo-head--><title>Spectral Clustering Explained with a Graph — Pratyaksha</title>
-    <meta name="description" content="Connect two groups of friends with one bridge. Change its weight and calculate the cost of separating the groups to explore spectral clustering." />
+    <meta name="description" content="Explore spectral clustering on two running tracks. See why K-Means splits both loops, build a neighborhood graph and cluster the same GPS readings by their scores." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/spectral-clustering-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Spectral Clustering Explained with a Graph — Pratyaksha" />
-    <meta property="og:description" content="Connect two groups of friends with one bridge. Change its weight and calculate the cost of separating the groups to explore spectral clustering." />
+    <meta property="og:description" content="Explore spectral clustering on two running tracks. See why K-Means splits both loops, build a neighborhood graph and cluster the same GPS readings by their scores." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/spectral-clustering-article" />
-    <meta property="og:image" content="https://www.pratyaksha.in/social/bd4df258f88237c8.png" />
+    <meta property="og:image" content="https://www.pratyaksha.in/social/ad6a99ea949016da.png" />
     <meta property="og:image:alt" content="Spectral Clustering Explained with a Graph — Pratyaksha" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Spectral Clustering Explained with a Graph — Pratyaksha" />
-    <meta name="twitter:description" content="Connect two groups of friends with one bridge. Change its weight and calculate the cost of separating the groups to explore spectral clustering." />
-    <meta name="twitter:image" content="https://www.pratyaksha.in/social/bd4df258f88237c8.png" />
+    <meta name="twitter:description" content="Explore spectral clustering on two running tracks. See why K-Means splits both loops, build a neighborhood graph and cluster the same GPS readings by their scores." />
+    <meta name="twitter:image" content="https://www.pratyaksha.in/social/ad6a99ea949016da.png" />
     <meta name="twitter:image:alt" content="Spectral Clustering Explained with a Graph — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/bd4df258f88237c8.png","url":"https://www.pratyaksha.in/topic/spectral-clustering-article","description":"Connect two groups of friends with one bridge. Change its weight and calculate the cost of separating the groups to explore spectral clustering.","dateModified":"2026-12-21","headline":"Spectral Clustering","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Clustering","item":"https://www.pratyaksha.in/course/clustering"},{"@type":"ListItem","position":4,"name":"Spectral Clustering","item":"https://www.pratyaksha.in/topic/spectral-clustering-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/ad6a99ea949016da.png","url":"https://www.pratyaksha.in/topic/spectral-clustering-article","description":"Explore spectral clustering on two running tracks. See why K-Means splits both loops, build a neighborhood graph and cluster the same GPS readings by their scores.","dateModified":"2026-12-27","headline":"Spectral Clustering","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Clustering","item":"https://www.pratyaksha.in/course/clustering"},{"@type":"ListItem","position":4,"name":"Spectral Clustering","item":"https://www.pratyaksha.in/topic/spectral-clustering-article"}]}]}</script><!--end-seo-head-->    
     <link rel="icon" href="/favicon.ico?v=flame-1" sizes="16x16 32x32 48x48 64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-Cca6eBN6.js"></script>
+    <script type="module" crossorigin src="/assets/index-B8ELzhVT.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
     <link rel="stylesheet" crossorigin href="/assets/index-CrLWzd6N.css">
   </head>
@@ -43,73 +43,146 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="spectral-clustering-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/clustering">Clustering</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Spectral Clustering, </span>Lesson 6 of 9</span></nav><article><h1>Spectral Clustering</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Spectral%20Clustering%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fspectral-clustering-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Spectral%20Clustering&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fspectral-clustering-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fspectral-clustering-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>What makes a bridge between groups expensive to cut?</p><h2>Prerequisites</h2>
-<p><a href="/topic/eigenvectors-svd-article">Eigenvalues, Eigenvectors and SVD</a></p>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><link rel="preload" as="image" href="/images/lessons/spectral-clustering-example.svg"/><main class="static-reading" data-topic="spectral-clustering-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/clustering">Clustering</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Spectral Clustering, </span>Lesson 6 of 9</span></nav><article><h1>Spectral Clustering</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Spectral%20Clustering%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fspectral-clustering-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Spectral%20Clustering&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fspectral-clustering-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fspectral-clustering-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Can you separate two running tracks from GPS readings when both tracks share a center?</p><h2>Prerequisites</h2>
+<p><a href="/topic/k-means-article">K-Means</a> · <a href="/topic/eigenvectors-svd-article">Eigenvalues, Eigenvectors and SVD</a></p>
 <h2>Evolution</h2>
 <h3>2000: Normalized cuts</h3>
 <p>The authors cast image segmentation as a graph partition. Scaling the cut by the volume on either side reduces the temptation to split off a single weakly connected vertex.</p>
 <h3>2002: Clustering in spectral coordinates</h3>
 <p>Their algorithm used a set of eigenvectors of a normalized similarity matrix to represent observations. A familiar clustering algorithm could then group the transformed rows.</p>
 <h2>Intuition</h2>
-<p>Two groups of friends meet often within their group. Just one friendship connects the groups. The seating plan should keep strong friendships together even if people’s coordinates on a map tell a different story.</p>
+<h3>Introduction</h3>
+<p>A park has an inner running track and an outer one. A fitness app has recorded 48 positions during a morning run. The park manager wants to know which readings came from each track.</p>
+<p>The app saved the coordinates without the track names. We have converted them to meters on a local map.</p>
+<p><img src="/images/lessons/spectral-clustering-example.svg" alt="Each dot is a simulated GPS reading. A and B are 20 meters apart on the east side of the park."/></p>
+<h3>K-Means</h3>
+<p>You can follow each loop by eye. Can <a href="/topic/k-means-article">K-Means</a> do the same? Set the number of groups to two and press <strong>Run K-Means</strong>.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>What makes a bridge between groups expensive to cut?</h3>
-<p>Two triangles have unit internal edges. Join them by a single edge of adjustable weight. Watch the cost of separating the triangles as the bridge gets stronger.</p>
+<p>Look at the crosses. Each marks the center of a group. A runner on the north side of either track is closer to the northern cross. K-Means has split the park into two halves.</p>
+<p>Both tracks circle the same spot. Even if we gave K-Means the correct groups, their means would sit almost on top of each other.</p>
+<h3>Neighbors</h3>
+<p>Choose <strong>Find neighbors</strong>. Start at A. The readings just ahead and behind it are about 10 meters away. Follow those short steps and you can trace the inner loop.</p>
+<p>There is a catch. The GPS reading at B drifted inward. It falls within 20 meters of A. If you keep following every short connection, you can reach the other track too.</p>
+<h3>Similarity Graph</h3>
+<p>Choose <strong>Connect points</strong>. Each dot is a <strong>node</strong>. A line, or <strong>edge</strong>, joins two readings within 20 meters. Together they form a <strong>similarity graph</strong>.</p>
+<p>Try separating the loops by erasing a single line. Now imagine separating the north and south halves. You would have to break both loops in two places each.</p>
+<h3>Spectral Embedding</h3>
+<p>Give each reading a score. Ask neighboring readings to have similar scores, while keeping some spread across the park. The single link between the tracks gives the scores room to change from one loop to the other.</p>
+<p>Choose <strong>Show embedding</strong>. Each dot moves horizontally to its score. Choose <strong>Cluster scores</strong>, then <strong>Return to map</strong>. The same K-Means algorithm can now follow both loops.</p>
 <h2>Mathematics</h2>
+<h3>Distance</h3>
+<p>The map shows 24 readings on each of two running tracks. Coordinates are in meters from the park center. The outer reading at B has drifted 10 meters inward.</p>
+<p><img src="/images/lessons/spectral-clustering-example.svg" alt="Each dot is a simulated GPS reading. A and B are 20 meters apart on the east side of the park."/></p>
+<p>A is at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>40</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(40,0)</annotation></semantics></math></span> and B is at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>60</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(60,0)</annotation></semantics></math></span>. Their distance is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mrow><mo stretchy="false">(</mo><mn>60</mn><mo>−</mo><mn>40</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>0</mn><mo>−</mo><mn>0</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>20.</mn></mrow><annotation encoding="application/x-tex">d(A,B)=\sqrt{(60-40)^2+(0-0)^2}=20.</annotation></semantics></math></span>
+<p>Connect distinct readings at most 20 meters apart. The link from A to B just qualifies. Each loop has 24 links. The extra link between them brings the total to 49.</p>
+<h3>Normalized Cut</h3>
+<p>To separate the tracks, cut the link from A to B. To separate the two groups found by K-Means on the map, cut four links. Switch between the two groupings below. The red dashes mark the cuts.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>From a bridge to a graph partition</h3>
-<p>Each triangle has three internal edges. Counting the weight touching each vertex counts every internal edge twice. A bridge of weight one raises the volume of each triangle from six to seven.</p>
-<p>Cutting the bridge costs one. Divide that cost by each side’s volume and add. The normalized cut is 2/7. Isolating a corner of degree two costs 2/2 + 2/12, a much worse score.</p>
-<p>Exhaustive partition search becomes expensive. A spectral relaxation allows continuous assignments. Compute low-eigenvalue directions of the normalized graph Laplacian, represent each vertex by its row and cluster those rows.</p>
-<p>The crossing weight w counts each edge connecting A to B once. Each volume v sums all degrees on its side. An isolated vertex with degree zero needs special handling before normalization.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Ncut</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>w</mi><mo stretchy="false">(</mo><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><msub><mi>v</mi><mi>A</mi></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>v</mi><mi>B</mi></msub></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\operatorname{Ncut}(A,B)=w(A,B)\left(\frac{1}{v_A}+\frac{1}{v_B}\right)</annotation></semantics></math></span>
+<p>Counting broken links alone can favor a tiny group. To account for group size and connectivity, count the ends of links touching each group. This count is its <strong>volume</strong>.</p>
+<p>Each track has 24 internal links and one end of the crossing link. Its volume is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>24</mn><mo stretchy="false">)</mo><mo>+</mo><mn>1</mn><mo>=</mo><mn>49</mn></mrow><annotation encoding="application/x-tex">2(24)+1=49</annotation></semantics></math></span>. If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> links cross between groups of volumes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">v_1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">v_2</annotation></semantics></math></span>, the <strong>normalized cut</strong> is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Ncut</mi><mo>⁡</mo><mo>=</mo><mfrac><mi>c</mi><msub><mi>v</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mi>c</mi><msub><mi>v</mi><mn>2</mn></msub></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Ncut}=\frac{c}{v_1}+\frac{c}{v_2}.</annotation></semantics></math></span>
+<table><thead><tr><th>Grouping</th><th>Calculation</th><th>Cost</th></tr></thead><tbody><tr><td>Map coordinates</td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mn>50</mn><mo>+</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>48</mn></mrow><annotation encoding="application/x-tex">4/50+4/48</annotation></semantics></math></span></td><td>0.1633</td></tr><tr><td>Running tracks</td><td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>49</mn><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>49</mn></mrow><annotation encoding="application/x-tex">1/49+1/49</annotation></semantics></math></span></td><td>0.0408</td></tr></tbody></table>
+<h3>Graph Laplacian</h3>
+<p>How can we find a good split without trying every partition? Replace the two group labels with scores that can change gradually.</p>
+<p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">W_{ij}=1</annotation></semantics></math></span> when readings <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> share a link and zero otherwise. Put the number of neighbors of each reading on the diagonal of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span>. The <strong>graph Laplacian</strong> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mi>D</mi><mo>−</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">L=D-W</annotation></semantics></math></span>.</p>
+<p>A has three neighbors. Its row of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span> has a 3 on the diagonal and a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span> for each neighbor. For a vector of scores <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span>, the quantity</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>f</mi><mi>T</mi></msup><mi>L</mi><mi>f</mi><mo>=</mo><munder><mo>∑</mo><mrow><mo stretchy="false">{</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">}</mo><mtext> </mtext><mo>∈</mo><mtext> </mtext><mi>E</mi></mrow></munder><mo stretchy="false">(</mo><msub><mi>f</mi><mi>i</mi></msub><mo>−</mo><msub><mi>f</mi><mi>j</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f^T L f=\sum_{\{i,j\}\,\in\,E}(f_i-f_j)^2</annotation></semantics></math></span>
+<p>adds the squared score difference across each link in the set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span> once. A low value means most neighbors have similar scores.</p>
+<h3>Spectral Embedding</h3>
+<p>Giving every reading the same score makes the sum zero. We need a score that varies. Set the degree-weighted mean to zero and fix the scale with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mi>T</mi></msup><mi>D</mi><mi>f</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f^T D f=1</annotation></semantics></math></span>. Minimizing the sum under these conditions gives the first nonconstant solution of</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mi>f</mi><mo>=</mo><mi>λ</mi><mi>D</mi><mi>f</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">Lf=\lambda Df.</annotation></semantics></math></span>
+<p>This graph is connected. Its smallest eigenvalue is zero and belongs to the constant vector. The next eigenvalue is about 0.0073. Its eigenvector gives one score per reading.</p>
+<p>For display, scale the largest absolute score to 1. A and B score about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>0.12</mn></mrow><annotation encoding="application/x-tex">+0.12</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>0.12</mn></mrow><annotation encoding="application/x-tex">-0.12</annotation></semantics></math></span>. Farther around the loops the scores approach <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span>. K-Means on these scores separates the tracks. Reversing every sign gives the same split.</p>
 <h2>In Practice</h2>
-<h3>Spectral in practice</h3>
-<p>Build a similarity graph, compute a few low-frequency <a href="/topic/eigenvectors-svd-article">eigenvectors</a> of a normalized Laplacian and cluster the embedded rows.</p>
-<p>Try curved clusters where coordinate means are misleading.</p>
-<h3>Where it can go wrong</h3>
-<p>The graph determines what counts as nearby. Too few neighbors can disconnect it. A dense graph can be costly to store.</p>
-<h2>Implementation</h2>
-<h3>Reproduce the chart</h3>
-<p>The input is <strong>bridge weight</strong>. Each line prints the input, the measurements (Bridge, Internal volume) and the result (normalized triangle cut).</p>
-<pre><code class="language-python">def experiment(x):
-    bars = [x, 6]
-    result = 2 * x / sum(bars)
-    return bars, result
-
-for x in [0, 0.1, 0.25, 0.5, 1, 2, 3, 4, 6]:
-    bars, result = experiment(x)
-    print(x, [round(v, 5) for v in bars], round(result, 5))
-</code></pre>
-<h3>Work with a dataset</h3>
-<p>The nearest-neighbor graph may already contain disconnected components. Inspect them before adjusting the cluster count. Increasing the neighbor count can reconnect the graph and also introduce unwanted shortcuts.</p>
-<pre><code class="language-python">from sklearn.datasets import make_blobs
-X, labels = make_blobs(n_samples=90, centers=3, cluster_std=0.5, random_state=42)
-from sklearn.cluster import SpectralClustering
-from collections import Counter
-model = SpectralClustering(n_clusters=3, affinity=&quot;nearest_neighbors&quot;, random_state=42)
-print(Counter(model.fit_predict(X).tolist()))
-</code></pre>
-<h2>Test Yourself</h2>
+<h3>Choosing a Radius</h3>
+<p>The park has 48 GPS readings. The slider controls how close two readings must be to share a link. Watch the outer track as you change the radius.</p>
 <blockquote>
-<p>What is the triangle cut cost if the bridge disappears?</p>
-<p>In the experiment, set “Bridge weight” to 1. Which value do you get for “Normalized triangle cut” (rounded)?</p>
-<p>A bridge becomes much stronger while internal edges stay fixed. How does the normalized cost of separating the triangles change?</p>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<ul>
+<li>At <strong>18 m</strong>, the inner loop connects. Every outer reading is isolated.</li>
+<li>At <strong>20 m</strong>, both loops close. Only one link crosses between them.</li>
+<li>At <strong>30 m</strong>, the graph has 26 links between tracks. Many shortcuts now compete with the links along each loop.</li>
+</ul>
+<h3>Limitations</h3>
+<p>If the park center is known and the tracks are circular, distance from the center is a simpler feature. The inner readings are 40 meters away. The outer readings are 60 or 70 meters away.</p>
+<p>Spectral clustering becomes useful when paths bend and no single center describes them. Check the graph before trusting the groups. If the positions arrive at irregular intervals, a fixed radius may miss long gaps along a path.</p>
+<h2>Implementation</h2>
+<h3>Python</h3>
+<p>Simulate 24 readings on each track at equal angles. Move the first outer reading from 70 to 60 meters to reproduce the GPS error. Fit K-Means to the map, then to the first nonconstant eigenvector.</p>
+<pre><code class="language-python">import numpy as np
+from scipy.linalg import eigh
+from sklearn.cluster import KMeans
+
+angles = np.arange(24) * np.pi / 12
+unit = np.c_[np.cos(angles), np.sin(angles)]
+X = np.vstack([40 * unit, 70 * unit])
+X[24] = [60, 0]
+
+dist = np.linalg.norm(X[:, None] - X, axis=2)
+W = ((dist &lt;= 20 + 1e-9) &amp; ~np.eye(len(X), dtype=bool)).astype(float)
+D = np.diag(W.sum(axis=1))
+values, vectors = eigh(D - W, D)
+score = vectors[:, 1]
+score = score / np.max(np.abs(score))
+print(&quot;Eigenvalue&quot;, values[1], &quot;A and B&quot;, score[[0, 24]])
+
+for name, data in [(&quot;Map&quot;, X), (&quot;Scores&quot;, score[:, None])]:
+    labels = KMeans(2, init=data[:2].copy(), n_init=1).fit_predict(data)
+    left = labels == 0
+    crossing = W[left][:, ~left].sum()
+    volumes = W[left].sum(), W[~left].sum()
+    cost = sum(crossing / v for v in volumes)
+    print(name, int(crossing), round(cost, 4))
+</code></pre>
+<p>The map split cuts four links. The score split cuts one. Both runs start from the first two observations so you can reproduce the animation.</p>
+<h3>Scikit-learn</h3>
+<p>Pass the neighborhood matrix to the estimator as a precomputed similarity matrix. The first and last 24 rows identify the simulated tracks. Use that information only to check the result.</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.cluster import SpectralClustering
+
+angles = np.arange(24) * np.pi / 12
+unit = np.c_[np.cos(angles), np.sin(angles)]
+X = np.vstack([40 * unit, 70 * unit])
+X[24] = [60, 0]
+dist = np.linalg.norm(X[:, None] - X, axis=2)
+W = ((dist &lt;= 20 + 1e-9) &amp; ~np.eye(len(X), dtype=bool)).astype(float)
+labels = SpectralClustering(
+    n_clusters=2, affinity=&quot;precomputed&quot;, random_state=42
+).fit_predict(W)
+print(&quot;Inner&quot;, np.bincount(labels[:24], minlength=2))
+print(&quot;Outer&quot;, np.bincount(labels[24:], minlength=2))
+</code></pre>
+<p>Each track should occupy a different group. The two label numbers can swap.</p>
+<h2>Test Yourself</h2>
+<h3>Quiz</h3>
+<blockquote>
+<p>Why does K-Means struggle to separate two concentric tracks using map coordinates?</p>
+<p>Readings A and B lie at (40, 0) and (60, 0). Does a radius of 20 m connect them?</p>
+<p>Why can following every link fail to recover the tracks?</p>
+<p>A track has 24 internal links and one link to the other track. What is its volume?</p>
+<p>Why skip the first eigenvector for this connected graph?</p>
+<p>What changes when K-Means runs a second time in the demo?</p>
+<p>What can happen when the radius grows from 20 to 30 meters?</p>
 </blockquote>
 <h2>Summary</h2>
-<p>The graph encodes which points belong together. Eigenvectors of its Laplacian give coordinates in which weakly connected groups are easier to separate.</p>
+<p>K-Means splits the map into regions around centers. Spectral clustering uses nearby connections to give each reading a new coordinate. On the running tracks, K-Means on that coordinate separates the loops.</p>
 <h2>Glossary</h2>
 <ul>
-<li><strong>Volume</strong> — The sum of weighted degrees on one side of a graph cut.</li>
+<li><strong>Degree</strong> is the number of links at a reading in this unweighted graph.</li>
+<li><strong>Volume</strong> is the sum of degrees in a group.</li>
+<li><strong>Normalized cut</strong> measures crossing links relative to the volume of each group.</li>
+<li><strong>Spectral embedding</strong> represents observations using coordinates from graph eigenvectors.</li>
 </ul>
 <h2>References</h2>
-<p><a href="https://scikit-learn.org/stable/modules/clustering.html">scikit-learn.org · Spectral Clustering</a></p>
+<p><a href="https://scikit-learn.org/stable/modules/clustering.html#spectral-clustering">Scikit-learn guide to spectral clustering</a></p>
 <h2>Related Concepts</h2>
-<p>See how <a href="/topic/eigenvectors-svd-article">eigenvectors</a> provide coordinates for the graph. <a href="/topic/k-means-article">K-means</a> can then group points in the new coordinates.</p></article></main><div id="root"></div><!--end-seo-root-->
+<p>Review <a href="/topic/eigenvectors-svd-article">eigenvectors</a> for the score calculation and <a href="/topic/k-means-article">K-Means</a> for the final grouping.</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>
