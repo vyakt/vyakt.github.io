@@ -7,12 +7,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
     <!--seo-head--><title>Decision Trees Explained with Interactive Splits — Pratyaksha</title>
-    <meta name="description" content="Drag a decision boundary and count mistakes on each side. Build a decision tree one split at a time and see why later questions apply to fewer points." />
+    <meta name="description" content="Build a decision tree from 233 simulated loans. Compare Gini impurity, trace a prediction through the branches and see how pruning limits overfitting." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/tree-based-methods-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Decision Trees Explained with Interactive Splits — Pratyaksha" />
-    <meta property="og:description" content="Drag a decision boundary and count mistakes on each side. Build a decision tree one split at a time and see why later questions apply to fewer points." />
+    <meta property="og:description" content="Build a decision tree from 233 simulated loans. Compare Gini impurity, trace a prediction through the branches and see how pruning limits overfitting." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/tree-based-methods-article" />
     <meta property="og:image" content="https://www.pratyaksha.in/social/3d6ee16d43ebd546.png" />
     <meta property="og:image:alt" content="Decision Trees Explained with Interactive Splits — Pratyaksha" />
@@ -21,13 +21,13 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Decision Trees Explained with Interactive Splits — Pratyaksha" />
-    <meta name="twitter:description" content="Drag a decision boundary and count mistakes on each side. Build a decision tree one split at a time and see why later questions apply to fewer points." />
+    <meta name="twitter:description" content="Build a decision tree from 233 simulated loans. Compare Gini impurity, trace a prediction through the branches and see how pruning limits overfitting." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/3d6ee16d43ebd546.png" />
     <meta name="twitter:image:alt" content="Decision Trees Explained with Interactive Splits — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/3d6ee16d43ebd546.png","url":"https://www.pratyaksha.in/topic/tree-based-methods-article","description":"Drag a decision boundary and count mistakes on each side. Build a decision tree one split at a time and see why later questions apply to fewer points.","dateModified":"2026-12-21","headline":"Decision Trees","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Decision Trees","item":"https://www.pratyaksha.in/topic/tree-based-methods-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/3d6ee16d43ebd546.png","url":"https://www.pratyaksha.in/topic/tree-based-methods-article","description":"Build a decision tree from 233 simulated loans. Compare Gini impurity, trace a prediction through the branches and see how pruning limits overfitting.","dateModified":"2026-12-27","headline":"Decision Trees","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Decision Trees","item":"https://www.pratyaksha.in/topic/tree-based-methods-article"}]}]}</script><!--end-seo-head-->    
     <link rel="icon" href="/favicon.ico?v=flame-1" sizes="16x16 32x32 48x48 64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-HGRCHAvD.js"></script>
+    <script type="module" crossorigin src="/assets/index-7TnC0WPS.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
     <link rel="stylesheet" crossorigin href="/assets/index-CrLWzd6N.css">
   </head>
@@ -43,254 +43,213 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="tree-based-methods-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Decision Trees, </span>Lesson 21 of 31</span></nav><article><h1>Decision Trees</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Decision%20Trees%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Ftree-based-methods-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Decision%20Trees&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Ftree-based-methods-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Ftree-based-methods-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Which question should a decision tree ask first? Try a split and count the mistakes on each side.</p><h2>Prerequisites</h2>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="tree-based-methods-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Decision Trees, </span>Lesson 21 of 31</span></nav><article><h1>Decision Trees</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Decision%20Trees%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Ftree-based-methods-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Decision%20Trees&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Ftree-based-methods-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Ftree-based-methods-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Which question should a decision tree ask first, and when should it stop?</p><h2>Prerequisites</h2>
 <p><a href="/topic/probability-article">Probability</a> · <a href="/topic/entropy-article">Entropy</a> · <a href="/topic/overfitting-article">Overfitting</a></p>
 <h2>Evolution</h2>
-<h3>1963: Let the Data Ask the Questions</h3>
+<h3>1963: Automatic Interaction Detection</h3>
 <p>James Morgan and John Sonquist worked with large household surveys.</p>
 <p>They wanted to know which combinations of age, education and occupation mattered, and the usual methods assumed that each one simply adds its own effect.</p>
 <p>Their program, <strong>Automatic Interaction Detection</strong> (AID), did something new. It tried every question, kept the one that best separated the answers, and repeated the search on each half. It is the first published regression tree. In 1972 Robert Messenger and Lewis Mandell extended the idea to classes.</p>
 <p>Statisticians were not convinced. Simulations that year showed that AID could <strong>overfit</strong> badly: it kept splitting until it was describing noise.</p>
-<h3>1984: Grow, Then Prune</h3>
+<h3>1984: Classification and Regression Trees</h3>
 <p>Leo Breiman, Jerome Friedman, Richard Olshen and Charles Stone dealt with overfitting in their book <em>Classification and Regression Trees</em>, known as <strong>CART</strong>. Earlier programs tried to guess when to stop. CART grows a tree that is too large and then cuts it back, using cross-validation to choose the size. scikit-learn&#x27;s trees are based on CART, with Gini impurity as the default score.</p>
-<h3>1986: From Chess to ID3</h3>
+<h3>1986: ID3</h3>
 <p>The 1986 paper on decision tree induction grew out of earlier work on chess. In 1979, Ross Quinlan was tackling a different problem.</p>
 <p>Donald Michie had set a challenge: look only at patterns on a chessboard, and decide whether the side with the knight loses a certain endgame within a fixed number of moves.</p>
 <p>Quinlan&#x27;s answer was <strong>ID3</strong>. It built on an earlier program by Earl Hunt, and chose each question by how much it reduces <strong>entropy</strong>, the measure from information theory. From a training set of 20% of the positions, its trees classified over 84% of the unseen ones correctly. His 1986 paper made the method widely known, and <strong>C4.5</strong> followed in 1993.</p>
 <h2>Intuition</h2>
-<h3>Build Your Own Decision Tree</h3>
-<p>How many questions do you need to separate the circles from the squares? Drag the dashed line to try a question, then apply the split. Each cut can only change the region you selected.</p>
+<h3>Introduction</h3>
+<p>A bank receives a loan application. The applicant has a steady job, rents his home and has missed a payment in the past.</p>
+<p>A credit analyst wants to estimate whether the applicant will repay the loan. The bank has <strong>233 past loans</strong> to learn from. In this simulated sample, 148 borrowers repaid and 85 defaulted.</p>
+<p>If the analyst predicted repayment every time, he would be right more often than wrong. He would also miss every default.</p>
+<p>Which question would help him most?</p>
+<h3>Splitting the Data</h3>
+<p>Each dot represents a past loan. <strong>Steady job?</strong> moves the dots into two groups. What would the analyst predict for each group if he went with its majority?</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<p>Try a vertical cut at 5, then a horizontal cut at 4 on the right. Why does the second cut stop at the first? Only points on the right reach that question. This is <strong>recursion</strong>. Each branch solves a smaller version of the original problem.</p>
-<p>Switch to <strong>Predict</strong> and place a new point. Follow the highlighted path to a leaf. Its majority class determines the prediction. Then try <strong>XOR</strong>. The first cut can leave both sides equally mixed, yet the next questions can separate the classes.</p>
-<h3>Anatomy of a Tree</h3>
-<p>The same logic drawn as a tree. Here is a small one a lender might use to sort loan applications. The top question is the <strong>root</strong>. The questions below it are <strong>internal nodes</strong>. The boxes at the bottom are <strong>leaves</strong>, and they hold the answer. Use the buttons to see what a tree can and cannot look like, then follow an applicant through it:</p>
-<blockquote>
-<p>Enable JavaScript for this interactive example.</p>
-</blockquote>
-<p>Splits come in two flavours. A <strong>Yes/No</strong> feature splits on its answer (<em>Missed a payment?</em>). A <strong>numeric</strong> feature splits on a threshold (<em>Income ≥ ₹40k?</em>). The same feature can come back with a different cut-off, the order of questions can differ from branch to branch, and one answer can sit in several leaves. What decides all of this is which split separates the classes best. That &quot;best&quot; is what we make precise next.</p>
-<h3>Choosing the First Question</h3>
-<p>Suppose a pile holds ten red and ten blue counters. One question splits it into two piles of five red and five blue. Another puts nine reds and one blue on the left, and one red and nine blues on the right.</p>
-<p>Which answer would help you guess the colour of a hidden counter?</p>
-<p>The second question gives each branch a strong majority. A tree searches for questions like that, then repeats the search inside each branch. In Mathematics you can score the questions on 233 examples.</p>
-<p>A small change to the training rows can change the first question. Try moving a point in the plot above. How much of the tree changes?</p>
-<h2>Mathematics</h2>
-<blockquote>
-<p>Enable JavaScript for this interactive example.</p>
-</blockquote>
-<h3>Read the graph</h3>
-<p>Picture a leaf with five circles and five squares. Draw two shapes independently from that mix. How often will they differ?</p>
-<p>A circle followed by a square has probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>×</mo><mn>0.5</mn><mo>=</mo><mn>0.25</mn></mrow><annotation encoding="application/x-tex">0.5×0.5=0.25</annotation></semantics></math></span>. The reverse order contributes another 0.25. Together they give a Gini impurity of 0.5. Try nine circles instead.</p>
-<h3>How Do We Pick the Splits?</h3>
-<p>Given data, which question should the root ask? We need a score for &quot;how mixed&quot; a node is, and we pick the split that makes the children least mixed. The classic score is <strong>Gini impurity</strong>.</p>
-<p>For a node holding a fraction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">p_k</annotation></semantics></math></span> of each class <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>:</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Gini</mtext><mo>=</mo><mn>1</mn><mo>−</mo><munder><mo>∑</mo><mi>k</mi></munder><msubsup><mi>p</mi><mi>k</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\text{Gini} = 1 - \sum_k p_k^2</annotation></semantics></math></span>
-<p>A leaf with a single class scores 0. An even split between two classes scores 0.5.</p>
-<blockquote>
-<p>Enable JavaScript for this interactive example.</p>
-</blockquote>
-<h3>A Worked Split</h3>
-<p>Take a bank&#x27;s record of 233 past loans: 148 were repaid and 85 defaulted. For each borrower we know three Yes/No facts: did they have a <strong>steady job</strong>, do they <strong>own a home</strong>, and had they <strong>missed a payment</strong> on an earlier loan. Which question should the root ask?</p>
-<p>Try each question. Which one leaves the two groups with the lowest weighted impurity?</p>
-<blockquote>
-<p>Enable JavaScript for this interactive example.</p>
-</blockquote>
-<p>Here is the arithmetic for <strong>Steady job?</strong>, written out. It sends the borrowers into two nodes:</p>
+<p>Among the 141 borrowers with a steady job, 118 repaid. Among the 92 without one, 62 defaulted.</p>
+<p>The first group gives 23 errors and the second gives 30. Asking a single question cuts the mistakes from <strong>85 to 53</strong>.</p>
+<h3>Choosing a Question</h3>
+<p>Would another question work better?</p>
+<table><thead><tr><th>First question</th><th>Errors on the 233 loans</th></tr></thead><tbody><tr><td>Steady job?</td><td>53</td></tr><tr><td>Missed a payment?</td><td>55</td></tr><tr><td>Owns a home?</td><td>76</td></tr></tbody></table>
+<p>The first two choices are close. Counting mistakes gives a useful first impression. A tree can also detect changes in the mix of a group even when its majority stays the same. That distinction matters at the next step.</p>
+<h3>Growing the Tree</h3>
+<p>The first question is the <strong>root</strong>. Each answer leads to a <strong>branch</strong>.</p>
+<p>With <strong>Steady job?</strong> selected, <strong>Follow Yes</strong> keeps only the 141 borrowers who reached that branch. What happens when the next question is <strong>Missed a payment?</strong></p>
 <ul>
-<li><em>Steady job = Yes</em> → 118 repaid, 23 defaulted.</li>
-<li><em>Steady job = No</em> → 30 repaid, 62 defaulted.</li>
+<li>Among borrowers who had missed a payment, 28 of 48 repaid.</li>
+<li>Among those who had never missed one, 90 of 93 repaid.</li>
 </ul>
-<p>Gini for each node, then a weighted average by node size:</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>Gini</mtext><mtext>yes</mtext></msub><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo fence="true">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>118</mn><mn>141</mn></mfrac></mstyle><mo fence="true">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo fence="true">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>23</mn><mn>141</mn></mfrac></mstyle><mo fence="true">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>0.273</mn></mrow><annotation encoding="application/x-tex">\text{Gini}_{\text{yes}} = 1 - \left(\tfrac{118}{141}\right)^2 - \left(\tfrac{23}{141}\right)^2 = 0.273</annotation></semantics></math></span>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>Gini</mtext><mtext>no</mtext></msub><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo fence="true">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>30</mn><mn>92</mn></mfrac></mstyle><mo fence="true">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mrow><mo fence="true">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>62</mn><mn>92</mn></mfrac></mstyle><mo fence="true">)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>0.440</mn></mrow><annotation encoding="application/x-tex">\text{Gini}_{\text{no}} = 1 - \left(\tfrac{30}{92}\right)^2 - \left(\tfrac{62}{92}\right)^2 = 0.440</annotation></semantics></math></span>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mtext>Gini</mtext><mtext>steady job</mtext></msub><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>141</mn><mn>233</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>0.273</mn><mo stretchy="false">)</mo><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>92</mn><mn>233</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>0.440</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.339</mn></mrow><annotation encoding="application/x-tex">\text{Gini}_{\text{steady job}} = \tfrac{141}{233}(0.273) + \tfrac{92}{233}(0.440) = 0.339</annotation></semantics></math></span>
-<p>Do the same for every candidate. <em>Missed a payment?</em> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.343</mn></mrow><annotation encoding="application/x-tex">0.343</annotation></semantics></math></span> and <em>Owns a home?</em> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.414</mn></mrow><annotation encoding="application/x-tex">0.414</annotation></semantics></math></span>. The <strong>lowest</strong> wins, so Steady job (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.339</mn></mrow><annotation encoding="application/x-tex">0.339</annotation></semantics></math></span>) narrowly beats Missed a payment and becomes the root.</p>
-<h3>Growing the Rest of the Tree</h3>
-<p>Then the same search runs again inside each branch, using only the borrowers who landed there. Step through it.</p>
-<p>The bars under the tree show the score of every remaining question, next to the &quot;no split&quot; bar: the Gini the node already has.</p>
+<p>Both groups still predict repayment. The number of mistakes stays at 23. Yet one group is almost unanimous and the other is close to evenly split.</p>
+<p>That second question has uncovered a group where a third question could help.</p>
+<h3>Making a Prediction</h3>
+<p>The applicant has a steady job and has missed a payment. He reaches the group of 48. He rents his home, so the next answer is <strong>No</strong>.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<p>Step 5 is the stopping rule at work. Among steady-job borrowers who never missed a payment, homeowners and renters repay at exactly the same rate (60 of 62, 30 of 31).</p>
-<p>Asking about the home leaves the Gini where it was, so the node becomes a leaf.</p>
-<p>Step 11 shows why that rule alone is not enough. Weighted Gini can never rise when you split, so &quot;split while Gini drops&quot; keeps splitting as long as there is any difference at all, even when, as there, both children still predict the same class.</p>
-<p>Real implementations add a floor, such as a minimum improvement or a minimum number of rows per leaf, and that is where pruning begins (see In Practice).</p>
-<h3>Another Score: Entropy</h3>
-<p>Gini is not the only way to measure a mix. ID3 and C4.5 use <a href="/topic/entropy-article">entropy</a>, the average surprise in bits:</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>p</mi><mi>k</mi></msub><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><msub><mi>p</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">H = -\sum_k p_k \log_2 p_k</annotation></semantics></math></span>
-<p>A pure node has entropy <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span> and a 50/50 node has entropy <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span>. The drop from parent to children is the <strong>information gain</strong>. For the steady job split, the parent holds 148 repaid and 85 defaulted:</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>H</mi><mtext>parent</mtext></msub><mo>=</mo><mn>0.947</mn><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>H</mi><mtext>yes</mtext></msub><mo>=</mo><mn>0.642</mn><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>H</mi><mtext>no</mtext></msub><mo>=</mo><mn>0.911</mn></mrow><annotation encoding="application/x-tex">H_{\text{parent}} = 0.947, \qquad H_{\text{yes}} = 0.642, \qquad H_{\text{no}} = 0.911</annotation></semantics></math></span>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>Gain</mtext><mo>=</mo><mn>0.947</mn><mo>−</mo><mrow><mo fence="true">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>141</mn><mn>233</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>0.642</mn><mo stretchy="false">)</mo><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>92</mn><mn>233</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>0.911</mn><mo stretchy="false">)</mo><mo fence="true">)</mo></mrow><mo>=</mo><mn>0.199</mn></mrow><annotation encoding="application/x-tex">\text{Gain} = 0.947 - \left(\tfrac{141}{233}(0.642) + \tfrac{92}{233}(0.911)\right) = 0.199</annotation></semantics></math></span>
-<p>So asking about a steady job removes about a fifth of a bit of uncertainty. <em>Missed a payment?</em> gains <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.194</mn></mrow><annotation encoding="application/x-tex">0.194</annotation></semantics></math></span>, so entropy picks the same root as Gini. The two scores usually choose the same or very similar splits, and Gini is slightly faster because it needs no logarithm. In scikit-learn, set <code>criterion=&quot;entropy&quot;</code> to switch.</p>
+<p>His path ends at a <strong>leaf</strong> with 20 past loans. Eight borrowers repaid and twelve defaulted. The majority prediction is <strong>default</strong>.</p>
+<p>At a maximum depth of two, the same applicant stops among the 48 borrowers. The prediction changes to <strong>repaid</strong>. Which prediction is more dependable on new loans?</p>
+<h3>Overfitting</h3>
+<p>A small leaf can look convincing by accident. A tree with access to a unique filing number could eventually put every training loan in a group of its own.</p>
+<p>It would make no mistakes on those loans. The filing number would tell the analyst nothing about the next applicant.</p>
+<h3>Pruning</h3>
+<p>A depth limit stops the tree while it grows. <strong>Pruning</strong> starts with a grown tree and removes branches whose improvement is too small to justify their complexity.</p>
+<p>On the branch with 90 repayments out of 93, the homeowners repaid 60 out of 62 loans. Renters repaid 30 out of 31. Those fractions are identical. Another question adds no information here.</p>
+<h3>Limitations</h3>
+<p>A leaf summarises borrowers who shared the same answers. It cannot explain why a particular borrower defaulted. A change to just one old record can even change which question comes first.</p>
 <h3>Numeric Features</h3>
-<p>For a numeric feature like <strong>monthly income</strong>, there&#x27;s no fixed Yes/No. Here are eight applicants:</p>
-<ol>
-<li>Sort the incomes (₹ thousands): 24, 29, 31, 33, 45, 47, 51, 62.</li>
-<li>Take the <strong>midpoints</strong> of neighbouring values: 26.5, 30, 32, 39, 46, 49, 56.5.</li>
-<li>Treat each midpoint as a candidate question (<em>Income ≥ t?</em>) and compute its weighted Gini.</li>
-<li>Keep the threshold with the lowest score.</li>
-</ol>
-<p>Slide through the candidates:</p>
+<p>The three bank questions have yes-or-no answers. A numerical feature needs a cut. The playground isolates that idea with a separate set of fourteen points.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<p>At ₹32k the three lowest earners all defaulted, so the left group is pure, and the right group is 4 repaid to 1 defaulted: <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>3</mn><mn>8</mn></mfrac><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><mfrac><mn>5</mn><mn>8</mn></mfrac><mo stretchy="false">(</mo><mn>0.32</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">\tfrac{3}{8}(0) + \tfrac{5}{8}(0.32) = 0.2</annotation></semantics></math></span>, the lowest of the seven.</p>
-<p>A numeric feature is just a Yes/No question with a threshold chosen this way.</p>
-<h3>The Algorithm</h3>
-<ul>
-<li>Compute Gini for every candidate split (every feature; for numeric, every midpoint).</li>
-<li>Stop at a <strong>leaf</strong> when no candidate split meets your minimum improvement.</li>
-<li>Otherwise take the lowest-Gini split and <strong>recurse</strong> on each child.</li>
-</ul>
-<h3>What if the answer is a number?</h3>
-<p>Suppose a leaf contains three sale prices, 4, 7 and 10. A regression tree trained with <a href="/topic/loss-functions-article">squared error</a> predicts their mean, 7. The sum of squared errors is 18.</p>
-<p>A split moves 4 into its own leaf. The other leaf predicts 8.5. The new total squared error is 4.5. The split saved 13.5. Try comparing that with a split that puts 10 on its own.</p>
-<h3>A regression tree chooses a different kind of split</h3>
-<p>Suppose four ordered observations have targets 2, 3, 8 and 9. A single leaf predicts their mean of 5.5. The squared errors add to 37.</p>
-<p>Split after the second row. The new predictions are 2.5 and 8.5. Every squared error is 0.25. The total falls to 1. A split after the first row instead leaves the other three with a mean of 20/3 and a much larger error.</p>
-<p>The best regression split maximizes the drop in squared error. The structure of the search stays the same as in classification. The leaf prediction and the impurity calculation have both changed.</p>
+<p>A vertical cut at 5 isolates six circles on the left. A horizontal cut at 4 on the right separates the remaining circles from the squares. The second cut stops at the first because only the right branch receives that question.</p>
+<p>In <strong>Predict</strong> mode, a new point follows the highlighted path. The <strong>XOR</strong> example shows a limitation of choosing the best immediate split. A useful second cut may require a first cut that gains nothing.</p>
+<h2>Mathematics</h2>
+<h3>The Loan Records</h3>
+<p>A bank has 233 simulated loans with known outcomes. Of those, 148 were repaid and 85 ended in default. The candidate questions concern steady employment, home ownership and a missed payment before the application.</p>
+<p>The figure opens with the steady-job split. The number beneath each question measures how mixed the two resulting groups are.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<table><thead><tr><th>Steady job?</th><th>Repaid</th><th>Defaulted</th><th>Total</th></tr></thead><tbody><tr><td>Yes</td><td>118</td><td>23</td><td>141</td></tr><tr><td>No</td><td>30</td><td>62</td><td>92</td></tr></tbody></table>
+<h3>Gini Impurity</h3>
+<p>Suppose the analyst draws a loan at random, replaces it and draws again. How often will the outcomes differ?</p>
+<p>If p is the fraction repaid, repayment followed by default has probability p(1 − p). The reverse order is equally likely. Their sum is the <strong>Gini impurity</strong>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo>=</mo><mn>2</mn><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">G=2p(1-p)=1-p^2-(1-p)^2</annotation></semantics></math></span>
+<p>For the full sample this is 2 × 148 × 85 / 233² ≈ <strong>0.4634</strong>. A pure group scores zero. An even two-class split scores 0.5. With several classes, the same calculation subtracts the probability of drawing the same class twice from one.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo>=</mo><mn>1</mn><mo>−</mo><munder><mo>∑</mo><mi>k</mi></munder><msubsup><mi>p</mi><mi>k</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">G=1-\sum_k p_k^2</annotation></semantics></math></span>
+<h3>Weighted Gini</h3>
+<p>The two groups have different sizes. A random loan is more likely to land in the group of 141, so that group gets more weight.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mtext>yes</mtext></msub><mo>=</mo><mn>2</mn><mfrac><mn>118</mn><mn>141</mn></mfrac><mfrac><mn>23</mn><mn>141</mn></mfrac><mo>≈</mo><mn>0.2730</mn></mrow><annotation encoding="application/x-tex">G_{\text{yes}}=2\frac{118}{141}\frac{23}{141}\approx0.2730</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mtext>no</mtext></msub><mo>=</mo><mn>2</mn><mfrac><mn>30</mn><mn>92</mn></mfrac><mfrac><mn>62</mn><mn>92</mn></mfrac><mo>≈</mo><mn>0.4395</mn></mrow><annotation encoding="application/x-tex">G_{\text{no}}=2\frac{30}{92}\frac{62}{92}\approx0.4395</annotation></semantics></math></span>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mtext>split</mtext></msub><mo>=</mo><mfrac><mn>141</mn><mn>233</mn></mfrac><msub><mi>G</mi><mtext>yes</mtext></msub><mo>+</mo><mfrac><mn>92</mn><mn>233</mn></mfrac><msub><mi>G</mi><mtext>no</mtext></msub><mo>≈</mo><mn>0.3388</mn></mrow><annotation encoding="application/x-tex">G_{\text{split}}=\frac{141}{233}G_{\text{yes}}+\frac{92}{233}G_{\text{no}}\approx0.3388</annotation></semantics></math></span>
+<table><thead><tr><th>Question</th><th>Weighted Gini</th></tr></thead><tbody><tr><td>Steady job?</td><td>0.3388</td></tr><tr><td>Missed a payment?</td><td>0.3428</td></tr><tr><td>Owns a home?</td><td>0.4140</td></tr></tbody></table>
+<p>The smallest score wins. The first split lowers impurity by about <strong>0.1247</strong>, calculated before rounding.</p>
+<h3>Recursion</h3>
+<p>Each node shows repayments first and defaults second. <strong>Next</strong> grows the tree one decision at a time. The bars compare each remaining question with <strong>No split</strong>, the Gini of the highlighted node.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>In step 3, only the 141 loans with steady employment enter the next calculation. The parent impurity is now 0.2730.</p>
+<table><thead><tr><th>Next question</th><th>Weighted Gini</th><th>Majority errors</th></tr></thead><tbody><tr><td>No split</td><td>0.2730</td><td>23</td></tr><tr><td>Missed a payment?</td><td>0.2067</td><td>23</td></tr><tr><td>Owns a home?</td><td>0.2635</td><td>23</td></tr></tbody></table>
+<p>The missed-payment split wins despite leaving the error count unchanged. It creates a group of 48 where home ownership separates 20 repayments out of 28 from 8 out of 20. The majority changes in the second leaf.</p>
+<p>In step 5, homeowners and renters have identical repayment rates (60/62 and 30/31). Gini stays the same, so the branch stops. In step 11, Gini falls slightly even though both new leaves predict default.</p>
+<h3>Entropy</h3>
+<p>Another measure of impurity is <a href="/topic/entropy-article">entropy</a>. With logarithms to base two, its unit is the bit.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>H</mi><mo>=</mo><mo>−</mo><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>p</mi><mi>k</mi></msub><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><msub><mi>p</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">H=-\sum_k p_k\log_2 p_k</annotation></semantics></math></span>
+<p>The full sample has entropy 0.947 bits. After the employment split the child entropies are 0.642 and 0.911. The drop in weighted entropy is <strong>information gain</strong>.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0.947</mn><mo>−</mo><mfrac><mn>141</mn><mn>233</mn></mfrac><mo stretchy="false">(</mo><mn>0.642</mn><mo stretchy="false">)</mo><mo>−</mo><mfrac><mn>92</mn><mn>233</mn></mfrac><mo stretchy="false">(</mo><mn>0.911</mn><mo stretchy="false">)</mo><mo>≈</mo><mn>0.199</mn></mrow><annotation encoding="application/x-tex">0.947-\frac{141}{233}(0.642)-\frac{92}{233}(0.911)\approx0.199</annotation></semantics></math></span>
+<p>Both criteria choose steady employment here. Other datasets can produce different rankings.</p>
+<h3>Numeric Thresholds</h3>
+<p>In the geometric example, the adjacent horizontal coordinates 4 and 6 leave a gap. Their midpoint, 5, is one candidate cut. A tree can sort the distinct values, test the gaps and keep the best split.</p>
+<p>The left side contains six circles. The right side contains two circles and six squares. The weighted Gini is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>6</mn><mn>14</mn></mfrac><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><mfrac><mn>8</mn><mn>14</mn></mfrac><mrow><mo fence="true">(</mo><mn>2</mn><mfrac><mn>2</mn><mn>8</mn></mfrac><mfrac><mn>6</mn><mn>8</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mfrac><mn>3</mn><mn>14</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{6}{14}(0)+\frac{8}{14}\left(2\frac28\frac68\right)=\frac{3}{14}</annotation></semantics></math></span>
+<h3>Regression Trees</h3>
+<p>A regression tree trained with <a href="/topic/loss-functions-article">squared error</a> predicts the mean in each leaf. Coding repayment as 1 and default as 0 makes the connection visible. In the applicant’s leaf, the mean is 8/20 = <strong>0.40</strong>.</p>
+<p>For these binary targets the average squared error around the leaf mean is p(1 − p), exactly half the Gini impurity. Both criteria rank these cuts in the same order. For a continuous target, such as the amount repaid, the regression tree still uses the mean.</p>
 <h2>In Practice</h2>
-<h3>Interpretability Is the Selling Point</h3>
-<p>Follow one loan from the root to a leaf. Which questions determined the prediction? To see which questions matter across the whole tree, add up the weighted drop in impurity for each feature.</p>
-<h3>Break the Algorithm</h3>
-<p>Before moving the depth slider, predict which will peak first, training accuracy or accuracy on new rows. Keep raising the depth after the first peak.</p>
-<p>Look at the tiny islands that appear around individual observations. Now cap the depth and see which islands disappear.</p>
-<h3>Depth, Overfitting, and Pruning</h3>
-<p>A deep tree can learn a rule that applies to a single training example. You can limit its size in two ways.</p>
-<ul>
-<li><strong>Pre-pruning:</strong> stop early via <code>max_depth</code>, <code>min_samples_leaf</code>, or a minimum impurity decrease.</li>
-<li><strong>Post-pruning:</strong> grow fully, then collapse splits that don&#x27;t help on held-out data (cost-complexity pruning).</li>
-</ul>
-<p>A real tree, grown on 150 past loans described by income and debt, and tested on 1,000 new ones. Slide <code>max_depth</code>:</p>
+<h3>Tree Instability</h3>
+<p>The bank discovers that loan 136 was marked as repaid by mistake. The borrower actually defaulted. Can changing one outcome out of 233 change the first question the tree asks?</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<p>Start with a shallow tree. Increase its depth and watch the number of loans in each region. At what depth does the test score stop improving?</p>
-<p>Try limiting the leaf size. Which split disappears first?</p>
-<h3>Limitations and Remedies</h3>
-<ul>
-<li><strong>Unstable splits.</strong> Two features may score almost equally. Refit on resampled rows to see whether the root changes.</li>
-<li><strong>Leakage.</strong> A column recorded after the outcome can give a deceptively pure leaf. Remove columns unavailable at prediction time.</li>
-<li><strong>Rare classes.</strong> A large majority can dominate every leaf. Check minority recall and precision, then compare class weights on held-out data.</li>
-<li><strong>Misleading importance.</strong> A feature with many possible thresholds gets many chances to look useful. Compare impurity importance with the score lost when you shuffle that feature on validation data.</li>
-</ul>
-<h3>Audit one borderline prediction</h3>
-<p>Choose a row just below a threshold. Increase only that feature until the row enters the other branch, then trace both paths. If a small measurement error changes the decision, compare a shallower tree or a forest.</p>
+<p>The ring marks loan 136. When its outcome changes, the tree recalculates the weighted Gini for each question.</p>
+<table><thead><tr><th>First question</th><th>Original Gini</th><th>Corrected Gini</th></tr></thead><tbody><tr><td>Steady job?</td><td>0.3388</td><td>0.3445</td></tr><tr><td>Missed a payment?</td><td>0.3428</td><td>0.3401</td></tr></tbody></table>
+<p>The two scores were only 0.0040 apart. After the correction, <strong>Missed a payment?</strong> replaces <strong>Steady job?</strong> at the root. A small change in the training data can reshape the tree. This is called <strong>tree instability</strong>.</p>
+<p>This sensitivity motivates <a href="/topic/bagging-article">bagging</a>. Several trees learn from different samples of the records, then combine their predictions.</p>
+<h3>Depth and Overfitting</h3>
+<p>With just the three original questions, the tree reaches about 85% mean accuracy across five validation folds at depth three. What if the analyst mistakenly includes a randomly assigned filing number as a fourth feature?</p>
+<p>The following experiment uses the original 233 outcomes. The slider shows results from the Python example. Training accuracy measures the fit on all 233 records. Validation accuracy averages five fits, each evaluated on loans omitted from that fit.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>At depth four, the tree has 15 leaves and validation accuracy is about 80.2%. At depth fourteen, it has 60 leaves and gets every training loan right. Validation accuracy falls to <strong>77.6%</strong>.</p>
+<p>The filing numbers are arbitrary. The first fix is to remove that column.</p>
+<h3>Pruning and Validation</h3>
+<p>A minimum leaf size prevents tiny groups from forming. Cost-complexity pruning gives each extra leaf a penalty. If removing a branch saves more in penalties than it costs in fit, the simpler tree wins.</p>
+<p>The analyst can compare penalty values on the same validation folds. A later batch of loans, untouched during selection, is needed for a final performance estimate.</p>
+<h3>Prediction Errors</h3>
+<p>A missed default and a false alarm have different consequences. A <a href="/topic/confusion-matrix-article">confusion matrix</a> counts both. Only information available at application time belongs in the model. The missed-payment question refers to earlier loans.</p>
 <h2>Implementation</h2>
-<h3>Build a Tree From Scratch</h3>
-<p>Sort each candidate feature, score the gaps between distinct values and keep the lowest weighted Gini. Repeat on the two subsets. This small implementation uses numeric features and binary labels.</p>
-<p>It stops at pure leaves, zero gain or the depth limit.</p>
-<pre><code class="language-python">def gini(rows):
-    p = sum(y for x, y in rows) / len(rows)
+<h3>Comparing Questions</h3>
+<p>The eight rows below cover every possible combination of the three answers. Each row ends with the numbers repaid and defaulted. Expanding the counts gives the same 233 dots as the figure.</p>
+<p>The Python blocks run in order in one notebook. The first block calculates the split scores directly.</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.tree import DecisionTreeClassifier, export_text
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+
+# Job, home, missed payment, repaid count, default count
+groups = [(1,1,0,60,2), (1,0,0,30,1), (0,1,0,18,4), (0,0,0,6,14),
+          (1,1,1,20,8), (1,0,1,8,12), (0,1,1,4,16), (0,0,1,2,28)]
+rows = [(j,h,m,y) for j,h,m,r,d in groups for y in [1]*r + [0]*d]
+X, y = np.array(rows)[:, :3], np.array(rows)[:, 3]
+names = [&quot;job&quot;, &quot;home&quot;, &quot;missed&quot;]
+
+def gini(labels):
+    p = labels.mean()
     return 2 * p * (1 - p)
 
-def grow(rows, depth):
-    leaf = int(sum(y for x, y in rows) &gt; len(rows) / 2)
-    best, choice = gini(rows), None
-    if depth == 0 or best == 0:
-        return leaf
-    for j in range(len(rows[0][0])):
-        values = sorted({x[j] for x, y in rows})
-        for a, b in zip(values, values[1:]):
-            cut = (a + b) / 2
-            left = [r for r in rows if r[0][j] &lt;= cut]
-            right = [r for r in rows if r[0][j] &gt; cut]
-            score = sum(len(g)*gini(g) for g in (left, right)) / len(rows)
-            if score &lt; best:
-                best, choice = score, (j, cut, left, right)
-    if choice is None:
-        return leaf
-    j, cut, left, right = choice
-    return (j, cut, grow(left, depth-1), grow(right, depth-1))
+def compare(labels):
+    for name, column in zip(names, X.T):
+        children = [labels[column == v] for v in (1, 0)]
+        score = sum(len(c)*gini(c) for c in children) / len(labels)
+        print(name, round(score, 4))
 
-def predict(node, x):
-    while isinstance(node, tuple):
-        j, cut, left, right = node
-        node = left if x[j] &lt;= cut else right
-    return node
-
-rows = [((1,2),0), ((2,6),0), ((7,2),0), ((7,8),1), ((8,7),1)]
-root = grow(rows, 2)
-print(&quot;Feature, threshold, left, right:&quot;, root)
-print(&quot;Prediction for (8, 8):&quot;, predict(root, (8, 8)))
+compare(y)
+corrected = y.copy()
+corrected[135] = 0  # Record 136
+compare(corrected)
 </code></pre>
-<p>The loops rescan the rows for every threshold. For a feature with n distinct values that costs quadratic time at the root. A sorted scan with running class counts avoids repeated partitioning.</p>
-<h3>A Decision Tree in scikit-learn</h3>
-<pre><code class="language-python">from sklearn.datasets import load_breast_cancer
-from sklearn.tree import DecisionTreeClassifier, export_text
-from sklearn.model_selection import train_test_split
+<p>The smallest score moves from <strong>job</strong> to <strong>missed</strong> after the correction. The original labels remain available for the next experiment.</p>
+<h3>Fitting the Tree</h3>
+<p>The applicant has a steady job, rents his home and previously missed a payment. The input is [1, 0, 1]. A tiny positive minimum improvement keeps the solver from splitting groups with identical repayment rates because of rounding.</p>
+<pre><code class="language-python">case = [[1, 0, 1]]
+folds = StratifiedKFold(5, shuffle=True, random_state=42)
+for depth in (1, 2, 3):
+    tree = DecisionTreeClassifier(max_depth=depth, min_impurity_decrease=1e-10,
+                                  random_state=42)
+    tree.fit(X, y)
+    count = tree.tree_.n_node_samples[tree.apply(case)[0]]
+    print(depth, count, tree.predict_proba(case)[0, 1].round(3))
+    accuracy = cross_val_score(tree, X, y, cv=folds)
+    print(&quot;Training&quot;, round(tree.score(X, y), 3),
+          &quot;Validation&quot;, accuracy.mean().round(3))
 
-data = load_breast_cancer()
-X, y = data.data, data.target
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.3, random_state=42
-)
-
-# Limit depth so the tree stays readable and doesn&#x27;t overfit
-tree = DecisionTreeClassifier(criterion=&quot;gini&quot;, max_depth=3, random_state=42)
-tree.fit(X_train, y_train)
-
-print(f&quot;Train accuracy: {tree.score(X_train, y_train):.3f}&quot;)
-print(f&quot;Test  accuracy: {tree.score(X_test, y_test):.3f}&quot;)
-
-# The tree as readable rules
-print(export_text(tree, feature_names=list(data.feature_names), max_depth=2))
+print(export_text(tree, feature_names=names))
+tree.fit(X, corrected)
+print(&quot;Corrected root&quot;, names[tree.tree_.feature[0]])
 </code></pre>
-<h3>Choose Depth Without Peeking</h3>
-<p>Keep the test rows untouched while choosing depth. Compare cross-validation means and their variation. If two depths perform similarly, inspect the simpler rules first.</p>
-<pre><code class="language-python">from sklearn.datasets import load_breast_cancer
-from sklearn.model_selection import GridSearchCV, train_test_split
-from sklearn.tree import DecisionTreeClassifier
-
-X, y = load_breast_cancer(return_X_y=True)
-train, test, labels, truth = train_test_split(X, y, test_size=0.3, random_state=42)
-search = GridSearchCV(DecisionTreeClassifier(random_state=42),
-                      {&quot;max_depth&quot;: [2, 3, 5, 10]}, cv=5)
-search.fit(train, labels)
-print(search.best_params_)
-print(search.cv_results_[&quot;mean_test_score&quot;])
-print(search.cv_results_[&quot;std_test_score&quot;])
-print(&quot;Test accuracy:&quot;, search.score(test, truth))
+<p>The path visits groups of 141, 48 and 20. At the last step the repayment fraction falls from 58.3% to 40%. In the printed rules, a test such as job ≤ 0.5 means the answer is No.</p>
+<h3>The Filing Number</h3>
+<p>The random permutation assigns a unique code to each row. The folds stay fixed as the depth changes. Each output row gives the depth limit, leaf count, training percentage and mean validation percentage. Tied splits can vary across library versions.</p>
+<pre><code class="language-python">codes = np.random.default_rng(42).permutation(len(y))
+extended = np.column_stack([X, codes])
+for depth in range(1, 15):
+    tree = DecisionTreeClassifier(max_depth=depth, min_impurity_decrease=1e-10,
+                                  random_state=42)
+    tree.fit(extended, y)
+    accuracy = cross_val_score(tree, extended, y, cv=folds)
+    print(depth, tree.get_n_leaves(), round(100 * tree.score(extended, y), 1),
+          (100 * accuracy.mean()).round(1))
 </code></pre>
-<h3>Predict a price</h3>
-<pre><code class="language-python">from sklearn.tree import DecisionTreeRegressor, export_text
-model = DecisionTreeRegressor(max_depth=1, random_state=0)
-model.fit([[1], [2], [3]], [4, 7, 10])
-print(export_text(model))
-print(model.predict([[2], [5]]))
-</code></pre>
-<p>Try a value above the largest training input. The prediction stays at the value of the last leaf.</p>
 <h2>Test Yourself</h2>
-<h3>Three Ways to Check Your Understanding</h3>
-<ul>
-<li>
-<p><strong>Visual challenge.</strong> In the first experiment, sketch the two cuts needed to isolate the upper-right group. Explain why the second cut stops at the first.</p>
-</li>
-<li>
-<p><strong>Coding challenge.</strong> In the from-scratch example, change the depth to zero. The root now predicts the majority class, so the prediction for (8, 8) changes from one to zero.</p>
-</li>
-<li>
-<p><strong>Regression.</strong> What price would a squared-error leaf predict for 4, 7 and 10?</p>
-</li>
-</ul>
 <blockquote>
-<p>A node contains 30 of class A and 30 of class B. Its Gini impurity is:</p>
-<p>When choosing the root split, we pick the feature with the:</p>
-<p>For a numeric feature, candidate thresholds are taken at:</p>
+<p>Of 233 loans, 148 were repaid. How many mistakes does a single majority prediction make?</p>
+<p>The employment split scores 0.3388 and the missed-payment split scores 0.3428. Which produces the greater reduction in Gini?</p>
+<p>A numeric feature has adjacent values 4 and 6. Which midpoint can separate them?</p>
 </blockquote>
 <blockquote>
-<p>A decision tree partitions feature space using:</p>
-<p>A regression leaf contains sale prices of 4, 7 and 10. What does a squared-error tree predict?</p>
+<p>The steady-job branch splits into groups with 28 of 48 and 90 of 93 repaid. Why can Gini fall while both groups predict repayment?</p>
+<p>A leaf holds eight repayments coded 1 and twelve defaults coded 0. What does a squared-error regression tree predict?</p>
 </blockquote>
 <blockquote>
-<p>One child has 8 rows and Gini 0.5. The other has 2 rows and Gini 0. What is the split score?</p>
-<p>At larger depths, training accuracy rises and validation accuracy falls. What would you try first?</p>
-<p>What is the Gini impurity with nine circles and one square?</p>
+<p>A branch contains 90 repayments among 93 loans. A split gives 60 of 62 and 30 of 31. How much does Gini fall?</p>
+<p>Training accuracy reaches 100% with random filing numbers. Validation accuracy falls. What deserves investigation first?</p>
+<p>A single corrected outcome changes the root. What follows?</p>
 </blockquote>
 <h2>Summary</h2>
-<p>A tree asks one question at each split. In classification, a useful split leaves the groups less mixed. In regression, a useful split reduces prediction error. Use validation data to decide when to stop.</p>
+<p>A decision tree chooses a question, separates the records and repeats the search within each branch. The applicant follows a single path. The reliability of that path depends on how well it predicts outcomes beyond the training records.</p>
 <h2>Glossary</h2>
 <ul>
 <li>
