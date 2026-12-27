@@ -7,12 +7,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
     <!--seo-head--><title>Multiclass Classification with OvR and OvO — Pratyaksha</title>
-    <meta name="description" content="How many binary models do six classes need? Compare one-vs-rest and one-vs-one classification by counting the models and following their decisions." />
+    <meta name="description" content="Compare one-vs-rest scores and one-vs-one votes for the same support ticket. Count the classifiers and fit both strategies in Python." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/multiclass-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="Multiclass Classification with OvR and OvO — Pratyaksha" />
-    <meta property="og:description" content="How many binary models do six classes need? Compare one-vs-rest and one-vs-one classification by counting the models and following their decisions." />
+    <meta property="og:description" content="Compare one-vs-rest scores and one-vs-one votes for the same support ticket. Count the classifiers and fit both strategies in Python." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/multiclass-article" />
     <meta property="og:image" content="https://www.pratyaksha.in/social/a33d6a224361b375.png" />
     <meta property="og:image:alt" content="Multiclass Classification with OvR and OvO — Pratyaksha" />
@@ -21,13 +21,13 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Multiclass Classification with OvR and OvO — Pratyaksha" />
-    <meta name="twitter:description" content="How many binary models do six classes need? Compare one-vs-rest and one-vs-one classification by counting the models and following their decisions." />
+    <meta name="twitter:description" content="Compare one-vs-rest scores and one-vs-one votes for the same support ticket. Count the classifiers and fit both strategies in Python." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/a33d6a224361b375.png" />
     <meta name="twitter:image:alt" content="Multiclass Classification with OvR and OvO — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/a33d6a224361b375.png","url":"https://www.pratyaksha.in/topic/multiclass-article","description":"How many binary models do six classes need? Compare one-vs-rest and one-vs-one classification by counting the models and following their decisions.","dateModified":"2026-12-22","headline":"Multiclass Classification: OvR and OvO","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Multiclass Classification: OvR and OvO","item":"https://www.pratyaksha.in/topic/multiclass-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/a33d6a224361b375.png","url":"https://www.pratyaksha.in/topic/multiclass-article","description":"Compare one-vs-rest scores and one-vs-one votes for the same support ticket. Count the classifiers and fit both strategies in Python.","dateModified":"2026-12-27","headline":"Multiclass Classification: OvR and OvO","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"Multiclass Classification: OvR and OvO","item":"https://www.pratyaksha.in/topic/multiclass-article"}]}]}</script><!--end-seo-head-->    
     <link rel="icon" href="/favicon.ico?v=flame-1" sizes="16x16 32x32 48x48 64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-iEryVHkA.js"></script>
+    <script type="module" crossorigin src="/assets/index-HGRCHAvD.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
     <link rel="stylesheet" crossorigin href="/assets/index-CrLWzd6N.css">
   </head>
@@ -43,7 +43,7 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="multiclass-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Multiclass Classification: OvR and OvO, </span>Lesson 31 of 31</span></nav><article><h1>Multiclass Classification: OvR and OvO</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Multiclass%20Classification%3A%20OvR%20and%20OvO%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fmulticlass-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Multiclass%20Classification%3A%20OvR%20and%20OvO&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fmulticlass-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fmulticlass-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>How many binary classifiers do six categories need?</p><h2>Prerequisites</h2>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="multiclass-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Multiclass Classification: OvR and OvO, </span>Lesson 31 of 31</span></nav><article><h1>Multiclass Classification: OvR and OvO</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Multiclass%20Classification%3A%20OvR%20and%20OvO%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fmulticlass-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Multiclass%20Classification%3A%20OvR%20and%20OvO&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fmulticlass-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fmulticlass-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>How can a set of yes-or-no decisions route a support ticket to the right team?</p><h2>Prerequisites</h2>
 <p><a href="/topic/logistic-regression-article">Logistic Regression: From Probability to Prediction</a></p>
 <h2>Evolution</h2>
 <h3>1997: Pairwise coupling</h3>
@@ -53,67 +53,126 @@
 <p>The authors compared multiclass strategies using well-tuned binary classifiers. Their results made a case for keeping one-vs-rest as a serious baseline.</p>
 <p><a href="https://www.jmlr.org/papers/v5/rifkin04a.html">Ryan Rifkin and Aldebaro Klautau</a></p>
 <h2>Intuition</h2>
-<p>A parcel must go to exactly one depot. A binary classifier answers one yes-or-no question. You can reuse it by changing the question and training several classifiers.</p>
+<h3>Introduction</h3>
+<p>A customer writes to an online shop.</p>
+<blockquote>
+<p>Someone changed my address. I never asked for that.</p>
+</blockquote>
+<p>A support agent sees two clues. A delivery address sounds like a job for <strong>Orders</strong>. An unauthorised change sounds like a job for <strong>Security</strong>. A third team, <strong>Returns</strong>, handles refunds.</p>
+<p>Only one team can open the ticket first. How can a classifier trained to answer a yes-or-no question make that choice?</p>
+<h3>One vs Rest</h3>
+<p>The first version of the ticket contains only the opening sentence. What changes when the agent includes the second sentence with <strong>Add denial</strong>?</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>How many binary classifiers do six categories need?</h3>
-<p>A sorter routes parcels to one of several depots. One-vs-rest learns one detector per depot. One-vs-one runs a separate contest for each pair.</p>
-<p>For six depots, one-vs-rest trains six models. Pairing every depot with each of the other five would count each contest twice, so one-vs-one trains 6 × 5 ÷ 2 = 15. A <a href="/topic/confusion-matrix-article">confusion matrix</a> can show which pair is hardest to distinguish.</p>
+<p>Each team has its own classifier. The Orders classifier learns from Orders tickets on one side and all other tickets on the other. The Returns and Security classifiers do the same for their teams.</p>
+<p>The highest score wins. With just the first sentence, Orders leads with <strong>0.61</strong>. After the denial, Security leads with <strong>0.34</strong>. These are decision scores. A score of 0.34 does not mean a 34% chance.</p>
+<h3>One vs One</h3>
+<p>The second approach asks a narrower question. If the only choices were Orders and Returns, which team should handle the ticket?</p>
+<p>Each pair gets a separate classifier. With the denial included, Orders beats Returns. Security beats both. The ticket goes to Security with <strong>two votes</strong>.</p>
+<h3>Disagreement</h3>
+<p>The customer adds a final sentence. <strong>Can I get a refund?</strong></p>
+<p>With both additions selected, the highest score belongs to Security, but Returns wins two pairwise contests. The two strategies learned from different combinations of tickets.</p>
+<p>Which mistake would matter more to the shop, a delayed refund or a missed account takeover?</p>
+<h3>Model Counts</h3>
+<p>With three teams, both approaches train three classifiers. The difference becomes visible when the shop adds a fourth team.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>A new team needs one more team score. It also needs a contest against every existing team. With six teams the shop needs six scores or fifteen pairwise votes.</p>
 <h2>Mathematics</h2>
+<h3>The Ticket</h3>
+<p>The shop assigns each ticket to Orders, Returns or Security. In this simulated example, each ticket has three binary features. They record an address reference, a refund request and a denial of authorisation, in that order.</p>
+<p>The message “Someone changed my address. I never asked for that.” has features <strong>(1, 0, 1)</strong>.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>Count the contests for four depots</h3>
-<p>Call the depots A, B, C and D. One-vs-rest trains A against BCD, then B against ACD, and so on. At prediction time compare the four decision scores.</p>
-<p>For one-vs-one, train AB, AC, AD, BC, BD and CD. Each model sees rows from just two depots. If A wins three contests, B wins two and C wins one, A gets the parcel.</p>
-<p>Adding a fifth depot creates four new pairs. Summing 1 + 2 + 3 + 4 gives 10. This count grows quickly, though each pairwise <a href="/topic/training-test-data-article">training set</a> can be much smaller.</p>
-<p>K classes each have K−1 possible rivals. Multiplication counts A against B and B against A separately. Divide by two to count each trained pair once.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>K</mi><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>K</mi><mo stretchy="false">(</mo><mi>K</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">{K\choose2}=\frac{K(K-1)}{2}</annotation></semantics></math></span>
+<h3>Scores</h3>
+<p>Each one-vs-rest model fits a binary logistic regression. Its score is an intercept plus the weights of the clues present. For the Security model, the rounded coefficients are</p>
+<table><thead><tr><th>Intercept</th><th>Address</th><th>Refund</th><th>Denial</th></tr></thead><tbody><tr><td>−1.115</td><td>−0.210</td><td>−0.848</td><td>+1.660</td></tr></tbody></table>
+<p>The refund feature is zero. The other two weights contribute.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mtext>Security</mtext></msub><mo>=</mo><mo>−</mo><mn>1.115</mn><mo>−</mo><mn>0.210</mn><mo>+</mo><mn>1.660</mn><mo>=</mo><mn>0.335</mn></mrow><annotation encoding="application/x-tex">s_{\text{Security}}=-1.115-0.210+1.660=0.335</annotation></semantics></math></span>
+<p>The full scores round to −0.75 for Orders, −2.16 for Returns and 0.34 for Security. The winning class is the index of the largest score.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>c</mi><mo>^</mo></mover><mo>=</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>c</mi></munder><msub><mi>s</mi><mi>c</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\hat c=\arg\max_c s_c(x)</annotation></semantics></math></span>
+<h3>Votes</h3>
+<p>For each pair the first team has label 0 and the second has label 1. A positive score gives the vote to the second team. In this example a zero score goes to the first.</p>
+<table><thead><tr><th>Pair</th><th>Score</th><th>Vote</th></tr></thead><tbody><tr><td>Orders vs Returns</td><td>−0.85</td><td>Orders</td></tr><tr><td>Orders vs Security</td><td>+0.60</td><td>Security</td></tr><tr><td>Returns vs Security</td><td>+1.20</td><td>Security</td></tr></tbody></table>
+<p>Security wins two contests. Orders wins one. The winning margin in a contest does not change its vote.</p>
+<h3>Counting Pairs</h3>
+<p>For K teams, each team has K − 1 opponents. The product counts every pair twice. Orders against Security and Security against Orders share a single model.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>K</mi><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>K</mi><mo stretchy="false">(</mo><mi>K</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\binom{K}{2}=\frac{K(K-1)}{2}</annotation></semantics></math></span>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>With four teams, there are 4 × 3 / 2 = 6 pairs. A fifth team adds four more. For K ≥ 3, one-vs-rest uses K models. With just two teams a single binary model is enough for either strategy.</p>
 <h2>In Practice</h2>
-<h3>OvR and OvO in practice</h3>
-<p>Compare training time and per-class recall. Each pairwise fit sees only its two classes, which can help an expensive base estimator.</p>
-<h3>Where it can go wrong</h3>
-<p>One-vs-rest produces heavily imbalanced problems with many classes. Pairwise votes can tie. Specify how to break ties before evaluation.</p>
+<h3>Conflicting Signals</h3>
+<p>The customer mentions an address, denies requesting the change and asks for a refund. Which team should see the ticket first?</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>All three one-vs-rest scores are negative. Security still wins because −0.51 is higher than −0.56 and −1.60. In the direct Returns versus Security contest, the score is about −0.06. That narrow win gives Returns its second vote.</p>
+<p>An experienced agent could review cases where the two methods disagree. The shop can measure the extra workload and the number of missed Security tickets on a fresh batch.</p>
+<h3>Ties</h3>
+<p>A different ticket could give Orders a win over Returns, Returns a win over Security and Security a win over Orders. Each team would have one vote.</p>
+<p>The shop needs a tie rule before evaluation. A manual review queue is one option. Some implementations use the underlying scores to break ties.</p>
+<h3>Training Data</h3>
+<p>Each team contributes six examples here. A one-vs-rest model sees all 18 tickets. A pairwise model sees just 12. With many teams, the smaller <a href="/topic/training-test-data-article">training sets</a> can partly offset the larger number of models.</p>
+<p>A <a href="/topic/confusion-matrix-article">confusion matrix</a> shows which tickets get misrouted. The <a href="/topic/multiclass-metrics-article">multiclass metrics lesson</a> follows the consequences for the same three teams.</p>
 <h2>Implementation</h2>
-<h3>Reproduce the chart</h3>
-<p>The input is <strong>classes</strong>. Each line prints the input, the measurements (One vs rest, One vs one) and the result (pairwise models).</p>
-<pre><code class="language-python">def experiment(x):
-    bars = [x, x * (x - 1) // 2]
-    result = bars[1]
-    return bars, result
-
-for x in [2, 3, 4, 5, 6, 8, 10, 12]:
-    bars, result = experiment(x)
-    print(x, [round(v, 5) for v in bars], round(result, 5))
-</code></pre>
-<h3>Work with a dataset</h3>
-<p>Look at the decision scores for the first test parcel using model.decision_function(test[:1]). A class can win even when every binary score is negative. Decide how to route uncertain cases before deploying the sorter.</p>
-<pre><code class="language-python">from sklearn.datasets import load_iris
-X, y = load_iris(return_X_y=True)
-from sklearn.model_selection import train_test_split
-X, test, y, truth = train_test_split(X, y, stratify=y, random_state=42)
-from sklearn.multiclass import OneVsRestClassifier
+<h3>Training Tickets</h3>
+<p>The shop has 18 simulated training tickets. Each three-digit code describes a ticket. For example, 101 means address and denial, with no refund request. Different messages can share a code.</p>
+<p>The first loop fits one model per team. The second fits each pair using only its own rows. The four queries match the combinations in the figure.</p>
+<pre><code class="language-python">import numpy as np
+from itertools import combinations
 from sklearn.linear_model import LogisticRegression
-model = OneVsRestClassifier(LogisticRegression(max_iter=500)).fit(X, y)
-print(&quot;Test accuracy&quot;, model.score(test, truth))
+
+teams = [&quot;Orders&quot;, &quot;Returns&quot;, &quot;Security&quot;]
+# Each digit marks a clue: address, refund, unauthorised activity.
+groups = [&quot;100 100 100 100 110 000&quot;,
+          &quot;010 010 010 110 011 011&quot;,
+          &quot;001 001 001 101 101 011&quot;]
+X = np.array([list(map(int, row)) for group in groups for row in group.split()])
+y = np.repeat(np.arange(3), 6)
+cases = np.array([[1, 0, 0], [1, 0, 1], [1, 1, 0], [1,1,1]])
+
+def fit(rows, target):
+    model = LogisticRegression(tol=1e-10).fit(X[rows], y[rows] == target)
+    return model.decision_function(cases)
+
+scores = np.column_stack([fit(y &gt;= 0, j) for j in range(3)])
+votes = np.zeros_like(scores, dtype=int)
+for i, j in combinations(range(3), 2):
+    margin = fit((y == i) | (y == j), j)
+    winners = np.where(margin &gt; 0, j, i)
+    votes[np.arange(len(cases)), winners] += 1
+
+for clues, row, tally in zip(cases, scores, votes):
+    print(clues, row.round(2), tally)
+    winners = np.flatnonzero(tally == tally.max())
+    route = teams[winners[0]] if len(winners) == 1 else &quot;Manual review&quot;
+    print(&quot;OvR&quot;, teams[row.argmax()], &quot;OvO&quot;, route)
 </code></pre>
+<h3>Results</h3>
+<table><thead><tr><th>Clues</th><th>Highest score</th><th>Most votes</th></tr></thead><tbody><tr><td>Address</td><td>Orders</td><td>Orders</td></tr><tr><td>Address and denial</td><td>Security</td><td>Security</td></tr><tr><td>Address and refund</td><td>Returns</td><td>Returns</td></tr><tr><td>All three</td><td>Security</td><td>Returns</td></tr></tbody></table>
+<p>The code prints the raw scores and vote counts before selecting a team. The rows check how the two methods combine evidence. Measuring accuracy would require separate labelled tickets.</p>
 <h2>Test Yourself</h2>
 <blockquote>
-<p>Add a fifth class to four. How many new pairwise contests appear?</p>
-<p>In the experiment, set “Classes” to 6. Which value do you get for “Pairwise models” (rounded)?</p>
-<p>Four depots become five. How many extra pairwise classifiers are needed?</p>
+<p>The scores for Orders, Returns and Security are −1.60, −0.56 and −0.51. Which team wins one-vs-rest?</p>
+<p>A fifth team joins four existing teams. How many extra pairwise models are needed?</p>
+<p>Orders beats Returns, Returns beats Security and Security beats Orders. What do the votes establish?</p>
 </blockquote>
 <h2>Summary</h2>
-<p>For five classes, one-vs-rest fits five classifiers. One-vs-one needs ten because each distinct pair gets a classifier.</p>
+<p>One-vs-rest compares a score for each team. One-vs-one counts wins between pairs. Even when both approaches train three classifiers, they can send the same ticket to different teams.</p>
 <h2>Glossary</h2>
 <ul>
-<li><strong>One-vs-rest</strong> — A classifier per class trained against all remaining classes.</li>
+<li><strong>One-vs-rest (OvR)</strong>. Each classifier distinguishes one class from the remaining classes.</li>
+<li><strong>One-vs-one (OvO)</strong>. Each classifier distinguishes a pair of classes.</li>
 </ul>
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/multiclass.html">scikit-learn.org · Multiclass Classification: OvR and OvO</a></p>
 <h2>Related Concepts</h2>
-<p>Try the multiclass example in <a href="/topic/svm-article">support vector machines</a>. To see which classes get mistaken for each other, inspect the <a href="/topic/confusion-matrix-article">confusion matrix</a>.</p></article></main><div id="root"></div><!--end-seo-root-->
+<p>The same strategies appear in <a href="/topic/svm-article">support vector machines</a>. Misrouted cases appear in the <a href="/topic/confusion-matrix-article">confusion matrix</a>.</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>
