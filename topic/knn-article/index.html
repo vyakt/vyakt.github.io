@@ -7,12 +7,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
     <!--seo-head--><title>K-Nearest Neighbors (KNN) Explained Visually — Pratyaksha</title>
-    <meta name="description" content="Classify a point by its closest neighbors, then use the same idea to predict a number. Explore how the choice of K affects votes and averages." />
+    <meta name="description" content="How K-nearest neighbors works for classification and regression. A mountain road example shows how K, distance and ties affect predictions." />
     <link rel="canonical" href="https://www.pratyaksha.in/topic/knn-article" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Pratyaksha" />
     <meta property="og:title" content="K-Nearest Neighbors (KNN) Explained Visually — Pratyaksha" />
-    <meta property="og:description" content="Classify a point by its closest neighbors, then use the same idea to predict a number. Explore how the choice of K affects votes and averages." />
+    <meta property="og:description" content="How K-nearest neighbors works for classification and regression. A mountain road example shows how K, distance and ties affect predictions." />
     <meta property="og:url" content="https://www.pratyaksha.in/topic/knn-article" />
     <meta property="og:image" content="https://www.pratyaksha.in/social/ef35bf0e3cb7e215.png" />
     <meta property="og:image:alt" content="K-Nearest Neighbors (KNN) Explained Visually — Pratyaksha" />
@@ -21,13 +21,13 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="K-Nearest Neighbors (KNN) Explained Visually — Pratyaksha" />
-    <meta name="twitter:description" content="Classify a point by its closest neighbors, then use the same idea to predict a number. Explore how the choice of K affects votes and averages." />
+    <meta name="twitter:description" content="How K-nearest neighbors works for classification and regression. A mountain road example shows how K, distance and ties affect predictions." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/ef35bf0e3cb7e215.png" />
     <meta name="twitter:image:alt" content="K-Nearest Neighbors (KNN) Explained Visually — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/ef35bf0e3cb7e215.png","url":"https://www.pratyaksha.in/topic/knn-article","description":"Classify a point by its closest neighbors, then use the same idea to predict a number. Explore how the choice of K affects votes and averages.","dateModified":"2026-12-22","headline":"K-Nearest Neighbors","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"K-Nearest Neighbors","item":"https://www.pratyaksha.in/topic/knn-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/ef35bf0e3cb7e215.png","url":"https://www.pratyaksha.in/topic/knn-article","description":"How K-nearest neighbors works for classification and regression. A mountain road example shows how K, distance and ties affect predictions.","dateModified":"2026-12-27","headline":"K-Nearest Neighbors","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"K-Nearest Neighbors","item":"https://www.pratyaksha.in/topic/knn-article"}]}]}</script><!--end-seo-head-->    
     <link rel="icon" href="/favicon.ico?v=flame-1" sizes="16x16 32x32 48x48 64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-B8ELzhVT.js"></script>
+    <script type="module" crossorigin src="/assets/index-BKJZrcUr.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
     <link rel="stylesheet" crossorigin href="/assets/index-CrLWzd6N.css">
   </head>
@@ -43,7 +43,7 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="knn-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">K-Nearest Neighbors, </span>Lesson 15 of 31</span></nav><article><h1>K-Nearest Neighbors</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=K-Nearest%20Neighbors%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fknn-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=K-Nearest%20Neighbors&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fknn-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fknn-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Classify a new point by asking the closest examples. Use those same neighbors to predict a number.</p><h2>Prerequisites</h2>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="knn-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">K-Nearest Neighbors, </span>Lesson 15 of 31</span></nav><article><h1>K-Nearest Neighbors</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=K-Nearest%20Neighbors%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fknn-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=K-Nearest%20Neighbors&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fknn-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fknn-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Will Arjun’s video call stay connected on a mountain road? KNN uses nearby travellers’ reports to predict the outcome.</p><h2>Prerequisites</h2>
 <p><a href="/topic/vectors-matrices-article">Vectors Matrices</a> · <a href="/topic/learning-from-examples-article">Learning From Examples</a></p>
 <h2>Evolution</h2>
 <h3>1951: Local classification</h3>
@@ -51,58 +51,107 @@
 <h3>1967: Nearest neighbor error</h3>
 <p>Cover and Hart studied the limiting error of one-nearest-neighbor classification as the sample grows. Nearby examples can still disagree when the classes overlap.</p>
 <h2>Intuition</h2>
+<h3>Introduction</h3>
+<p>Arjun pulls over at the 4.50 km marker on a mountain road. His video meeting starts in a minute. Will the call stay connected here?</p>
+<p>Other travellers on his network have made calls at seven stops along the road. In this simulated example, calls held at km 1, 2 and 6. They dropped at km 4, 7, 9 and 10.</p>
+<p>Which report should Arjun trust?</p>
+<h3>The Nearest Neighbor</h3>
+<p>The closest traveller was just half a kilometre away, at km 4. Their call dropped. Going by that report alone, Arjun expects his to drop too.</p>
+<p>What happens if he considers the three closest reports? The <strong>Neighbors</strong> slider changes how many count.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>A new point at 4.5</h3>
-<p>The closest observation is the orange point at 4. Set Neighbors to 1. The model chooses B.</p>
-<p>Now use three neighbors. The other two votes come from 6 and 2. Both belong to A. At 4.5, the points at 2 and 7 tie for third place. The chart chooses the smaller coordinate. The majority changes.</p>
-<p>For regression each location has a recorded value <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2x+1</annotation></semantics></math></span>. At 4, 6 and 2 those values are 9, 13 and 5. The prediction is their average, 9. Change the query slowly and watch for jumps.</p>
+<h3>Voting</h3>
+<p>The calls at km 6 and km 2 both held. Together they outvote the closest traveller.</p>
+<p>That’s <strong>K-Nearest Neighbors</strong>. The number K tells the model how many nearby reports to include. Each gets a vote. The most common answer becomes the prediction.</p>
+<h3>Choosing K</h3>
+<p>When all seven travellers vote, <strong>Dropped</strong> wins again. A traveller 5.5 km away now has as much say as the person just down the road.</p>
+<p>With K = 1, a single faulty phone could decide the outcome. With K = 7, the prediction stays the same wherever Arjun parks.</p>
+<h3>Distance</h3>
+<p>With <strong>Neighbors</strong> set to 3, which ring moves when the car goes from <strong>4.49 km</strong> to <strong>4.51 km</strong>?</p>
+<p>The traveller at km 7 takes the last vote from the traveller at km 2. The prediction flips after just 20 metres. Does the signal really cut out there?</p>
+<p>No traveller tested that stretch. The change reveals where the two reports swap places in the distance ranking.</p>
+<h3>Regression</h3>
+<p>Arjun also needs to upload his slides. Each traveller recorded an upload speed in megabits per second (Mbps). What speed can he expect?</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>At 4.50 km the three selected speeds are 3, 9 and 15 Mbps. Their average is <strong>9 Mbps</strong>. That’s KNN regression. Which speed drops out of the average at 4.51 km?</p>
+<h3>Limitations</h3>
+<p>A bend in the road could put a ridge between Arjun and the nearest traveller. A quick test from his parking spot would tell him more about the connection there.</p>
 <h2>Mathematics</h2>
+<h3>Distance</h3>
+<p>Arjun has parked at 4.50 km on a mountain road. Each marker shows whether a traveller’s call held or dropped. Which three reports are closest to his car?</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>Find the nearest points</h3>
-<p>Between 4 and 6 the closest point changes at 5. At the midpoint there’s a tie. This chart takes the smaller coordinate first. Library results can depend on row order in a tie.</p>
-<p>For several features we can measure Euclidean distance.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mrow><munder><mo>∑</mo><mi>j</mi></munder><mo stretchy="false">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><msub><mi>z</mi><mi>j</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">d(x,z)=\sqrt{\sum_j(x_j-z_j)^2}</annotation></semantics></math></span>
-<p>Sort the distances and take the first <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> observations. For a class, count how many labels match. For a number, use the mean.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>k</mi></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>N</mi><mi>k</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></munder><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\hat y=\frac1k\sum_{i\in N_k(x)} y_i</annotation></semantics></math></span>
-<p>Distance weighting gives closer observations more say. If a distance is zero, use the exact matches directly to avoid division by zero.</p>
-<h3>One slight movement changes the third voter</h3>
-<p>At 4.49 the three nearest inputs are 4, 6 and 2. Their labels are B, A and A. At 4.51 the third voter becomes 7, which carries label B. The majority changes.</p>
-<p>The regression prediction also moves. Using the target rule 2x + 1, the first neighborhood averages 9, 13 and 5 to get 9. The second averages 9, 13 and 15 to get 12⅓.</p>
-<p>Distance weighting can soften the effect of a distant third voter. With inverse distances, an exact match needs a separate rule to avoid division by zero. Check whether duplicate rows disagree before trusting an exact match.</p>
+<p>The car’s position is q and a traveller’s position is x, both in kilometres. The distance between them along the road is the absolute difference.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mo stretchy="false">(</mo><mi>q</mi><mo separator="true">,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">∣</mi><mi>q</mi><mo>−</mo><mi>x</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">d(q,x)=|q-x|</annotation></semantics></math></span>
+<p>The report at km 4 is 4.50 − 4 = 0.50 km away. The next closest is at km 6. Which report gets the last vote?</p>
+<table><thead><tr><th>Stop (km)</th><th>Distance (km)</th><th>Call</th></tr></thead><tbody><tr><td>4</td><td>0.50</td><td>Dropped</td></tr><tr><td>6</td><td>1.50</td><td>Held</td></tr><tr><td>2</td><td>2.50</td><td>Held</td></tr><tr><td>7</td><td>2.50</td><td>Dropped</td></tr></tbody></table>
+<h3>Ties</h3>
+<p>The figure gives the lower marker priority when distances are equal. That gives km 2 the last vote. <strong>Held</strong> wins by two votes to one. An odd K prevents a tied vote between two classes. Travellers can still tie for the last place.</p>
+<p>The two distances are equal halfway between km 2 and km 7.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>q</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mo>+</mo><mn>7</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>4.50</mn></mrow><annotation encoding="application/x-tex">q=\frac{2+7}{2}=4.50</annotation></semantics></math></span>
+<p>At <strong>4.51 km</strong>, the distances to km 2 and km 7 are 2.51 and 2.49 km. The last vote goes to km 7, so <strong>Dropped</strong> wins.</p>
+<h3>Regression</h3>
+<p>The set Nₖ(q) contains the selected neighbours. Each neighbour i recorded an upload speed yᵢ. The model estimates Arjun’s speed by averaging those readings.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>K</mi></mfrac><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>N</mi><mi>K</mi></msub><mo stretchy="false">(</mo><mi>q</mi><mo stretchy="false">)</mo></mrow></munder><msub><mi>y</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\hat y(q)=\frac{1}{K}\sum_{i\in N_K(q)}y_i</annotation></semantics></math></span>
+<p>At 4.49 km the estimate is (3 + 9 + 15) / 3 = 9 Mbps. At 4.51 km it falls to (3 + 9 + 6) / 3 = 6 Mbps. Only the last term changed.</p>
+<h3>More Features</h3>
+<p>What if each report also includes the time of day? For p features, Euclidean distance combines the differences by squaring each one, adding the squares and taking the square root.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mo stretchy="false">(</mo><mi>q</mi><mo separator="true">,</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mrow><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><mo stretchy="false">(</mo><msub><mi>q</mi><mi>j</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">d(q,x)=\sqrt{\sum_{j=1}^{p}(q_j-x_j)^2}</annotation></semantics></math></span>
+<p>The units now matter. Should a difference of one hour count as much as one kilometre?</p>
 <h2>In Practice</h2>
-<h3>What counts as close?</h3>
-<p>Change kilometers to meters in one column. That column can now dominate the entire distance. Fit a scaler using training rows alone.</p>
-<h3>How many neighbors?</h3>
-<p>Small k follows isolated labels. Large k can erase a small group. Choose k by <a href="/topic/cross-validation-article">cross-validation</a>. On imbalanced data, check each class separately.</p>
-<p>The model stores the examples. Measure prediction time at the expected data volume. With many unrelated columns, distances can become similar. Try feature selection.</p>
-<h3>Estimate the cost at prediction time</h3>
-<p>A direct search compares every query with every stored row. Time a batch of realistic queries as well as measuring accuracy. A useful index depends on the metric and how many dimensions the data actually occupy.</p>
-<p>If nearly every pair of points seems equally far apart, investigate the <a href="/topic/curse-of-dimensionality-article">curse of dimensionality</a> before tuning K again.</p>
+<h3>Choosing K</h3>
+<p>The call at km 6 held. Could the model have predicted that outcome without seeing the report? The nearest remaining call, at km 7, dropped. So did the calls at km 4 and km 9.</p>
+<p>Here K = 1 and K = 3 make the same mistake. Repeating this check with each stop hidden in turn gives an error count for each K. This is leave-one-out <a href="/topic/cross-validation-article">cross-validation</a>.</p>
+<p>For an unexplored stretch of road, a more realistic test holds out the whole stretch. Reports on both sides of every gap can make the task look easier than it is.</p>
+<h3>Scaling</h3>
+<p>With location alone, changing kilometres to metres preserves the ranking. When the model also uses time of day, the location differences grow a thousandfold while the time differences stay fixed. Each training fold needs its own scaler to keep validation data out of the fit.</p>
+<h3>Distance Weighting</h3>
+<p>At 4.50 km the nearest call dropped. What if closer reports carry more weight? With a weight of one divided by distance, the dropped call gets 1 / 0.5 = 2. The two held calls together get 1 / 1.5 + 1 / 2.5 ≈ 1.07. The closest report now wins.</p>
+<p>At zero distance, the model uses only exact matches. If repeated calls at that stop disagree, the fraction that dropped gives Arjun a better sense of the risk.</p>
+<h3>Prediction Time</h3>
+<p>A direct search measures the distance to every stored report for each prediction. Timing a realistic batch helps determine whether an index would save time. With many irrelevant features, even the nearest examples can seem far away. This is one effect of the <a href="/topic/curse-of-dimensionality-article">curse of dimensionality</a>.</p>
 <h2>Implementation</h2>
-<h3>Check the voters</h3>
+<h3>The Road</h3>
+<p>The Python example uses NumPy and scikit-learn. Each position in the three arrays refers to the same traveller’s location, call outcome and upload speed. Which traveller gets the last vote at 4.50 km?</p>
 <pre><code class="language-python">import numpy as np
 from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
-X = np.array([1, 2, 4, 6, 7, 9, 10])[:, None]
-y = [&quot;A&quot;,&quot;A&quot;,&quot;B&quot;,&quot;A&quot;,&quot;B&quot;,&quot;B&quot;,&quot;B&quot;]
-for k in (1, 3, 5):
-    clf = KNeighborsClassifier(k).fit(X, y)
-    reg = KNeighborsRegressor(k).fit(X, 2*X.ravel()+1)
-    print(k, clf.predict([[4.5]]), reg.predict([[4.5]]))
-    print(&quot;Nearest inputs&quot;, X[clf.kneighbors([[4.5]], return_distance=False)[0]].ravel())
+
+km = np.array([1, 2, 4, 6, 7, 9, 10])
+calls = np.array([&quot;Held&quot;, &quot;Held&quot;, &quot;Dropped&quot;, &quot;Held&quot;, &quot;Dropped&quot;, &quot;Dropped&quot;, &quot;Dropped&quot;])
+speed = np.array([12, 15, 3, 9, 6, 2, 4])
+
+def predict(stop, k):
+    # Sort by distance first, then by the lower kilometre marker.
+    voters = np.lexsort((km, abs(km - stop)))[:k]
+    held = np.count_nonzero(calls[voters] == &quot;Held&quot;)
+    outcome = &quot;Held&quot; if held &gt; k / 2 else &quot;Dropped&quot;  # odd k
+    print(stop, km[voters], outcome, speed[voters].mean(), &quot;Mbps&quot;)
+
+for k in (1, 3, 5, 7):
+    predict(4.50, k)
+
+X = km[:, None]
+classifier = KNeighborsClassifier(n_neighbors=3).fit(X, calls)
+regressor = KNeighborsRegressor(n_neighbors=3).fit(X, speed)
+for stop in (4.49, 4.51):
+    predict(stop, 3)
+    print(classifier.predict([[stop]])[0], regressor.predict([[stop]])[0])
 </code></pre>
-<p>At 4.5 the points at 2 and 7 tie for third place. Set the query to 4.49 to break the tie in favor of 2. Check whether the predicted class changes.</p>
+<h3>Results</h3>
+<p>At 4.49 km both methods give <strong>Held</strong> and <strong>9 Mbps</strong>. At 4.51 km both give <strong>Dropped</strong> and <strong>6 Mbps</strong>.</p>
+<p>At exactly 4.50 km the library can select a different neighbour depending on row order. The explicit sort reproduces the figure’s tie rule.</p>
 <h2>Test Yourself</h2>
 <blockquote>
-<p>At 4.5, which observation is closest?</p>
-<p>What regression value do 5, 9 and 13 give with equal weights?</p>
-<p>When should you fit a scaler?</p>
+<p>Arjun stops at 4.50 km. Calls at km 2 and 6 held. The call at km 4 dropped. How does the prediction change as K goes from 1 to 3?</p>
+<p>The selected speeds are 3, 9 and 15 Mbps. The last speed changes to 6 Mbps. What is the new unweighted prediction?</p>
+<p>The last vote switches from Held to Dropped when the car moves 20 metres. What does that change establish?</p>
 </blockquote>
 <h2>Summary</h2>
-<p>Choose a distance, find the closest observations and combine their labels or values. Check the effect of k, units and ties.</p>
+<p>KNN finds the K closest reports. Their votes predict whether Arjun’s call will hold. Their average upload speed estimates how fast he can send his slides.</p>
 <h2>Glossary</h2>
 <ul>
 <li><strong>Neighborhood</strong>. The examples chosen for a query.</li>
@@ -112,7 +161,7 @@ for k in (1, 3, 5):
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/neighbors.html">Scikit-learn guide to K-Nearest Neighbors</a></p>
 <h2>Related Concepts</h2>
-<p>Try KNN on your own rows in the <a href="/ml-lab">ML Lab</a>. Change the <a href="/topic/feature-scaling-article">feature scale</a> and check which examples become nearest under the <a href="/topic/distance-measures-article">distance rule</a>.</p></article></main><div id="root"></div><!--end-seo-root-->
+<p>The <a href="/ml-lab">ML Lab</a> shows how changes to the <a href="/topic/feature-scaling-article">feature scale</a> affect which examples count as nearest under a given <a href="/topic/distance-measures-article">distance rule</a>.</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin
          in vite.config.ts, and only when both env vars are set. -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>
