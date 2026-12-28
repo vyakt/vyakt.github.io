@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 265" role="img" font-family="system-ui,sans-serif">
+<title>Two downtown groups, a curved bypass group and an isolated report</title>
+<rect width="480" height="265" rx="12" fill="#f3f7f5"/>
+<path d="M0 60H218V265 M64 0V128 M102 0V265 M0 128H270 M210 80H480" stroke="#d3deda" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 60H218V265 M64 0V128 M102 0V265 M0 128H270 M210 80H480" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M0 210H480 M317 265V117Q317 106 328 106H410Q421 106 421 117V265 M45 0V60" stroke="#d3deda" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 210H480 M317 265V117Q317 106 328 106H410Q421 106 421 117V265 M45 0V60" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<text x="113" y="176" fill="#233e44" font-size="18" text-anchor="middle" font-weight="650">Downtown</text>
+<text x="367" y="66" fill="#233e44" font-size="18" text-anchor="middle" font-weight="650">Bypass</text>
+<path d="M32 210H84" stroke="#00746c" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".17"/>
+<path d="M123 210H175" stroke="#67499c" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".17"/>
+<path d="M317 210V106H421V210" stroke="#af461b" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".17"/>
+<circle cx="32" cy="210" r="6.5" fill="#fff"/>
+<circle cx="32" cy="210" r="5.5" fill="#00746c"/>
+<circle cx="45" cy="210" r="6.5" fill="#fff"/>
+<circle cx="45" cy="210" r="5.5" fill="#00746c"/>
+<circle cx="58" cy="210" r="6.5" fill="#fff"/>
+<circle cx="58" cy="210" r="5.5" fill="#00746c"/>
+<circle cx="71" cy="210" r="6.5" fill="#fff"/>
+<circle cx="71" cy="210" r="5.5" fill="#00746c"/>
+<circle cx="84" cy="210" r="6.5" fill="#fff"/>
+<circle cx="84" cy="210" r="5.5" fill="#00746c"/>
+<circle cx="123" cy="210" r="6.5" fill="#fff"/>
+<circle cx="123" cy="210" r="5.5" fill="#67499c"/>
+<circle cx="136" cy="210" r="6.5" fill="#fff"/>
+<circle cx="136" cy="210" r="5.5" fill="#67499c"/>
+<circle cx="149" cy="210" r="6.5" fill="#fff"/>
+<circle cx="149" cy="210" r="5.5" fill="#67499c"/>
+<circle cx="162" cy="210" r="6.5" fill="#fff"/>
+<circle cx="162" cy="210" r="5.5" fill="#67499c"/>
+<circle cx="175" cy="210" r="6.5" fill="#fff"/>
+<circle cx="175" cy="210" r="5.5" fill="#67499c"/>
+<circle cx="305" cy="210" r="6.5" fill="#fff"/>
+<circle cx="305" cy="210" r="5.5" fill="#af461b"/>
+<circle cx="305" cy="158" r="6.5" fill="#fff"/>
+<circle cx="305" cy="158" r="5.5" fill="#af461b"/>
+<circle cx="305" cy="106" r="6.5" fill="#fff"/>
+<circle cx="305" cy="106" r="5.5" fill="#af461b"/>
+<circle cx="357" cy="106" r="6.5" fill="#fff"/>
+<circle cx="357" cy="106" r="5.5" fill="#af461b"/>
+<circle cx="409" cy="106" r="6.5" fill="#fff"/>
+<circle cx="409" cy="106" r="5.5" fill="#af461b"/>
+<circle cx="409" cy="158" r="6.5" fill="#fff"/>
+<circle cx="409" cy="158" r="5.5" fill="#af461b"/>
+<circle cx="409" cy="210" r="6.5" fill="#fff"/>
+<circle cx="409" cy="210" r="5.5" fill="#af461b"/>
+<circle cx="45" cy="15" r="6" fill="#496469"/>
+<path d="M55 15h32l10 12" stroke="#496469" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="106" y="33" fill="#496469" font-size="16" text-anchor="start" font-weight="500">Isolated report</text>
+<text x="59" y="249" fill="#00746c" font-size="18" text-anchor="middle" font-weight="700">5</text>
+<text x="149" y="249" fill="#67499c" font-size="18" text-anchor="middle" font-weight="700">5</text>
+<text x="369" y="168" fill="#af461b" font-size="19" text-anchor="middle" font-weight="700">7</text>
+</svg>

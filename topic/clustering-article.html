@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+    <!--seo-head--><title>What Is Clustering? When to Use Each Method — Pratyaksha</title>
+    <meta name="description" content="Learn what clustering means, when to use it and how to choose among nine methods with examples from banking, defence and logistics." />
+    <link rel="canonical" href="https://www.pratyaksha.in/topic/clustering-article" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Pratyaksha" />
+    <meta property="og:title" content="What Is Clustering? When to Use Each Method — Pratyaksha" />
+    <meta property="og:description" content="Learn what clustering means, when to use it and how to choose among nine methods with examples from banking, defence and logistics." />
+    <meta property="og:url" content="https://www.pratyaksha.in/topic/clustering-article" />
+    <meta property="og:image" content="https://www.pratyaksha.in/social/726514978d820e07.png" />
+    <meta property="og:image:alt" content="What Is Clustering? When to Use Each Method — Pratyaksha" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="What Is Clustering? When to Use Each Method — Pratyaksha" />
+    <meta name="twitter:description" content="Learn what clustering means, when to use it and how to choose among nine methods with examples from banking, defence and logistics." />
+    <meta name="twitter:image" content="https://www.pratyaksha.in/social/726514978d820e07.png" />
+    <meta name="twitter:image:alt" content="What Is Clustering? When to Use Each Method — Pratyaksha" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/726514978d820e07.png","url":"https://www.pratyaksha.in/topic/clustering-article","description":"Learn what clustering means, when to use it and how to choose among nine methods with examples from banking, defence and logistics.","dateModified":"2026-12-28","headline":"Introduction to Clustering","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Clustering","item":"https://www.pratyaksha.in/course/clustering"},{"@type":"ListItem","position":4,"name":"Introduction to Clustering","item":"https://www.pratyaksha.in/topic/clustering-article"}]}]}</script><!--end-seo-head-->    
+    <link rel="icon" href="/favicon.ico?v=flame-1" sizes="16x16 32x32 48x48 64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="module" crossorigin src="/assets/index-C2bbeQJZ.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CrLWzd6N.css">
+  </head>
+
+  <body>
+    <!-- SPA redirect handler for GitHub Pages -->
+    <script>
+      (function() {
+        var redirect = sessionStorage.getItem('spa-redirect');
+        if (redirect) {
+          sessionStorage.removeItem('spa-redirect');
+          window.history.replaceState(null, '', redirect);
+        }
+      })();
+    </script>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><link rel="preload" as="image" href="/images/lessons/goa.webp"/><link rel="preload" as="image" href="/images/lessons/clustering-banking.svg"/><link rel="preload" as="image" href="/images/lessons/clustering-defence.svg"/><link rel="preload" as="image" href="/images/lessons/clustering-support.svg"/><link rel="preload" as="image" href="/images/lessons/clustering-power.svg"/><link rel="preload" as="image" href="/images/lessons/clustering-factory.svg"/><link rel="preload" as="image" href="/images/lessons/clustering-pickup.svg"/><link rel="preload" as="image" href="/images/lessons/clustering-roads.svg"/><main class="static-reading" data-topic="clustering-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/clustering">Clustering</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">Introduction to Clustering, </span>Lesson 1 of 10</span></nav><article><h1>Introduction to Clustering</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=Introduction%20to%20Clustering%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fclustering-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=Introduction%20to%20Clustering&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fclustering-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fclustering-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>How would you group a gallery of holiday photos? See what makes a group useful and how to choose a clustering method.</p><h2>Introduction</h2>
+<h3>What is a cluster?</h3>
+<p>You come back from Goa with a phone full of photos. You want to keep the best shot of the fishing boat and delete the nearly identical ones. Which photos would you put together?</p>
+<p><img src="/images/lessons/goa.webp" alt="Photos from Goa in time order. The first two rows show Friday and the last row shows Saturday."/></p>
+<p>You probably picked the boat photos. Now suppose a friend asks for the pictures from Friday morning at the beach. Would you include the palm tree?</p>
+<p>Both answers make sense. To pick the best shot, you grouped photos of the same subject. To share an outing, you grouped photos taken around the same time. The photos stayed the same. What counted as <strong>similar</strong> changed.</p>
+<p>A <strong>cluster</strong> is a group of observations that belong together under some measure of similarity. <strong>Clustering</strong> is the process of finding such groups in data. It is a form of <strong>unsupervised learning</strong> because we give the algorithm observations without telling it which group each one belongs to.</p>
+<p>Your phone records the time of every shot. That alone might be enough to find outings. To find similar shots of the boat taken on different days, the phone needs information about what appears in each picture. Choosing what to measure is the first step.</p>
+<h3>When clustering helps</h3>
+<p>Each tab shows a decision an operations team has to make. Look for a pattern in the data before reading how the team uses it. All figures use illustrative data.</p>
+<h4>ATM cash replenishment</h4>
+<p>A bank manages 2,000 ATMs. Customers withdraw ₹14 lakh a week from each of the six machines shown here. Should the bank refill them all on the same day?</p>
+<p><img src="/images/lessons/clustering-banking.svg" alt="Darker cells show larger withdrawals. Machines A to C peak early in the week. Machines D to F peak at the weekend."/></p>
+<p>Compare A and D. By Tuesday evening, customers have withdrawn ₹8 lakh from A and just ₹2 lakh from D. Their weekly totals hide that difference.</p>
+<p>The bank can group ATMs by <strong>when customers withdraw cash</strong>. If the pattern repeats over several weeks, the team could test refilling the first group before Monday and the second before Saturday. It can track how often machines run out of cash and how many extra trips the crews make.</p>
+<h4>Fleet maintenance</h4>
+<p>A defence logistics unit runs workshops for a fleet of transport trucks. The purchasing team sends the same spare parts kit to every workshop. Why do some workshops keep requesting extra hoses while others need electrical connectors?</p>
+<p><img src="/images/lessons/clustering-defence.svg" alt="Each row shows 100 repair orders. Cooling jobs dominate at workshops A to C. Electrical jobs dominate at D to F."/></p>
+<p>Workshop A recorded 65 cooling jobs for every 100 repairs. Workshop D recorded only 15. Comparing the <strong>mix of repairs</strong> lets the team group workshops of different sizes.</p>
+<p>The team can check which parts each group actually used, then test different kits. It can measure success by counting how many repairs have to wait for parts.</p>
+<h4>Payment app incidents</h4>
+<p>After a payment app update, the support centre receives thousands of messages. Which reports should the team investigate together?</p>
+<p><img src="/images/lessons/clustering-support.svg" alt="Messages about paying twice form one group. Messages about a missing login code form another."/></p>
+<p>The first and third customers use different words for the same problem. Grouping reports by meaning lets the payments team check for duplicate charges while the login team checks code delivery. Comparing each group’s size before and after the release can help the teams spot a surge.</p>
+<h4>Electricity demand</h4>
+<p>A power distributor wants to reduce demand during the evening peak. Each line shows a day of electricity use at one commercial site. Which sites should the team invite to a trial of lower prices after the peak?</p>
+<p><img src="/images/lessons/clustering-power.svg" alt="Demand peaks in the morning at three sites and in the evening at the other three."/></p>
+<p>Group sites by the shape of their daily demand curves. The distributor can ask the evening group which loads it could move to later hours, then check whether peak demand falls during the trial.</p>
+<h4>Production defects</h4>
+<p>A manufacturer receives photos of scratched panels from several production lines. The quality team aligns the photos so that the same edge always appears on the left. Which panels might share a cause?</p>
+<p><img src="/images/lessons/clustering-factory.svg" alt="A diagonal scratch recurs near the left edge of four panels. The other two have a horizontal scratch near the bottom."/></p>
+<p>Group scratches by position and direction. If most panels with the diagonal mark came from the same line, the team could inspect where the left edge touches that conveyor. It can track whether the mark recurs after an adjustment.</p>
+<h4>Parcel collection</h4>
+<p>A courier company wants to replace some doorstep deliveries with pickup points. Its network planning team has a budget for three sites in this neighbourhood. How should it divide the 17 addresses among them?</p>
+<p><img src="/images/lessons/clustering-pickup.svg" alt="The proposed groups serve six, six and five homes. The house at the top right has the longest trip."/></p>
+<p>The company knows how many groups it wants. Grouping addresses by distance suggests where to look for partner shops. Before signing agreements, the team can compare the longest walk under each plan and check how many parcels each shop can handle.</p>
+<h4>Road inspections</h4>
+<p>A regional roads authority has a backlog of crash reports. The map shows 18 reports from one district. Which stretches should an inspection crew examine together?</p>
+<p><img src="/images/lessons/clustering-roads.svg" alt="The reports form two groups of five downtown and a chain of seven around the bypass. A single report lies farther north."/></p>
+<p>Follow the bend on the bypass. Each report is close to the next, even though the ends are far apart. The authority can assign the whole bend to one crew and review the isolated report separately. Comparing risk per journey would also require traffic counts.</p>
+<h3>When to use something else</h3>
+<p>Suppose the support team already has a list of departments and thousands of messages labelled with the correct department. The job is to route each new message to one of those departments. That is <strong>classification</strong>. Clustering could still help the team discover new issues within a department.</p>
+<p>If you simply want every photo taken on Friday, filter by date. The phone already has the information needed to answer that question.</p>
+<h3>Choosing a method</h3>
+<p>Start with what you expect a useful group to look like. Each link opens a worked example.</p>
+<h4>Groups around a center</h4>
+<p>Try <a href="/topic/k-means-article">K-Means</a> when you know how many groups you want and each group can be represented by a center. The pickup points are an example.</p>
+<p>Try <a href="/topic/mean-shift-article">Mean Shift</a> when you want to find busy spots without fixing their number in advance. For a library van, you might know how far families can walk. That gives you a starting point for the size of the neighborhood to examine.</p>
+<h4>Groups within groups</h4>
+<p>Try <a href="/topic/hierarchical-clustering-article">Hierarchical Clustering</a> when you want to browse the same data at different levels. A burst of photos belongs to an outing, and the outing belongs to a day.</p>
+<h4>Dense regions and isolated points</h4>
+<p>Try <a href="/topic/dbscan-article">DBSCAN</a> when nearby observations form a chain and you want to leave isolated points unassigned. It works well when the same neighborhood radius makes sense across the map.</p>
+<p>What if downtown reports are close together but reports on the bypass are farther apart? A radius large enough to follow the bypass might join two distinct downtown stretches.</p>
+<p>Use <a href="/topic/optics-article">OPTICS</a> to explore how the groups change across distance scales. Try <a href="/topic/hdbscan-article">HDBSCAN</a> when you want the algorithm to select groups that persist across a range of scales.</p>
+<h4>Overlapping groups</h4>
+<p>Try <a href="/topic/gaussian-mixtures-article">Gaussian Mixture Models</a> when different sources can produce similar readings. If a part came from one of two machines, the model can estimate how likely each machine was to have produced it.</p>
+<p>Try <a href="/topic/fuzzy-c-means-article">Fuzzy C-Means</a> when degrees of membership are useful. A shopper can be interested in both camping gear and kitchen tools. A membership score describes how closely the shopper resembles each group.</p>
+<h4>Groups connected by paths</h4>
+<p>Try <a href="/topic/spectral-clustering-article">Spectral Clustering</a> when connections between neighbors reveal a shape that a center misses. Imagine two running tracks that share a center. Following links between nearby GPS readings can trace each loop.</p>
+<h3>Checking the result</h3>
+<p>Go back to the photo gallery. A phone that groups all of Friday together makes it easy to share the day. It still leaves you searching for nearly identical boat shots.</p>
+<p>Pick a few examples you understand well. Which ones should stay together? Which should be separate? Check the result against those examples, then change the settings slightly and see which groups survive. A clustering algorithm can divide even a smooth spread of points into groups. The real test is whether those groups help you do the job you started with.</p></article></main><div id="root"></div><!--end-seo-root-->
+    <!-- The analytics tag is injected at build time by the analyticsTag plugin
+         in vite.config.ts, and only when both env vars are set. -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="79136b08-1023-49df-beda-8bbd470a4138"></script>
+  </body>
+
+</html>

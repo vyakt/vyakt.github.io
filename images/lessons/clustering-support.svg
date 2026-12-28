@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" role="img" font-family="system-ui,sans-serif">
+<title>Support messages grouped by the problem they describe</title>
+<rect width="480" height="240" rx="12" fill="#f3f7f5"/>
+<path d="M316 39 C335 39 315 74 356 74" stroke="#00746c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="19" width="300" height="40" rx="10" fill="#fff"/>
+<path d="M20 51 l-4 15 22 -12" stroke="#fff" stroke-width="1" fill="#fff" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="45" fill="#233e44" font-size="16" text-anchor="start" font-weight="500">I paid once but see two payments.</text>
+<circle cx="316" cy="39" r="4" fill="#00746c"/>
+<path d="M230 93 C335 93 315 166 356 166" stroke="#af461b" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="73" width="214" height="40" rx="10" fill="#fff"/>
+<path d="M20 105 l-4 15 22 -12" stroke="#fff" stroke-width="1" fill="#fff" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="99" fill="#233e44" font-size="16" text-anchor="start" font-weight="500">The code never arrived.</text>
+<circle cx="230" cy="93" r="4" fill="#af461b"/>
+<path d="M269 147 C335 147 315 74 356 74" stroke="#00746c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="127" width="253" height="40" rx="10" fill="#fff"/>
+<path d="M20 159 l-4 15 22 -12" stroke="#fff" stroke-width="1" fill="#fff" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="153" fill="#233e44" font-size="16" text-anchor="start" font-weight="500">My card was charged twice.</text>
+<circle cx="269" cy="147" r="4" fill="#00746c"/>
+<path d="M287 201 C335 201 315 166 356 166" stroke="#af461b" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="181" width="271" height="40" rx="10" fill="#fff"/>
+<path d="M20 213 l-4 15 22 -12" stroke="#fff" stroke-width="1" fill="#fff" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="207" fill="#233e44" font-size="16" text-anchor="start" font-weight="500">Still waiting for my login code.</text>
+<circle cx="287" cy="201" r="4" fill="#af461b"/>
+<rect x="351" y="40" width="115" height="68" rx="10" fill="#d7eee7"/>
+<text x="408" y="71" fill="#00746c" font-size="17" text-anchor="middle" font-weight="650">Duplicate</text>
+<text x="408" y="92" fill="#00746c" font-size="17" text-anchor="middle" font-weight="650">charge</text>
+<rect x="351" y="132" width="115" height="68" rx="10" fill="#f9e4d5"/>
+<text x="408" y="163" fill="#af461b" font-size="17" text-anchor="middle" font-weight="650">Missing</text>
+<text x="408" y="184" fill="#af461b" font-size="17" text-anchor="middle" font-weight="650">code</text>
+</svg>

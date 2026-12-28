@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 287" role="img" font-family="system-ui,sans-serif">
+<title>Seventeen homes grouped around three proposed pickup sites</title>
+<rect width="480" height="287" rx="12" fill="#f3f7f5"/>
+<path d="M40 16V239" stroke="#d1dedb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M90 16V239" stroke="#d1dedb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M140 16V239" stroke="#d1dedb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190 16V239" stroke="#d1dedb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 16V239" stroke="#d1dedb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M290 16V239" stroke="#d1dedb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M340 16V239" stroke="#d1dedb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M390 16V239" stroke="#d1dedb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440 16V239" stroke="#d1dedb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 28H460" stroke="#d1dedb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 68H460" stroke="#d1dedb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 108H460" stroke="#d1dedb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 148H460" stroke="#d1dedb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 188H460" stroke="#d1dedb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 228H460" stroke="#d1dedb" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 208L40 228" stroke="#00746c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M98 208L40 188" stroke="#00746c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M98 208L90 228" stroke="#00746c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M98 208L90 188" stroke="#00746c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M98 208L140 228" stroke="#00746c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M98 208L190 188" stroke="#00746c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M29 227l11 -10 11 10h-2v11h-18v-11Z" stroke="#00746c" stroke-width="1" fill="#00746c" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="37" y="230" width="6" height="8" rx="1" fill="#fff"/>
+<path d="M29 187l11 -10 11 10h-2v11h-18v-11Z" stroke="#00746c" stroke-width="1" fill="#00746c" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="37" y="190" width="6" height="8" rx="1" fill="#fff"/>
+<path d="M79 227l11 -10 11 10h-2v11h-18v-11Z" stroke="#00746c" stroke-width="1" fill="#00746c" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="87" y="230" width="6" height="8" rx="1" fill="#fff"/>
+<path d="M79 187l11 -10 11 10h-2v11h-18v-11Z" stroke="#00746c" stroke-width="1" fill="#00746c" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="87" y="190" width="6" height="8" rx="1" fill="#fff"/>
+<path d="M129 227l11 -10 11 10h-2v11h-18v-11Z" stroke="#00746c" stroke-width="1" fill="#00746c" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="137" y="230" width="6" height="8" rx="1" fill="#fff"/>
+<path d="M179 187l11 -10 11 10h-2v11h-18v-11Z" stroke="#00746c" stroke-width="1" fill="#00746c" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="187" y="190" width="6" height="8" rx="1" fill="#fff"/>
+<circle cx="98" cy="208" r="11" fill="#fff"/>
+<circle cx="98" cy="208" r="9" fill="#00746c"/>
+<circle cx="98" cy="208" r="4" fill="#fff"/>
+<text x="97" y="151" fill="#00746c" font-size="17" text-anchor="middle" font-weight="650">6 homes</text>
+<path d="M332 208L240 228" stroke="#af461b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M332 208L290 188" stroke="#af461b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M332 208L340 228" stroke="#af461b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M332 208L340 188" stroke="#af461b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M332 208L390 228" stroke="#af461b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M332 208L390 188" stroke="#af461b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M229 227l11 -10 11 10h-2v11h-18v-11Z" stroke="#af461b" stroke-width="1" fill="#af461b" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="237" y="230" width="6" height="8" rx="1" fill="#fff"/>
+<path d="M279 187l11 -10 11 10h-2v11h-18v-11Z" stroke="#af461b" stroke-width="1" fill="#af461b" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="287" y="190" width="6" height="8" rx="1" fill="#fff"/>
+<path d="M329 227l11 -10 11 10h-2v11h-18v-11Z" stroke="#af461b" stroke-width="1" fill="#af461b" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="337" y="230" width="6" height="8" rx="1" fill="#fff"/>
+<path d="M329 187l11 -10 11 10h-2v11h-18v-11Z" stroke="#af461b" stroke-width="1" fill="#af461b" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="337" y="190" width="6" height="8" rx="1" fill="#fff"/>
+<path d="M379 227l11 -10 11 10h-2v11h-18v-11Z" stroke="#af461b" stroke-width="1" fill="#af461b" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="387" y="230" width="6" height="8" rx="1" fill="#fff"/>
+<path d="M379 187l11 -10 11 10h-2v11h-18v-11Z" stroke="#af461b" stroke-width="1" fill="#af461b" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="387" y="190" width="6" height="8" rx="1" fill="#fff"/>
+<circle cx="332" cy="208" r="11" fill="#fff"/>
+<circle cx="332" cy="208" r="9" fill="#af461b"/>
+<circle cx="332" cy="208" r="4" fill="#fff"/>
+<text x="355" y="151" fill="#af461b" font-size="17" text-anchor="middle" font-weight="650">6 homes</text>
+<path d="M260 44L190 68" stroke="#67499c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M260 44L240 68" stroke="#67499c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M260 44L190 28" stroke="#67499c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M260 44L240 28" stroke="#67499c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M260 44L440 28" stroke="#67499c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M179 67l11 -10 11 10h-2v11h-18v-11Z" stroke="#67499c" stroke-width="1" fill="#67499c" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="187" y="70" width="6" height="8" rx="1" fill="#fff"/>
+<path d="M229 67l11 -10 11 10h-2v11h-18v-11Z" stroke="#67499c" stroke-width="1" fill="#67499c" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="237" y="70" width="6" height="8" rx="1" fill="#fff"/>
+<path d="M179 27l11 -10 11 10h-2v11h-18v-11Z" stroke="#67499c" stroke-width="1" fill="#67499c" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="187" y="30" width="6" height="8" rx="1" fill="#fff"/>
+<path d="M229 27l11 -10 11 10h-2v11h-18v-11Z" stroke="#67499c" stroke-width="1" fill="#67499c" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="237" y="30" width="6" height="8" rx="1" fill="#fff"/>
+<path d="M429 27l11 -10 11 10h-2v11h-18v-11Z" stroke="#67499c" stroke-width="1" fill="#67499c" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="437" y="30" width="6" height="8" rx="1" fill="#fff"/>
+<circle cx="260" cy="44" r="11" fill="#fff"/>
+<circle cx="260" cy="44" r="9" fill="#67499c"/>
+<circle cx="260" cy="44" r="4" fill="#fff"/>
+<text x="337" y="88" fill="#67499c" font-size="17" text-anchor="middle" font-weight="650">5 homes</text>
+<circle cx="134" cy="264" r="9" fill="#233e44"/>
+<circle cx="134" cy="264" r="4" fill="#fff"/>
+<text x="153" y="270" fill="#233e44" font-size="17" text-anchor="start" font-weight="500">Proposed pickup point</text>
+</svg>
