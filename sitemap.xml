@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.pratyaksha.in/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/machine-learning</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/courses</loc>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/map</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/algorithm-guide</loc>
@@ -113,7 +113,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/adaboost-article</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/additive-models-article</loc>
@@ -149,7 +149,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/catboost-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/categorical-encoding-article</loc>
@@ -273,7 +273,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/gradient-boosting-article</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/gradient-descent-article</loc>
@@ -349,7 +349,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/lightgbm-article</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/lime-article</loc>
@@ -525,7 +525,7 @@
   </url>
   <url>
     <loc>https://www.pratyaksha.in/topic/xgboost-article</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://www.pratyaksha.in/article/attention-is-all-you-need</loc>

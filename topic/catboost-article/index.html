@@ -24,10 +24,10 @@
     <meta name="twitter:description" content="Encode a city using only earlier observations. See how CatBoost smooths rare categories and why including a row’s own target can distort training." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/c7cdadd70fdd5eb3.png" />
     <meta name="twitter:image:alt" content="How CatBoost Encodes Categorical Features — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/c7cdadd70fdd5eb3.png","url":"https://www.pratyaksha.in/topic/catboost-article","description":"Encode a city using only earlier observations. See how CatBoost smooths rare categories and why including a row’s own target can distort training.","dateModified":"2026-12-21","headline":"CatBoost and Ordered Target Statistics","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Ensemble Methods","item":"https://www.pratyaksha.in/course/ensembles"},{"@type":"ListItem","position":4,"name":"CatBoost and Ordered Target Statistics","item":"https://www.pratyaksha.in/topic/catboost-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/c7cdadd70fdd5eb3.png","url":"https://www.pratyaksha.in/topic/catboost-article","description":"Encode a city using only earlier observations. See how CatBoost smooths rare categories and why including a row’s own target can distort training.","dateModified":"2026-12-29","headline":"CatBoost and Ordered Target Statistics","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Ensemble Methods","item":"https://www.pratyaksha.in/course/ensembles"},{"@type":"ListItem","position":4,"name":"CatBoost and Ordered Target Statistics","item":"https://www.pratyaksha.in/topic/catboost-article"}]}]}</script><!--end-seo-head-->    
     <link rel="icon" href="/favicon.ico?v=flame-1" sizes="16x16 32x32 48x48 64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-BgVG6HJE.js"></script>
+    <script type="module" crossorigin src="/assets/index-DlW2ANwc.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
     <link rel="stylesheet" crossorigin href="/assets/index-CrLWzd6N.css">
   </head>
@@ -43,7 +43,7 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="catboost-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/ensembles">Ensemble Methods</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">CatBoost and Ordered Target Statistics, </span>Lesson 5 of 7</span></nav><article><h1>CatBoost and Ordered Target Statistics</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=CatBoost%20and%20Ordered%20Target%20Statistics%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcatboost-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=CatBoost%20and%20Ordered%20Target%20Statistics&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcatboost-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcatboost-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>How do you encode a city without reading its own answer?</p><h2>Prerequisites</h2>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="catboost-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/ensembles">Ensemble Methods</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">CatBoost and Ordered Target Statistics, </span>Lesson 5 of 7</span></nav><article><h1>CatBoost and Ordered Target Statistics</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=CatBoost%20and%20Ordered%20Target%20Statistics%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcatboost-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=CatBoost%20and%20Ordered%20Target%20Statistics&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcatboost-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fcatboost-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>How can a model learn from a city’s purchase history without seeing the current outcome?</p><h2>Prerequisites</h2>
 <p><a href="/topic/categorical-encoding-article">Categorical Encoding</a></p>
 <h2>Evolution</h2>
 <h3>2001: Boosting as optimization</h3>
@@ -52,29 +52,81 @@
 <p>The CatBoost paper examined prediction shift caused by target leakage. Using permutations lets training examples receive statistics computed from earlier rows.</p>
 <p><a href="https://papers.nips.cc/paper_files/paper/2018/file/14491b756b3a51daac41c24863285549-Paper.pdf">Liudmila Prokhorenkova and colleagues</a></p>
 <h2>Intuition</h2>
-<p>A shop has a category that appears only once. Replacing that category with its average sale would hand the model the exact answer for that row. CatBoost uses a training order to keep the current answer out of the statistic.</p>
+<h3>Introduction</h3>
+<p>An online shop predicts whether a visit will end in a purchase. The analyst starts with simulated visits. The analyst wants to use the visitor’s city. For a city with only one visit, the historical purchase rate is either zero or one. It gives away exactly what happened on that visit.</p>
+<p>How can the model use the city without seeing the answer it must predict?</p>
+<h3>A Rare City</h3>
+<p>Suppose the shop has just one visit from each of four small cities. A purchase is recorded as 1 and a visit without a purchase as 0.</p>
+<table><thead><tr><th>City</th><th>Outcome</th><th>City average using the whole file</th></tr></thead><tbody><tr><td>A</td><td>Buy</td><td>1</td></tr><tr><td>B</td><td>Pass</td><td>0</td></tr><tr><td>C</td><td>Pass</td><td>0</td></tr><tr><td>D</td><td>Buy</td><td>1</td></tr></tbody></table>
+<p>A rule that predicts a purchase above 0.5 gets every training row right. Try applying it to the first visitor from city E. There is no average. Even worse, the first visitor from city A could never have had a score of one before the purchase.</p>
+<p>The city itself was available at arrival. Its average used information that arrived later. This is <strong>target leakage</strong>. The analyst needs a way to calculate a score for each training visit using information that could have existed before its answer was revealed.</p>
+<h3>Earlier Visits</h3>
+<p>The analyst shuffles the training visits. For each visit, the model sees only earlier outcomes from the same city. The example starts with one virtual purchase and one virtual non-purchase. A new city therefore starts at 0.5.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>How do you encode a city without reading its own answer?</h3>
-<p>A city appears repeatedly in a shuffled training table. Reveal earlier outcomes one at a time. Start with a prior rate of 0.5 carrying the weight of two examples.</p>
+<p>The third visit follows two purchases. Its score is 0.75. Changing its own outcome moves the orange bar. The teal score stays fixed. This is an <strong>ordered target statistic</strong>.</p>
+<h3>Smoothing</h3>
+<p>For a single city, the six outcomes in training order are 1, 1, 0, 1, 0 and 0. The chart shows the estimate available after each prefix, including the score for a future visit after all six.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The two virtual visits pull early estimates towards 0.5. Their influence fades as more outcomes arrive.</p>
+<h3>A Future Visit</h3>
+<p>Imagine the shop has finished training. A new visitor arrives from the city with six visits. The analyst now has three purchases and six completed visits. With the prior, the rate is (3 + 1)/(6 + 2) = 0.5. For an unseen city the rate is also 0.5. The evidence behind those two numbers is very different.</p>
+<p>Suppose the next completed visit in each city is a purchase. After refreshing the counts, the familiar city moves to 5/9. The new city moves to 2/3. A single outcome has more influence when the history is short.</p>
+<p>A tree can use a category statistic alongside known features such as the day of the week. The statistic is an input. The model still has to learn what prediction to make from that input.</p>
 <h2>Mathematics</h2>
+<h3>Ordered Target Statistics</h3>
+<p>The six visits to one city produce two purchases, a non-purchase, a purchase and two non-purchases. The horizontal axis counts outcomes already available. The prior contributes one purchase in two virtual visits.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>Read the table one row at a time</h3>
-<p>Take the city outcomes in this order, 1, 1, 0, 1, 0, 0. Before the first visit there are no observations. A starting guess equivalent to one success and one failure gives 1/2.</p>
-<p>Before visit three we have two earlier successes. Add one from the prior and divide by two visits plus two prior observations. The feature for visit three is 3/4. Only after encoding that visit may we use its zero.</p>
-<p>Before visit four the feature becomes 3/5. The ordered encodings are one part of CatBoost. Its ordered boosting approach also estimates training gradients using models built from earlier examples in a permutation.</p>
+<table><thead><tr><th>Visit</th><th>Earlier outcomes</th><th>Feature before the visit</th><th>Outcome</th></tr></thead><tbody><tr><td>First</td><td>None</td><td>1/2</td><td>1</td></tr><tr><td>Second</td><td>1</td><td>2/3</td><td>1</td></tr><tr><td>Third</td><td>1, 1</td><td>3/4</td><td>0</td></tr><tr><td>Fourth</td><td>1, 1, 0</td><td>3/5</td><td>1</td></tr></tbody></table>
+<p>The third visit enters the history only after its feature is recorded. Its zero increases the denominator by one and leaves the numerator unchanged.</p>
 <p>For row i, count earlier visits with category c and sum their labels. The weight a sets the number of virtual visits at prior rate p. Here two such visits contribute one success.</p>
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>&lt;</mo><mi>i</mi><mo separator="true">,</mo><mtext> </mtext><msub><mi>c</mi><mi>j</mi></msub><mo>=</mo><msub><mi>c</mi><mi>i</mi></msub></mrow></munder><msub><mi>y</mi><mi>j</mi></msub><mo>+</mo><mi>a</mi><mi>p</mi></mrow><mrow><msub><mi>n</mi><mrow><mo>&lt;</mo><mi>i</mi></mrow></msub><mo>+</mo><mi>a</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">s_i=\frac{\sum_{j&lt;i,\ c_j=c_i}y_j+a p}{n_{&lt;i}+a}</annotation></semantics></math></span>
+<h3>Strength of the Prior</h3>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> denote the earlier visits to this city and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> the earlier purchases. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">n&gt;0</annotation></semantics></math></span>, rearrange the rate into a weighted average.</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>k</mi><mo>+</mo><mi>a</mi><mi>p</mi></mrow><mrow><mi>n</mi><mo>+</mo><mi>a</mi></mrow></mfrac><mo>=</mo><mfrac><mi>n</mi><mrow><mi>n</mi><mo>+</mo><mi>a</mi></mrow></mfrac><mfrac><mi>k</mi><mi>n</mi></mfrac><mo>+</mo><mfrac><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mi>a</mi></mrow></mfrac><mi>p</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\frac{k+ap}{n+a}=\frac{n}{n+a}\frac{k}{n}+\frac{a}{n+a}p.</annotation></semantics></math></span>
+<p>After two purchases the observed rate is one. With prior rate 0.5 and weight two, the history and prior each get half of the influence. With weight ten, the history gets only 2/12. The rate becomes 7/12. For an empty history, use the original fraction with a positive prior weight. It returns the prior rate directly.</p>
+<p>If the current outcome is included, changing it from zero to one adds <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo>+</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1/(n+1+a)</annotation></semantics></math></span> to the feature. With two earlier visits and prior weight two, that change is 1/5. More smoothing reduces the leak. Only leaving the current outcome out removes this direct dependence.</p>
+<h3>Ordered Boosting</h3>
+<p>The encoding controls what enters a feature. Ordered boosting addresses a related issue in training. It can compute a row’s error using a model trained on an earlier part of the permutation. These are separate mechanisms. The simple rate above illustrates the encoding step.</p>
+<h3>A Tree Fitted in Order</h3>
+<p>Keep the six city outcomes 1, 1, 0, 1, 0, 0. Visits 2 and 4 are on weekends. All others are weekdays. Consider a fixed tree that splits on weekend status. Start at 0.5, use squared loss and take half the mean residual in each leaf. An empty leaf keeps the starting prediction.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Visit 3 falls on a weekday. Only visit 1 precedes it in that leaf. Its residual is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>0.5</mn><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">1-0.5=0.5</annotation></semantics></math></span>. The tree predicts <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>+</mo><mn>0.5</mn><mo stretchy="false">(</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">0.5+0.5(0.5)=0.75</annotation></semantics></math></span> for visit 3. The observed outcome is zero. The next tree therefore sees a negative gradient of −0.75 for squared loss.</p>
+<p>A tree trained on all four weekday visits sees outcomes 1, 0, 0, 0. Their mean residual is −0.25. Its half step predicts 0.375 for visit 3. That smaller error partly reflects information the model already received about this row.</p>
+<p>Flip the outcome of visit 3. The all-row prediction rises to 0.5. The earlier prediction stays at 0.75. The earlier <strong>residual</strong> changes because its target changed. The prediction used to compute it remains independent of that label.</p>
+<h3>Separate Histories</h3>
+<p>Move to visit 2. The city feature can use visit 1, giving a rate of 2/3. The weekend leaf has no earlier visits, so its prediction stays at 0.5. The two histories answer different questions. The category selects rows that share a city. The tree selects rows that follow the same branch.</p>
+<p>The fixed split isolates the choice of training rows. It illustrates the principle of <a href="https://arxiv.org/abs/1706.09516">ordered boosting</a>. An actual CatBoost fit also learns the tree structure and can work with multiple permutations and category statistics.</p>
 <h2>In Practice</h2>
-<h3>CatBoost in practice</h3>
-<p>Pass categorical columns to the learner and validate on rows split by the real prediction setting. Use chronological splits for future events.</p>
-<h3>Where it can go wrong</h3>
-<p>A target mean computed on all rows leaks the answer for a unique city. Even an ordered encoding cannot repair a feature recorded after the event.</p>
+<h3>Target Leakage</h3>
+<p>The analyst compares a city score based on earlier purchases with a score that also includes the current purchase. At zero earlier visits, the prior has rate 0.5 and weight two.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Flipping the first outcome moves the score that includes it between 1/3 and 2/3. The earlier-only score stays at 1/2. At two earlier purchases a prior weight of ten lowers the ordered estimate from 3/4 to 7/12.</p>
+<h3>Visit Order</h3>
+<p>Track the third visit in the same six visits. The outcomes in their original order are buy, buy, pass, buy, pass and pass. The bar for each visit uses only the outcomes before it in the selected training order.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Flip visit 3 from pass to buy. Its own feature stays at 3/4. The feature for visit 4 moves from 3/5 to 4/5 because its history now contains another purchase. Undo the flip and reverse the order. Visit 3 now follows two passes and a purchase, so its feature becomes 2/5.</p>
+<h3>Prediction Before Update</h3>
+<p>Imagine a simple model that predicts the earlier smoothed rate for every visitor in this city. In the original order it predicts 0.75 for visit 3. The observed outcome is zero, so the residual is −0.75. A model allowed to include this visit would predict 0.60 and report a smaller error on the same row.</p>
+<p>The feature calculation asks which labels can enter a category statistic. Ordered boosting asks which rows trained the model that supplies the prediction for a gradient. The constant predictor illustrates that second question. A fitted CatBoost model can combine many features and trees. Reversing the order here illustrates a permutation of independent examples. Keep chronological order when later information would be unavailable.</p>
+<h3>Validation</h3>
+<p>The analyst fits category statistics inside each training fold. For a future visit, all eligible training history can contribute. If the shop expects new cities, validation should include cities absent from training. For forecasts of future visits, a time split keeps later outcomes out of the past.</p>
+<h3>Validation Design</h3>
+<p>Suppose a visitor opens two sessions before paying. A random row split could place one session on each side of the evaluation. If the question is how well the model handles new customers, keep all sessions from a customer together. If the question is next week’s performance, train on earlier weeks and wait for outcomes to mature.</p>
+<p>Compare a model with only the day of the week against one that also knows the city. Report results separately for familiar and new cities. A city feature that helps repeat visitors may offer little for a launch in a new region. Choose a baseline rate from training data alone and leave the final period untouched.</p>
 <h2>Implementation</h2>
-<h3>Reproduce the chart</h3>
+<h3>Smoothed Rates</h3>
 <p>The input is <strong>earlier visits</strong>. Each line prints the input, the measurements (Earlier positives, Prior positives) and the result (smoothed city rate).</p>
 <pre><code class="language-python">def experiment(x):
     past = [1, 1, 0, 1, 0, 0][:x]
@@ -86,8 +138,19 @@ for x in [0, 1, 2, 3, 4, 5, 6]:
     bars, result = experiment(x)
     print(x, [round(v, 5) for v in bars], round(result, 5))
 </code></pre>
-<h3>Work with a dataset</h3>
-<p>Read the two outputs in original row order. The same city gets a different estimate when the permutation changes. For genuinely time-ordered data, make sure every feature would have been available at prediction time.</p>
+<h3>Visit Residuals</h3>
+<p>The output follows the selected training order. Change the third label and check which later rates move.</p>
+<pre><code class="language-python">labels = [1, 1, 0, 1, 0, 0]
+for order in [range(6), reversed(range(6))]:
+    hits = 0
+    for n, i in enumerate(order):
+        rate = (hits + 1) / (n + 2)
+        hits += labels[i]
+        print(i+1, &quot;rate&quot;, round(rate, 3),
+              &quot;residual&quot;, round(labels[i]-rate, 3))
+</code></pre>
+<h3>Training Order</h3>
+<p>Now mix three cities. Only earlier visits to the same city enter its count. Read the two outputs in original row order. The same city gets a different estimate when the permutation changes. For genuinely time-ordered data, make sure every feature would have been available at prediction time.</p>
 <pre><code class="language-python">from collections import Counter
 cities = [&quot;A&quot;, &quot;A&quot;, &quot;B&quot;, &quot;A&quot;, &quot;B&quot;, &quot;C&quot;]
 labels = [1, 0, 0, 1, 1, 0]
@@ -103,31 +166,64 @@ def encode(order):
 print(encode(range(6)))
 print(encode([3, 1, 0, 4, 2, 5]))
 </code></pre>
-<h3>Fit the full model locally</h3>
-<p>This example needs the catboost package in your local Python environment.</p>
+<h3>Weekday Tree</h3>
+<p>This calculation reproduces the fixed tree in Mathematics. The rows stay in their training order. Change the third outcome to one and compare the predictions made before observing that visit.</p>
+<pre><code class="language-python">y = [1, 1, 0, 1, 0, 0]
+weekend = [False, True, False, True, False, False]
+def predict(i, stop):
+    errors = [y[j]-0.5 for j in range(stop) if weekend[j] == weekend[i]]
+    correction = sum(errors)/len(errors) if errors else 0
+    return 0.5 + 0.5*correction
+
+for i, outcome in enumerate(y):
+    early, full = predict(i,i), predict(i,len(y))
+    print(i+1, &quot;earlier&quot;, early, &quot;all&quot;, full, &quot;residual&quot;, outcome-early)
+</code></pre>
+<p>The earlier prediction for visit 3 is 0.75. Visit 5 uses visits 1 and 3, so its original prediction is 0.5. Correcting the third outcome changes that later prediction to 0.75.</p>
+<h3>CatBoost</h3>
+<p>The following local example uses the catboost package. The larger simulated sample lets a model learn the split. The outcome follows a simple rule based on city and weekday. The held-out visits use familiar cities. The final call separately asks about an unseen city D.</p>
 <pre><code class="language-python:static">from catboost import CatBoostClassifier
 X = [[city, day % 7] for day, city in enumerate([&quot;A&quot;, &quot;A&quot;, &quot;B&quot;, &quot;C&quot;] * 30)]
 y = [int(city == &quot;A&quot; or weekday &gt;= 5) for city, weekday in X]
-model = CatBoostClassifier(iterations=40, depth=3, random_seed=4,
+model = CatBoostClassifier(iterations=40, boosting_type=&quot;Ordered&quot;, depth=3, random_seed=4,
                            verbose=False, allow_writing_files=False)
 model.fit(X[:96], y[:96], cat_features=[0])
 print(model.score(X[96:], y[96:]))
 print(model.predict_proba([[&quot;D&quot;, 2]]))
 </code></pre>
+<p>A perfect score on the familiar cities is possible here because the outcome rule has no noise. The last line gives probabilities for both classes at city D. It cannot establish accuracy for that city. That requires actual outcomes from held-out cities.</p>
 <h2>Test Yourself</h2>
 <blockquote>
-<p>What is the score for a completely new city here?</p>
-<p>In the experiment, set “Earlier visits” to 3. Which value do you get for “Smoothed city rate” (rounded)?</p>
-<p>A city appears for the first time in the permutation. What supplies its ordered rate?</p>
+<p>A city has no earlier visits. The prior stands for one purchase in two virtual visits. What score does the first visit receive?</p>
+<p>The earlier outcomes are 1, 1 and 0. The prior adds one purchase in two visits. What is the next score?</p>
+<p>Visit 3 changes from pass to buy. Which ordered feature changes in the original sequence?</p>
+<p>A city has a single purchase. Its training feature uses the whole city average. Why is a perfect prediction suspect?</p>
+<p>The prior has weight ten and rate 0.5. The earlier history contains two purchases in two visits. What is the rate?</p>
+<p>Visit 2 is the first weekend visit. Visit 1 was a weekday purchase in the same city. Which history can use visit 1?</p>
+<p>The weekday leaf has one earlier purchase. Starting at 0.5 with a half step on its residual, what is the prediction?</p>
+<p>The outcome for visit 3 changes. What changes for that visit under the fixed earlier-only tree?</p>
+<p>The shop will open in cities absent from training. Which validation set tests this directly?</p>
 </blockquote>
 <h2>Summary</h2>
 <p>Ordered target statistics use earlier examples in a permutation. A row cannot reveal its own target through its encoded category.</p>
 <h2>Glossary</h2>
 <ul>
-<li><strong>Prior weight</strong> — The number of equivalent observations supplied by the baseline rate.</li>
+<li>
+<p><strong>Prior weight</strong> — The number of equivalent observations supplied by the baseline rate.</p>
+</li>
+<li>
+<p><strong>Permutation</strong>. The order used to reveal training labels in this example.</p>
+</li>
+<li>
+<p><strong>Ordered boosting</strong>. Computing training signals using predictions from models fitted on earlier rows.</p>
+</li>
+<li>
+<p><strong>Target leakage</strong>. Information about the answer entering a predictor that should be available before the answer.</p>
+</li>
 </ul>
 <h2>References</h2>
 <p><a href="https://catboost.ai/docs/en/concepts/algorithm-main-stages_cat-to-numberic">catboost.ai · CatBoost and Ordered Target Statistics</a></p>
+<p><a href="https://arxiv.org/abs/1706.09516">Prokhorenkova and colleagues, CatBoost</a></p>
 <h2>Related Concepts</h2>
 <p>Compare this with <a href="/topic/categorical-encoding-article">one-hot encoding</a>. To spot other ways the answer can slip into a feature, work through <a href="/topic/data-leakage-article">data leakage</a>.</p></article></main><div id="root"></div><!--end-seo-root-->
     <!-- The analytics tag is injected at build time by the analyticsTag plugin

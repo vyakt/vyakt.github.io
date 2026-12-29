@@ -24,10 +24,10 @@
     <meta name="twitter:description" content="Which leaf should LightGBM split next? Change the gain on a deep branch and see how leaf-wise growth allocates a limited number of splits." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/d277aa08cb2e1758.png" />
     <meta name="twitter:image:alt" content="How LightGBM Grows Decision Trees Leaf by Leaf — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/d277aa08cb2e1758.png","url":"https://www.pratyaksha.in/topic/lightgbm-article","description":"Which leaf should LightGBM split next? Change the gain on a deep branch and see how leaf-wise growth allocates a limited number of splits.","dateModified":"2026-12-22","headline":"LightGBM","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Ensemble Methods","item":"https://www.pratyaksha.in/course/ensembles"},{"@type":"ListItem","position":4,"name":"LightGBM","item":"https://www.pratyaksha.in/topic/lightgbm-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/d277aa08cb2e1758.png","url":"https://www.pratyaksha.in/topic/lightgbm-article","description":"Which leaf should LightGBM split next? Change the gain on a deep branch and see how leaf-wise growth allocates a limited number of splits.","dateModified":"2026-12-29","headline":"LightGBM","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Ensemble Methods","item":"https://www.pratyaksha.in/course/ensembles"},{"@type":"ListItem","position":4,"name":"LightGBM","item":"https://www.pratyaksha.in/topic/lightgbm-article"}]}]}</script><!--end-seo-head-->    
     <link rel="icon" href="/favicon.ico?v=flame-1" sizes="16x16 32x32 48x48 64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-BgVG6HJE.js"></script>
+    <script type="module" crossorigin src="/assets/index-DlW2ANwc.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
     <link rel="stylesheet" crossorigin href="/assets/index-CrLWzd6N.css">
   </head>
@@ -43,7 +43,7 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="lightgbm-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/ensembles">Ensemble Methods</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">LightGBM, </span>Lesson 4 of 7</span></nav><article><h1>LightGBM</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=LightGBM%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Flightgbm-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=LightGBM&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Flightgbm-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Flightgbm-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Which branch gets the next split?</p><h2>Prerequisites</h2>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="lightgbm-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/ensembles">Ensemble Methods</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">LightGBM, </span>Lesson 4 of 7</span></nav><article><h1>LightGBM</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=LightGBM%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Flightgbm-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=LightGBM&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Flightgbm-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Flightgbm-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Which leaf should split next when the tree has room for only one more split?</p><h2>Prerequisites</h2>
 <p><a href="/topic/gradient-boosting-article">Gradient Boosting</a></p>
 <h2>Evolution</h2>
 <h3>2001: Boosting as optimization</h3>
@@ -52,30 +52,76 @@
 <p>The LightGBM paper described sampling based on gradient size and bundling features that rarely take nonzero values together. Both address the cost of searching large tables for good splits.</p>
 <p><a href="https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html">Guolin Ke and colleagues</a></p>
 <h2>Intuition</h2>
-<p>Your tree has room for one more split. A shallow branch contains thousands of easy cases. A deeper branch still makes large errors. Which branch should get the remaining budget?</p>
+<h3>Introduction</h3>
+<p>A retailer forecasts daily sales in a simulated chain of shops. A tree already separates some groups of shops, but it has room for just one more split. A large branch has small errors. A smaller branch still misses the busiest shops by a wide margin.</p>
+<p>Where should the next split go?</p>
+<h3>Leaf-Wise Growth</h3>
+<p>Each group at the end of a branch is a <strong>leaf</strong>. Its best available split offers a reduction in the training objective, called <strong>gain</strong>. The diagram compares three candidates. Left offers 3 units and Right offers 5. The gain for Deep varies.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>Which branch gets the next split?</h3>
-<p>Three leaves offer different reductions in loss. Change the best candidate on the deepest branch. The largest bar gets the next split.</p>
-<p>Suppose two possible splits reduce loss by 12 and 20. The second wins even if it sits three levels deeper. That freedom makes a small leaf easy to fit too closely. Watch the <a href="/topic/learning-curves-article">validation curve</a> as you allow more leaves.</p>
+<p>At a gain of 4, Deep has to wait. At 7, it wins. <strong>LightGBM</strong> can extend one branch several times while another stays shallow. Each split replaces one leaf with two, increasing the leaf count by one.</p>
+<h3>A Limited Budget</h3>
+<p>Suppose Left is at depth one. The other side of the root has already split into Right and Deep at depth two. The retailer allows four leaves in total. The tree currently has three. Only one split remains.</p>
+<p>A policy that visits the shallowest unfinished level first would work on Left. Set Deep to 7. A policy that picks the largest gain spends the last split on Deep instead. Training loss falls by four more units than it would with Left. The longest route from the root now has three decisions.</p>
+<p>A leaf budget controls how many groups the tree can describe. A depth limit controls how many decisions can appear along one route. With a maximum depth of two, both Right and Deep must stop even if the leaf budget has room.</p>
+<h3>The Next Tree</h3>
+<p>Suppose a shop usually sells eight units and the current model predicts six. Its residual is +2. If its new leaf offers +1.5 and the learning rate is 0.5, the forecast becomes 6.75. The next tree starts with a residual of +1.25 at this shop.</p>
+<p>The gain contest chooses branches within a tree. Boosting starts a fresh tree after the current tree updates the forecasts. The new tree can group the same shops differently.</p>
+<h3>Histograms</h3>
+<p>Checking every sales feature at every distinct value is expensive. LightGBM groups nearby values into bins, adds up the statistics in each bin and compares cuts at their boundaries. A wider bin can hide a useful cut.</p>
 <h2>Mathematics</h2>
+<h3>Split Gain</h3>
+<p>A sales tree has three leaves. The best splits in Left and Right save 3 and 5 units of loss. The curve gives the largest available gain as the Deep candidate changes.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>Spend one split where it helps most</h3>
-<p>Sort each numerical feature into a limited set of bins. For the rows reaching one leaf, add up the gradients and curvatures inside each bin. A running total then gives the statistics to the left of every bin boundary.</p>
-<p>For each boundary, compare the score of two children with the score of their parent. Keep the largest valid gain for that leaf. The bars show three such winners, one per leaf.</p>
-<p>At a deep gain of 4, the right branch wins with 5. Raise it to 7 and the deep branch wins. Only the chosen leaf needs replacing. The other candidate gains stay available for the next decision.</p>
-<p>For each eligible leaf j, ΔL is the best reduction it can offer. The argmax returns the identity of the winning leaf. The graph displays the size of that reduction.</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>j</mi><mo>∗</mo></msup><mo>=</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>j</mi><mo>∈</mo><mi mathvariant="script">L</mi></mrow></munder><mi mathvariant="normal">Δ</mi><msub><mi>L</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">j^*=\arg\max_{j\in\mathcal L}\Delta L_j</annotation></semantics></math></span>
+<p>With squared error, a simple example uses the reduction in the sum of squared residuals. In the Deep leaf, four shops have residuals −2, −1, 0 and 1. The best shared correction is their mean, −0.5. The resulting squared errors sum to 5.</p>
+<table><thead><tr><th>Group</th><th>Residuals</th><th>Mean correction</th><th>Squared error</th></tr></thead><tbody><tr><td>First pair</td><td>−2, −1</td><td>−1.5</td><td>0.5</td></tr><tr><td>Second pair</td><td>0, 1</td><td>0.5</td><td>0.5</td></tr></tbody></table>
+<p>The split saves 5 − 1 = 4 units. The Right candidate still wins with 5.</p>
+<h3>Leaf Selection</h3>
+<p>For each eligible leaf <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>, the algorithm keeps the best gain <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>L</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\Delta L_j</annotation></semantics></math></span> it can achieve. The winning leaf is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>j</mi><mo>∗</mo></msup><mo>=</mo><mi>arg</mi><mo>⁡</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>j</mi><mo>∈</mo><mi mathvariant="script">L</mi></mrow></munder><mi mathvariant="normal">Δ</mi><msub><mi>L</mi><mi>j</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">j^*=\arg\max_{j\in\mathcal L}\Delta L_j.</annotation></semantics></math></span>
+<p>The identity of the winner changes as Deep passes 5. The maximum stays flat until that point. Even the best candidate must clear the required minimum gain.</p>
+<h3>Histogram Bins</h3>
+<p>For a general smooth loss, each bin stores sums of gradients and curvatures. Adding bins from left to right gives the totals for one proposed child. Subtracting those totals from the parent gives the other child. The <a href="/topic/xgboost-article">XGBoost example</a> works through a gain calculation using those sums.</p>
+<h3>Running Totals</h3>
+<p>In the four-shop example the shops are ordered by traffic. A bin groups <strong>traffic values</strong>. The entries below are the sales residuals contributed by shops in those bins. The algorithm does not sort by the answer it is trying to predict.</p>
+<table><thead><tr><th>Traffic bin</th><th>Residuals</th><th>Count</th><th>Residual sum</th></tr></thead><tbody><tr><td>Low</td><td>−2</td><td>1</td><td>−2</td></tr><tr><td>Middle</td><td>−1, 0</td><td>2</td><td>−1</td></tr><tr><td>High</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+<p>The parent has count four and sum −2. After the first bin the left child has count one and sum −2. Subtraction gives count three and sum zero on the right. No shop needs to be revisited for that calculation.</p>
+<p>For a group with residual sum <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> and count <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>, expanding the squared errors around its mean leaves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><msubsup><mi>r</mi><mi>i</mi><mn>2</mn></msubsup><mo>−</mo><msup><mi>S</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">\sum r_i^2-S^2/n</annotation></semantics></math></span>. The sum of the individual squares cancels when comparing parent and children. The reduction is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><mfrac><msubsup><mi>S</mi><mi>L</mi><mn>2</mn></msubsup><msub><mi>n</mi><mi>L</mi></msub></mfrac><mo>+</mo><mfrac><msubsup><mi>S</mi><mi>R</mi><mn>2</mn></msubsup><msub><mi>n</mi><mi>R</mi></msub></mfrac><mo>−</mo><mfrac><msup><mi>S</mi><mn>2</mn></msup><mi>n</mi></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\Delta=\frac{S_L^2}{n_L}+\frac{S_R^2}{n_R}-\frac{S^2}{n}.</annotation></semantics></math></span>
+<p>The first boundary saves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mn>1</mn><mo>+</mo><mn>0</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>−</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">4/1+0/3-4/4=3</annotation></semantics></math></span>. Add the middle bin. The left totals become three shops and −3. The right totals become one shop and +1. The second boundary saves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>1</mn><mo>−</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">9/3+1/1-4/4=3</annotation></semantics></math></span> as well. Either cut is equally good on these training rows.</p>
+<p>This example counts whole squared errors. A convention that halves the loss also halves these gains. The ranking stays the same when all terms use the same units.</p>
+<h3>Lost Boundaries</h3>
+<p>Return to the four shops in Deep, in order of foot traffic. Start with a separate bin for each shop. Merge the middle two shops into one bin and watch the cut between them disappear.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>With the middle pair together, a cut after shop 1 isolates −2. The remaining residuals −1, 0 and 1 have mean zero and squared error 2. The gain falls from 4 to 5 − 2 = 3. The cut after shop 3 ties it.</p>
+<p>Now require two shops per child. Both remaining cuts would leave one shop alone. Separating the middle pair brings back the only legal cut. This example uses fixed bin boundaries so you can see the effect of grouping values independently of the leaf-size rule.</p>
 <h2>In Practice</h2>
-<h3>LightGBM in practice</h3>
-<p>Control the number of leaves and the minimum examples per leaf. Compare validation loss at a fixed training time against another boosting implementation.</p>
-<h3>Where it can go wrong</h3>
-<p>Leaf-wise growth can make a long, fragile branch on a small sample. Coarse bins may merge nearby values with different outcomes.</p>
+<h3>Minimum Leaf Size</h3>
+<p>The retailer has a split budget of one. Deep offers a gain of 7, but one child would contain a single shop. Right offers 5 and leaves at least six shops on each side.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>A minimum of two shops excludes the deep split. At seven, the right split also becomes ineligible. In this example the larger minimum child breaks a tie in gain.</p>
+<h3>A Temporary Spike</h3>
+<p>The previous panel starts from three quoted gains. Now compute the gain inside one branch. The four shops are in traffic order. Their forecast errors on an ordinary day are −2, −1, 0 and +1 units. A temporary order changes the last training error to +3. The later day stays ordinary. Allow a boundary between every pair of shops.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>With a minimum of one, the tree isolates shop 4. The first group receives the correction −1 and shop 4 receives +3. The squared training errors total 2. On the later day, the correction at shop 4 overshoots by two units. That alone adds four units of squared error and brings the total to 6.</p>
+<p>Raise the minimum to two. The cut after shop 2 remains legal. The fitted corrections become −1.5 and +1.5. The training error rises to 5, yet the later error falls to 3. The tree searched again and found a different cut in the same branch. Rejecting the most attractive cut need not eliminate the branch.</p>
+<p>Remove the spike. The balanced cut wins even with a minimum of one. A larger minimum helped when the surge disappeared. If it repeated, isolating shop 4 could be the better choice.</p>
+<h3>Validation</h3>
+<p>A deep branch can memorise unusual sales at one shop. The retailer compares leaf budgets on later weeks, keeping the same training period and recording both forecast error and fitting time. The maximum leaf count limits tree size. The minimum child size controls how small a group can become.</p>
+<h3>Choosing a Constraint</h3>
+<p>A tree with long paths and tiny leaves suggests checking the leaf budget, depth and minimum child size. If an important cut disappeared when values were grouped, increasing the leaf budget alone cannot put a boundary inside a bin. Try finer bins while holding the training dates and tree limits fixed.</p>
+<p>The panels apply an exact count threshold to make the choices visible. For a library model, inspect the actual leaf counts and the objective used. Compare more than one validation week. A promotion that happens every Friday deserves a feature known before Friday’s orders are placed.</p>
 <h2>Implementation</h2>
-<h3>Reproduce the chart</h3>
+<h3>Leaf Selection</h3>
 <p>The input is <strong>deep leaf gain</strong>. Each line prints the input, the measurements (Left, Right, Deep) and the result (chosen gain).</p>
 <pre><code class="language-python">def experiment(x):
     bars = [3, 5, x]
@@ -86,7 +132,43 @@ for x in [0, 1, 2, 3, 4, 5, 6, 7, 8]:
     bars, result = experiment(x)
     print(x, [round(v, 5) for v in bars], round(result, 5))
 </code></pre>
-<h3>Work with a dataset</h3>
+<pre><code class="language-python">for minimum in [1, 2, 7]:
+    options = [(3,12,&quot;Left&quot;), (5,6,&quot;Right&quot;), (7,1,&quot;Deep&quot;)]
+    gain, size, name = max(row for row in options if row[1] &gt;= minimum)
+    print(minimum, name, gain)
+</code></pre>
+<h3>Bin Boundaries</h3>
+<p>Compare the available cuts as the middle shops share a bin. Each cut must be a bin boundary and leave enough shops on both sides.</p>
+<pre><code class="language-python">r = [-2, -1, 0, 1]
+def loss(group):
+    mean = sum(group) / len(group)
+    return sum((v - mean)**2 for v in group)
+
+for boundaries in [[1, 2, 3], [1, 3]]:
+    for minimum in [1, 2]:
+        gains = {k: loss(r) - loss(r[:k]) - loss(r[k:])
+                 for k in boundaries if min(k, len(r)-k) &gt;= minimum}
+        print(boundaries, minimum, gains or &quot;No legal split&quot;)
+</code></pre>
+<h3>Later Sales</h3>
+<p>This independent check fits each available cut on the training day. It carries the fitted corrections unchanged to the later day. Changing the last training residual from 3 to 1 removes the spike.</p>
+<pre><code class="language-python">train, later = [-2, -1, 0, 3], [-2, -1, 0, 1]
+def mean(xs):
+    return sum(xs)/len(xs)
+
+def error(rows, fitted):
+    return sum((r-f)**2 for r,f in zip(rows,fitted))
+
+for minimum in [1, 2]:
+    choices = []
+    for k in range(minimum, len(train)-minimum+1):
+        fit = [mean(train[:k])]*k + [mean(train[k:])]*(len(train)-k)
+        choices.append((error(train,fit), k, fit))
+    loss, cut, fit = min(choices)
+    print(&quot;Cut&quot;, cut, &quot;training&quot;, loss, &quot;later&quot;, error(later,fit))
+</code></pre>
+<p>The first run selects the cut after shop 3. The second selects shop 2. The later day never enters the choice of cut. It helps the retailer choose between the two minimum sizes.</p>
+<h3>Histogram Boosting</h3>
 <p>The browser exercise uses scikit-learn’s histogram booster to study leaf budgets. It shares the binning and best-first ideas. Compare held-out errors at 2, 8 and 30 leaves. More leaves can fit noise in the small training sample.</p>
 <pre><code class="language-python">import numpy as np
 from sklearn.ensemble import HistGradientBoostingRegressor
@@ -99,26 +181,49 @@ for leaves in [2, 8, 30]:
     model.fit(X[:400], y[:400])
     print(leaves, mean_absolute_error(y[400:], model.predict(X[400:])))
 </code></pre>
-<h3>Fit the full model locally</h3>
-<p>Run the preceding dataset example first in the same Python session. This example needs the lightgbm package in your local Python environment.</p>
-<pre><code class="language-python:static">from lightgbm import LGBMRegressor
+<h3>LightGBM</h3>
+<p>The same simulated data can also be passed to LightGBM. This example needs the lightgbm package in a local Python environment.</p>
+<pre><code class="language-python:static">import numpy as np
+from sklearn.metrics import mean_absolute_error
+from lightgbm import LGBMRegressor
+rng = np.random.default_rng(9)
+X = rng.random((500, 2))
+y = 4*(X[:, 0] &gt; 0.4) + X[:, 1]**2 + rng.normal(0, 0.2, len(X))
 for leaves in [2, 8, 30]:
     tree = LGBMRegressor(num_leaves=leaves, n_estimators=100, verbosity=-1,
                          random_state=9, n_jobs=1)
     tree.fit(X[:400], y[:400])
     print(leaves, mean_absolute_error(y[400:], tree.predict(X[400:])))
 </code></pre>
+<p>On this simulated sample, LightGBM gives mean absolute errors of about 0.160, 0.172 and 0.174 for the three budgets. The target contains one sharp jump. Even a two-leaf tree can capture it. Try moving the jump or reducing the noise before choosing a larger budget.</p>
 <h2>Test Yourself</h2>
 <blockquote>
 <p>Does every leaf at the same depth split together?</p>
-<p>In the experiment, set “Deep leaf gain” to 4. Which value do you get for “Chosen gain” (rounded)?</p>
+<p>Left offers 3, Right offers 5 and Deep offers 7. Deep would isolate one shop. Both other splits meet a minimum child size of two. Which wins?</p>
 <p>A promising split leaves one observation in a child. Which setting directly limits this behavior?</p>
+<p>Four shops occupy bins with counts 1, 2 and 1. Each child needs two shops. Which split is legal?</p>
+<p>A tree has three leaves and a budget of five. How many binary splits remain?</p>
+<p>Left is at depth one. Right and Deep are at depth two. A maximum depth of two applies. Which leaf can split?</p>
+<p>A parent has four rows with residual sum −2. The left child has one row with sum −2. What remains on the right?</p>
+<p>A spike makes the fitted correction +3. The next residual at that shop is +1. What squared error results?</p>
+<p>The best cut isolates a shop and fails the minimum size. What should the search consider?</p>
 </blockquote>
 <h2>Summary</h2>
 <p>LightGBM can split a deep leaf while a shallow one waits. A minimum leaf size prevents tiny groups from growing into long chains of rules.</p>
 <h2>Glossary</h2>
 <ul>
-<li><strong>Leaf-wise growth</strong> — Expanding the eligible leaf offering the largest improvement.</li>
+<li>
+<p><strong>Leaf-wise growth</strong> — Expanding the eligible leaf offering the largest improvement.</p>
+</li>
+<li>
+<p><strong>Bin</strong>. A group of feature values treated as a unit when searching for a cut.</p>
+</li>
+<li>
+<p><strong>Leaf budget</strong>. The maximum number of terminal groups in one tree.</p>
+</li>
+<li>
+<p><strong>Depth</strong>. The number of decisions from the root to a node.</p>
+</li>
 </ul>
 <h2>References</h2>
 <p><a href="https://lightgbm.readthedocs.io/en/latest/Features.html">lightgbm.readthedocs.io · LightGBM</a></p>

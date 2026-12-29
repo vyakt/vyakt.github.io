@@ -24,10 +24,10 @@
     <meta name="twitter:description" content="Follow 20 training examples through AdaBoost. See how the first tree’s mistakes change the weights for the next round and how each tree earns its vote." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/f3effbefbf7c721e.png" />
     <meta name="twitter:image:alt" content="How AdaBoost Reweights Misclassified Examples — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/f3effbefbf7c721e.png","url":"https://www.pratyaksha.in/topic/adaboost-article","description":"Follow 20 training examples through AdaBoost. See how the first tree’s mistakes change the weights for the next round and how each tree earns its vote.","dateModified":"2026-12-22","headline":"AdaBoost","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"AdaBoost","item":"https://www.pratyaksha.in/topic/adaboost-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/f3effbefbf7c721e.png","url":"https://www.pratyaksha.in/topic/adaboost-article","description":"Follow 20 training examples through AdaBoost. See how the first tree’s mistakes change the weights for the next round and how each tree earns its vote.","dateModified":"2026-12-29","headline":"AdaBoost","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Supervised Learning","item":"https://www.pratyaksha.in/course/supervised-learning"},{"@type":"ListItem","position":4,"name":"AdaBoost","item":"https://www.pratyaksha.in/topic/adaboost-article"}]}]}</script><!--end-seo-head-->    
     <link rel="icon" href="/favicon.ico?v=flame-1" sizes="16x16 32x32 48x48 64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-BgVG6HJE.js"></script>
+    <script type="module" crossorigin src="/assets/index-DlW2ANwc.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
     <link rel="stylesheet" crossorigin href="/assets/index-CrLWzd6N.css">
   </head>
@@ -43,7 +43,7 @@
         }
       })();
     </script>
-    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="adaboost-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">AdaBoost, </span>Lesson 23 of 31</span></nav><article><h1>AdaBoost</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=AdaBoost%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fadaboost-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=AdaBoost&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fadaboost-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fadaboost-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Four of twenty examples fooled the first tree. How much influence should they have on the next tree?</p><h2>Prerequisites</h2>
+    <!--seo-root--><link rel="preload" as="image" href="/images/share/whatsapp.svg"/><link rel="preload" as="image" href="/images/share/twitter-x.svg"/><link rel="preload" as="image" href="/images/share/linkedin.svg"/><main class="static-reading" data-topic="adaboost-article"><nav aria-label="Breadcrumb"><span><a href="/">Pratyaksha</a><span aria-hidden="true"> / </span></span><span><a href="/courses">Courses</a><span aria-hidden="true"> / </span></span><span><a href="/course/supervised-learning">Supervised Learning</a><span aria-hidden="true"> / </span></span><span aria-current="page"><span class="sr-only">AdaBoost, </span>Lesson 23 of 31</span></nav><article><h1>AdaBoost</h1><p>By <span><a href="https://github.com/oldmonkABA">Arun Ayyar</a></span></p><nav class="lesson-share" aria-label="Share"><span>Share</span><a href="https://wa.me/?text=AdaBoost%20https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fadaboost-article" target="_blank" rel="noopener noreferrer" class="whatsapp" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img src="/images/share/whatsapp.svg" alt="" width="21" height="21"/></a><a href="https://twitter.com/intent/tweet?text=AdaBoost&amp;url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fadaboost-article" target="_blank" rel="noopener noreferrer" class="twitter-x" title="Share on X" aria-label="Share on X"><img src="/images/share/twitter-x.svg" alt="" width="21" height="21"/></a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.pratyaksha.in%2Ftopic%2Fadaboost-article" target="_blank" rel="noopener noreferrer" class="linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn"><img src="/images/share/linkedin.svg" alt="" width="21" height="21"/></a></nav><p>Why can a rule that makes more mistakes win the next round?</p><h2>Prerequisites</h2>
 <p><a href="/topic/tree-based-methods-article">Decision Trees</a> · <a href="/topic/loss-functions-article">Loss Functions</a></p>
 <h2>Evolution</h2>
 <h3>1990: Combining weak rules</h3>
@@ -51,36 +51,114 @@
 <h3>1997: Adaptive boosting</h3>
 <p>AdaBoost adjusted the importance of training examples after each classifier. A new learner could concentrate on recurring errors.</p>
 <h2>Intuition</h2>
+<h3>Introduction</h3>
+<p>An inspector checks a simulated batch of 20 parts. The factory has separate rules for width, weight and surface finish. Each rule predicts pass or fail. The inspector knows the correct result for every part.</p>
+<table><thead><tr><th>Rule</th><th>Measurement</th><th>Parts classified incorrectly</th></tr></thead><tbody><tr><td>A</td><td>Width</td><td>1–4</td></tr><tr><td>B</td><td>Weight</td><td>5–10</td></tr><tr><td>C</td><td>Finish</td><td>11–17</td></tr></tbody></table>
+<p>Width makes the fewest mistakes. Running the same contest again would pick width every time. How can the next rule help with the four mistakes?</p>
+<h3>Majority Vote</h3>
+<p>Consider part 5. The weight rule gets it wrong. The width and finish rules both get it right. The inspector can simply take the answer backed by two rules. Check the table for a part that would defeat that plan.</p>
+<p>The error lists never overlap. A majority of all three rules already classifies the entire batch correctly. If those rules were known in advance and kept working on new batches, a majority would be enough.</p>
+<p>Now suppose the inspector has to select rules one at a time from a large collection. Checking every possible combination would be expensive. The factory can instead keep a running account of which parts still give it trouble. The small table lets the inspector check each choice by hand.</p>
+<h3>Sample Weights</h3>
+<p>Each part starts with 5% of the total weight. Orange circles mark the mistakes of the winning rule. <strong>Apply update</strong> shows how much influence each part gets in the next round.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>Train a second stump</h3>
-<p>Give twenty examples equal weight. Each starts at 0.05. A tree with one split gets four wrong. Those four carry 0.2 of the total weight.</p>
-<p>In the textbook binary update with full learning rate, the four errors share half the new weight. Each gets 0.125. The sixteen correct rows share the other half, about 0.031 each.</p>
-<p>Change the error count to one. A single row now carries as much weight as all nineteen others together. What if its label is wrong?</p>
+<p>After round 1, the four missed parts carry half the weight. Rule A still misses just four parts, but its weighted error has risen to 50%. Rule B misses six parts that now carry only 18.75% together. It wins round 2.</p>
+<p>This is <strong>AdaBoost</strong>. Each round changes the weights of the training examples. The final prediction combines the rules, giving a stronger vote to a rule with a lower weighted error.</p>
+<h3>Error Count</h3>
+<p>The figure varies the number of mistakes in the first round. With four mistakes each missed part gets 12.5%. With just one, it gets half of all the weight.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<h3>Combining Rules</h3>
+<p>A rule gets a vote when it joins the team. On part 5, A votes correctly and B votes incorrectly. B has the stronger vote because its mistakes mattered less at the time it was selected. Which decision survives?</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>With A alone, the batch has four mistakes. With A and B, it has six. The second vote repairs parts 1 through 4, then overturns the correct decisions on parts 5 through 10. Include C. Its vote tips those six decisions back, and the first two votes together protect the parts that C misses.</p>
+<p>The tally shows how far the correct answer is ahead. This <strong>margin</strong> distinguishes a narrow win from a comfortable one. The training procedure cares about the size of that lead.</p>
 <h2>Mathematics</h2>
+<h3>Weighted Error</h3>
+<p>The inspector starts with 20 equally weighted parts. Rule A misses parts 1 through 4. Its weighted error is the sum of their weights, or 4 × 0.05 = 0.20. The curve gives the vote earned at each error rate.</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<h3>How much should one stump count?</h3>
-<p>Encode both answers as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></span>. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span> be the total normalized weight of the errors. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>e</mi><mo>&lt;</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">0&lt;e&lt;0.5</annotation></semantics></math></span> the signed binary vote weight is</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>e</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">a=\tfrac12\log((1-e)/e).</annotation></semantics></math></span>
-<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">e=0.2</annotation></semantics></math></span> the weight is about 0.693. A correct row gets multiplied by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi></mrow></msup><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">e^{-a}=0.5</annotation></semantics></math></span> where the exponential uses Euler’s number. A wrong row gets multiplied by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>a</mi></msup><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">e^a=2</annotation></semantics></math></span>.</p>
-<p>The two totals are now <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8</mn><mo stretchy="false">(</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">0.8(0.5)=0.4</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.2</mn><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">0.2(2)=0.4</annotation></semantics></math></span>. Normalize them to sum to one. That explains the equal halves in Intuition.</p>
-<p>Add the weighted predictions and take the sign. A perfect learner can stop training. A chance-level binary learner gets zero weight.</p>
-<h3>Derive the vote from its effect on the loss</h3>
-<p>For a proposed vote of size a, the correctly classified weight is 1−e and the incorrect weight is e. The exponential loss after the update is (1−e) exp(−a) + e exp(a).</p>
-<p>At the minimum the downward slope of the first term balances the upward slope of the second. Rearranging gives exp(2a) = (1−e)/e. Taking the logarithm and halving recovers the plotted vote.</p>
-<p>At e = 0.2 the minimized loss factor is 0.8. A learner that misses half the current weight cannot reduce this loss at all. A later weak learner faces a different distribution even though the rows stay the same.</p>
+<p>Encode both answers as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></span>. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi></mrow><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math></span> be the total normalized weight of the errors. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ϵ</mi><mo>&lt;</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">0&lt;\epsilon&lt;0.5</annotation></semantics></math></span> the signed binary vote weight is</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>ϵ</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>ϵ</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">a=\tfrac12\log((1-\epsilon)/\epsilon).</annotation></semantics></math></span>
+<p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">\epsilon=0.2</annotation></semantics></math></span> the weight is about 0.693. A correct row gets multiplied by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi></mrow></msup><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">e^{-a}=0.5</annotation></semantics></math></span>. A wrong row gets multiplied by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>a</mi></msup><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">e^a=2</annotation></semantics></math></span>.</p>
+<p>The two totals are now <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8</mn><mo stretchy="false">(</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">0.8(0.5)=0.4</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.2</mn><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.4</mn></mrow><annotation encoding="application/x-tex">0.2(2)=0.4</annotation></semantics></math></span>. Dividing both by 0.8 gives each group half of the new weight.</p>
+<p>Each missed part now carries 0.10/0.80 = 0.125. Each correct part carries 0.025/0.80 = 0.03125. The final classifier adds the signed votes and takes the sign. A perfect learner can stop training. A chance-level binary learner gets zero weight.</p>
+<h3>From Rows to Rules</h3>
+<p>Rule B misses parts 5 through 10. Each now has weight 1/32. Its weighted error is 6/32, so its vote is half the natural log of 26/6, about 0.733. Rule C misses parts 11 through 17. Before round two each also has weight 1/32.</p>
+<p>After the second update, the parts B gets right share half the weight in proportion to their previous weights. The previous total for that group was 26/32. Each of C’s seven mistakes now carries <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>32</mn><mo stretchy="false">)</mo><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>26</mn><mi mathvariant="normal">/</mi><mn>32</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>52</mn></mrow><annotation encoding="application/x-tex">(1/32)\times(1/2)/(26/32)=1/52</annotation></semantics></math></span>. This gives C an error of 7/52 and a vote of about 0.930.</p>
+<table><thead><tr><th>Part</th><th>A</th><th>B</th><th>C</th><th>Final margin</th></tr></thead><tbody><tr><td>Part 1</td><td>−0.693</td><td>+0.733</td><td>+0.930</td><td>+0.970</td></tr><tr><td>Part 5</td><td>+0.693</td><td>−0.733</td><td>+0.930</td><td>+0.890</td></tr><tr><td>Part 11</td><td>+0.693</td><td>+0.733</td><td>−0.930</td><td>+0.496</td></tr></tbody></table>
+<p>For a new part, each rule supplies its predicted sign <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h_t(x)</annotation></semantics></math></span>. Add the votes to get <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mo>∑</mo><mi>t</mi></msub><msub><mi>a</mi><mi>t</mi></msub><msub><mi>h</mi><mi>t</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(x)=\sum_t a_t h_t(x)</annotation></semantics></math></span>. Positive scores predict the positive class. The factory can send exact ties for inspection. A known label <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> lets the inspector calculate the margin <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi>y</mi><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">m=yF(x)</annotation></semantics></math></span>. Multiplying by the true sign makes a correct vote positive for either class.</p>
+<h3>Training Weights</h3>
+<p>Starting from equal weights, every correct vote multiplies a part’s weight by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><msub><mi>a</mi><mi>t</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-a_t}</annotation></semantics></math></span> and every wrong vote multiplies it by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><msub><mi>a</mi><mi>t</mi></msub></msup></mrow><annotation encoding="application/x-tex">e^{a_t}</annotation></semantics></math></span>. Multiplying those factors adds their exponents. Normalising across the batch gives</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>−</mo><msub><mi>m</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><mrow><munder><mo>∑</mo><mi>j</mi></munder><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>−</mo><msub><mi>m</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">D_{t+1}(i)=\frac{\exp(-m_i)}{\sum_j\exp(-m_j)}.</annotation></semantics></math></span>
+<p>A part that is barely correct still carries more weight than an easy one. A part with a large negative margin can dominate the next round.</p>
+<h3>Exponential Loss</h3>
+<p>For a proposed vote of size a, the correctly classified weight is 1−ε and the incorrect weight is ε. The factor multiplying total exponential loss is (1−ε) exp(−a) + ε exp(a).</p>
+<p>At the minimum the downward slope of the first term balances the upward slope of the second. Rearranging gives exp(2a) = (1−ε)/ε. Taking the logarithm and halving recovers the plotted vote.</p>
+<p>At ε = 0.2 the minimized loss factor is 0.8. A learner that misses half the current weight cannot reduce this loss at all. A later weak learner faces a different distribution even though the rows stay the same.</p>
+<p>For B the factor is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msqrt><mrow><mo stretchy="false">(</mo><mn>6</mn><mi mathvariant="normal">/</mi><mn>32</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>26</mn><mi mathvariant="normal">/</mi><mn>32</mn><mo stretchy="false">)</mo></mrow></msqrt><mo>≈</mo><mn>0.781</mn></mrow><annotation encoding="application/x-tex">2\sqrt{(6/32)(26/32)}\approx0.781</annotation></semantics></math></span>. Total loss falls even as the count of mistakes rises. The six new mistakes each have a margin near −0.040. The four old mistakes had margins near −0.693. Counting mistakes alone hides the difference.</p>
 <h2>In Practice</h2>
-<h3>Watch the hard examples</h3>
-<p>Inspect rows that keep attracting weight. They may represent a rare group or a labeling error. Compare performance across boosting rounds on validation data.</p>
-<p>Try depth-one trees first. Reduce the learning rate if the predictions become unstable. The exact half-weight calculation above uses the full binary update. Multiclass implementations can report different weight scales.</p>
-<h3>Inspect the disagreements between rounds</h3>
-<p>Log the row identifiers that the first three stumps miss. Persistent errors can expose a feature the model needs or a mislabeled observation. Correct only verified labelling mistakes and evaluate subsequent rounds on untouched data.</p>
-<p>A noisy label can keep attracting weight even after most predictions are correct. Watch the gap between training and validation scores for signs of <a href="/topic/overfitting-article">overfitting</a>.</p>
+<h3>Label Errors</h3>
+<p>In a batch of 20 parts, the width rule A misses parts 1–4, the weight rule B misses 5–10 and the finish rule C misses 11–17. The inspector checks part 20. All three rules agree with its original label. Imagine someone reverses that label in the inspection log. Every rule now misses the same part. Compare two runs that differ only in this one entry.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>By round three, part 20 carries 25% of the weight in the altered log, compared with 1.11% in the original. No combination of these rules can recover the altered label. The inspector should check the part against its inspection record before changing the model.</p>
+<h3>Vote Margin</h3>
+<p>The recording error even changes the decision on part 1. A correct vote adds its weight to the <strong>margin</strong> and a wrong vote subtracts it. With the original labels, A gets part 1 wrong and B gets it right. After two rounds the margin is −0.693 + 0.733 = +0.040. The combined vote just gets it right.</p>
+<p>Switch to round two. With the altered label, the margin is −0.549 + 0.424 ≈ −0.126. Part 1 now loses the vote even though its own label never changed. Move to round three to see whether C repairs that mistake.</p>
+<h3>Validation</h3>
+<p>The three rules originally miss disjoint sets of parts. Real rules can all miss the same damaged part. A separate inspection batch reveals whether extra rounds help. A smaller learning rate reduces each update and usually requires more rounds. The equal halves above assume a full binary update.</p>
+<h3>Inspection Policy</h3>
+<p>Keep the original batch together if its parts came from the same production run. Evaluate on later runs and compare width alone, an equal vote and the learned vote. Record how many defective parts passed and how many sound parts were rejected. A lower total error might still let more defects through.</p>
+<p>If all rules miss part 20 because the photograph hides a crack, the recorded failure could be correct. Repeating the same measurements offers no way to separate it. The factory could add a different camera angle. Automatically discarding difficult cases would remove exactly the defects the inspector needs to find.</p>
 <h2>Implementation</h2>
-<h3>Follow the validation score</h3>
+<h3>Weight Updates</h3>
+<p>The sets list the errors of three fixed inspection rules. Each round chooses the rule with the smallest weighted error.</p>
+<pre><code class="language-python">from math import exp, log
+flip = False  # Run again with True
+margin = 0
+errors = [set(range(1,5)), set(range(5,11)), set(range(11,18))]
+if flip:
+    for ids in errors:
+        ids.add(20)
+weights = [1/20]*20
+for step in range(4):
+    scores = [sum(weights[i-1] for i in ids) for ids in errors]
+    k = scores.index(min(scores))
+    e = scores[k]
+    alpha = log((1-e)/e)/2
+    raw = [w*exp(alpha if i in errors[k] else -alpha)
+           for i,w in enumerate(weights,1)]
+    weights = [w/sum(raw) for w in raw]
+    margin += -alpha if 1 in errors[k] else alpha
+    print(&quot;ABC&quot;[k], &quot;part 20&quot;, round(weights[19], 5),
+          &quot;part 1 margin&quot;, round(margin, 5))
+</code></pre>
+<h3>Margin Audit</h3>
+<p>This independent check compares the signed vote with equal voting. A value of +1 means agreement with the inspection. The supplied rule errors make it possible to check margins without inventing pass and fail labels.</p>
+<pre><code class="language-python">from math import log, exp
+miss = [range(1,5), range(5,11), range(11,18)]
+parts = range(1,21)
+signs = [[-1 if i in ids else 1 for i in parts] for ids in miss]
+margin = [0.0]*20
+for votes, error in zip(signs, [4/20, 6/32, 7/52]):
+    a = log((1-error)/error)/2
+    margin = [m+a*v for m,v in zip(margin,votes)]
+    print(&quot;Mistakes&quot;, sum(m &lt; 0 for m in margin),
+          &quot;mean loss&quot;, round(sum(exp(-m) for m in margin)/20, 4))
+    print(&quot;Part 5&quot;, round(margin[4], 3))
+print(&quot;Majority mistakes&quot;, sum(sum(v) &lt; 0 for v in zip(*signs)))
+</code></pre>
+<p>The mistake counts are 4, 6 and 0. The mean exponential loss falls each time. Both final votes make zero mistakes on this particular training batch.</p>
+<h3>Validation Accuracy</h3>
+<p>The factory table records only mistakes. Fitting a new split needs the underlying measurements. The next exercise uses simulated points with two coordinates so the learner can fit a fresh stump in each round. The learning rate here is 0.5.</p>
 <pre><code class="language-python">from sklearn.datasets import make_moons
 from sklearn.ensemble import AdaBoostClassifier
 from sklearn.model_selection import train_test_split
@@ -95,17 +173,35 @@ for i, accuracy in enumerate(model.staged_score(Xv, yv), 1):
 <p>Find a stopping round on validation data. Reserve a separate set for reporting final performance.</p>
 <h2>Test Yourself</h2>
 <blockquote>
-<p>Four of twenty equally weighted points are wrong. What is the error weight?</p>
-<p>Which rows gain relative weight?</p>
+<p>Rule A misses four of 20 equally weighted parts. What is its weighted error?</p>
+<p>After the full first update, the 16 correct parts share half the weight. Rule B misses six of these and no others. What is its weighted error?</p>
 <p>What happens at binary error 0.5?</p>
+<p>Why can flipping part 20 change the vote for part 1?</p>
+<p>B misses six parts of weight 1/32 each. A misses four of weight 1/8 each. Which rule wins?</p>
+<p>Part 5 gets a correct vote of 0.693 and a wrong vote of 0.733. What is its margin?</p>
+<p>C disagrees with the inspector and has vote 0.930. A and B agree with the inspector and have votes 0.693 and 0.733. Who wins?</p>
+<p>Why can exponential loss fall as the count of mistakes rises?</p>
+<p>All rules miss a verified crack hidden by the camera angle. What could help?</p>
 </blockquote>
 <h2>Summary</h2>
 <p>AdaBoost trains a sequence of classifiers. Each update shifts weight toward previous mistakes. The final classifier combines weighted votes.</p>
 <h2>Glossary</h2>
 <ul>
-<li><strong>Stump</strong>. A decision tree with a single split.</li>
-<li><strong>Weighted error</strong>. The fraction of total weight assigned to mistakes.</li>
-<li><strong>Ensemble</strong>. A prediction formed from several models.</li>
+<li>
+<p><strong>Stump</strong>. A decision tree with a single split.</p>
+</li>
+<li>
+<p><strong>Weighted error</strong>. The fraction of total weight assigned to mistakes.</p>
+</li>
+<li>
+<p><strong>Ensemble</strong>. A prediction formed from several models.</p>
+</li>
+<li>
+<p><strong>Margin</strong>. The signed lead of the correct class over the decision boundary.</p>
+</li>
+<li>
+<p><strong>Exponential loss</strong>. A cost that grows rapidly as the correct class falls further behind.</p>
+</li>
 </ul>
 <h2>References</h2>
 <p><a href="https://scikit-learn.org/stable/modules/ensemble.html">Scikit-learn guide to AdaBoost</a></p>
