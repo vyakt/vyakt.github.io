@@ -24,10 +24,10 @@
     <meta name="twitter:description" content="Explore hierarchical clustering with twelve Goa photos. Drag a cut through a dendrogram and compare seven linkage methods." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/15b9360740f07238.png" />
     <meta name="twitter:image:alt" content="Hierarchical Clustering and Dendrograms Explained — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/15b9360740f07238.png","url":"https://www.pratyaksha.in/topic/hierarchical-clustering-article","description":"Explore hierarchical clustering with twelve Goa photos. Drag a cut through a dendrogram and compare seven linkage methods.","dateModified":"2026-12-27","headline":"Hierarchical Clustering","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Clustering","item":"https://www.pratyaksha.in/course/clustering"},{"@type":"ListItem","position":4,"name":"Hierarchical Clustering","item":"https://www.pratyaksha.in/topic/hierarchical-clustering-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/15b9360740f07238.png","url":"https://www.pratyaksha.in/topic/hierarchical-clustering-article","description":"Explore hierarchical clustering with twelve Goa photos. Drag a cut through a dendrogram and compare seven linkage methods.","dateModified":"2027-01-02","headline":"Hierarchical Clustering","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Clustering","item":"https://www.pratyaksha.in/course/clustering"},{"@type":"ListItem","position":4,"name":"Hierarchical Clustering","item":"https://www.pratyaksha.in/topic/hierarchical-clustering-article"}]}]}</script><!--end-seo-head-->    
     <link rel="icon" href="/favicon.ico?v=flame-1" sizes="16x16 32x32 48x48 64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-DlW2ANwc.js"></script>
+    <script type="module" crossorigin src="/assets/index-VqYJ1dQa.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
     <link rel="stylesheet" crossorigin href="/assets/index-CrLWzd6N.css">
   </head>
@@ -56,7 +56,23 @@
 <p>How could your phone organize the same photos so you can browse at all three levels?</p>
 <p>Take a dozen photos from the trip. The first two rows are from Friday. The last row is from Saturday.</p>
 <p><img src="/images/lessons/goa.webp" alt="Goa, Friday and Saturday. Read each row from left to right, starting with the fishing boat."/></p>
+<h3>Distance matrix</h3>
+<p>Take just the Friday morning photos. Label the boat shots A and B and the palm shots C and D. They were taken at minutes 1, 2, 6 and 8 after 08:00. Start with a separate album for each shot.</p>
+<p>How far apart are A and C? Subtract the earlier time from the later one. The gap is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">6-1=5</annotation></semantics></math></span> minutes. Put 5 in row A, column C. The reverse comparison gives the same answer. Repeat for each pair to build a <strong>distance matrix</strong>.</p>
+<table><thead><tr><th>Minutes</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody><tr><td>A</td><td>0</td><td>1</td><td>5</td><td>7</td></tr><tr><td>B</td><td>1</td><td>0</td><td>4</td><td>6</td></tr><tr><td>C</td><td>5</td><td>4</td><td>0</td><td>2</td></tr><tr><td>D</td><td>7</td><td>6</td><td>2</td><td>0</td></tr></tbody></table>
+<p>The zeros compare each photo with itself. Ignore them. Which two different photos are closest?</p>
 <h3>Merging</h3>
+<p>Keep <strong>Single</strong> selected. Choose <strong>Find minimum</strong>, then <strong>Merge pair</strong>. Watch the two rows collapse into one. The first fork joins the same photos at a height of one minute.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Now AB is an album. How far is it from C? Photo A is five minutes away and B is four minutes away. Use the shorter gap. This rule is <strong>single linkage</strong>.</p>
+<table><thead><tr><th>Minutes</th><th>AB</th><th>C</th><th>D</th></tr></thead><tbody><tr><td>AB</td><td>0</td><td>4</td><td>6</td></tr><tr><td>C</td><td>4</td><td>0</td><td>2</td></tr><tr><td>D</td><td>6</td><td>2</td><td>0</td></tr></tbody></table>
+<p>Look for the smallest gap again. C and D are two minutes apart. Merge them. The remaining albums AB and CD have four cross-album gaps, 5, 7, 4 and 6. The smallest is 4. Draw the last fork there.</p>
+<p>Switch to <strong>Complete</strong>. It uses the longest gap, so the last fork rises to 7. Try <strong>Average</strong>. The fork moves to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>5</mn><mo>+</mo><mn>7</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>6</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>4</mn><mo>=</mo><mn>5.5</mn></mrow><annotation encoding="application/x-tex">(5+7+4+6)/4=5.5</annotation></semantics></math></span>. Imagine cutting each tree at five minutes. Which rule has already joined the boat and palm photos?</p>
+<p>This process of starting with individual observations and joining groups is <strong>agglomerative clustering</strong>. A divisive method starts with one group and splits it.</p>
+<h3>The full album</h3>
+<p>Bring back all twelve photos. Can you still expect the boat photos to merge first?</p>
 <p>Your phone knows when you took each photo. The church photos were taken just 20 seconds apart. That is the shortest gap in the collection, so the phone puts them together first.</p>
 <p>The coconut photos come next, 30 seconds apart. Keep joining the closest groups and each pair of shots becomes a <strong>moment</strong>. Join the boat and palm moments and you have the morning outing. Join that outing with the evening one and you have Friday.</p>
 <h3>Merge tree</h3>
@@ -78,8 +94,14 @@
 <p><img src="/images/lessons/goa.webp" alt="Goa, Friday and Saturday. Read each row from left to right, starting with the fishing boat."/></p>
 <p>The boat photos were taken at 08:01 and 08:02. The palm photos followed at 08:06 and 08:08. Count minutes from 08:00.</p>
 <p><img src="/images/lessons/hierarchical-clustering-example.svg" alt="The last boat photo and the first palm photo are four minutes apart. The full sequence spans seven minutes."/></p>
+<h3>Matrix updates</h3>
+<p>Label the shots A, B, C and D in time order. The entry in row <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>, column <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>t</mi><mi>i</mi></msub><mo>−</mo><msub><mi>t</mi><mi>j</mi></msub><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|t_i-t_j|</annotation></semantics></math></span>. Ignore the diagonal when searching for a minimum. A and B merge at minute gap 1. Replace their rows and columns with AB. Try each rule and check the new distance to C before the next merge.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>The distances to C are 4, 5 and 4.5 minutes under single, complete and average linkage. The C to D gap stays at 2 in all three cases. That is why the second fork stays fixed.</p>
 <h3>Linkage</h3>
-<p>Call the boat pair <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">A=\{1,2\}</annotation></semantics></math></span> and the palm pair <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo stretchy="false">{</mo><mn>6</mn><mo separator="true">,</mo><mn>8</mn><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">B=\{6,8\}</annotation></semantics></math></span>. Compare each boat photo with each palm photo.</p>
+<p>The boat album contains minutes 1 and 2. The palm album contains minutes 6 and 8. Compare each boat photo with each palm photo.</p>
 <table><thead><tr><th>Boat</th><th>Palm at 6</th><th>Palm at 8</th></tr></thead><tbody><tr><td>Minute 1</td><td>5 min</td><td>7 min</td></tr><tr><td>Minute 2</td><td>4 min</td><td>6 min</td></tr></tbody></table>
 <ul>
 <li><strong>Single linkage</strong> uses the shortest gap, 4 minutes.</li>
@@ -126,6 +148,18 @@
 <h3>Input Data</h3>
 <p>Build the tree from the camera times below. The first eight photos are from Friday. Add 24 hours to the Saturday times so they follow Friday on the same timeline.</p>
 <table><thead><tr><th>Subject</th><th>First shot</th><th>Next shot</th></tr></thead><tbody><tr><td>Fri · Boat</td><td>08:01</td><td>08:02</td></tr><tr><td>Fri · Palm</td><td>08:06</td><td>08:08</td></tr><tr><td>Fri · Coconut</td><td>16:30</td><td>16:30:30</td></tr><tr><td>Fri · Sunset</td><td>18:10</td><td>18:11:30</td></tr><tr><td>Sat · Church</td><td>09:00</td><td>09:00:20</td></tr><tr><td>Sat · House</td><td>09:14</td><td>09:14:40</td></tr></tbody></table>
+<h3>Morning merges</h3>
+<p>Calculate the six gaps above the diagonal. SciPy takes these in row order. The third column of its merge record gives the height of each fork.</p>
+<pre><code class="language-python">import numpy as np
+from scipy.cluster.hierarchy import linkage
+from scipy.spatial.distance import pdist, squareform
+
+gaps = pdist(np.array([1, 2, 6, 8])[:, None])
+print(squareform(gaps))
+for rule in [&quot;single&quot;, &quot;complete&quot;, &quot;average&quot;]:
+    print(rule, linkage(gaps, method=rule)[:, 2])
+</code></pre>
+<p>The first two heights are 1 and 2. Check that the final heights are 4, 7 and 5.5 before adding the remaining shots.</p>
 <h3>SciPy</h3>
 <pre><code class="language-python">from scipy.cluster.hierarchy import linkage, fcluster
 
@@ -158,6 +192,7 @@ for method in (&quot;average&quot;, &quot;weighted&quot;, &quot;centroid&quot;, 
 <h2>Test Yourself</h2>
 <h3>Quiz</h3>
 <blockquote>
+<p>Photos A, B, C and D are at minutes 1, 2, 6 and 8. After A and B merge, what is the single-linkage distance from AB to C?</p>
 <p>Which photos merge first if the church shots are 20 seconds apart and every other gap is longer?</p>
 <p>How many merges turn twelve individual photos into three albums?</p>
 <p>Boat photos are at minutes 1 and 2. Palm photos are at 6 and 8. What is their single-linkage distance?</p>

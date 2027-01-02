@@ -24,10 +24,10 @@
     <meta name="twitter:description" content="Place pickup points for 17 homes. Follow one K-means update, calculate the centroid and compare cluster counts with the elbow method and silhouette score." />
     <meta name="twitter:image" content="https://www.pratyaksha.in/social/b6e246cc96622c82.png" />
     <meta name="twitter:image:alt" content="How K-Means Clustering Updates Centroids — Pratyaksha" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/b6e246cc96622c82.png","url":"https://www.pratyaksha.in/topic/k-means-article","description":"Place pickup points for 17 homes. Follow one K-means update, calculate the centroid and compare cluster counts with the elbow method and silhouette score.","dateModified":"2026-12-27","headline":"K-Means Clustering","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Clustering","item":"https://www.pratyaksha.in/course/clustering"},{"@type":"ListItem","position":4,"name":"K-Means Clustering","item":"https://www.pratyaksha.in/topic/k-means-article"}]}]}</script><!--end-seo-head-->    
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","image":"https://www.pratyaksha.in/social/b6e246cc96622c82.png","url":"https://www.pratyaksha.in/topic/k-means-article","description":"Place pickup points for 17 homes. Follow one K-means update, calculate the centroid and compare cluster counts with the elbow method and silhouette score.","dateModified":"2027-01-02","headline":"K-Means Clustering","author":[{"@type":"Person","name":"Arun Ayyar","url":"https://github.com/oldmonkABA"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pratyaksha","item":"https://www.pratyaksha.in/"},{"@type":"ListItem","position":2,"name":"Courses","item":"https://www.pratyaksha.in/courses"},{"@type":"ListItem","position":3,"name":"Clustering","item":"https://www.pratyaksha.in/course/clustering"},{"@type":"ListItem","position":4,"name":"K-Means Clustering","item":"https://www.pratyaksha.in/topic/k-means-article"}]}]}</script><!--end-seo-head-->    
     <link rel="icon" href="/favicon.ico?v=flame-1" sizes="16x16 32x32 48x48 64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <script type="module" crossorigin src="/assets/index-DlW2ANwc.js"></script>
+    <script type="module" crossorigin src="/assets/index-VqYJ1dQa.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-CaEt_YhP.js">
     <link rel="stylesheet" crossorigin href="/assets/index-CrLWzd6N.css">
   </head>
@@ -70,24 +70,24 @@
 <p>Divide each total by six. The average location is <strong>(3.50, 4.33)</strong>, rounded to two decimal places. This location is the <strong>centroid</strong> of the group. Move B there. Do the same for A and C using their own groups.</p>
 <p>What happens to the family that had B right outside its home? A is still just one kilometre away.</p>
 <p>To compare plans, square each household’s distance and add the results. A walk of 1 km adds 1 to the score. A walk of 3 km adds 9. This gives long trips more weight. We want a smaller score.</p>
-<p>Select <strong>Move centers</strong>. The ring marks the family at (1, 2). Then select <strong>Reassign</strong>.</p>
+<h3>Reassignment</h3>
+<p>Start with the ring around <strong>(1, 2)</strong>. Select <strong>Find minimum</strong>. B wins at 0 km. Select <strong>Assign</strong> to give the home its group colour. Try <strong>Next home</strong> or select <strong>Finish assignments</strong> to see all the groups.</p>
+<p>Select <strong>Calculate means</strong>, then <strong>Move centers</strong>. Keep watching the home at (1, 2). It still belongs to B. Is B still the nearest pickup point?</p>
 <blockquote>
 <p>Enable JavaScript for this interactive example.</p>
 </blockquote>
-<p>Moving the pickup points brings the score down from 331 to 100.63. The family now switches from B to A. The move also changes the nearest point for three other families. With the pickup points still in place, the score falls again to 64.00.</p>
+<p>Select <strong>Compare again</strong>. The family would walk 1.00 km to A, 3.42 km to B or 4.90 km to C. Select <strong>Find minimum</strong>. A wins. Only when you select <strong>Reassign</strong> does the family switch from B to A.</p>
+<p>Try <strong>Next home</strong>. The family at (1, 1) already uses A. Its shortest distance is still zero. Checking every home matters even when most families stay with the same pickup point.</p>
+<p>Select <strong>Finish assignments</strong>. Four homes switch and thirteen stay. Moving the centers brought the score down from 331 to 100.63. Reassigning the homes reduces it again to 64.00.</p>
 <p>The family that started at B now travels farther than it did at the start. The total score can improve even when one household loses out.</p>
 <h3>Convergence</h3>
 <p>The groups have changed. Should we move the pickup points again?</p>
-<p>Repeat the same two actions. Find the average location of each group. Then let every family choose its nearest pickup point again.</p>
+<p>Repeat the same two actions. Find the average location of each group. Then let every family choose its nearest pickup point again. Use <strong>Play</strong> to follow each home or <strong>Finish assignments</strong> to complete the current round.</p>
 <p>This is <strong>K-means</strong>. The letter <strong>k</strong> stands for the number of groups we ask for. Here, k is 3. The <strong>means</strong> are the average locations.</p>
-<p>In the map below, each dot is a home and each cross is a pickup point. <strong>Next step</strong> now performs both actions together. Keep Groups at 3 for the first run.</p>
-<blockquote>
-<p>Enable JavaScript for this interactive example.</p>
-</blockquote>
-<p>The score falls from 331.00 to 64.00, then to 42.00 and finally to 40.05. At that point, taking the averages again leaves every center in place. The run has <strong>converged</strong>.</p>
+<p>After each full round the score falls from 331.00 to 64.00, then to 42.00 and finally to 40.05. At that point, taking the averages again leaves every center in place. The run has <strong>converged</strong>.</p>
 <h3>Initialization</h3>
-<p>Select <strong>New start</strong> once after the first run. The addresses have stayed the same. Only the starting pickup points have changed.</p>
-<p>Keep pressing <strong>Next step</strong> until the centers settle. This time the score stops at <strong>75.17</strong>. We already know a plan that costs less.</p>
+<p>Select <strong>New start</strong> after the first run. The addresses have stayed the same. Only the starting pickup points have changed.</p>
+<p>Repeat the rounds until the centers settle. This time the score stops at <strong>75.17</strong>. We already know a plan that costs less.</p>
 <p>The starting locations determine who joins each group first. Those groups determine where the centers move. A poor start can lead to a plan that the two steps cannot improve. This is why we try several starts for the same k and keep the best result we find.</p>
 <h2>Mathematics</h2>
 <h3>Distance</h3>
@@ -155,7 +155,11 @@
 <h3>Limitations</h3>
 <p>A pickup point could land in a river. Choose a nearby building and recalculate the trips. If the center must be one of the observed locations, consider a <strong>medoid</strong>, a member of the group chosen to minimize the sum of distances to the others.</p>
 <p>A distant home can pull a mean a long way. The four northern homes around (4.5, 5.5) have a horizontal mean of 4.5. Add the home at (9, 6) and it rises to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>18</mn><mo>+</mo><mn>9</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>5.4</mn></mrow><annotation encoding="application/x-tex">(18+9)/5=5.4</annotation></semantics></math></span>.</p>
-<p>Shape matters too. In the Intuition map, select <strong>Two arcs</strong> and set Groups to 2. The boundary between two nearest centers is a straight line. It cannot follow both bends. Compare <a href="/topic/dbscan-article">DBSCAN</a> on the same points. If you know a useful distance scale, also explore <a href="/topic/mean-shift-article">mean shift</a>.</p>
+<p>Shape matters too. In the map below, <strong>Next step</strong> moves the centers and reassigns all homes together.</p>
+<blockquote>
+<p>Enable JavaScript for this interactive example.</p>
+</blockquote>
+<p>Select <strong>Two arcs</strong> and set Groups to 2. The boundary between two nearest centers is a straight line. It cannot follow both bends. Compare <a href="/topic/dbscan-article">DBSCAN</a> on the same points. If you know a useful distance scale, also explore <a href="/topic/mean-shift-article">mean shift</a>.</p>
 <h2>Implementation</h2>
 <h3>Python</h3>
 <p>Use the same addresses in the same order. The first three rows give us the starting points A, B and C. The code prints the score after each assignment.</p>
